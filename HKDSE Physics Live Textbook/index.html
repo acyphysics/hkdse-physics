@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE Physics · Live Interactive Textbook</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #3A3530;
+      --muted: #6B635A;
+      --hairline: #E6DFD3;
+      --accent: #5A7357;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+
+    .chapter-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--hairline);
+      text-decoration: none;
+      color: inherit;
+      transition: background-color 0.15s ease, padding-left 0.15s ease;
+    }
+
+    a.chapter-row:hover {
+      background-color: #F8FAFC;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+
+    .zh-term {
+      display: none;
+      color: #857C73;
+      font-weight: 400;
+      font-size: 0.88em;
+      margin-left: 0.3rem;
+    }
+    body.show-zh .zh-term { display: inline; }
+  
+    /* === Japanese Minimalist Editorial Theme (Washi / Sumi / Matcha / Hinoki) === */
+    :root {
+      --bg: #FAF7F2;
+      --paper: #FFFDF9;
+      --ink: #3A3530;
+      --body: #4E4740;
+      --muted: #857C73;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+      --accent-soft: #EFF4EE;
+      --hinoki: #A6763E;
+    }
+
+    body {
+      background-color: var(--bg) !important;
+      color: var(--body) !important;
+      font-family: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif !important;
+      font-size: 16px;
+      line-height: 1.92 !important;
+      letter-spacing: 0.012em;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Shippori Mincho', 'Newsreader', Georgia, serif !important;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    h1 { font-weight: 600 !important; line-height: 1.3 !important; }
+    h2 { font-weight: 600 !important; line-height: 1.38 !important; }
+    h3 { font-weight: 500 !important; line-height: 1.45 !important; }
+
+    .text-slate-900 { color: #3A3530 !important; }
+    .text-slate-800 { color: #4A433C !important; }
+    .text-slate-700 { color: #544D46 !important; }
+    .text-slate-600 { color: #6E665E !important; }
+    .text-slate-500 { color: #857C73 !important; }
+    .text-slate-400 { color: #9E958C !important; }
+    .text-slate-300 { color: #D4CCC0 !important; }
+    .bg-white, .bg-white\/95 { background-color: rgba(255, 253, 249, 0.94) !important; }
+    .bg-slate-50, .bg-slate-50\/70, .bg-slate-50\/80 { background-color: #F4EFE6 !important; }
+    .bg-slate-100 { background-color: #EAE3D7 !important; }
+    .border-slate-200, .border-slate-200\/80 { border-color: #E6DFD3 !important; }
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #E8E1D5 !important; }
+    .border-slate-900 { border-color: #5A524A !important; }
+
+    .text-teal-700, .text-teal-800 { color: #526B4F !important; }
+    .bg-teal-700 { background-color: #5A7357 !important; }
+    .bg-teal-50, .bg-teal-50\/60 { background-color: #EFF4EE !important; }
+    .border-teal-700, .border-l-teal-700 { border-color: #5A7357 !important; }
+    .border-teal-200 { border-color: #D1DDD0 !important; }
+
+    .text-amber-700, .text-amber-800 { color: #996A36 !important; }
+    .border-amber-300 { border-color: #D8C5A8 !important; }
+    .text-indigo-700 { color: #4A6580 !important; }
+    .text-blue-600, .text-blue-700 { color: #476885 !important; }
+    .text-red-600, .text-red-700 { color: #B85642 !important; }
+
+    header.sticky {
+      background-color: rgba(250, 247, 242, 0.92) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    article {
+      padding-top: 3.75rem !important;
+      padding-bottom: 3.75rem !important;
+    }
+    article .max-w-3xl { max-width: 66ch; }
+
+    .hairline-t { border-top: 1px solid var(--hairline) !important; }
+    .hairline-b { border-bottom: 1px solid var(--hairline) !important; }
+
+    .ctrl-btn {
+      border-color: #D9D1C3 !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      border-radius: 8px !important;
+    }
+    .ctrl-btn:hover { border-color: #9E9489 !important; background: #F3EEE5 !important; }
+    .ctrl-btn.active { background: var(--ink) !important; border-color: var(--ink) !important; color: #FAF7F2 !important; }
+    .ctrl-btn.accent-active { background: var(--accent) !important; border-color: var(--accent) !important; color: #FAF7F2 !important; }
+
+    .nav-pill { color: var(--muted) !important; border-bottom-width: 1.5px !important; }
+    .nav-pill:hover { color: var(--ink) !important; }
+    .nav-pill.active { color: var(--ink) !important; border-bottom-color: var(--accent) !important; }
+
+    .quiz-opt {
+      border-color: #DFD8CC !important;
+      border-radius: 8px !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+    }
+    .quiz-opt:hover { border-color: #A89E92 !important; background: #F6F1E9 !important; }
+    .quiz-opt.correct { border-color: #5A7357 !important; background: #EFF4EE !important; color: #3D523B !important; }
+    .quiz-opt.wrong { border-color: #B85642 !important; background: #FBF1EE !important; color: #8B3B2B !important; }
+
+    input[type="range"] { height: 3px !important; background: #D9D0C3 !important; }
+    input[type="range"]::-webkit-slider-thumb { background: var(--ink) !important; border: 2.5px solid var(--paper) !important; }
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: var(--hot) !important; }
+    input[type="range"].slider-cold::-webkit-slider-thumb { background: var(--cold) !important; }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: var(--accent) !important; }
+
+    .zone-lab {
+      background-color: #F2F5F0 !important;
+      border: 1px solid #DCE4D8 !important;
+      border-radius: 14px !important;
+      padding: 1.65rem 1.35rem !important;
+    }
+    @media (min-width: 640px) { .zone-lab { padding: 2.1rem 2.25rem !important; } }
+    .zone-lab canvas { background-color: var(--paper) !important; border-radius: 10px !important; border: 1px solid #E2E8DF; }
+
+    .zone-example {
+      background-color: #F5F0E6 !important;
+      border: 1px solid #E5DBC9 !important;
+      border-left: 3px solid var(--hinoki) !important;
+      border-radius: 0 14px 14px 0 !important;
+      padding: 1.55rem 1.35rem !important;
+    }
+    @media (min-width: 640px) { .zone-example { padding: 1.85rem 2.15rem !important; } }
+
+    .zone-quiz {
+      background-color: #F1F4F7 !important;
+      border: 1px solid #DCE2EA !important;
+      border-left: 3px solid var(--cold) !important;
+      border-radius: 0 14px 14px 0 !important;
+      padding: 1.55rem 1.35rem !important;
+    }
+    @media (min-width: 640px) { .zone-quiz { padding: 1.85rem 2.15rem !important; } }
+
+    /* Table of Contents Chapter Cards */
+    .chapter-card {
+      background-color: var(--paper) !important;
+      border-color: var(--hairline) !important;
+      border-radius: 14px !important;
+    }
+    .chapter-card:hover {
+      border-color: #B8C7B5 !important;
+      background-color: #FDFBF7 !important;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Minimalist Sticky Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur hairline-b">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">HKDSE Physics</span>
+        <span class="text-slate-300">/</span>
+        <span class="text-sm font-medium text-slate-900">Live Textbook</span>
+      </div>
+      <button id="zhToggleBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded border border-slate-200 text-slate-600 hover:border-slate-900 hover:text-slate-900 transition">
+        EN / 繁中 Terms
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-5 sm:px-8 pt-12 pb-24">
+    <!-- Cover / Intro -->
+    <section class="pb-10 hairline-b">
+      <p class="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-2">Interactive Digital Edition · Unit 1 Complete</p>
+      <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-900 leading-tight mb-4">
+        Heat and Gases
+        <span class="zh-term text-2xl sm:text-3xl">熱和氣體</span>
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        A minimalist, interactive HKDSE Physics textbook built for classroom lessons and independent study. Explore live physics simulations, step-by-step worked examples, and instant concept checks directly on your screen.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
+        <span>6 Chapters Published</span>
+        <span>·</span>
+        <span>22 Interactive Simulations</span>
+        <span>·</span>
+        <span>iPad, Mobile &amp; Projector Ready</span>
+      </div>
+    </section>
+
+    <!-- Unit 1 Table of Contents -->
+    <section class="pt-10">
+      <div class="flex items-baseline justify-between mb-2">
+        <h2 class="text-xs font-semibold tracking-widest uppercase text-teal-700">Table of Contents · Unit 1: Heat and Gases</h2>
+        <span class="text-xs text-slate-400">Select a chapter to begin</span>
+      </div>
+
+      <!-- Chapter 1 -->
+      <a href="heat-ch1-temperature.html" class="chapter-row group">
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono-num text-xs font-semibold text-teal-700 shrink-0">CH 01</span>
+            <h3 class="text-lg sm:text-xl font-semibold text-slate-900 group-hover:text-teal-700 transition">
+              Temperature and Thermometers
+              <span class="zh-term">溫度與溫度計</span>
+            </h3>
+          </div>
+          <p class="text-sm text-slate-500 mt-1.5 pl-11">
+            1.1 Temperature vs. Heat · 1.2 Zeroth Law · 1.3 Thermometers · 1.4 Calibration · 1.5 Scales &amp; Units · 1.6 Math: Slope
+          </p>
+        </div>
+        <div class="shrink-0 flex items-center gap-2 text-xs font-medium text-teal-700">
+          <span class="hidden sm:inline">Open</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <!-- Chapter 2 -->
+      <a href="heat-ch2-internal-energy.html" class="chapter-row group">
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono-num text-xs font-semibold text-teal-700 shrink-0">CH 02</span>
+            <h3 class="text-lg sm:text-xl font-semibold text-slate-900 group-hover:text-teal-700 transition">
+              Heat and Internal Energy
+              <span class="zh-term">熱與內能</span>
+            </h3>
+          </div>
+          <p class="text-sm text-slate-500 mt-1.5 pl-11">
+            2.1 Heat &amp; Internal Energy · 2.2 Brownian &amp; Random Motion · 2.3 Molecular KE &amp; Temperature · 2.4 Molecular PE, Separation &amp; States
+          </p>
+        </div>
+        <div class="shrink-0 flex items-center gap-2 text-xs font-medium text-teal-700">
+          <span class="hidden sm:inline">Open</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <!-- Chapter 3 -->
+      <a href="heat-ch3-heat-transfer.html" class="chapter-row group">
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono-num text-xs font-semibold text-teal-700 shrink-0">CH 03</span>
+            <h3 class="text-lg sm:text-xl font-semibold text-slate-900 group-hover:text-teal-700 transition">
+              Heat Transfer Processes
+              <span class="zh-term">傳熱過程</span>
+            </h3>
+          </div>
+          <p class="text-sm text-slate-500 mt-1.5 pl-11">
+            3.1 Conduction &amp; Molecular Model · 3.2 Convection Currents &amp; Air Density · 3.3 Radiation, Emitters, Absorbers &amp; Reflectors
+          </p>
+        </div>
+        <div class="shrink-0 flex items-center gap-2 text-xs font-medium text-teal-700">
+          <span class="hidden sm:inline">Open</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <!-- Chapter 4 -->
+      <a href="heat-ch4-heat-capacity.html" class="chapter-row group">
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono-num text-xs font-semibold text-teal-700 shrink-0">CH 04</span>
+            <h3 class="text-lg sm:text-xl font-semibold text-slate-900 group-hover:text-teal-700 transition">
+              Heat Capacity &amp; Specific Heat Capacity
+              <span class="zh-term">熱容量與比熱容量</span>
+            </h3>
+          </div>
+          <p class="text-sm text-slate-500 mt-1.5 pl-11">
+            4.1 Definitions &amp; Water · 4.2 Q = mcΔT &amp; Guided Virtual Lab · 4.3 2- &amp; 3-Object Mixtures · 4.4 Theoretical vs. Actual &amp; Energy Loss
+          </p>
+        </div>
+        <div class="shrink-0 flex items-center gap-2 text-xs font-medium text-teal-700">
+          <span class="hidden sm:inline">Open</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <!-- Chapter 5 -->
+      <a href="heat-ch5-latent-heat.html" class="chapter-row group">
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono-num text-xs font-semibold text-teal-700 shrink-0">CH 05</span>
+            <h3 class="text-lg sm:text-xl font-semibold text-slate-900 group-hover:text-teal-700 transition">
+              Change of State &amp; Latent Heat
+              <span class="zh-term">物態變化與潛熱</span>
+            </h3>
+          </div>
+          <p class="text-sm text-slate-500 mt-1.5 pl-11">
+            5.1 Latent Heat, Internal Energy &amp; Curves · 5.2 Boiling vs. Evaporation · 5.3 Q = ml Formula · 5.4 Multi-Stage &amp; Partial Melting
+          </p>
+        </div>
+        <div class="shrink-0 flex items-center gap-2 text-xs font-medium text-teal-700">
+          <span class="hidden sm:inline">Open</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <!-- Chapter 6 -->
+      <a href="heat-ch6-ideal-gas.html" class="chapter-row group">
+        <div class="min-w-0">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono-num text-xs font-semibold text-teal-700 shrink-0">CH 06</span>
+            <h3 class="text-lg sm:text-xl font-semibold text-slate-900 group-hover:text-teal-700 transition">
+              Ideal Gases &amp; Kinetic Theory
+              <span class="zh-term">理想氣體與分子運動論</span>
+            </h3>
+          </div>
+          <p class="text-sm text-slate-500 mt-1.5 pl-11">
+            6.1 Pressure · 6.2 Gas Laws &amp; Kelvin · 6.3 pV = nRT &amp; Mixing Gases · 6.4 Kinetic Theory Derivation · 6.5 Molecular KE &amp; r.m.s. Speed
+          </p>
+        </div>
+        <div class="shrink-0 flex items-center gap-2 text-xs font-medium text-teal-700">
+          <span class="hidden sm:inline">Open</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+    </section>
+
+    <footer class="pt-10 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+      <span>HKDSE Physics Live Textbook · Unit 1: Heat and Gases (Complete)</span>
+      <span>Place all chapter HTML files in the same folder as index.html</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      const zhToggleBtn = document.getElementById('zhToggleBtn');
+      zhToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('show-zh');
+        const on = document.body.classList.contains('show-zh');
+        zhToggleBtn.classList.toggle('bg-slate-900', on);
+        zhToggleBtn.classList.toggle('text-white', on);
+        zhToggleBtn.classList.toggle('border-slate-900', on);
+      });
+    })();
+  </script>
+</body>
+</html>

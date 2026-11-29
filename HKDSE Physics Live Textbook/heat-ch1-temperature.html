@@ -1,0 +1,2853 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heat &amp; Gases · Chapter 1: Temperature and Thermometers — Live Physics Textbook</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #3A3530;
+      --muted: #6B635A;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+      --accent-soft: #F0FDFA;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    .font-serif-math {
+      font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hairline dividers — unframed Japanese minimalist aesthetic */
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+
+    /* Clean fraction rendering */
+    .math-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .math-var {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2rem;
+      line-height: 1.2;
+    }
+
+    .frac-num {
+      padding: 0 0.35rem 0.15rem;
+      border-bottom: 1.25px solid var(--ink);
+      text-align: center;
+    }
+
+    .frac-den {
+      padding: 0.15rem 0.35rem 0;
+      text-align: center;
+    }
+
+    /* Custom minimalist range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: #E6DFD3;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #3A3530;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:active {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: #B85642; }
+    input[type="range"].slider-cold::-webkit-slider-thumb { background: #476885; }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: #5A7357; }
+
+    /* Subtle interactive button states */
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1px solid #DDD5C8;
+      background: #FFFFFF;
+      color: #3A3530;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .ctrl-btn:hover {
+      border-color: #3A3530;
+      background: #F8FAFC;
+    }
+
+    .ctrl-btn.active {
+      background: #3A3530;
+      border-color: #3A3530;
+      color: #FFFFFF;
+    }
+
+    .ctrl-btn.accent-active {
+      background: #5A7357;
+      border-color: #5A7357;
+      color: #FFFFFF;
+    }
+
+    /* Section nav pill */
+    .nav-pill {
+      white-space: nowrap;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #857C73;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .nav-pill:hover {
+      color: #3A3530;
+    }
+
+    .nav-pill.active {
+      color: #3A3530;
+      border-bottom-color: #3A3530;
+    }
+
+    /* Worked example step animation */
+    .step-item {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .step-hidden {
+      display: none;
+    }
+
+    /* Concept check option */
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.7rem 0.95rem;
+      border: 1px solid #E6DFD3;
+      border-radius: 6px;
+      background: #FFFFFF;
+      font-size: 0.92rem;
+      color: #3A3530;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .quiz-opt:hover {
+      border-color: #AEA59B;
+      background: #F8FAFC;
+    }
+
+    .quiz-opt.correct {
+      border-color: #5A7357;
+      background: #F0FDFA;
+      color: #115E59;
+    }
+
+    .quiz-opt.wrong {
+      border-color: #B85642;
+      background: #FEF2F2;
+      color: #991B1B;
+    }
+
+    /* Hide scrollbar for horizontal nav on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Bilingual term helper */
+    .zh-term {
+      display: none;
+      color: #857C73;
+      font-weight: 400;
+      font-size: 0.88em;
+      margin-left: 0.25rem;
+    }
+    body.show-zh .zh-term {
+      display: inline;
+    }
+
+    /* Canvas crisp rendering */
+    canvas {
+      display: block;
+      width: 100%;
+    }
+
+    /* Subtle Japanese minimalist visual distinction for functional zones */
+    .zone-lab {
+      background-color: #F3F8F8;
+      border: 1px solid #D8E7E7;
+      border-radius: 12px;
+      padding: 1.4rem 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .zone-lab { padding: 1.75rem 1.9rem; }
+    }
+    .zone-lab canvas, .zone-lab svg {
+      background-color: #FFFFFF;
+      border-radius: 8px;
+    }
+
+    .zone-example {
+      background-color: #FAF8F2;
+      border: 1px solid #EDE5D5;
+      border-left: 3.5px solid #A6763E;
+      border-radius: 0 12px 12px 0;
+      padding: 1.35rem 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .zone-example { padding: 1.55rem 1.85rem; }
+    }
+
+    .zone-quiz {
+      background-color: #F5F7FC;
+      border: 1px solid #E0E6F5;
+      border-left: 3.5px solid #476885;
+      border-radius: 0 12px 12px 0;
+      padding: 1.35rem 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .zone-quiz { padding: 1.55rem 1.85rem; }
+    }
+  
+    /* === Japanese Minimalist Editorial Theme (Washi / Sumi / Matcha / Hinoki) === */
+    :root {
+      --bg: #FAF7F2;
+      --paper: #FFFDF9;
+      --ink: #3A3530;
+      --body: #4E4740;
+      --muted: #857C73;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+      --accent-soft: #EFF4EE;
+      --hinoki: #A6763E;
+    }
+
+    body {
+      background-color: var(--bg) !important;
+      color: var(--body) !important;
+      font-family: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif !important;
+      font-size: 16px;
+      line-height: 1.92 !important;
+      letter-spacing: 0.012em;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Shippori Mincho', 'Newsreader', Georgia, serif !important;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    h1 { font-weight: 600 !important; line-height: 1.3 !important; }
+    h2 { font-weight: 600 !important; line-height: 1.38 !important; }
+    h3 { font-weight: 500 !important; line-height: 1.45 !important; }
+
+    .text-slate-900 { color: #3A3530 !important; }
+    .text-slate-800 { color: #4A433C !important; }
+    .text-slate-700 { color: #544D46 !important; }
+    .text-slate-600 { color: #6E665E !important; }
+    .text-slate-500 { color: #857C73 !important; }
+    .text-slate-400 { color: #9E958C !important; }
+    .text-slate-300 { color: #D4CCC0 !important; }
+    .bg-white, .bg-white\/95 { background-color: rgba(255, 253, 249, 0.94) !important; }
+    .bg-slate-50, .bg-slate-50\/70, .bg-slate-50\/80 { background-color: #F4EFE6 !important; }
+    .bg-slate-100 { background-color: #EAE3D7 !important; }
+    .border-slate-200, .border-slate-200\/80 { border-color: #E6DFD3 !important; }
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #E8E1D5 !important; }
+    .border-slate-900 { border-color: #5A524A !important; }
+
+    .text-teal-700, .text-teal-800 { color: #526B4F !important; }
+    .bg-teal-700 { background-color: #5A7357 !important; }
+    .bg-teal-50, .bg-teal-50\/60 { background-color: #EFF4EE !important; }
+    .border-teal-700, .border-l-teal-700 { border-color: #5A7357 !important; }
+    .border-teal-200 { border-color: #D1DDD0 !important; }
+
+    .text-amber-700, .text-amber-800 { color: #996A36 !important; }
+    .border-amber-300 { border-color: #D8C5A8 !important; }
+    .text-indigo-700 { color: #4A6580 !important; }
+    .text-blue-600, .text-blue-700 { color: #476885 !important; }
+    .text-red-600, .text-red-700 { color: #B85642 !important; }
+
+    header.sticky {
+      background-color: rgba(250, 247, 242, 0.92) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    article {
+      padding-top: 3.75rem !important;
+      padding-bottom: 3.75rem !important;
+    }
+    article .max-w-3xl { max-width: 66ch; }
+
+    .hairline-t { border-top: 1px solid var(--hairline) !important; }
+    .hairline-b { border-bottom: 1px solid var(--hairline) !important; }
+
+    .ctrl-btn {
+      border-color: #D9D1C3 !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      border-radius: 8px !important;
+    }
+    .ctrl-btn:hover { border-color: #9E9489 !important; background: #F3EEE5 !important; }
+    .ctrl-btn.active { background: var(--ink) !important; border-color: var(--ink) !important; color: #FAF7F2 !important; }
+    .ctrl-btn.accent-active { background: var(--accent) !important; border-color: var(--accent) !important; color: #FAF7F2 !important; }
+
+    .nav-pill { color: var(--muted) !important; border-bottom-width: 1.5px !important; }
+    .nav-pill:hover { color: var(--ink) !important; }
+    .nav-pill.active { color: var(--ink) !important; border-bottom-color: var(--accent) !important; }
+
+    .quiz-opt {
+      border-color: #DFD8CC !important;
+      border-radius: 8px !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+    }
+    .quiz-opt:hover { border-color: #A89E92 !important; background: #F6F1E9 !important; }
+    .quiz-opt.correct { border-color: #5A7357 !important; background: #EFF4EE !important; color: #3D523B !important; }
+    .quiz-opt.wrong { border-color: #B85642 !important; background: #FBF1EE !important; color: #8B3B2B !important; }
+
+    input[type="range"] { height: 3px !important; background: #D9D0C3 !important; }
+    input[type="range"]::-webkit-slider-thumb { background: var(--ink) !important; border: 2.5px solid var(--paper) !important; }
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: var(--hot) !important; }
+    input[type="range"].slider-cold::-webkit-slider-thumb { background: var(--cold) !important; }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: var(--accent) !important; }
+
+    .zone-lab {
+      background-color: #F2F5F0 !important;
+      border: 1px solid #DCE4D8 !important;
+      border-radius: 14px !important;
+      padding: 1.65rem 1.35rem !important;
+    }
+    @media (min-width: 640px) { .zone-lab { padding: 2.1rem 2.25rem !important; } }
+    .zone-lab canvas { background-color: var(--paper) !important; border-radius: 10px !important; border: 1px solid #E2E8DF; }
+
+    .zone-example {
+      background-color: #F5F0E6 !important;
+      border: 1px solid #E5DBC9 !important;
+      border-left: 3px solid var(--hinoki) !important;
+      border-radius: 0 14px 14px 0 !important;
+      padding: 1.55rem 1.35rem !important;
+    }
+    @media (min-width: 640px) { .zone-example { padding: 1.85rem 2.15rem !important; } }
+
+    .zone-quiz {
+      background-color: #F1F4F7 !important;
+      border: 1px solid #DCE2EA !important;
+      border-left: 3px solid var(--cold) !important;
+      border-radius: 0 14px 14px 0 !important;
+      padding: 1.55rem 1.35rem !important;
+    }
+    @media (min-width: 640px) { .zone-quiz { padding: 1.85rem 2.15rem !important; } }
+
+    /* Table of Contents Chapter Cards */
+    .chapter-card {
+      background-color: var(--paper) !important;
+      border-color: var(--hairline) !important;
+      border-radius: 14px !important;
+    }
+    .chapter-card:hover {
+      border-color: #B8C7B5 !important;
+      background-color: #FDFBF7 !important;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Minimalist Ebook Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur hairline-b">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8">
+            <div class="flex items-center justify-between h-14 gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="index.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-teal-700 hover:border-slate-900 hover:text-slate-900 transition shrink-0 whitespace-nowrap">Contents</a>
+          <span class="text-slate-300 hidden sm:inline">/</span>
+          <span class="text-sm font-medium text-slate-900 truncate">Ch. 1 Temperature & Thermometers</span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          
+          <a href="heat-ch2-internal-energy.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 2 Heat & Internal Energy">Next &rarr;</a>
+          <button id="zhToggleBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Toggle Chinese key terms">
+            EN / 繁中
+          </button>
+        </div>
+      </div>
+      <!-- Section Jump Navigation -->
+      <nav aria-label="Chapter sections" class="flex items-center gap-1 sm:gap-3 overflow-x-auto no-scrollbar -mb-px">
+        <a href="#sec-1-1" class="nav-pill active" data-section="sec-1-1">1.1 Temp vs Heat</a>
+        <a href="#sec-1-2" class="nav-pill" data-section="sec-1-2">1.2 Zeroth Law</a>
+        <a href="#sec-1-3" class="nav-pill" data-section="sec-1-3">1.3 Thermometers</a>
+        <a href="#sec-1-4" class="nav-pill" data-section="sec-1-4">1.4 Calibration</a>
+        <a href="#sec-1-5" class="nav-pill" data-section="sec-1-5">1.5 Scales &amp; Units</a>
+        <a href="#sec-1-6" class="nav-pill" data-section="sec-1-6">1.6 Math: Slope</a>
+      </nav>
+    </div>
+    <!-- Reading Progress Bar -->
+    <div class="h-[2px] w-full bg-slate-100">
+      <div id="readProgress" class="h-full bg-teal-700 transition-all duration-150" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <!-- Main Ebook Content (Unframed Pure White Page) -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-8 pt-10 pb-24">
+
+    <!-- Chapter Title Block -->
+    <section class="pb-10 hairline-b">
+      <p class="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-2">HKDSE Physics · Live Textbook · Chapter 1</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight mb-4">
+        Temperature and Thermometers
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        How do we distinguish between how hot an object is and the thermal energy flowing between objects? In this chapter, you will explore temperature versus heat, the Zeroth Law of Thermodynamics, how thermometers work and are calibrated, common temperature scales and units across nature, and the mathematics of linear graphs that underpins measurement.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
+        <span>6 Interactive Diagrams</span>
+        <span>·</span>
+        <span>Step-by-Step Worked Examples</span>
+        <span>·</span>
+        <span>Instant Concept Checks</span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.1: TEMPERATURE VS HEAT (MACROSCOPIC) -->
+    <!-- ========================================================= -->
+    <article id="sec-1-1" class="py-12 hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.1</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Temperature vs. Heat
+          <span class="zh-term">溫度與熱</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 text-[15.5px] sm:text-base max-w-3xl">
+        <p>
+          In everyday speech, people often use the words <em>temperature</em> and <em>heat</em> interchangeably. In physics, however, they describe two distinct concepts.
+        </p>
+        <p>
+          <strong class="text-slate-900 font-semibold">Temperature</strong><span class="zh-term">（溫度）</span> is a measure of the <strong class="text-slate-900 font-semibold">degree of hotness</strong> of an object. It describes how hot or cold a body is, and it does <strong class="text-slate-900 font-semibold">not</strong> depend on the size or mass of the object—a small cup of boiling water and a huge pot of boiling water are at the exact same temperature (100 °C).
+        </p>
+        <figure data-visual-aid="ch1-temp-vs-heat" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Temperature (Hotness) vs. Heat (Energy Flow)</div>
+          <svg viewBox="0 0 680 195" class="w-full h-auto max-h-[215px]" role="img" aria-label="Comparison of temperature versus thermal energy and macroscopic heat flow to thermal equilibrium">
+      <!-- Panel A: Sparkler vs Bathtub -->
+      <text x="165" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A3530">A. High Temperature ≠ Large Energy</text>
+      <!-- Tiny Spark -->
+      <circle cx="88" cy="86" r="14" fill="rgba(184,86,66,0.18)" stroke="#B85642" stroke-width="1.6"/>
+      <circle cx="88" cy="86" r="5" fill="#B85642"/>
+      <text x="88" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#B85642">Tiny Spark</text>
+      <text x="88" y="138" text-anchor="middle" font-size="10" fill="#6B635A">1000 °C (very hot)</text>
+      <text x="88" y="153" text-anchor="middle" font-size="10" fill="#857C73">Tiny mass → tiny energy</text>
+      <!-- Warm Bathtub -->
+      <rect x="186" y="64" width="116" height="44" rx="8" fill="rgba(71,104,133,0.14)" stroke="#476885" stroke-width="1.8"/>
+      <line x1="194" y1="76" x2="294" y2="76" stroke="#476885" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="244" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#476885">Warm Bathtub</text>
+      <text x="244" y="138" text-anchor="middle" font-size="10" fill="#6B635A">40 °C (warm)</text>
+      <text x="244" y="153" text-anchor="middle" font-size="10" fill="#857C73">Huge mass → huge energy</text>
+      <!-- Divider -->
+      <line x1="340" y1="16" x2="340" y2="180" stroke="#E6DFD3" stroke-width="1.4"/>
+      <!-- Panel B: Macroscopic Heat Flow -->
+      <text x="510" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A3530">B. Direction of Spontaneous Heat Flow</text>
+      <rect x="372" y="54" width="84" height="54" rx="8" fill="rgba(184,86,66,0.15)" stroke="#B85642" stroke-width="1.8"/>
+      <text x="414" y="77" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B85642">Hot Body</text>
+      <text x="414" y="95" text-anchor="middle" font-size="11" fill="#3A3530">80 °C</text>
+      <!-- Heat Arrow -->
+      <line x1="464" y1="81" x2="552" y2="81" stroke="#B85642" stroke-width="2.4"/>
+      <polygon points="558,81 548,75 548,87" fill="#B85642"/>
+      <text x="510" y="70" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">Heat (Q)</text>
+      <rect x="564" y="54" width="84" height="54" rx="8" fill="rgba(71,104,133,0.15)" stroke="#476885" stroke-width="1.8"/>
+      <text x="606" y="77" text-anchor="middle" font-size="11.5" font-weight="600" fill="#476885">Cold Body</text>
+      <text x="606" y="95" text-anchor="middle" font-size="11" fill="#3A3530">20 °C</text>
+      <text x="510" y="136" text-anchor="middle" font-size="10.5" fill="#5A7357" font-weight="600">Flows until both reach the same temperature</text>
+      <text x="510" y="153" text-anchor="middle" font-size="10" fill="#6B635A">(Thermal equilibrium → zero net heat flow)</text>
+    </svg>
+        </figure>
+        <p>
+          <strong class="text-slate-900 font-semibold">Heat</strong><span class="zh-term">（熱）</span> is the <strong class="text-slate-900 font-semibold">thermal energy transferred</strong> from one object to another solely because of a <strong class="text-slate-900 font-semibold">temperature difference</strong>. Heat is energy in transit (measured in joules, J), not a substance stored inside a body.
+        </p>
+        <p class="pl-4 border-l-2 border-teal-700 text-slate-800">
+          <strong class="font-semibold">Key principle:</strong> When two objects are placed in thermal contact, <strong class="font-semibold">net heat always flows from the higher-temperature object to the lower-temperature object</strong>—never simply from the larger object to the smaller one.
+        </p>
+      </div>
+
+      <!-- Clean Unframed Comparison Table -->
+      <div class="mt-8 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="hairline-b text-slate-500 text-xs uppercase tracking-wider">
+              <th class="py-2.5 pr-4 font-semibold">Feature</th>
+              <th class="py-2.5 px-4 font-semibold text-slate-900">Temperature (<span class="math-var">T</span>)</th>
+              <th class="py-2.5 pl-4 font-semibold text-slate-900">Heat (<span class="math-var">Q</span>)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="py-2.5 pr-4 font-medium text-slate-500">Meaning</td>
+              <td class="py-2.5 px-4">Degree of hotness of a body</td>
+              <td class="py-2.5 pl-4">Energy transferred due to a temperature difference</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-medium text-slate-500">Role in thermal contact</td>
+              <td class="py-2.5 px-4">Determines the direction of net heat flow</td>
+              <td class="py-2.5 pl-4">The energy that actually flows between bodies</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-medium text-slate-500">Depends on mass?</td>
+              <td class="py-2.5 px-4">No (independent of object size)</td>
+              <td class="py-2.5 pl-4">Yes (amount transferred depends on mass &amp; material)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-medium text-slate-500">Common unit</td>
+              <td class="py-2.5 px-4 font-mono-num">°C or K (SI unit: kelvin, K)</td>
+              <td class="py-2.5 pl-4 font-mono-num">J (joule)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE DIAGRAM 1.1 (PURELY MACROSCOPIC) -->
+      <div class="mt-10 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 1.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Temperature, Size &amp; Direction of Heat Flow</h3>
+          </div>
+          <span id="sim1Status" class="text-xs font-mono-num text-slate-500">Separated — no thermal contact</span>
+        </div>
+        <p class="text-sm text-slate-500 mb-4">
+          Compare a small, very hot cup of water (<strong>Object A</strong>, 90 °C) with a large, cool tank of water (<strong>Object B</strong>, 25 °C). Notice the tank holds far more total thermal energy—then bring them into thermal contact to see which way heat flows and how their temperatures settle.
+        </p>
+
+        <!-- Canvas -->
+        <div class="w-full relative">
+          <canvas id="sim1Canvas" class="h-[260px] sm:h-[290px] hairline-t hairline-b"></canvas>
+        </div>
+
+        <!-- Live Readouts -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4 hairline-b text-sm">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-slate-400">Object A</div>
+            <div class="font-mono-num text-base font-semibold text-slate-900 mt-0.5">
+              <span id="sim1ReadTA">90.0</span> °C · <span id="sim1ReadSizeA" class="font-normal text-slate-500">Small (1×)</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-0.5">Degree of hotness: <span id="sim1HotA" class="font-mono-num text-slate-700">Very Hot</span></div>
+          </div>
+          <div class="sm:text-center">
+            <div class="text-xs uppercase tracking-wider text-slate-400">Net Heat Flow</div>
+            <div id="sim1FlowLabel" class="text-sm font-semibold text-slate-700 mt-1">No contact</div>
+            <div id="sim1EnergyCompare" class="text-xs text-slate-500 mt-0.5">Total thermal energy: B &gt; A</div>
+          </div>
+          <div class="sm:text-right">
+            <div class="text-xs uppercase tracking-wider text-slate-400">Object B</div>
+            <div class="font-mono-num text-base font-semibold text-slate-900 mt-0.5">
+              <span id="sim1ReadTB">25.0</span> °C · <span id="sim1ReadSizeB" class="font-normal text-slate-500">Large (4×)</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-0.5">Degree of hotness: <span id="sim1HotB" class="font-mono-num text-slate-700">Cool</span></div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-5">
+          <div class="space-y-2.5">
+            <div class="flex justify-between text-xs font-medium text-slate-600">
+              <label for="sim1SliderA">Initial Temperature A</label>
+              <span class="font-mono-num text-slate-900"><span id="sim1ValA">90</span> °C</span>
+            </div>
+            <input id="sim1SliderA" type="range" min="10" max="100" value="90" class="slider-hot" />
+            <div class="flex items-center gap-2 pt-1">
+              <span class="text-xs text-slate-500">Mass A:</span>
+              <button type="button" id="sim1MassASmall" class="ctrl-btn active text-xs !min-h-[32px] !py-1 !px-2.5">Small (1×)</button>
+              <button type="button" id="sim1MassALarge" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5">Large (4×)</button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex justify-between text-xs font-medium text-slate-600">
+              <label for="sim1SliderB">Initial Temperature B</label>
+              <span class="font-mono-num text-slate-900"><span id="sim1ValB">25</span> °C</span>
+            </div>
+            <input id="sim1SliderB" type="range" min="10" max="100" value="25" class="slider-cold" />
+            <div class="flex items-center gap-2 pt-1">
+              <span class="text-xs text-slate-500">Mass B:</span>
+              <button type="button" id="sim1MassBSmall" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5">Small (1×)</button>
+              <button type="button" id="sim1MassBLarge" class="ctrl-btn active text-xs !min-h-[32px] !py-1 !px-2.5">Large (4×)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 mt-5">
+          <button type="button" id="sim1ContactBtn" class="ctrl-btn accent-active">Bring into Thermal Contact</button>
+          <button type="button" id="sim1ResetBtn" class="ctrl-btn">Reset</button>
+        </div>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 1.1 -->
+      <div class="mt-10 zone-quiz" data-quiz="q1">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quick Concept Check 1.1</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          A tiny glowing spark from a sparkler is at 1000 °C, whereas a large bucket of warm water is at 45 °C. The bucket of water contains far more total internal energy than the spark. If the spark falls into the water, which statement is correct?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A">A. Net heat flows from the water to the spark because the water has more internal energy.</button>
+          <button type="button" class="quiz-opt" data-choice="B" data-correct="true">B. Net heat flows from the spark to the water because the spark is at a higher temperature.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. No heat flows because the spark is too small to warm up the bucket noticeably.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.2: ZEROTH LAW OF THERMODYNAMICS -->
+    <!-- ========================================================= -->
+    <article id="sec-1-2" class="py-12 hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.2</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Zeroth Law of Thermodynamics
+          <span class="zh-term">熱力學第零定律</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 text-[15.5px] sm:text-base max-w-3xl">
+        <p>
+          When a hot metal block is placed in contact with a cold one, heat flows from the hotter block to the colder block until both reach the same temperature. Once they are at the same temperature, there is <strong class="text-slate-900 font-semibold">no net heat flow</strong> between them. We say the two objects are in <strong class="text-slate-900 font-semibold">thermal equilibrium</strong><span class="zh-term">（熱平衡）</span>.
+        </p>
+        <p class="pl-4 border-l-2 border-slate-900 text-slate-900">
+          <strong>Zeroth Law of Thermodynamics:</strong> If object <strong>A</strong> is in thermal equilibrium with object <strong>C</strong>, and object <strong>B</strong> is also in thermal equilibrium with object <strong>C</strong>, then object <strong>A</strong> and object <strong>B</strong> are in thermal equilibrium with each other.
+        </p>
+        <p>
+          At first glance this sounds obvious—just like "if <span class="math-var">A</span> = <span class="math-var">C</span> and <span class="math-var">B</span> = <span class="math-var">C</span>, then <span class="math-var">A</span> = <span class="math-var">B</span>". Yet in physics, it is a crucial experimental law because it makes <strong class="text-slate-900 font-semibold">temperature measurement possible</strong>. Object <strong>C</strong> is our <strong class="text-slate-900 font-semibold">thermometer</strong>: we can check whether two distant objects A and B are at the same temperature without ever bringing them together.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE DIAGRAM 1.2 -->
+      <div class="mt-10 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 1.2</span>
+            <h3 class="text-lg font-semibold text-slate-900">Thermal Equilibrium &amp; The Zeroth Law</h3>
+          </div>
+          <span id="sim2Status" class="text-xs font-mono-num text-slate-500">Select a step below to test</span>
+        </div>
+        <p class="text-sm text-slate-500 mb-4">
+          Use probe <strong>C</strong> (a thermometer) to check System <strong>A</strong> and System <strong>B</strong> separately, then bring <strong>A</strong> and <strong>B</strong> into direct contact to verify whether net heat flows.
+        </p>
+
+        <div class="w-full">
+          <canvas id="sim2Canvas" class="h-[250px] sm:h-[270px] hairline-t hairline-b"></canvas>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="sim2StepAC" class="ctrl-btn">1. Contact A &amp; C</button>
+            <button type="button" id="sim2StepBC" class="ctrl-btn">2. Contact B &amp; C</button>
+            <button type="button" id="sim2StepAB" class="ctrl-btn">3. Bring A &amp; B Together</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-500">Scenario:</span>
+            <button type="button" id="sim2ModeEq" class="ctrl-btn active text-xs !min-h-[34px] !py-1 !px-2.5">Same Temp (60 °C)</button>
+            <button type="button" id="sim2ModeDiff" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-2.5">Different (80 °C vs 30 °C)</button>
+          </div>
+        </div>
+        <p id="sim2Explanation" class="mt-3 text-sm text-slate-600 min-h-[1.5rem]">
+          Probe C starts at room temperature (25 °C). Tap <strong>1. Contact A &amp; C</strong> to measure System A.
+        </p>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 1.2 -->
+      <div class="mt-10 zone-quiz" data-quiz="q2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quick Concept Check 1.2</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          When you place a cold glass thermometer into a beaker of hot soup, why should you wait until the liquid column stops rising before taking the reading?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A">A. To let the soup cool down to room temperature first.</button>
+          <button type="button" class="quiz-opt" data-choice="B" data-correct="true">B. To allow the thermometer and the soup to reach thermal equilibrium so they share the same temperature.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. Because heat can only flow out of glass after 30 seconds.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.3: INTRODUCTION OF THERMOMETER -->
+    <!-- ========================================================= -->
+    <article id="sec-1-3" class="py-12 hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.3</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Introduction to Thermometers
+          <span class="zh-term">溫度計簡介</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 text-[15.5px] sm:text-base max-w-3xl">
+        <p>
+          Our sense of touch is unreliable for judging temperature. Instead, a <strong class="text-slate-900 font-semibold">thermometer</strong><span class="zh-term">（溫度計）</span> measures temperature objectively through a <strong class="text-slate-900 font-semibold">thermometric property</strong><span class="zh-term">（測溫性質）</span>—a measurable physical property that changes continuously and predictably with temperature.
+        </p>
+        <p>
+          In a classic <strong class="text-slate-900 font-semibold">liquid-in-glass thermometer</strong> (mercury or alcohol), the thermometric property is the <strong class="text-slate-900 font-semibold">volume of the liquid</strong>. As temperature rises, the liquid expands into a uniform, narrow capillary bore so a tiny change in volume produces a clearly visible change in column length <span class="math-var">L</span>.
+        </p>
+        <p>
+          A <strong class="text-slate-900 font-semibold">thin glass bulb</strong> allows heat to conduct quickly so the thermometer responds rapidly, while a <strong class="text-slate-900 font-semibold">narrower capillary bore</strong> increases <strong class="text-slate-900 font-semibold">sensitivity</strong><span class="zh-term">（靈敏度）</span>—meaning a larger change in length per 1 °C rise.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE DIAGRAM 1.3 -->
+      <div class="mt-10 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 1.3</span>
+            <h3 class="text-lg font-semibold text-slate-900">Thermometric Properties in Action</h3>
+          </div>
+          <div class="font-mono-num text-sm font-semibold text-slate-900">
+            Temperature: <span id="sim3TempRead">25</span> °C
+          </div>
+        </div>
+
+        <!-- Thermometer Type Selector -->
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <button type="button" id="sim3TabLiquid" class="ctrl-btn active">Liquid-in-Glass</button>
+          <button type="button" id="sim3TabResist" class="ctrl-btn">Resistance Thermometer</button>
+          <button type="button" id="sim3TabBimetal" class="ctrl-btn">Bimetallic Strip</button>
+        </div>
+
+        <!-- Interactive SVG Stage -->
+        <div class="w-full hairline-t hairline-b py-4">
+          <svg id="sim3Svg" viewBox="0 0 760 230" class="w-full h-auto max-h-[240px]" role="img" aria-label="Interactive thermometer diagram"></svg>
+        </div>
+
+        <!-- Controls -->
+        <div class="pt-4 space-y-4">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
+              <label for="sim3Slider">Adjust Environment Temperature</label>
+              <span class="font-mono-num text-slate-900"><span id="sim3TempVal">25</span> °C</span>
+            </div>
+            <input id="sim3Slider" type="range" min="-10" max="110" value="25" class="slider-accent" />
+          </div>
+
+          <div id="sim3BoreRow" class="flex flex-wrap items-center justify-between gap-3 text-sm">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium text-slate-500">Capillary bore width:</span>
+              <button type="button" id="sim3BoreNarrow" class="ctrl-btn active text-xs !min-h-[32px] !py-1 !px-2.5">Narrow (High Sensitivity)</button>
+              <button type="button" id="sim3BoreWide" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5">Wide (Low Sensitivity)</button>
+            </div>
+            <div class="text-xs text-slate-500 font-mono-num">
+              Column length <span class="math-var">L</span> = <span id="sim3PropRead" class="text-slate-900 font-semibold">9.0 cm</span>
+            </div>
+          </div>
+          <p id="sim3Note" class="text-sm text-slate-600">
+            <strong>Thermometric property:</strong> Volume (length of liquid column). A narrower bore forces the same expanded volume to travel further up the tube.
+          </p>
+        </div>
+      </div>
+
+      <!-- Compact Summary Table of Common Thermometers -->
+      <div class="mt-8 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="hairline-b text-slate-500 text-xs uppercase tracking-wider">
+              <th class="py-2 pr-4 font-semibold">Thermometer</th>
+              <th class="py-2 px-4 font-semibold">Thermometric Property</th>
+              <th class="py-2 pl-4 font-semibold">Typical Use</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="py-2 pr-4 font-medium text-slate-900">Liquid-in-glass</td>
+              <td class="py-2 px-4">Volume of liquid (column length)</td>
+              <td class="py-2 pl-4">School laboratory, weather</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-4 font-medium text-slate-900">Resistance / Thermistor</td>
+              <td class="py-2 px-4">Electrical resistance</td>
+              <td class="py-2 pl-4">Digital thermometers, data loggers</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-4 font-medium text-slate-900">Rotary / Bimetallic</td>
+              <td class="py-2 px-4">Curvature of bimetallic strip</td>
+              <td class="py-2 pl-4">Ovens, thermostats</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-4 font-medium text-slate-900">Infra-red</td>
+              <td class="py-2 px-4">Intensity of infra-red radiation</td>
+              <td class="py-2 pl-4">Non-contact forehead / ear scanning</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 1.3 -->
+      <div class="mt-10 zone-quiz" data-quiz="q3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quick Concept Check 1.3</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          Two alcohol-in-glass thermometers have identical bulbs, but Thermometer X has a narrower capillary bore than Thermometer Y. For the same 10 °C rise in temperature, how do their column lengths change?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A" data-correct="true">A. Thermometer X rises further than Y, so X is more sensitive.</button>
+          <button type="button" class="quiz-opt" data-choice="B">B. Thermometer Y rises further than X because it holds more liquid in the bore.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. Both rise by the same length because both contain alcohol.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.4: CALIBRATION OF THERMOMETER -->
+    <!-- ========================================================= -->
+    <article id="sec-1-4" class="py-12 hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.4</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Calibration of a Thermometer
+          <span class="zh-term">溫度計的校準</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 text-[15.5px] sm:text-base max-w-3xl">
+        <p>
+          An unmarked glass tube containing liquid cannot tell us a numerical temperature yet. To create a temperature scale—such as the <strong class="text-slate-900 font-semibold">Celsius scale</strong><span class="zh-term">（攝氏溫標）</span>—we must <strong class="text-slate-900 font-semibold">calibrate</strong> the thermometer using two reproducible reference temperatures called <strong class="text-slate-900 font-semibold">fixed points</strong><span class="zh-term">（定點）</span>:
+        </p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li>
+            <strong class="text-slate-900 font-semibold">Lower fixed point (Ice point, 0 °C):</strong> The temperature of <em>pure melting ice</em> at normal atmospheric pressure (1 atm). Mark the liquid column length as <span class="math-var">L</span><sub>0</sub>.
+          </li>
+          <li>
+            <strong class="text-slate-900 font-semibold">Upper fixed point (Steam point, 100 °C):</strong> The temperature of <em>steam over pure boiling water</em> at normal atmospheric pressure (1 atm). Mark the liquid column length as <span class="math-var">L</span><sub>100</sub>.
+          </li>
+        </ul>
+        <p>
+          Assuming the liquid column length <span class="math-var">L</span> varies <strong class="text-slate-900 font-semibold">linearly</strong> with temperature <span class="math-var">T</span>, we divide the interval between <span class="math-var">L</span><sub>0</sub> and <span class="math-var">L</span><sub>100</sub> into 100 equal divisions. For any column length <span class="math-var">L<sub>T</sub></span>, the corresponding Celsius temperature is:
+        </p>
+        <figure data-visual-aid="ch1-fixed-points" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Finding the Two Fixed Points (0 °C and 100 °C)</div>
+          <svg viewBox="0 0 680 215" class="w-full h-auto max-h-[235px]" role="img" aria-label="Laboratory setup for lower fixed point in melting ice and upper fixed point in steam above boiling water">
+      <!-- Left: Lower Fixed Point (Ice Point 0 C) -->
+      <text x="165" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#476885">Lower Fixed Point (0 °C · Ice Point)</text>
+      <!-- Funnel & Ice -->
+      <polygon points="105,62 225,62 178,136 152,136" fill="rgba(71,104,133,0.12)" stroke="#476885" stroke-width="1.6"/>
+      <rect x="158" y="136" width="14" height="24" fill="none" stroke="#476885" stroke-width="1.4"/>
+      <rect x="128" y="162" width="74" height="32" fill="rgba(71,104,133,0.10)" stroke="#6B635A" stroke-width="1.4"/>
+      <!-- Ice cubes -->
+      <rect x="126" y="72" width="16" height="14" rx="2" fill="#FFFDF9" stroke="#476885" stroke-width="1.1"/>
+      <rect x="182" y="74" width="16" height="14" rx="2" fill="#FFFDF9" stroke="#476885" stroke-width="1.1"/>
+      <rect x="142" y="96" width="15" height="13" rx="2" fill="#FFFDF9" stroke="#476885" stroke-width="1.1"/>
+      <rect x="174" y="98" width="15" height="13" rx="2" fill="#FFFDF9" stroke="#476885" stroke-width="1.1"/>
+      <!-- Thermometer -->
+      <rect x="161" y="32" width="8" height="84" rx="4" fill="#FFFDF9" stroke="#3A3530" stroke-width="1.4"/>
+      <circle cx="165" cy="118" r="6" fill="#476885"/>
+      <rect x="163.5" y="84" width="3" height="30" fill="#476885"/>
+      <line x1="173" y1="84" x2="226" y2="84" stroke="#476885" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <text x="232" y="88" font-size="10.5" font-weight="600" fill="#476885">Mark l<tspan dy="2.5" font-size="8">0</tspan><tspan dy="-2.5"> (0 °C)</tspan></text>
+      <text x="24" y="92" font-size="10" fill="#544D46">Pure melting</text>
+      <text x="24" y="106" font-size="10" fill="#544D46">crushed ice</text>
+      <line x1="92" y1="96" x2="122" y2="96" stroke="#AEA59B" stroke-width="1"/>
+      <text x="228" y="182" font-size="9.5" fill="#6B635A">Melted water drains</text>
+
+      <!-- Divider -->
+      <line x1="340" y1="16" x2="340" y2="202" stroke="#E6DFD3" stroke-width="1.4"/>
+
+      <!-- Right: Upper Fixed Point (Steam Point 100 C) -->
+      <text x="512" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B85642">Upper Fixed Point (100 °C · Steam Point)</text>
+      <!-- Flask with Boiling Water & Steam -->
+      <path d="M 464 52 L 464 176 L 556 176 L 556 52" fill="none" stroke="#6B635A" stroke-width="1.8"/>
+      <rect x="466" y="134" width="88" height="40" fill="rgba(184,86,66,0.14)"/>
+      <line x1="466" y1="134" x2="554" y2="134" stroke="#B85642" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <!-- Steam wavy lines -->
+      <path d="M 484 118 Q 488 106 484 94 M 536 118 Q 540 106 536 94" fill="none" stroke="#AEA59B" stroke-width="1.3"/>
+      <!-- Thermometer held in STEAM (not touching water!) -->
+      <rect x="506" y="32" width="8" height="80" rx="4" fill="#FFFDF9" stroke="#3A3530" stroke-width="1.4"/>
+      <circle cx="510" cy="114" r="6" fill="#B85642"/>
+      <rect x="508.5" y="54" width="3" height="56" fill="#B85642"/>
+      <line x1="518" y1="54" x2="566" y2="54" stroke="#B85642" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <text x="572" y="58" font-size="10.5" font-weight="600" fill="#B85642">Mark l<tspan dy="2.5" font-size="8">100</tspan><tspan dy="-2.5"> (100 °C)</tspan></text>
+      <text x="360" y="96" font-size="10" font-weight="600" fill="#3A3530">Bulb in steam</text>
+      <text x="360" y="110" font-size="9.5" fill="#6B635A">(above boiling water)</text>
+      <line x1="448" y1="100" x2="502" y2="112" stroke="#AEA59B" stroke-width="1"/>
+      <text x="510" y="198" text-anchor="middle" font-size="10" fill="#B85642" font-weight="600">Pure boiling water at 1 atm</text>
+    </svg>
+        </figure>
+        <div class="py-3 flex justify-center sm:justify-start">
+          <div class="math-eq text-lg sm:text-xl">
+            <span class="math-var">T</span>
+            <span>=</span>
+            <span class="frac">
+              <span class="frac-num"><span class="math-var">L<sub>T</sub></span> &minus; <span class="math-var">L</span><sub>0</sub></span>
+              <span class="frac-den"><span class="math-var">L</span><sub>100</sub> &minus; <span class="math-var">L</span><sub>0</sub></span>
+            </span>
+            <span>&times; 100 °C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE DIAGRAM 1.4 -->
+      <div class="mt-10 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 1.4</span>
+            <h3 class="text-lg font-semibold text-slate-900">Step-by-Step Calibration Lab</h3>
+          </div>
+          <span id="sim4StageBadge" class="text-xs font-mono-num text-teal-700">Step 1 of 3 · Lower Fixed Point</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button type="button" id="sim4BtnIce" class="ctrl-btn active">1. Ice Point (0 °C)</button>
+          <button type="button" id="sim4BtnSteam" class="ctrl-btn">2. Steam Point (100 °C)</button>
+          <button type="button" id="sim4BtnUnknown" class="ctrl-btn">3. Measure Unknown</button>
+        </div>
+
+        <div class="w-full hairline-t hairline-b py-3">
+          <canvas id="sim4Canvas" class="h-[270px] sm:h-[290px]"></canvas>
+        </div>
+
+        <!-- Unknown Measurement Slider (always in DOM) -->
+        <div class="pt-4 space-y-3">
+          <div id="sim4SliderWrap" class="opacity-40 pointer-events-none transition-opacity">
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
+              <label for="sim4Slider">Slide Unknown Column Length <span class="math-var">L<sub>T</sub></span> (in Step 3)</label>
+              <span class="font-mono-num text-slate-900">
+                <span id="sim4LenRead">14.0</span> cm &rarr; <span id="sim4CalcRead" class="text-teal-700 font-semibold">50.0 °C</span>
+              </span>
+            </div>
+            <input id="sim4Slider" type="range" min="40" max="240" value="140" class="slider-accent" />
+          </div>
+          <div id="sim4FormulaBox" class="text-sm text-slate-700 font-mono-num bg-slate-50 px-4 py-2.5 rounded">
+            Ice point: L₀ = 4.0 cm at 0 °C. Tap "2. Steam Point (100 °C)" next.
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP-BY-STEP WORKED EXAMPLE 1.4 -->
+      <div class="mt-10 zone-example" data-example="ex14">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Worked Example 1.4</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-4">
+          An unmarked alcohol-in-glass thermometer has a column length of <span class="font-mono-num">3.5 cm</span> in pure melting ice and <span class="font-mono-num">23.5 cm</span> in steam over pure boiling water at 1 atm.
+          <br />(a) Calculate the temperature when the column length is <span class="font-mono-num">11.5 cm</span>.
+          <br />(b) Find the column length when the temperature is <span class="font-mono-num">65 °C</span>.
+        </p>
+
+        <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-slate-200">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Identify the fixed points</div>
+            <p class="mt-0.5 font-mono-num">L₀ = 3.5 cm (at 0 °C), &nbsp; L₁₀₀ = 23.5 cm (at 100 °C)</p>
+            <p class="text-slate-500">Total expansion over 100 °C = 23.5 &minus; 3.5 = 20.0 cm.</p>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · Part (a): Substitute L = 11.5 cm</div>
+            <div class="mt-1">
+              <span class="math-eq text-base">
+                <span class="math-var">T</span> =
+                <span class="frac"><span class="frac-num">11.5 &minus; 3.5</span><span class="frac-den">23.5 &minus; 3.5</span></span>
+                &times; 100 °C =
+                <span class="frac"><span class="frac-num">8.0</span><span class="frac-den">20.0</span></span>
+                &times; 100 °C = <strong class="text-teal-700 font-sans">40 °C</strong>
+              </span>
+            </div>
+          </div>
+          <div class="step-item step-hidden" data-step="3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 3 · Part (b): Substitute T = 65 °C</div>
+            <div class="mt-1">
+              <span class="math-eq text-base">
+                65 =
+                <span class="frac"><span class="frac-num"><span class="math-var">L</span> &minus; 3.5</span><span class="frac-den">20.0</span></span>
+                &times; 100 &nbsp;&rArr;&nbsp; <span class="math-var">L</span> &minus; 3.5 = 0.65 &times; 20.0 = 13.0 cm
+              </span>
+            </div>
+          </div>
+          <div class="step-item step-hidden" data-step="4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 4 · Solve for L</div>
+            <p class="mt-0.5 font-mono-num">L = 13.0 + 3.5 = <strong class="text-teal-700">16.5 cm</strong></p>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-400 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 1.4 -->
+      <div class="mt-10 zone-quiz" data-quiz="q4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quick Concept Check 1.4</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          For a mercury-in-glass thermometer, <span class="font-mono-num">L₀ = 5.0 cm</span> and <span class="font-mono-num">L₁₀₀ = 25.0 cm</span>. What is the temperature when the mercury column length is <span class="font-mono-num">17.0 cm</span>?
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A">A. 48 °C</button>
+          <button type="button" class="quiz-opt" data-choice="B" data-correct="true">B. 60 °C</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. 68 °C</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.5 (NEW): TEMPERATURE SCALES & UNITS -->
+    <!-- ========================================================= -->
+    <article id="sec-1-5" class="py-12 hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.5</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Scale of Temperature &amp; Units
+          <span class="zh-term">溫標與溫度單位</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 text-[15.5px] sm:text-base max-w-3xl">
+        <p>
+          Temperatures in nature span an enormous range—from the lowest possible temperature in the universe to the blistering surface of stars. To express these magnitudes clearly, three temperature units are widely used:
+        </p>
+        <ul class="list-disc pl-5 space-y-2.5">
+          <li>
+            <strong class="text-slate-900 font-semibold">Degree Celsius (°C)</strong><span class="zh-term">（攝氏度）</span>: The standard everyday and school-laboratory unit, anchored at the melting point of pure ice (<span class="font-mono-num">0 °C</span>) and the boiling point of pure water (<span class="font-mono-num">100 °C</span>) at 1 atm.
+          </li>
+          <li>
+            <strong class="text-slate-900 font-semibold">Kelvin (K)</strong><span class="zh-term">（開爾文）</span>: The <strong class="text-slate-900 font-semibold">SI base unit</strong> of temperature, also called the <em>absolute temperature scale</em>. Its zero point (<span class="font-mono-num">0 K = &minus;273 °C</span>) is <strong class="text-slate-900 font-semibold">absolute zero</strong><span class="zh-term">（絕對零度）</span>—the lowest possible temperature. Note that we write <span class="font-mono-num">300 K</span> (without a degree symbol °), and a temperature <em>change</em> of <span class="font-mono-num">1 K</span> equals a change of <span class="font-mono-num">1 °C</span>.
+          </li>
+          <li>
+            <strong class="text-slate-900 font-semibold">Degree Fahrenheit (°F)</strong><span class="zh-term">（華氏度）</span>: Commonly used for weather reports and ovens in the United States. Pure water freezes at <span class="font-mono-num">32 °F</span> and boils at <span class="font-mono-num">212 °F</span> (180 divisions apart).
+          </li>
+        </ul>
+      </div>
+
+      <!-- Clean Unframed Units Comparison Table -->
+      <div class="mt-8 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="hairline-b text-slate-500 text-xs uppercase tracking-wider">
+              <th class="py-2.5 pr-4 font-semibold">Scale / Unit</th>
+              <th class="py-2.5 px-3 font-semibold">Absolute Zero</th>
+              <th class="py-2.5 px-3 font-semibold">Ice Point</th>
+              <th class="py-2.5 px-3 font-semibold">Steam Point</th>
+              <th class="py-2.5 pl-3 font-semibold">Conversion from °C</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700 font-mono-num">
+            <tr>
+              <td class="py-2.5 pr-4 font-sans font-medium text-slate-900">Celsius (°C)</td>
+              <td class="py-2.5 px-3">&minus;273 °C</td>
+              <td class="py-2.5 px-3">0 °C</td>
+              <td class="py-2.5 px-3">100 °C</td>
+              <td class="py-2.5 pl-3 font-sans text-slate-500">Reference scale</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-sans font-medium text-slate-900">Kelvin (K) <span class="text-xs text-teal-700 font-normal">SI</span></td>
+              <td class="py-2.5 px-3">0 K</td>
+              <td class="py-2.5 px-3">273 K</td>
+              <td class="py-2.5 px-3">373 K</td>
+              <td class="py-2.5 pl-3">T(K) = T(°C) + 273</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-sans font-medium text-slate-900">Fahrenheit (°F)</td>
+              <td class="py-2.5 px-3">&minus;459 °F</td>
+              <td class="py-2.5 px-3">32 °F</td>
+              <td class="py-2.5 px-3">212 °F</td>
+              <td class="py-2.5 pl-3">T(°F) = 1.8 T(°C) + 32</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE DIAGRAM 1.5: SCALE OF TEMPERATURE & LIVE UNIT CONVERTER -->
+      <div class="mt-10 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 1.5</span>
+            <h3 class="text-lg font-semibold text-slate-900">Magnitude of Temperature Across Nature &amp; Unit Converter</h3>
+          </div>
+          <span id="simScaleBadge" class="text-xs font-mono-num text-teal-700">Human Body</span>
+        </div>
+        <p class="text-sm text-slate-500 mb-4">
+          Tap any real-world object below—or drag the temperature scale—to build a sense of how large different temperatures are and compare <strong>°C</strong>, <strong>K</strong>, and <strong>°F</strong> simultaneously.
+        </p>
+
+        <!-- Synchronised 3-Unit Readout Strip -->
+        <div class="grid grid-cols-3 gap-3 py-4 hairline-t hairline-b text-center">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-slate-400">Celsius</div>
+            <div id="scaleReadC" class="font-mono-num text-xl sm:text-2xl font-semibold text-slate-900 mt-0.5">37 °C</div>
+          </div>
+          <div class="border-x border-slate-200">
+            <div class="text-xs uppercase tracking-wider text-teal-700">Kelvin (SI)</div>
+            <div id="scaleReadK" class="font-mono-num text-xl sm:text-2xl font-semibold text-teal-700 mt-0.5">310 K</div>
+          </div>
+          <div>
+            <div class="text-xs uppercase tracking-wider text-slate-400">Fahrenheit</div>
+            <div id="scaleReadF" class="font-mono-num text-xl sm:text-2xl font-semibold text-slate-900 mt-0.5">98.6 °F</div>
+          </div>
+        </div>
+
+        <!-- Visual Scale Bar Canvas -->
+        <div class="w-full py-3 hairline-b">
+          <canvas id="simScaleCanvas" class="h-[155px] sm:h-[165px]"></canvas>
+        </div>
+
+        <!-- Contextual Description of Selected Magnitude -->
+        <p id="scaleDesc" class="mt-3 text-sm text-slate-700 min-h-[2.5rem]">
+          <strong>Normal Human Body (37 °C / 310 K / 98.6 °F):</strong> Healthy core body temperature; a fever begins around 38 °C.
+        </p>
+
+        <!-- Benchmark Object Selector Pills -->
+        <div id="scaleBenchmarks" class="flex flex-wrap gap-2 mt-4">
+          <button type="button" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-2.5" data-temp="-273">Absolute Zero</button>
+          <button type="button" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-2.5" data-temp="-196">Liquid Nitrogen</button>
+          <button type="button" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-2.5" data-temp="-18">Home Freezer</button>
+          <button type="button" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-2.5" data-temp="0">Melting Ice</button>
+          <button type="button" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-2.5" data-temp="25">Room Temp</button>
+          <button type="button" class="ctrl-btn active text-xs !min-h-[34px] !py-1 !px-2.5" data-temp="37">Human Body</button>
+          <button type="button" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-2.5" data-temp="100">Boiling Water</button>
+          <button type="button" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-2.5" data-temp="200">Baking Oven</button>
+          <button type="button" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-2.5" data-temp="1538">Melting Iron</button>
+          <button type="button" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-2.5" data-temp="5500">Sun's Surface</button>
+        </div>
+
+        <!-- Custom Temperature Converter Input -->
+        <div class="mt-5 pt-4 hairline-t flex flex-wrap items-center gap-4">
+          <div class="flex-1 min-w-[200px]">
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+              <label for="scaleSlider">Explore Any Temperature (&minus;273 °C to 5500 °C)</label>
+              <span class="font-mono-num text-slate-900" id="scaleSliderVal">37 °C</span>
+            </div>
+            <input id="scaleSlider" type="range" min="0" max="1000" value="442" class="slider-accent" />
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="scaleInputC" class="text-xs font-medium text-slate-500">Type °C:</label>
+            <input id="scaleInputC" type="number" min="-273" max="6000" step="1" value="37" class="w-24 px-2.5 py-1.5 text-sm font-mono-num border border-slate-300 rounded focus:outline-none focus:border-teal-700" />
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 1.5 -->
+      <div class="mt-10 zone-quiz" data-quiz="qScale">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quick Concept Check 1.5</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          A beaker of water is heated from <span class="font-mono-num">20 °C</span> to <span class="font-mono-num">70 °C</span>. What is its final temperature in kelvin, and what is the <em>temperature rise</em> in kelvin?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A" data-correct="true">A. Final temperature = 343 K; temperature rise = 50 K.</button>
+          <button type="button" class="quiz-opt" data-choice="B">B. Final temperature = 343 K; temperature rise = 323 K.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. Final temperature = 293 K; temperature rise = 50 K.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.6: MATH SUPPLEMENTARY CONTENT ABOUT SLOPE -->
+    <!-- ========================================================= -->
+    <article id="sec-1-6" class="py-12 scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.6 · Math Supplementary</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Understanding Slope in Physics Graphs
+          <span class="zh-term">斜率與物理圖像</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 text-[15.5px] sm:text-base max-w-3xl">
+        <p>
+          Why did the calibration formula in Section 1.4 work? Because a linear thermometer produces a <strong class="text-slate-900 font-semibold">straight-line graph</strong> when we plot the thermometric property (such as column length <span class="math-var">L</span>) against temperature <span class="math-var">T</span>.
+        </p>
+        <p>
+          In mathematics, the <strong class="text-slate-900 font-semibold">slope (gradient)</strong><span class="zh-term">（斜率）</span> <span class="math-var">m</span> of a straight line measures how steeply <span class="math-var">y</span> changes for every 1-unit increase in <span class="math-var">x</span>:
+        </p>
+        <div class="py-2 flex flex-wrap items-center gap-6">
+          <div class="math-eq text-lg">
+            <span class="math-var">m</span> =
+            <span class="frac"><span class="frac-num">rise</span><span class="frac-den">run</span></span>
+            =
+            <span class="frac"><span class="frac-num">&Delta;<span class="math-var">y</span></span><span class="frac-den">&Delta;<span class="math-var">x</span></span></span>
+            =
+            <span class="frac"><span class="frac-num"><span class="math-var">y</span><sub>2</sub> &minus; <span class="math-var">y</span><sub>1</sub></span><span class="frac-den"><span class="math-var">x</span><sub>2</sub> &minus; <span class="math-var">x</span><sub>1</sub></span></span>
+          </div>
+          <div class="text-sm text-slate-500">
+            Straight-line equation: <span class="math-eq text-base"><span class="math-var">y</span> = <span class="math-var">mx</span> + <span class="math-var">c</span></span>
+          </div>
+        </div>
+        <p>
+          Because a straight line has the <strong class="text-slate-900 font-semibold">exact same slope between any two points</strong> on the line, the slope from <span class="font-mono-num">(0, L₀)</span> to <span class="font-mono-num">(T, L<sub>T</sub>)</span> must equal the slope from <span class="font-mono-num">(0, L₀)</span> to <span class="font-mono-num">(100, L₁₀₀)</span>:
+        </p>
+        <div class="py-2 flex justify-center sm:justify-start">
+          <div class="math-eq text-lg">
+            <span class="frac"><span class="frac-num"><span class="math-var">L<sub>T</sub></span> &minus; <span class="math-var">L</span><sub>0</sub></span><span class="frac-den"><span class="math-var">T</span> &minus; 0</span></span>
+            =
+            <span class="frac"><span class="frac-num"><span class="math-var">L</span><sub>100</sub> &minus; <span class="math-var">L</span><sub>0</sub></span><span class="frac-den">100 &minus; 0</span></span>
+            &nbsp;&rArr;&nbsp;
+            <span class="math-var">T</span> =
+            <span class="frac"><span class="frac-num"><span class="math-var">L<sub>T</sub></span> &minus; <span class="math-var">L</span><sub>0</sub></span><span class="frac-den"><span class="math-var">L</span><sub>100</sub> &minus; <span class="math-var">L</span><sub>0</sub></span></span>
+            &times; 100
+          </div>
+        </div>
+        <p class="pl-4 border-l-2 border-teal-700 text-slate-800">
+          <strong class="font-semibold">Physical meaning of slope:</strong> In an <span class="math-var">L</span>–<span class="math-var">T</span> graph, the slope <span class="math-var">m</span> has units of <span class="font-mono-num">cm °C⁻¹</span> and represents the <strong class="font-semibold">sensitivity</strong> of the thermometer. A steeper line means a larger change in length per °C—hence a more sensitive thermometer. The <span class="math-var">y</span>-intercept <span class="math-var">c</span> is simply <span class="math-var">L</span><sub>0</sub>, the column length at 0 °C.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE DIAGRAM 1.6 -->
+      <div class="mt-10 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 1.6</span>
+            <h3 class="text-lg font-semibold text-slate-900">Slope, Rise/Run Triangle &amp; Sensitivity</h3>
+          </div>
+          <span id="sim5EqRead" class="text-xs font-mono-num font-semibold text-teal-700">L = 0.20 T + 4.0</span>
+        </div>
+        <p class="text-sm text-slate-500 mb-4">
+          Adjust the <strong>slope</strong> (sensitivity) and <strong>y-intercept</strong> (<span class="math-var">L</span><sub>0</sub>), or move points <strong>P₁</strong> and <strong>P₂</strong> along the line to see that <span class="font-mono-num">&Delta;L / &Delta;T</span> remains constant everywhere on a straight line.
+        </p>
+
+        <div class="w-full hairline-t hairline-b py-2">
+          <canvas id="sim5Canvas" class="h-[290px] sm:h-[320px]"></canvas>
+        </div>
+
+        <!-- Live Slope Proof Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-3.5 hairline-b text-sm font-mono-num">
+          <div>
+            <span class="text-xs uppercase font-sans text-slate-400 block">Rise (&Delta;L)</span>
+            <span id="sim5Rise" class="text-slate-900 font-semibold">+10.0 cm</span>
+          </div>
+          <div>
+            <span class="text-xs uppercase font-sans text-slate-400 block">Run (&Delta;T)</span>
+            <span id="sim5Run" class="text-slate-900 font-semibold">+50 °C</span>
+          </div>
+          <div>
+            <span class="text-xs uppercase font-sans text-slate-400 block">Slope (m = &Delta;L / &Delta;T)</span>
+            <span id="sim5SlopeOut" class="text-teal-700 font-semibold">0.20 cm °C⁻¹</span>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+              <label for="sim5SlopeSlider">Slope <span class="math-var">m</span> (Sensitivity)</label>
+              <span class="font-mono-num text-slate-900"><span id="sim5SlopeVal">0.20</span> cm °C⁻¹</span>
+            </div>
+            <input id="sim5SlopeSlider" type="range" min="-15" max="30" value="20" class="slider-accent" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+              <label for="sim5IntSlider">y-Intercept <span class="math-var">L</span><sub>0</sub> (at 0 °C)</label>
+              <span class="font-mono-num text-slate-900"><span id="sim5IntVal">4.0</span> cm</span>
+            </div>
+            <input id="sim5IntSlider" type="range" min="0" max="20" value="4" class="slider-accent" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+              <label for="sim5X1Slider">Point P₁ Position (<span class="math-var">T</span>₁)</label>
+              <span class="font-mono-num text-slate-900"><span id="sim5X1Val">20</span> °C</span>
+            </div>
+            <input id="sim5X1Slider" type="range" min="0" max="80" value="20" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+              <label for="sim5X2Slider">Point P₂ Position (<span class="math-var">T</span>₂)</label>
+              <span class="font-mono-num text-slate-900"><span id="sim5X2Val">70</span> °C</span>
+            </div>
+            <input id="sim5X2Slider" type="range" min="20" max="100" value="70" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mt-4">
+          <button type="button" id="sim5CompareBtn" class="ctrl-btn">Overlay Less Sensitive Thermometer</button>
+          <button type="button" id="sim5NegBtn" class="ctrl-btn">Show Negative Slope Example</button>
+          <button type="button" id="sim5ResetBtn" class="ctrl-btn">Reset</button>
+        </div>
+      </div>
+
+      <!-- STEP-BY-STEP WORKED EXAMPLE 1.6 -->
+      <div class="mt-10 zone-example" data-example="ex15">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Worked Example 1.6</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-4">
+          A platinum resistance thermometer gives a straight-line graph of resistance <span class="math-var">R</span> against temperature <span class="math-var">T</span> passing through <span class="font-mono-num">(0 °C, 100 &Omega;)</span> and <span class="font-mono-num">(100 °C, 140 &Omega;)</span>.
+          <br />(a) Calculate the slope of the graph and state its physical meaning.
+          <br />(b) Use the slope to find the temperature when <span class="font-mono-num">R = 118 &Omega;</span>.
+        </p>
+
+        <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-slate-200">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Calculate the slope</div>
+            <div class="mt-1">
+              <span class="math-eq text-base">
+                <span class="math-var">m</span> =
+                <span class="frac"><span class="frac-num">140 &minus; 100</span><span class="frac-den">100 &minus; 0</span></span>
+                =
+                <span class="frac"><span class="frac-num">40 &Omega;</span><span class="frac-den">100 °C</span></span>
+                = <strong class="text-teal-700 font-sans">0.40 &Omega; °C⁻¹</strong>
+              </span>
+            </div>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · State the physical meaning</div>
+            <p class="mt-0.5">The resistance increases by <strong class="text-slate-900">0.40 &Omega; for every 1 °C rise</strong> in temperature (this is the sensitivity of the thermometer).</p>
+          </div>
+          <div class="step-item step-hidden" data-step="3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 3 · Use y = mx + c to find T when R = 118 &Omega;</div>
+            <p class="mt-0.5 font-mono-num">R = 0.40 T + 100 &nbsp;&rArr;&nbsp; 118 = 0.40 T + 100</p>
+            <p class="mt-0.5 font-mono-num">0.40 T = 18 &nbsp;&rArr;&nbsp; T = 18 / 0.40 = <strong class="text-teal-700">45 °C</strong></p>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-400 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 1.6 -->
+      <div class="mt-10 zone-quiz" data-quiz="q5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quick Concept Check 1.6</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          Thermometers P and Q are plotted on the same column-length (<span class="math-var">L</span>) against temperature (<span class="math-var">T</span>) axes. Line P has a steeper slope than line Q, while line Q has a larger <span class="math-var">y</span>-intercept. Which thermometer is more sensitive?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A" data-correct="true">A. Thermometer P, because a steeper slope means a larger change in column length per °C.</button>
+          <button type="button" class="quiz-opt" data-choice="B">B. Thermometer Q, because it starts with a longer column at 0 °C.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. Both have the same sensitivity because both graphs are straight lines.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- Footer -->
+        <!-- Storyline Bridge to Next Chapter -->
+    <section data-bridge="to" class="mt-8 mb-8 bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+      <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1.5">Looking Ahead · Chapter 2: Heat & Internal Energy</div>
+      <p class="text-sm text-slate-700 leading-relaxed max-w-3xl">In this chapter, we defined temperature macroscopically as the degree of hotness and learned how thermometers measure it. In <a href="heat-ch2-internal-energy.html" class="font-medium text-teal-700 hover:underline">Chapter 2 (Heat &amp; Internal Energy)</a>, we zoom into the microscopic world via Brownian motion to see what temperature and heat actually represent in terms of molecular kinetic and potential energy.</p>
+    </section>
+
+    <!-- Chapter Footer Navigation -->
+    <footer class="pt-8 hairline-t space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><span class="text-xs text-slate-400">Start of Unit 1 · Heat &amp; Gases</span></div>
+        <div class="flex items-center gap-2">
+          <a href="index.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">Table of Contents</a>
+        </div>
+        <div><a href="heat-ch2-internal-energy.html" class="ctrl-btn accent-active inline-flex items-center justify-center text-xs sm:text-sm no-underline">Ch. 2 Heat & Internal Energy &rarr;</a></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2">
+        <span>HKDSE Physics Live Textbook · Unit 1: Heat and Gases · Chapter 1</span>
+        <a href="#sec-1-1" class="text-slate-500 hover:text-slate-900 font-medium">Back to top &uarr;</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+       * 0. HEADER, BILINGUAL TOGGLE, READING PROGRESS & NAV SPY
+       * ========================================================= */
+      const zhToggleBtn = document.getElementById('zhToggleBtn');
+      zhToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('show-zh');
+        const on = document.body.classList.contains('show-zh');
+        zhToggleBtn.classList.toggle('bg-slate-900', on);
+        zhToggleBtn.classList.toggle('text-white', on);
+        zhToggleBtn.classList.toggle('border-slate-900', on);
+      });
+
+      const progressEl = document.getElementById('readProgress');
+      const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+      const sections = navPills.map(p => document.getElementById(p.dataset.section)).filter(Boolean);
+
+      function updateScrollUI() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressEl.style.width = pct.toFixed(1) + '%';
+
+        let currentId = sections[0]?.id || '';
+        const offset = 150;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= offset) {
+            currentId = sec.id;
+          }
+        }
+        navPills.forEach(p => p.classList.toggle('active', p.dataset.section === currentId));
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      /* =========================================================
+       * Helper: Crisp HiDPI Canvas Sizing
+       * ========================================================= */
+      function fitCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(300, Math.floor(rect.width));
+        const h = Math.max(140, Math.floor(rect.height));
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function tempToColor(t) {
+        const u = Math.max(0, Math.min(1, (t - 10) / 90));
+        const r = Math.round(37 + u * (220 - 37));
+        const g = Math.round(99 - Math.abs(u - 0.5) * 40 + (u < 0.5 ? 25 : -45));
+        const b = Math.round(235 - u * (235 - 38));
+        return `rgb(${r}, ${Math.max(38, Math.min(150, g))}, ${b})`;
+      }
+
+      /* =========================================================
+       * 1. SIM 1.1: MACROSCOPIC THERMAL CONTACT & HEAT FLOW
+       * ========================================================= */
+      const sim1Canvas = document.getElementById('sim1Canvas');
+      const sim1SliderA = document.getElementById('sim1SliderA');
+      const sim1SliderB = document.getElementById('sim1SliderB');
+      const sim1ValA = document.getElementById('sim1ValA');
+      const sim1ValB = document.getElementById('sim1ValB');
+      const sim1ReadTA = document.getElementById('sim1ReadTA');
+      const sim1ReadTB = document.getElementById('sim1ReadTB');
+      const sim1ReadSizeA = document.getElementById('sim1ReadSizeA');
+      const sim1ReadSizeB = document.getElementById('sim1ReadSizeB');
+      const sim1HotA = document.getElementById('sim1HotA');
+      const sim1HotB = document.getElementById('sim1HotB');
+      const sim1FlowLabel = document.getElementById('sim1FlowLabel');
+      const sim1EnergyCompare = document.getElementById('sim1EnergyCompare');
+      const sim1Status = document.getElementById('sim1Status');
+      const sim1ContactBtn = document.getElementById('sim1ContactBtn');
+      const sim1ResetBtn = document.getElementById('sim1ResetBtn');
+      const sim1MassASmall = document.getElementById('sim1MassASmall');
+      const sim1MassALarge = document.getElementById('sim1MassALarge');
+      const sim1MassBSmall = document.getElementById('sim1MassBSmall');
+      const sim1MassBLarge = document.getElementById('sim1MassBLarge');
+
+      const sim1 = {
+        tA: 90,
+        tB: 25,
+        massA: 1,
+        massB: 4,
+        inContact: false,
+        phase: 0
+      };
+
+      function hotnessLabel(t) {
+        if (t >= 75) return 'Very Hot';
+        if (t >= 50) return 'Warm';
+        if (t >= 30) return 'Mild';
+        return 'Cool';
+      }
+
+      function updateSim1Readouts() {
+        sim1ReadTA.textContent = sim1.tA.toFixed(1);
+        sim1ReadTB.textContent = sim1.tB.toFixed(1);
+        sim1ReadSizeA.textContent = sim1.massA === 1 ? 'Small (1×)' : 'Large (4×)';
+        sim1ReadSizeB.textContent = sim1.massB === 1 ? 'Small (1×)' : 'Large (4×)';
+        sim1HotA.textContent = hotnessLabel(sim1.tA);
+        sim1HotB.textContent = hotnessLabel(sim1.tB);
+
+        const eA = sim1.massA * (sim1.tA + 273);
+        const eB = sim1.massB * (sim1.tB + 273);
+        if (Math.abs(eA - eB) / Math.max(eA, eB) < 0.05) {
+          sim1EnergyCompare.textContent = 'Total thermal energy: A ≈ B';
+        } else {
+          sim1EnergyCompare.textContent = eA > eB ? 'Total thermal energy: A > B' : 'Total thermal energy: B > A';
+        }
+
+        const diff = sim1.tA - sim1.tB;
+        if (!sim1.inContact) {
+          sim1FlowLabel.textContent = 'No contact';
+          sim1FlowLabel.className = 'text-sm font-semibold text-slate-500 mt-1';
+          sim1Status.textContent = 'Separated — no thermal contact';
+        } else if (Math.abs(diff) < 0.3) {
+          sim1FlowLabel.textContent = 'Thermal Equilibrium (0 net flow)';
+          sim1FlowLabel.className = 'text-sm font-semibold text-teal-700 mt-1';
+          sim1Status.textContent = 'Thermal equilibrium reached';
+        } else if (diff > 0) {
+          sim1FlowLabel.textContent = 'A → B (Hotter to Colder)';
+          sim1FlowLabel.className = 'text-sm font-semibold text-red-600 mt-1';
+          sim1Status.textContent = 'In contact — net heat flowing A → B';
+        } else {
+          sim1FlowLabel.textContent = 'B → A (Hotter to Colder)';
+          sim1FlowLabel.className = 'text-sm font-semibold text-red-600 mt-1';
+          sim1Status.textContent = 'In contact — net heat flowing B → A';
+        }
+      }
+
+      sim1SliderA.addEventListener('input', () => {
+        sim1.inContact = false;
+        sim1ContactBtn.textContent = 'Bring into Thermal Contact';
+        sim1.tA = Number(sim1SliderA.value);
+        sim1ValA.textContent = sim1.tA;
+        updateSim1Readouts();
+      });
+
+      sim1SliderB.addEventListener('input', () => {
+        sim1.inContact = false;
+        sim1ContactBtn.textContent = 'Bring into Thermal Contact';
+        sim1.tB = Number(sim1SliderB.value);
+        sim1ValB.textContent = sim1.tB;
+        updateSim1Readouts();
+      });
+
+      function setSim1Mass(which, val) {
+        sim1.inContact = false;
+        sim1ContactBtn.textContent = 'Bring into Thermal Contact';
+        if (which === 'A') {
+          sim1.massA = val;
+          sim1MassASmall.classList.toggle('active', val === 1);
+          sim1MassALarge.classList.toggle('active', val === 4);
+        } else {
+          sim1.massB = val;
+          sim1MassBSmall.classList.toggle('active', val === 1);
+          sim1MassBLarge.classList.toggle('active', val === 4);
+        }
+        updateSim1Readouts();
+      }
+
+      sim1MassASmall.addEventListener('click', () => setSim1Mass('A', 1));
+      sim1MassALarge.addEventListener('click', () => setSim1Mass('A', 4));
+      sim1MassBSmall.addEventListener('click', () => setSim1Mass('B', 1));
+      sim1MassBLarge.addEventListener('click', () => setSim1Mass('B', 4));
+
+      sim1ContactBtn.addEventListener('click', () => {
+        sim1.inContact = !sim1.inContact;
+        sim1ContactBtn.textContent = sim1.inContact ? 'Separate Objects' : 'Bring into Thermal Contact';
+        updateSim1Readouts();
+      });
+
+      sim1ResetBtn.addEventListener('click', () => {
+        sim1.inContact = false;
+        sim1.tA = 90;
+        sim1.tB = 25;
+        sim1.massA = 1;
+        sim1.massB = 4;
+        sim1SliderA.value = 90;
+        sim1SliderB.value = 25;
+        sim1ValA.textContent = '90';
+        sim1ValB.textContent = '25';
+        sim1MassASmall.classList.add('active');
+        sim1MassALarge.classList.remove('active');
+        sim1MassBSmall.classList.remove('active');
+        sim1MassBLarge.classList.add('active');
+        sim1ContactBtn.textContent = 'Bring into Thermal Contact';
+        updateSim1Readouts();
+      });
+
+      updateSim1Readouts();
+
+      function drawSim1(dt) {
+        const { ctx, w, h } = fitCanvas(sim1Canvas);
+        ctx.clearRect(0, 0, w, h);
+        sim1.phase += dt;
+
+        if (sim1.inContact && Math.abs(sim1.tA - sim1.tB) > 0.05) {
+          const k = 0.55;
+          const heatFlow = k * (sim1.tA - sim1.tB) * dt;
+          sim1.tA -= heatFlow / sim1.massA;
+          sim1.tB += heatFlow / sim1.massB;
+          updateSim1Readouts();
+        }
+
+        const mid = w / 2;
+        const gap = sim1.inContact ? 18 : Math.min(86, w * 0.14);
+        const maxVesselW = Math.min(180, mid - gap / 2 - 48);
+        const baseY = h - 46;
+
+        const wA = sim1.massA === 1 ? maxVesselW * 0.52 : maxVesselW;
+        const hA = sim1.massA === 1 ? h * 0.36 : h * 0.54;
+        const xA = mid - gap / 2 - wA;
+        const yA = baseY - hA;
+
+        const wB = sim1.massB === 1 ? maxVesselW * 0.52 : maxVesselW;
+        const hB = sim1.massB === 1 ? h * 0.36 : h * 0.54;
+        const xB = mid + gap / 2;
+        const yB = baseY - hB;
+
+        if (sim1.inContact) {
+          const bridgeY = baseY - Math.min(hA, hB) * 0.52;
+          ctx.fillStyle = '#E6DFD3';
+          ctx.fillRect(xA + wA, bridgeY - 7, gap, 14);
+          ctx.strokeStyle = '#AEA59B';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(xA + wA, bridgeY - 7, gap, 14);
+        }
+
+        function drawVessel(x, y, bw, bh, temp, mass, label, side) {
+          const col = tempToColor(temp);
+          ctx.fillStyle = col.replace('rgb(', 'rgba(').replace(')', ', 0.16)');
+          ctx.fillRect(x, y + 10, bw, bh - 10);
+
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(x, y + 10);
+          ctx.lineTo(x + bw, y + 10);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#857C73';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x, y + bh);
+          ctx.lineTo(x + bw, y + bh);
+          ctx.lineTo(x + bw, y);
+          ctx.stroke();
+
+          if (temp > 65) {
+            ctx.strokeStyle = 'rgba(220, 38, 38, 0.35)';
+            ctx.lineWidth = 1.2;
+            for (let i = 0; i < 2; i++) {
+              const wx = x + bw * (0.35 + i * 0.3);
+              const offset = ((sim1.phase * 18 + i * 11) % 20);
+              ctx.beginPath();
+              ctx.moveTo(wx, y - 4 - offset);
+              ctx.quadraticCurveTo(wx + 4, y - 10 - offset, wx, y - 16 - offset);
+              ctx.stroke();
+            }
+          }
+
+          const thX = side === 'left' ? x + 16 : x + bw - 16;
+          const thTop = y - 18;
+          const thBot = y + bh - 14;
+          const thH = thBot - thTop;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#857C73';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.roundRect(thX - 3.5, thTop, 7, thH, 3.5);
+          ctx.fill();
+          ctx.stroke();
+
+          const frac = Math.max(0.08, Math.min(0.95, (temp - 5) / 100));
+          const colY = thBot - frac * (thH - 8);
+          ctx.fillStyle = col;
+          ctx.fillRect(thX - 1.8, colY, 3.6, thBot - colY);
+          ctx.beginPath();
+          ctx.arc(thX, thBot, 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#3A3530';
+          ctx.font = '600 13px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${temp.toFixed(1)} °C`, x + bw / 2, y + bh * 0.56);
+
+          ctx.fillStyle = '#6B635A';
+          ctx.font = '500 11px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText(`${label} (${mass === 1 ? 'Small' : 'Large'})`, x + bw / 2, y + bh * 0.56 + 16);
+
+          const maxE = 4 * 373;
+          const relE = (mass * (temp + 273)) / maxE;
+          const barW = Math.min(130, Math.max(76, bw));
+          const barX = x + (bw - barW) / 2;
+          const barY = baseY + 12;
+          ctx.fillStyle = '#F1F5F9';
+          ctx.fillRect(barX, barY, barW, 7);
+          ctx.fillStyle = '#6B635A';
+          ctx.fillRect(barX, barY, barW * relE, 7);
+          ctx.fillStyle = '#857C73';
+          ctx.font = '10px "Zen Kaku Gothic New", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Total Thermal Energy', barX + barW / 2, barY + 20);
+        }
+
+        drawVessel(xA, yA, wA, hA, sim1.tA, sim1.massA, 'Object A', 'left');
+        drawVessel(xB, yB, wB, hB, sim1.tB, sim1.massB, 'Object B', 'right');
+
+        const diff = sim1.tA - sim1.tB;
+        if (sim1.inContact && Math.abs(diff) >= 0.3) {
+          const dir = diff > 0 ? 1 : -1;
+          const cy = baseY - Math.min(hA, hB) * 0.52;
+          const pulse = Math.sin(sim1.phase * 5) * 4;
+          const ax1 = mid - dir * 34 + dir * pulse;
+          const ax2 = mid + dir * 34 + dir * pulse;
+
+          ctx.strokeStyle = '#B85642';
+          ctx.fillStyle = '#B85642';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(ax1, cy);
+          ctx.lineTo(ax2, cy);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(ax2, cy);
+          ctx.lineTo(ax2 - dir * 9, cy - 5.5);
+          ctx.lineTo(ax2 - dir * 9, cy + 5.5);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(mid - 34, cy - 28, 68, 16);
+          ctx.fillStyle = '#B85642';
+          ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Heat Flow', mid, cy - 16);
+        } else if (sim1.inContact) {
+          const cy = baseY - Math.min(hA, hB) * 0.52;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(mid - 58, cy - 12, 116, 22);
+          ctx.strokeStyle = '#5A7357';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(mid - 58, cy - 12, 116, 22);
+          ctx.fillStyle = '#5A7357';
+          ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('No Net Heat Flow', mid, cy + 3);
+        }
+      }
+
+      /* =========================================================
+       * 2. SIM 1.2: ZEROTH LAW OF THERMODYNAMICS
+       * ========================================================= */
+      const sim2Canvas = document.getElementById('sim2Canvas');
+      const sim2Status = document.getElementById('sim2Status');
+      const sim2Explanation = document.getElementById('sim2Explanation');
+      const sim2StepAC = document.getElementById('sim2StepAC');
+      const sim2StepBC = document.getElementById('sim2StepBC');
+      const sim2StepAB = document.getElementById('sim2StepAB');
+      const sim2ModeEq = document.getElementById('sim2ModeEq');
+      const sim2ModeDiff = document.getElementById('sim2ModeDiff');
+
+      const sim2 = {
+        mode: 'eq',
+        step: 'idle',
+        tA: 60,
+        tB: 60,
+        tC: 25,
+        phase: 0
+      };
+
+      function resetSim2(mode) {
+        sim2.mode = mode;
+        sim2.step = 'idle';
+        sim2.tA = mode === 'eq' ? 60 : 80;
+        sim2.tB = mode === 'eq' ? 60 : 30;
+        sim2.tC = 25;
+        sim2ModeEq.classList.toggle('active', mode === 'eq');
+        sim2ModeDiff.classList.toggle('active', mode === 'diff');
+        [sim2StepAC, sim2StepBC, sim2StepAB].forEach(b => b.classList.remove('accent-active'));
+        sim2Status.textContent = 'Ready — select Step 1';
+        sim2Explanation.innerHTML = 'Probe <strong>C</strong> starts at 25 °C. Tap <strong>1. Contact A &amp; C</strong> to measure System A.';
+      }
+
+      function setSim2Step(step) {
+        sim2.step = step;
+        sim2StepAC.classList.toggle('accent-active', step === 'AC');
+        sim2StepBC.classList.toggle('accent-active', step === 'BC');
+        sim2StepAB.classList.toggle('accent-active', step === 'AB');
+
+        if (step === 'AC') {
+          sim2Status.textContent = 'Testing A with Thermometer C';
+          sim2Explanation.innerHTML = `Probe <strong>C</strong> exchanges heat with <strong>A</strong> until both reach <strong>${sim2.tA.toFixed(0)} °C</strong> (thermal equilibrium).`;
+        } else if (step === 'BC') {
+          sim2Status.textContent = 'Testing B with Thermometer C';
+          if (sim2.mode === 'eq') {
+            sim2Explanation.innerHTML = `Probe <strong>C</strong> (already at 60 °C) touches <strong>B</strong> (60 °C): <strong>no net heat flows</strong>. Both A and B are in thermal equilibrium with C.`;
+          } else {
+            sim2Explanation.innerHTML = `Probe <strong>C</strong> cools down to match <strong>B</strong> at <strong>30 °C</strong>—showing A and B are NOT at the same temperature.`;
+          }
+        } else if (step === 'AB') {
+          if (sim2.mode === 'eq') {
+            sim2Status.textContent = 'A & B in direct contact — Equilibrium confirmed';
+            sim2Explanation.innerHTML = '<strong>Zeroth Law verified:</strong> Because A and B were each in thermal equilibrium with C (at 60 °C), bringing A and B together results in <strong>zero net heat flow</strong>.';
+          } else {
+            sim2Status.textContent = 'A & B in direct contact — Net heat flows';
+            sim2Explanation.innerHTML = 'Because A (80 °C) and B (30 °C) were <em>not</em> at the same temperature, net heat flows directly from <strong>A &rarr; B</strong> until they equilibrate.';
+          }
+        }
+      }
+
+      sim2StepAC.addEventListener('click', () => setSim2Step('AC'));
+      sim2StepBC.addEventListener('click', () => setSim2Step('BC'));
+      sim2StepAB.addEventListener('click', () => setSim2Step('AB'));
+      sim2ModeEq.addEventListener('click', () => resetSim2('eq'));
+      sim2ModeDiff.addEventListener('click', () => resetSim2('diff'));
+
+      function drawSim2(dt) {
+        const { ctx, w, h } = fitCanvas(sim2Canvas);
+        ctx.clearRect(0, 0, w, h);
+        sim2.phase += dt;
+
+        if (sim2.step === 'AC') {
+          sim2.tC += (sim2.tA - sim2.tC) * Math.min(1, dt * 2.2);
+        } else if (sim2.step === 'BC') {
+          sim2.tC += (sim2.tB - sim2.tC) * Math.min(1, dt * 2.2);
+        } else if (sim2.step === 'AB' && sim2.mode === 'diff') {
+          const avg = (sim2.tA + sim2.tB) / 2;
+          sim2.tA += (avg - sim2.tA) * Math.min(1, dt * 0.7);
+          sim2.tB += (avg - sim2.tB) * Math.min(1, dt * 0.7);
+        }
+
+        const mid = w / 2;
+        const bw = Math.min(130, w * 0.24);
+        const bh = 88;
+
+        let ax = mid - bw - 56, ay = h * 0.56 - bh / 2;
+        let bx = mid + 56, by = h * 0.56 - bh / 2;
+        let cx = mid - 46, cy = 22, cw = 92, ch = 54;
+
+        if (sim2.step === 'AC') {
+          cx = ax + bw / 2 - cw / 2;
+          cy = ay - ch - 2;
+        } else if (sim2.step === 'BC') {
+          cx = bx + bw / 2 - cw / 2;
+          cy = by - ch - 2;
+        } else if (sim2.step === 'AB') {
+          ax = mid - bw - 1;
+          bx = mid + 1;
+        }
+
+        function drawSystemBlock(x, y, rw, rh, title, temp, isProbe) {
+          const col = tempToColor(temp);
+          ctx.fillStyle = col.replace('rgb(', 'rgba(').replace(')', ', 0.08)');
+          ctx.fillRect(x, y, rw, rh);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = isProbe ? 1.5 : 2;
+          ctx.strokeRect(x, y, rw, rh);
+
+          ctx.fillStyle = '#3A3530';
+          ctx.font = '600 13px "Zen Kaku Gothic New", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(title, x + rw / 2, y + rh * 0.42);
+
+          ctx.fillStyle = col;
+          ctx.font = '600 14px "JetBrains Mono", monospace';
+          ctx.fillText(`${temp.toFixed(1)} °C`, x + rw / 2, y + rh * 0.72);
+        }
+
+        drawSystemBlock(ax, ay, bw, bh, 'System A', sim2.tA, false);
+        drawSystemBlock(bx, by, bw, bh, 'System B', sim2.tB, false);
+        drawSystemBlock(cx, cy, cw, ch, 'Probe C', sim2.tC, true);
+
+        function drawFlowArrow(x1, y1, x2, y2, label) {
+          const pulse = (sim2.phase * 2.5) % 1;
+          ctx.strokeStyle = '#B85642';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+
+          const dx = x1 + (x2 - x1) * pulse;
+          const dy = y1 + (y2 - y1) * pulse;
+          ctx.fillStyle = '#B85642';
+          ctx.beginPath();
+          ctx.arc(dx, dy, 4, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#B85642';
+          ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, (x1 + x2) / 2, Math.min(y1, y2) - 8);
+        }
+
+        if (sim2.step === 'AC' && Math.abs(sim2.tA - sim2.tC) > 0.6) {
+          const hotA = sim2.tA > sim2.tC;
+          drawFlowArrow(
+            ax + bw / 2, hotA ? ay + 6 : cy + ch - 6,
+            ax + bw / 2, hotA ? cy + ch - 6 : ay + 6,
+            'Heat'
+          );
+        } else if (sim2.step === 'BC' && Math.abs(sim2.tB - sim2.tC) > 0.6) {
+          const hotB = sim2.tB > sim2.tC;
+          drawFlowArrow(
+            bx + bw / 2, hotB ? by + 6 : cy + ch - 6,
+            bx + bw / 2, hotB ? cy + ch - 6 : by + 6,
+            'Heat'
+          );
+        } else if (sim2.step === 'AB') {
+          if (Math.abs(sim2.tA - sim2.tB) > 0.6) {
+            drawFlowArrow(mid - 30, ay + bh / 2, mid + 30, ay + bh / 2, 'Net Heat Flow');
+          } else {
+            ctx.fillStyle = '#5A7357';
+            ctx.font = '600 12px "Zen Kaku Gothic New", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Thermal Equilibrium · No Net Heat Flow', mid, ay + bh + 26);
+          }
+        }
+      }
+
+      /* =========================================================
+       * 3. SIM 1.3: THERMOMETRIC PROPERTY EXPLORER (SVG)
+       * ========================================================= */
+      const sim3Svg = document.getElementById('sim3Svg');
+      const sim3Slider = document.getElementById('sim3Slider');
+      const sim3TempVal = document.getElementById('sim3TempVal');
+      const sim3TempRead = document.getElementById('sim3TempRead');
+      const sim3PropRead = document.getElementById('sim3PropRead');
+      const sim3Note = document.getElementById('sim3Note');
+      const sim3BoreRow = document.getElementById('sim3BoreRow');
+      const sim3TabLiquid = document.getElementById('sim3TabLiquid');
+      const sim3TabResist = document.getElementById('sim3TabResist');
+      const sim3TabBimetal = document.getElementById('sim3TabBimetal');
+      const sim3BoreNarrow = document.getElementById('sim3BoreNarrow');
+      const sim3BoreWide = document.getElementById('sim3BoreWide');
+
+      const sim3 = {
+        tab: 'liquid',
+        temp: 25,
+        bore: 'narrow'
+      };
+
+      function renderSim3() {
+        const T = sim3.temp;
+        sim3TempVal.textContent = T;
+        sim3TempRead.textContent = T;
+
+        if (sim3.tab === 'liquid') {
+          sim3BoreRow.classList.remove('hidden');
+          const narrow = sim3.bore === 'narrow';
+          const L0 = 4.0;
+          const slope = narrow ? 0.20 : 0.10;
+          const L = L0 + slope * T;
+          sim3PropRead.textContent = `${L.toFixed(1)} cm`;
+          sim3Note.innerHTML = '<strong>Thermometric property:</strong> Volume of liquid (measured as column length). A narrower bore forces the same expanded volume to travel further up the tube, giving higher sensitivity.';
+
+          const tubeX = 115, tubeW = 560, tubeY = 92;
+          const boreH = narrow ? 8 : 16;
+          const boreY = tubeY + (26 - boreH) / 2;
+          const colLen = Math.max(12, Math.min(tubeW - 16, 40 + (L / 26) * (tubeW - 60)));
+
+          let ticks = '';
+          for (let t = 0; t <= 100; t += 10) {
+            const Lt = L0 + slope * t;
+            const tx = tubeX + 40 + (Lt / 26) * (tubeW - 60);
+            if (tx < tubeX + tubeW - 10) {
+              const major = t % 20 === 0;
+              ticks += `<line x1="${tx.toFixed(1)}" y1="${tubeY - 2}" x2="${tx.toFixed(1)}" y2="${tubeY - (major ? 14 : 8)}" stroke="#857C73" stroke-width="${major ? 1.3 : 0.9}" />`;
+              if (major) {
+                ticks += `<text x="${tx.toFixed(1)}" y="${tubeY - 20}" text-anchor="middle" font-size="11" fill="#6B635A" font-family="JetBrains Mono, monospace">${t}°</text>`;
+              }
+            }
+          }
+
+          sim3Svg.innerHTML = `
+            <text x="20" y="26" font-size="12" font-weight="600" fill="#3A3530">Liquid-in-Glass Thermometer (${narrow ? 'Narrow Bore' : 'Wide Bore'})</text>
+            <rect x="${tubeX}" y="${tubeY}" width="${tubeW}" height="26" rx="13" fill="#F8FAFC" stroke="#AEA59B" stroke-width="1.5" />
+            <rect x="${tubeX}" y="${boreY}" width="${tubeW - 14}" height="${boreH}" rx="${boreH / 2}" fill="#FFFFFF" stroke="#DDD5C8" stroke-width="1" />
+            <rect x="${tubeX - 6}" y="${boreY + 1}" width="${colLen + 6}" height="${boreH - 2}" rx="${(boreH - 2) / 2}" fill="#B85642" />
+            <circle cx="${tubeX - 18}" cy="${tubeY + 13}" r="26" fill="#B85642" stroke="#AEA59B" stroke-width="1.5" />
+            <circle cx="${tubeX - 24}" cy="${tubeY + 6}" r="5" fill="rgba(255,255,255,0.35)" />
+            ${ticks}
+            <line x1="${tubeX - 18}" y1="${tubeY + 42}" x2="${tubeX - 18}" y2="${tubeY + 64}" stroke="#AEA59B" stroke-width="1" />
+            <text x="${tubeX - 18}" y="${tubeY + 78}" text-anchor="middle" font-size="11" fill="#6B635A">Thin glass bulb</text>
+            <line x1="${tubeX + colLen}" y1="${tubeY + 30}" x2="${tubeX + colLen}" y2="${tubeY + 58}" stroke="#B85642" stroke-width="1" stroke-dasharray="3 2" />
+            <text x="${tubeX + colLen}" y="${tubeY + 74}" text-anchor="middle" font-size="11" font-weight="600" fill="#B85642" font-family="JetBrains Mono, monospace">L = ${L.toFixed(1)} cm</text>
+          `;
+        } else if (sim3.tab === 'resist') {
+          sim3BoreRow.classList.add('hidden');
+          const R = 100 + 0.40 * T;
+          sim3Note.innerHTML = '<strong>Thermometric property:</strong> Electrical resistance of a metal coil (e.g. platinum). As temperature rises, the electrical resistance of the wire increases linearly.';
+
+          const barW = Math.max(10, Math.min(240, ((R - 90) / 60) * 240));
+          sim3Svg.innerHTML = `
+            <text x="20" y="26" font-size="12" font-weight="600" fill="#3A3530">Platinum Resistance Thermometer</text>
+            <rect x="80" y="65" width="230" height="105" rx="8" fill="none" stroke="#AEA59B" stroke-width="1.5" />
+            <rect x="135" y="53" width="120" height="24" fill="#FFFFFF" />
+            <polyline points="140,65 150,55 162,75 174,55 186,75 198,55 210,75 222,55 234,75 245,65" fill="none" stroke="${tempToColor(T)}" stroke-width="2.5" stroke-linejoin="round" />
+            <text x="195" y="45" text-anchor="middle" font-size="11" fill="#6B635A">Platinum wire coil</text>
+            <circle cx="195" cy="170" r="24" fill="#FFFFFF" stroke="#3A3530" stroke-width="1.5" />
+            <text x="195" y="175" text-anchor="middle" font-size="14" font-weight="600" fill="#3A3530">&Omega;</text>
+            <text x="380" y="84" font-size="11" fill="#857C73">MEASURED RESISTANCE (R)</text>
+            <text x="380" y="122" font-size="30" font-weight="600" fill="#3A3530" font-family="JetBrains Mono, monospace">${R.toFixed(1)} &Omega;</text>
+            <rect x="380" y="140" width="240" height="10" rx="5" fill="#F1F5F9" />
+            <rect x="380" y="140" width="${barW.toFixed(1)}" height="10" rx="5" fill="#5A7357" />
+            <text x="380" y="172" font-size="11" fill="#857C73" font-family="JetBrains Mono, monospace">R = 100.0 + 0.40 &times; T</text>
+          `;
+        } else {
+          sim3BoreRow.classList.add('hidden');
+          const bend = (T - 20) * 0.62;
+          sim3Note.innerHTML = '<strong>Thermometric property:</strong> Curvature of a bimetallic strip. Brass expands more than invar (steel) when heated, causing the strip to bend toward the invar side.';
+
+          const tipY = 120 - bend;
+          const ctrlY = 120 - bend * 0.35;
+          sim3Svg.innerHTML = `
+            <text x="20" y="26" font-size="12" font-weight="600" fill="#3A3530">Bimetallic Strip (Brass + Invar)</text>
+            <rect x="90" y="96" width="26" height="48" fill="#E6DFD3" stroke="#857C73" stroke-width="1.5" />
+            <path d="M 116 116 Q 260 ${(ctrlY - 4).toFixed(1)} 410 ${(tipY - 4).toFixed(1)}" fill="none" stroke="#857C73" stroke-width="8" stroke-linecap="butt" />
+            <path d="M 116 124 Q 260 ${(ctrlY + 4).toFixed(1)} 410 ${(tipY + 4).toFixed(1)}" fill="none" stroke="#A6763E" stroke-width="8" stroke-linecap="butt" />
+            <path d="M 432 52 A 95 95 0 0 1 432 188" fill="none" stroke="#DDD5C8" stroke-width="1.5" />
+            <circle cx="410" cy="${tipY.toFixed(1)}" r="4.5" fill="#3A3530" />
+            <line x1="510" y1="88" x2="536" y2="88" stroke="#857C73" stroke-width="6" />
+            <text x="546" y="92" font-size="12" fill="#4E4740">Invar (expands less)</text>
+            <line x1="510" y1="114" x2="536" y2="114" stroke="#A6763E" stroke-width="6" />
+            <text x="546" y="118" font-size="12" fill="#4E4740">Brass (expands more)</text>
+            <text x="510" y="152" font-size="12" fill="#5A7357" font-family="JetBrains Mono, monospace">Deflection: ${bend >= 0 ? '+' : ''}${bend.toFixed(1)} mm</text>
+          `;
+        }
+      }
+
+      function setSim3Tab(tab) {
+        sim3.tab = tab;
+        sim3TabLiquid.classList.toggle('active', tab === 'liquid');
+        sim3TabResist.classList.toggle('active', tab === 'resist');
+        sim3TabBimetal.classList.toggle('active', tab === 'bimetal');
+        renderSim3();
+      }
+
+      sim3TabLiquid.addEventListener('click', () => setSim3Tab('liquid'));
+      sim3TabResist.addEventListener('click', () => setSim3Tab('resist'));
+      sim3TabBimetal.addEventListener('click', () => setSim3Tab('bimetal'));
+      sim3BoreNarrow.addEventListener('click', () => {
+        sim3.bore = 'narrow';
+        sim3BoreNarrow.classList.add('active');
+        sim3BoreWide.classList.remove('active');
+        renderSim3();
+      });
+      sim3BoreWide.addEventListener('click', () => {
+        sim3.bore = 'wide';
+        sim3BoreWide.classList.add('active');
+        sim3BoreNarrow.classList.remove('active');
+        renderSim3();
+      });
+      sim3Slider.addEventListener('input', () => {
+        sim3.temp = Number(sim3Slider.value);
+        renderSim3();
+      });
+      renderSim3();
+
+      /* =========================================================
+       * 4. SIM 1.4: 3-STEP CALIBRATION LAB (CANVAS)
+       * ========================================================= */
+      const sim4Canvas = document.getElementById('sim4Canvas');
+      const sim4BtnIce = document.getElementById('sim4BtnIce');
+      const sim4BtnSteam = document.getElementById('sim4BtnSteam');
+      const sim4BtnUnknown = document.getElementById('sim4BtnUnknown');
+      const sim4StageBadge = document.getElementById('sim4StageBadge');
+      const sim4SliderWrap = document.getElementById('sim4SliderWrap');
+      const sim4Slider = document.getElementById('sim4Slider');
+      const sim4LenRead = document.getElementById('sim4LenRead');
+      const sim4CalcRead = document.getElementById('sim4CalcRead');
+      const sim4FormulaBox = document.getElementById('sim4FormulaBox');
+
+      const sim4 = {
+        stage: 'ice',
+        L0: 4.0,
+        L100: 24.0,
+        targetL: 4.0,
+        currentL: 4.0,
+        iceMarked: true,
+        steamMarked: false,
+        phase: 0
+      };
+
+      function updateSim4Text() {
+        const L = sim4.targetL;
+        const T = ((L - sim4.L0) / (sim4.L100 - sim4.L0)) * 100;
+        sim4LenRead.textContent = L.toFixed(1);
+        sim4CalcRead.textContent = `${T.toFixed(1)} °C`;
+
+        if (sim4.stage === 'ice') {
+          sim4StageBadge.textContent = 'Step 1 of 3 · Lower Fixed Point';
+          sim4FormulaBox.textContent = 'Ice point (pure melting ice at 1 atm): L₀ = 4.0 cm marked as 0 °C.';
+        } else if (sim4.stage === 'steam') {
+          sim4StageBadge.textContent = 'Step 2 of 3 · Upper Fixed Point';
+          sim4FormulaBox.textContent = 'Steam point (steam over pure boiling water at 1 atm): L₁₀₀ = 24.0 cm marked as 100 °C.';
+        } else {
+          sim4StageBadge.textContent = 'Step 3 of 3 · Measure Unknown';
+          sim4FormulaBox.textContent = `T = (${L.toFixed(1)} − 4.0) / (24.0 − 4.0) × 100 °C = ${T.toFixed(1)} °C`;
+        }
+      }
+
+      function setSim4Stage(stage) {
+        sim4.stage = stage;
+        sim4BtnIce.classList.toggle('active', stage === 'ice');
+        sim4BtnSteam.classList.toggle('active', stage === 'steam');
+        sim4BtnUnknown.classList.toggle('active', stage === 'unknown');
+
+        if (stage === 'ice') {
+          sim4.iceMarked = true;
+          sim4.targetL = sim4.L0;
+          sim4SliderWrap.classList.add('opacity-40', 'pointer-events-none');
+        } else if (stage === 'steam') {
+          sim4.iceMarked = true;
+          sim4.steamMarked = true;
+          sim4.targetL = sim4.L100;
+          sim4SliderWrap.classList.add('opacity-40', 'pointer-events-none');
+        } else {
+          sim4.iceMarked = true;
+          sim4.steamMarked = true;
+          sim4.targetL = Number(sim4Slider.value) / 10;
+          sim4SliderWrap.classList.remove('opacity-40', 'pointer-events-none');
+        }
+        updateSim4Text();
+      }
+
+      sim4BtnIce.addEventListener('click', () => setSim4Stage('ice'));
+      sim4BtnSteam.addEventListener('click', () => setSim4Stage('steam'));
+      sim4BtnUnknown.addEventListener('click', () => setSim4Stage('unknown'));
+      sim4Slider.addEventListener('input', () => {
+        if (sim4.stage === 'unknown') {
+          sim4.targetL = Number(sim4Slider.value) / 10;
+          updateSim4Text();
+        }
+      });
+      updateSim4Text();
+
+      function drawSim4(dt) {
+        const { ctx, w, h } = fitCanvas(sim4Canvas);
+        ctx.clearRect(0, 0, w, h);
+        sim4.phase += dt;
+        sim4.currentL += (sim4.targetL - sim4.currentL) * Math.min(1, dt * 6);
+
+        const splitX = w * 0.43;
+        const tx = splitX * 0.5;
+        const bulbY = h - 42;
+        const stemTop = 26;
+        const stemH = bulbY - stemTop;
+
+        if (sim4.stage === 'ice') {
+          ctx.fillStyle = 'rgba(37, 99, 235, 0.08)';
+          ctx.strokeStyle = '#93C5FD';
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(tx - 58, bulbY - 38, 116, 66);
+          ctx.strokeRect(tx - 58, bulbY - 38, 116, 66);
+          ctx.fillStyle = '#DBEAFE';
+          ctx.strokeStyle = '#60A5FA';
+          ctx.lineWidth = 1;
+          for (let i = 0; i < 4; i++) {
+            const ix = tx - 46 + i * 24 + (i > 1 ? 10 : 0);
+            const iy = bulbY - 26 + (i % 2) * 14;
+            ctx.fillRect(ix, iy, 16, 14);
+            ctx.strokeRect(ix, iy, 16, 14);
+          }
+          ctx.fillStyle = '#1D4ED8';
+          ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Pure Melting Ice (0 °C)', tx, h - 4);
+        } else if (sim4.stage === 'steam') {
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.06)';
+          ctx.strokeStyle = '#FCA5A5';
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(tx - 58, bulbY - 52, 116, 80);
+          ctx.strokeRect(tx - 58, bulbY - 52, 116, 80);
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.7)';
+          ctx.lineWidth = 1.3;
+          for (let i = -1; i <= 1; i += 2) {
+            const sx = tx + i * 28;
+            const sy = bulbY - 12 - ((sim4.phase * 22 + (i > 0 ? 15 : 0)) % 36);
+            ctx.beginPath();
+            ctx.moveTo(sx, sy);
+            ctx.quadraticCurveTo(sx + 5, sy - 8, sx, sy - 16);
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#B85642';
+          ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Steam over Boiling Water (100 °C)', tx, h - 4);
+        } else {
+          const curT = ((sim4.currentL - sim4.L0) / (sim4.L100 - sim4.L0)) * 100;
+          const col = tempToColor(curT);
+          ctx.fillStyle = col.replace('rgb(', 'rgba(').replace(')', ', 0.10)');
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(tx - 58, bulbY - 38, 116, 66);
+          ctx.strokeRect(tx - 58, bulbY - 38, 116, 66);
+          ctx.fillStyle = '#3A3530';
+          ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Unknown Liquid Bath', tx, h - 4);
+        }
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#857C73';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(tx - 9, stemTop, 18, stemH, 9);
+        ctx.fill();
+        ctx.stroke();
+
+        const lToY = (L) => bulbY - 16 - (L / 28) * (stemH - 26);
+        const topY = lToY(sim4.currentL);
+        ctx.fillStyle = '#B85642';
+        ctx.fillRect(tx - 3.5, topY, 7, bulbY - topY);
+        ctx.beginPath();
+        ctx.arc(tx, bulbY, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#857C73';
+        ctx.stroke();
+
+        if (sim4.iceMarked) {
+          const y0 = lToY(sim4.L0);
+          ctx.strokeStyle = '#476885';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(tx + 11, y0);
+          ctx.lineTo(tx + 24, y0);
+          ctx.stroke();
+          ctx.fillStyle = '#476885';
+          ctx.font = '600 11px "JetBrains Mono", monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText('0 °C (L₀)', tx + 28, y0 + 4);
+        }
+
+        if (sim4.steamMarked) {
+          const y100 = lToY(sim4.L100);
+          ctx.strokeStyle = '#B85642';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(tx + 11, y100);
+          ctx.lineTo(tx + 24, y100);
+          ctx.stroke();
+          ctx.fillStyle = '#B85642';
+          ctx.font = '600 11px "JetBrains Mono", monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText('100 °C (L₁₀₀)', tx + 28, y100 + 4);
+        }
+
+        const gx = splitX + 42;
+        const gw = w - gx - 24;
+        const gy = 26;
+        const gh = h - 68;
+
+        ctx.strokeStyle = '#AEA59B';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(gx, gy);
+        ctx.lineTo(gx, gy + gh);
+        ctx.lineTo(gx + gw, gy + gh);
+        ctx.stroke();
+
+        ctx.fillStyle = '#6B635A';
+        ctx.font = '500 11px "Zen Kaku Gothic New", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Temperature T (°C)', gx + gw / 2, gy + gh + 30);
+
+        ctx.save();
+        ctx.translate(gx - 28, gy + gh / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText('Length L (cm)', 0, 0);
+        ctx.restore();
+
+        const tToGX = (T) => gx + (T / 110) * gw;
+        const lToGY = (L) => gy + gh - (L / 28) * gh;
+
+        ctx.fillStyle = '#AEA59B';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        [0, 50, 100].forEach(t => {
+          ctx.fillText(String(t), tToGX(t), gy + gh + 14);
+        });
+        ctx.textAlign = 'right';
+        [0, 10, 20].forEach(l => {
+          ctx.fillText(String(l), gx - 6, lToGY(l) + 3);
+        });
+
+        if (sim4.steamMarked) {
+          ctx.strokeStyle = '#5A7357';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(tToGX(0), lToGY(sim4.L0));
+          ctx.lineTo(tToGX(100), lToGY(sim4.L100));
+          ctx.stroke();
+        }
+
+        if (sim4.iceMarked) {
+          ctx.fillStyle = '#476885';
+          ctx.beginPath();
+          ctx.arc(tToGX(0), lToGY(sim4.L0), 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (sim4.steamMarked) {
+          ctx.fillStyle = '#B85642';
+          ctx.beginPath();
+          ctx.arc(tToGX(100), lToGY(sim4.L100), 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (sim4.stage === 'unknown') {
+          const curT = ((sim4.currentL - sim4.L0) / (sim4.L100 - sim4.L0)) * 100;
+          const px = tToGX(curT);
+          const py = lToGY(sim4.currentL);
+
+          ctx.strokeStyle = '#5A7357';
+          ctx.setLineDash([4, 3]);
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(gx, py);
+          ctx.lineTo(px, py);
+          ctx.lineTo(px, gy + gh);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = '#5A7357';
+          ctx.beginPath();
+          ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#3A3530';
+          ctx.font = '600 11px "JetBrains Mono", monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText(`(${curT.toFixed(1)}°C, ${sim4.currentL.toFixed(1)}cm)`, Math.min(px + 8, gx + gw - 98), Math.max(py - 8, gy + 14));
+        }
+      }
+
+      /* =========================================================
+       * 5. SIM 1.5 (NEW): SCALE OF TEMPERATURE & UNIT CONVERTER
+       * ========================================================= */
+      const simScaleCanvas = document.getElementById('simScaleCanvas');
+      const scaleReadC = document.getElementById('scaleReadC');
+      const scaleReadK = document.getElementById('scaleReadK');
+      const scaleReadF = document.getElementById('scaleReadF');
+      const scaleDesc = document.getElementById('scaleDesc');
+      const simScaleBadge = document.getElementById('simScaleBadge');
+      const scaleSlider = document.getElementById('scaleSlider');
+      const scaleSliderVal = document.getElementById('scaleSliderVal');
+      const scaleInputC = document.getElementById('scaleInputC');
+      const scaleBenchBtns = Array.from(document.querySelectorAll('#scaleBenchmarks button'));
+
+      const scaleBenchmarks = [
+        { t: -273, name: 'Absolute Zero', short: 'Abs. Zero', desc: 'Lowest theoretically possible temperature (0 K). No further thermal energy can be removed from a substance.' },
+        { t: -196, name: 'Liquid Nitrogen', short: 'Liq. N₂', desc: 'Boiling point of liquid nitrogen (−196 °C), used in cryogenics and rapid freezing.' },
+        { t: -18, name: 'Home Freezer', short: 'Freezer', desc: 'Typical household freezer compartment keeps food solidly frozen well below 0 °C.' },
+        { t: 0, name: 'Melting Ice', short: 'Ice 0°C', desc: 'Lower fixed point of the Celsius scale: pure ice melting at normal atmospheric pressure.' },
+        { t: 25, name: 'Room Temperature', short: 'Room', desc: 'Comfortable indoor temperature in Hong Kong classrooms and laboratories.' },
+        { t: 37, name: 'Human Body', short: 'Body', desc: 'Healthy human core body temperature; a fever typically begins around 38 °C.' },
+        { t: 100, name: 'Boiling Water', short: 'Boil 100°C', desc: 'Upper fixed point of the Celsius scale: pure water boiling at 1 atm.' },
+        { t: 200, name: 'Baking Oven', short: 'Oven', desc: 'Standard domestic oven temperature for baking bread and roasting.' },
+        { t: 1538, name: 'Melting Iron', short: 'Iron', desc: 'Melting point of pure iron—hot enough to glow bright yellow-white in a furnace.' },
+        { t: 5500, name: "Sun's Surface", short: 'Sun', desc: 'Photosphere of the Sun—radiates brilliant white-yellow sunlight across the Solar System.' }
+      ];
+
+      function tempToScalePos(t) {
+        if (t <= 0) return ((t + 273) / 273) * 0.28;
+        if (t <= 100) return 0.28 + (t / 100) * 0.28;
+        if (t <= 500) return 0.56 + ((t - 100) / 400) * 0.16;
+        return Math.min(1, 0.72 + ((t - 500) / 5000) * 0.28);
+      }
+
+      function scalePosToTemp(u) {
+        if (u <= 0.28) return -273 + (u / 0.28) * 273;
+        if (u <= 0.56) return ((u - 0.28) / 0.28) * 100;
+        if (u <= 0.72) return 100 + ((u - 0.56) / 0.16) * 400;
+        return 500 + ((u - 0.72) / 0.28) * 5000;
+      }
+
+      const simScale = { tempC: 37 };
+
+      function formatTemp(val, decimals) {
+        return Number(val.toFixed(decimals)).toString();
+      }
+
+      function updateScaleUI(fromSource) {
+        const tc = Math.max(-273, Math.min(5500, simScale.tempC));
+        simScale.tempC = tc;
+        const tk = tc + 273;
+        const tf = tc * 1.8 + 32;
+
+        const decC = Math.abs(tc) < 200 && tc % 1 !== 0 ? 1 : 0;
+        scaleReadC.textContent = `${formatTemp(tc, decC)} °C`;
+        scaleReadK.textContent = `${formatTemp(tk, decC)} K`;
+        scaleReadF.textContent = `${formatTemp(tf, Math.abs(tf) < 300 ? 1 : 0)} °F`;
+        scaleSliderVal.textContent = `${formatTemp(tc, decC)} °C`;
+
+        if (fromSource !== 'slider') {
+          scaleSlider.value = Math.round(tempToScalePos(tc) * 1000);
+        }
+        if (fromSource !== 'input') {
+          scaleInputC.value = Math.round(tc);
+        }
+
+        let nearest = scaleBenchmarks[0];
+        let minDist = Infinity;
+        for (const b of scaleBenchmarks) {
+          const d = Math.abs(b.t - tc);
+          if (d < minDist) { minDist = d; nearest = b; }
+        }
+
+        const isExact = minDist <= Math.max(2, Math.abs(nearest.t) * 0.03);
+        scaleBenchBtns.forEach(btn => {
+          btn.classList.toggle('active', isExact && Number(btn.dataset.temp) === nearest.t);
+        });
+
+        if (isExact) {
+          simScaleBadge.textContent = nearest.name;
+          scaleDesc.innerHTML = `<strong>${nearest.name} (${nearest.t} °C / ${nearest.t + 273} K / ${formatTemp(nearest.t * 1.8 + 32, 1)} °F):</strong> ${nearest.desc}`;
+        } else {
+          simScaleBadge.textContent = 'Custom Temperature';
+          scaleDesc.innerHTML = `<strong>Custom value (${formatTemp(tc, decC)} °C):</strong> Closest reference benchmark on the scale is <strong>${nearest.name}</strong> (${nearest.t} °C).`;
+        }
+
+        drawSimScale();
+      }
+
+      function drawSimScale() {
+        const { ctx, w, h } = fitCanvas(simScaleCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const padL = 24, padR = 24;
+        const barW = w - padL - padR;
+        const barY = 74;
+        const barH = 10;
+
+        const grad = ctx.createLinearGradient(padL, 0, padL + barW, 0);
+        grad.addColorStop(0.0, '#1D4ED8');
+        grad.addColorStop(0.28, '#38BDF8');
+        grad.addColorStop(0.50, '#5A7357');
+        grad.addColorStop(0.68, '#F59E0B');
+        grad.addColorStop(1.0, '#B85642');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(padL, barY, barW, barH, 5);
+        ctx.fill();
+
+        const keyTicks = [
+          { t: -273, lbl: '-273°C', sub: '0 K' },
+          { t: 0, lbl: '0°C', sub: 'Ice' },
+          { t: 37, lbl: '37°C', sub: 'Body' },
+          { t: 100, lbl: '100°C', sub: 'Boil' },
+          { t: 1538, lbl: '1538°C', sub: 'Iron' },
+          { t: 5500, lbl: '5500°C', sub: 'Sun' }
+        ];
+
+        keyTicks.forEach((tk, idx) => {
+          const px = padL + tempToScalePos(tk.t) * barW;
+          ctx.strokeStyle = '#AEA59B';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(px, barY + barH + 2);
+          ctx.lineTo(px, barY + barH + 10);
+          ctx.stroke();
+
+          ctx.fillStyle = '#4E4740';
+          ctx.font = '500 10.5px "JetBrains Mono", monospace';
+          ctx.textAlign = idx === 0 ? 'left' : idx === keyTicks.length - 1 ? 'right' : 'center';
+          ctx.fillText(tk.lbl, px, barY + barH + 24);
+
+          ctx.fillStyle = '#857C73';
+          ctx.font = '10px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText(tk.sub, px, barY + barH + 38);
+        });
+
+        const curX = padL + tempToScalePos(simScale.tempC) * barW;
+        ctx.fillStyle = '#3A3530';
+        ctx.beginPath();
+        ctx.moveTo(curX, barY - 2);
+        ctx.lineTo(curX - 6, barY - 12);
+        ctx.lineTo(curX + 6, barY - 12);
+        ctx.closePath();
+        ctx.fill();
+
+        const labelText = `${Math.round(simScale.tempC)} °C  (${Math.round(simScale.tempC + 273)} K)`;
+        ctx.font = '600 11.5px "JetBrains Mono", monospace';
+        const tw = ctx.measureText(labelText).width + 16;
+        const boxX = Math.max(padL, Math.min(padL + barW - tw, curX - tw / 2));
+        ctx.fillStyle = '#3A3530';
+        ctx.beginPath();
+        ctx.roundRect(boxX, barY - 40, tw, 24, 5);
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.fillText(labelText, boxX + tw / 2, barY - 24);
+      }
+
+      scaleBenchBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          simScale.tempC = Number(btn.dataset.temp);
+          updateScaleUI('btn');
+        });
+      });
+
+      scaleSlider.addEventListener('input', () => {
+        const u = Number(scaleSlider.value) / 1000;
+        simScale.tempC = Math.round(scalePosToTemp(u));
+        updateScaleUI('slider');
+      });
+
+      scaleInputC.addEventListener('input', () => {
+        const v = Number(scaleInputC.value);
+        if (!Number.isNaN(v)) {
+          simScale.tempC = Math.max(-273, Math.min(5500, v));
+          updateScaleUI('input');
+        }
+      });
+
+      updateScaleUI('init');
+
+      /* =========================================================
+       * 6. SIM 1.6: INTERACTIVE SLOPE & SENSITIVITY GRAPH
+       * ========================================================= */
+      const sim5Canvas = document.getElementById('sim5Canvas');
+      const sim5SlopeSlider = document.getElementById('sim5SlopeSlider');
+      const sim5IntSlider = document.getElementById('sim5IntSlider');
+      const sim5X1Slider = document.getElementById('sim5X1Slider');
+      const sim5X2Slider = document.getElementById('sim5X2Slider');
+      const sim5SlopeVal = document.getElementById('sim5SlopeVal');
+      const sim5IntVal = document.getElementById('sim5IntVal');
+      const sim5X1Val = document.getElementById('sim5X1Val');
+      const sim5X2Val = document.getElementById('sim5X2Val');
+      const sim5Rise = document.getElementById('sim5Rise');
+      const sim5Run = document.getElementById('sim5Run');
+      const sim5SlopeOut = document.getElementById('sim5SlopeOut');
+      const sim5EqRead = document.getElementById('sim5EqRead');
+      const sim5CompareBtn = document.getElementById('sim5CompareBtn');
+      const sim5NegBtn = document.getElementById('sim5NegBtn');
+      const sim5ResetBtn = document.getElementById('sim5ResetBtn');
+
+      const sim5 = {
+        m: 0.20,
+        c: 4.0,
+        x1: 20,
+        x2: 70,
+        compare: false
+      };
+
+      function drawSim5() {
+        const { ctx, w, h } = fitCanvas(sim5Canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const padL = 56, padR = 26, padT = 22, padB = 46;
+        const gw = w - padL - padR;
+        const gh = h - padT - padB;
+
+        const maxX = 100;
+        const maxY = 35;
+
+        const xToPx = (x) => padL + (x / maxX) * gw;
+        const yToPy = (y) => padT + gh - (y / maxY) * gh;
+
+        ctx.strokeStyle = '#F1F5F9';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= 100; x += 20) {
+          const px = xToPx(x);
+          ctx.beginPath(); ctx.moveTo(px, padT); ctx.lineTo(px, padT + gh); ctx.stroke();
+        }
+        for (let y = 0; y <= 35; y += 5) {
+          const py = yToPy(y);
+          ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(padL + gw, py); ctx.stroke();
+        }
+
+        ctx.strokeStyle = '#857C73';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT);
+        ctx.lineTo(padL, padT + gh);
+        ctx.lineTo(padL + gw, padT + gh);
+        ctx.stroke();
+
+        ctx.fillStyle = '#6B635A';
+        ctx.font = '11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        for (let x = 0; x <= 100; x += 20) {
+          ctx.fillText(String(x), xToPx(x), padT + gh + 16);
+        }
+        ctx.textAlign = 'right';
+        for (let y = 0; y <= 35; y += 5) {
+          ctx.fillText(String(y), padL - 8, yToPy(y) + 4);
+        }
+
+        ctx.fillStyle = '#4E4740';
+        ctx.font = '500 12px "Zen Kaku Gothic New", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Temperature T (°C)', padL + gw / 2, h - 8);
+
+        ctx.save();
+        ctx.translate(16, padT + gh / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText('Property L (cm)', 0, 0);
+        ctx.restore();
+
+        if (sim5.compare) {
+          const m2 = 0.10;
+          ctx.strokeStyle = '#AEA59B';
+          ctx.setLineDash([6, 4]);
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(xToPx(0), yToPy(sim5.c));
+          ctx.lineTo(xToPx(100), yToPy(m2 * 100 + sim5.c));
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#857C73';
+          ctx.font = '11px "Zen Kaku Gothic New", sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('Less sensitive (m = 0.10)', xToPx(98), yToPy(m2 * 98 + sim5.c) - 8);
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(padL, padT, gw, gh);
+        ctx.clip();
+
+        ctx.strokeStyle = '#5A7357';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(xToPx(0), yToPy(sim5.c));
+        ctx.lineTo(xToPx(100), yToPy(sim5.m * 100 + sim5.c));
+        ctx.stroke();
+
+        const x1 = Math.min(sim5.x1, sim5.x2 - 5);
+        const x2 = Math.max(sim5.x2, x1 + 5);
+        const y1 = sim5.m * x1 + sim5.c;
+        const y2 = sim5.m * x2 + sim5.c;
+
+        const p1x = xToPx(x1), p1y = yToPy(y1);
+        const p2x = xToPx(x2), p2y = yToPy(y2);
+
+        ctx.fillStyle = 'rgba(15, 118, 110, 0.08)';
+        ctx.beginPath();
+        ctx.moveTo(p1x, p1y);
+        ctx.lineTo(p2x, p1y);
+        ctx.lineTo(p2x, p2y);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = '#476885';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(p1x, p1y);
+        ctx.lineTo(p2x, p1y);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#B85642';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(p2x, p1y);
+        ctx.lineTo(p2x, p2y);
+        ctx.stroke();
+
+        ctx.fillStyle = '#3A3530';
+        ctx.beginPath(); ctx.arc(p1x, p1y, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(p2x, p2y, 4.5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#476885';
+        ctx.textAlign = 'center';
+        ctx.fillText(`ΔT = +${(x2 - x1).toFixed(0)}`, (p1x + p2x) / 2, p1y + (sim5.m >= 0 ? 15 : -8));
+
+        ctx.fillStyle = '#B85642';
+        ctx.textAlign = 'left';
+        const dY = y2 - y1;
+        ctx.fillText(`ΔL = ${dY >= 0 ? '+' : ''}${dY.toFixed(1)}`, Math.min(p2x + 6, padL + gw - 74), (p1y + p2y) / 2 + 4);
+
+        ctx.restore();
+
+        const intY = yToPy(sim5.c);
+        if (intY >= padT && intY <= padT + gh) {
+          ctx.fillStyle = '#5A7357';
+          ctx.beginPath();
+          ctx.arc(padL, intY, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const computedSlope = dx !== 0 ? dy / dx : 0;
+        sim5SlopeVal.textContent = sim5.m.toFixed(2);
+        sim5IntVal.textContent = sim5.c.toFixed(1);
+        sim5X1Val.textContent = x1.toFixed(0);
+        sim5X2Val.textContent = x2.toFixed(0);
+        sim5Rise.textContent = `${dy >= 0 ? '+' : ''}${dy.toFixed(1)} cm`;
+        sim5Run.textContent = `+${dx.toFixed(0)} °C`;
+        sim5SlopeOut.textContent = `${computedSlope.toFixed(2)} cm °C⁻¹`;
+        const sign = sim5.c >= 0 ? '+' : '−';
+        sim5EqRead.textContent = `L = ${sim5.m.toFixed(2)} T ${sign} ${Math.abs(sim5.c).toFixed(1)}`;
+      }
+
+      sim5SlopeSlider.addEventListener('input', () => {
+        sim5.m = Number(sim5SlopeSlider.value) / 100;
+        drawSim5();
+      });
+      sim5IntSlider.addEventListener('input', () => {
+        sim5.c = Number(sim5IntSlider.value);
+        drawSim5();
+      });
+      sim5X1Slider.addEventListener('input', () => {
+        sim5.x1 = Number(sim5X1Slider.value);
+        if (sim5.x1 >= sim5.x2 - 10) {
+          sim5.x2 = Math.min(100, sim5.x1 + 10);
+          sim5X2Slider.value = sim5.x2;
+        }
+        drawSim5();
+      });
+      sim5X2Slider.addEventListener('input', () => {
+        sim5.x2 = Number(sim5X2Slider.value);
+        if (sim5.x2 <= sim5.x1 + 10) {
+          sim5.x1 = Math.max(0, sim5.x2 - 10);
+          sim5X1Slider.value = sim5.x1;
+        }
+        drawSim5();
+      });
+      sim5CompareBtn.addEventListener('click', () => {
+        sim5.compare = !sim5.compare;
+        sim5CompareBtn.classList.toggle('active', sim5.compare);
+        drawSim5();
+      });
+      sim5NegBtn.addEventListener('click', () => {
+        sim5.m = -0.15;
+        sim5.c = 20;
+        sim5SlopeSlider.value = -15;
+        sim5IntSlider.value = 20;
+        drawSim5();
+      });
+      sim5ResetBtn.addEventListener('click', () => {
+        sim5.m = 0.20;
+        sim5.c = 4.0;
+        sim5.x1 = 20;
+        sim5.x2 = 70;
+        sim5.compare = false;
+        sim5SlopeSlider.value = 20;
+        sim5IntSlider.value = 4;
+        sim5X1Slider.value = 20;
+        sim5X2Slider.value = 70;
+        sim5CompareBtn.classList.remove('active');
+        drawSim5();
+      });
+      drawSim5();
+
+      /* =========================================================
+       * 7. STEP-BY-STEP WORKED EXAMPLES
+       * ========================================================= */
+      document.querySelectorAll('[data-example]').forEach(container => {
+        const steps = Array.from(container.querySelectorAll('.step-item'));
+        const nextBtn = container.querySelector('.ex-next');
+        const allBtn = container.querySelector('.ex-all');
+        const resetBtn = container.querySelector('.ex-reset');
+        const hint = container.querySelector('.ex-hint');
+        let shown = 0;
+
+        function renderSteps() {
+          steps.forEach((s, idx) => s.classList.toggle('step-hidden', idx >= shown));
+          if (hint) {
+            hint.textContent = shown === 0
+              ? 'Click Next Step to reveal the solution line by line.'
+              : shown < steps.length
+                ? `Showing ${shown} of ${steps.length} steps.`
+                : 'Complete solution shown.';
+          }
+        }
+
+        nextBtn.addEventListener('click', () => {
+          if (shown < steps.length) { shown++; renderSteps(); }
+        });
+        allBtn.addEventListener('click', () => {
+          shown = steps.length; renderSteps();
+        });
+        resetBtn.addEventListener('click', () => {
+          shown = 0; renderSteps();
+        });
+        renderSteps();
+      });
+
+      /* =========================================================
+       * 8. QUICK CONCEPT CHECKS
+       * ========================================================= */
+      const quizExplanations = {
+        q1: 'Correct! Net heat always flows from the higher-temperature body (1000 °C spark) to the lower-temperature body (45 °C water), regardless of which one has more total internal energy.',
+        q2: 'Correct! A thermometer only measures its own temperature. Waiting until the column stops moving ensures thermal equilibrium with the soup.',
+        q3: 'Correct! Both bulbs expand by the same liquid volume, so the liquid must travel further along the narrower bore—making Thermometer X more sensitive.',
+        q4: 'Correct! T = (17.0 − 5.0) / (25.0 − 5.0) × 100 °C = (12.0 / 20.0) × 100 °C = 60 °C.',
+        qScale: 'Correct! Final temperature = 70 + 273 = 343 K. Since 1 K interval = 1 °C interval, the temperature rise is simply 70 − 20 = 50 K (never add 273 to a temperature difference!).',
+        q5: 'Correct! On an L–T graph, slope = ΔL / ΔT, which is the thermometer’s sensitivity. The y-intercept only tells you the starting column length at 0 °C.'
+      };
+
+      document.querySelectorAll('[data-quiz]').forEach(block => {
+        const qId = block.dataset.quiz;
+        const opts = Array.from(block.querySelectorAll('.quiz-opt'));
+        const fb = block.querySelector('.quiz-feedback');
+
+        opts.forEach(btn => {
+          btn.addEventListener('click', () => {
+            opts.forEach(o => o.classList.remove('correct', 'wrong'));
+            const isCorrect = btn.dataset.correct === 'true';
+            if (isCorrect) {
+              btn.classList.add('correct');
+              fb.className = 'quiz-feedback mt-3 text-sm leading-relaxed text-teal-800';
+              fb.textContent = quizExplanations[qId];
+            } else {
+              btn.classList.add('wrong');
+              fb.className = 'quiz-feedback mt-3 text-sm leading-relaxed text-red-700';
+              fb.textContent = 'Not quite—check the key idea in this section and try another option.';
+            }
+            fb.classList.remove('hidden');
+          });
+        });
+      });
+
+      /* =========================================================
+       * 9. UNIFIED 60FPS ANIMATION LOOP & RESIZE HANDLER
+       * ========================================================= */
+      let lastTime = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        drawSim1(dt);
+        drawSim2(dt);
+        drawSim4(dt);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      window.addEventListener('resize', () => {
+        drawSimScale();
+        drawSim5();
+      });
+    })();
+  </script>
+</body>
+</html>

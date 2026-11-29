@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heat &amp; Gases · Chapter 3: Heat Transfer Processes — Live Physics Textbook</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #3A3530;
+      --muted: #6B635A;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+
+    .math-var {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: #E6DFD3;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #3A3530;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.15); }
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: #B85642; }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: #5A7357; }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1px solid #DDD5C8;
+      background: #FFFFFF;
+      color: #3A3530;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .ctrl-btn:hover { border-color: #3A3530; background: #F8FAFC; }
+    .ctrl-btn.active { background: #3A3530; border-color: #3A3530; color: #FFFFFF; }
+    .ctrl-btn.accent-active { background: #5A7357; border-color: #5A7357; color: #FFFFFF; }
+
+    .nav-pill {
+      white-space: nowrap;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #857C73;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .nav-pill:hover { color: #3A3530; }
+    .nav-pill.active { color: #3A3530; border-bottom-color: #3A3530; }
+
+    .step-item { transition: opacity 0.25s ease; }
+    .step-hidden { display: none; }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.7rem 0.95rem;
+      border: 1px solid #E6DFD3;
+      border-radius: 6px;
+      background: #FFFFFF;
+      font-size: 0.92rem;
+      color: #3A3530;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .quiz-opt:hover { border-color: #AEA59B; background: #F8FAFC; }
+    .quiz-opt.correct { border-color: #5A7357; background: #F0FDFA; color: #115E59; }
+    .quiz-opt.wrong { border-color: #B85642; background: #FEF2F2; color: #991B1B; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .zh-term {
+      display: none;
+      color: #857C73;
+      font-weight: 400;
+      font-size: 0.88em;
+      margin-left: 0.25rem;
+    }
+    body.show-zh .zh-term { display: inline; }
+
+    canvas { display: block; width: 100%; }
+
+    /* Subtle Japanese minimalist visual distinction for functional zones */
+    .zone-lab {
+      background-color: #F3F8F8;
+      border: 1px solid #D8E7E7;
+      border-radius: 12px;
+      padding: 1.4rem 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .zone-lab { padding: 1.75rem 1.9rem; }
+    }
+    .zone-lab canvas, .zone-lab svg {
+      background-color: #FFFFFF;
+      border-radius: 8px;
+    }
+
+    .zone-example {
+      background-color: #FAF8F2;
+      border: 1px solid #EDE5D5;
+      border-left: 3.5px solid #A6763E;
+      border-radius: 0 12px 12px 0;
+      padding: 1.35rem 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .zone-example { padding: 1.55rem 1.85rem; }
+    }
+
+    .zone-quiz {
+      background-color: #F5F7FC;
+      border: 1px solid #E0E6F5;
+      border-left: 3.5px solid #476885;
+      border-radius: 0 12px 12px 0;
+      padding: 1.35rem 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .zone-quiz { padding: 1.55rem 1.85rem; }
+    }
+  
+    /* === Japanese Minimalist Editorial Theme (Washi / Sumi / Matcha / Hinoki) === */
+    :root {
+      --bg: #FAF7F2;
+      --paper: #FFFDF9;
+      --ink: #3A3530;
+      --body: #4E4740;
+      --muted: #857C73;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+      --accent-soft: #EFF4EE;
+      --hinoki: #A6763E;
+    }
+
+    body {
+      background-color: var(--bg) !important;
+      color: var(--body) !important;
+      font-family: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif !important;
+      font-size: 16px;
+      line-height: 1.92 !important;
+      letter-spacing: 0.012em;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Shippori Mincho', 'Newsreader', Georgia, serif !important;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    h1 { font-weight: 600 !important; line-height: 1.3 !important; }
+    h2 { font-weight: 600 !important; line-height: 1.38 !important; }
+    h3 { font-weight: 500 !important; line-height: 1.45 !important; }
+
+    .text-slate-900 { color: #3A3530 !important; }
+    .text-slate-800 { color: #4A433C !important; }
+    .text-slate-700 { color: #544D46 !important; }
+    .text-slate-600 { color: #6E665E !important; }
+    .text-slate-500 { color: #857C73 !important; }
+    .text-slate-400 { color: #9E958C !important; }
+    .text-slate-300 { color: #D4CCC0 !important; }
+    .bg-white, .bg-white\/95 { background-color: rgba(255, 253, 249, 0.94) !important; }
+    .bg-slate-50, .bg-slate-50\/70, .bg-slate-50\/80 { background-color: #F4EFE6 !important; }
+    .bg-slate-100 { background-color: #EAE3D7 !important; }
+    .border-slate-200, .border-slate-200\/80 { border-color: #E6DFD3 !important; }
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #E8E1D5 !important; }
+    .border-slate-900 { border-color: #5A524A !important; }
+
+    .text-teal-700, .text-teal-800 { color: #526B4F !important; }
+    .bg-teal-700 { background-color: #5A7357 !important; }
+    .bg-teal-50, .bg-teal-50\/60 { background-color: #EFF4EE !important; }
+    .border-teal-700, .border-l-teal-700 { border-color: #5A7357 !important; }
+    .border-teal-200 { border-color: #D1DDD0 !important; }
+
+    .text-amber-700, .text-amber-800 { color: #996A36 !important; }
+    .border-amber-300 { border-color: #D8C5A8 !important; }
+    .text-indigo-700 { color: #4A6580 !important; }
+    .text-blue-600, .text-blue-700 { color: #476885 !important; }
+    .text-red-600, .text-red-700 { color: #B85642 !important; }
+
+    header.sticky {
+      background-color: rgba(250, 247, 242, 0.92) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    article {
+      padding-top: 3.75rem !important;
+      padding-bottom: 3.75rem !important;
+    }
+    article .max-w-3xl { max-width: 66ch; }
+
+    .hairline-t { border-top: 1px solid var(--hairline) !important; }
+    .hairline-b { border-bottom: 1px solid var(--hairline) !important; }
+
+    .ctrl-btn {
+      border-color: #D9D1C3 !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      border-radius: 8px !important;
+    }
+    .ctrl-btn:hover { border-color: #9E9489 !important; background: #F3EEE5 !important; }
+    .ctrl-btn.active { background: var(--ink) !important; border-color: var(--ink) !important; color: #FAF7F2 !important; }
+    .ctrl-btn.accent-active { background: var(--accent) !important; border-color: var(--accent) !important; color: #FAF7F2 !important; }
+
+    .nav-pill { color: var(--muted) !important; border-bottom-width: 1.5px !important; }
+    .nav-pill:hover { color: var(--ink) !important; }
+    .nav-pill.active { color: var(--ink) !important; border-bottom-color: var(--accent) !important; }
+
+    .quiz-opt {
+      border-color: #DFD8CC !important;
+      border-radius: 8px !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+    }
+    .quiz-opt:hover { border-color: #A89E92 !important; background: #F6F1E9 !important; }
+    .quiz-opt.correct { border-color: #5A7357 !important; background: #EFF4EE !important; color: #3D523B !important; }
+    .quiz-opt.wrong { border-color: #B85642 !important; background: #FBF1EE !important; color: #8B3B2B !important; }
+
+    input[type="range"] { height: 3px !important; background: #D9D0C3 !important; }
+    input[type="range"]::-webkit-slider-thumb { background: var(--ink) !important; border: 2.5px solid var(--paper) !important; }
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: var(--hot) !important; }
+    input[type="range"].slider-cold::-webkit-slider-thumb { background: var(--cold) !important; }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: var(--accent) !important; }
+
+    .zone-lab {
+      background-color: #F2F5F0 !important;
+      border: 1px solid #DCE4D8 !important;
+      border-radius: 14px !important;
+      padding: 1.65rem 1.35rem !important;
+    }
+    @media (min-width: 640px) { .zone-lab { padding: 2.1rem 2.25rem !important; } }
+    .zone-lab canvas { background-color: var(--paper) !important; border-radius: 10px !important; border: 1px solid #E2E8DF; }
+
+    .zone-example {
+      background-color: #F5F0E6 !important;
+      border: 1px solid #E5DBC9 !important;
+      border-left: 3px solid var(--hinoki) !important;
+      border-radius: 0 14px 14px 0 !important;
+      padding: 1.55rem 1.35rem !important;
+    }
+    @media (min-width: 640px) { .zone-example { padding: 1.85rem 2.15rem !important; } }
+
+    .zone-quiz {
+      background-color: #F1F4F7 !important;
+      border: 1px solid #DCE2EA !important;
+      border-left: 3px solid var(--cold) !important;
+      border-radius: 0 14px 14px 0 !important;
+      padding: 1.55rem 1.35rem !important;
+    }
+    @media (min-width: 640px) { .zone-quiz { padding: 1.85rem 2.15rem !important; } }
+
+    /* Table of Contents Chapter Cards */
+    .chapter-card {
+      background-color: var(--paper) !important;
+      border-color: var(--hairline) !important;
+      border-radius: 14px !important;
+    }
+    .chapter-card:hover {
+      border-color: #B8C7B5 !important;
+      background-color: #FDFBF7 !important;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Minimalist Ebook Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur hairline-b">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8">
+            <div class="flex items-center justify-between h-14 gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="index.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-teal-700 hover:border-slate-900 hover:text-slate-900 transition shrink-0 whitespace-nowrap">Contents</a>
+          <span class="text-slate-300 hidden sm:inline">/</span>
+          <span class="text-sm font-medium text-slate-900 truncate">Ch. 3 Heat Transfer Processes</span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="heat-ch2-internal-energy.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 2 Heat & Internal Energy">&larr; Prev</a>
+          <a href="heat-ch4-heat-capacity.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 4 Heat Capacity">Next &rarr;</a>
+          <button id="zhToggleBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Toggle Chinese key terms">
+            EN / 繁中
+          </button>
+        </div>
+      </div>
+      <!-- Section Jump Navigation -->
+      <nav aria-label="Chapter sections" class="flex items-center gap-1 sm:gap-5 overflow-x-auto no-scrollbar -mb-px">
+        <a href="#sec-3-1" class="nav-pill active" data-section="sec-3-1">3.1 Conduction</a>
+        <a href="#sec-3-2" class="nav-pill" data-section="sec-3-2">3.2 Convection</a>
+        <a href="#sec-3-3" class="nav-pill" data-section="sec-3-3">3.3 Radiation</a>
+      </nav>
+    </div>
+    <div class="h-[2px] w-full bg-slate-100">
+      <div id="readProgress" class="h-full bg-teal-700 transition-all duration-150" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-8 pt-10 pb-24">
+
+    <!-- Chapter Title Block -->
+    <section class="pb-10 hairline-b">
+      <p class="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-2">HKDSE Physics · Live Textbook · Chapter 3</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight mb-4">
+        Heat Transfer Processes
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        Whenever there is a temperature difference, heat flows from a hotter region to a colder region. Using the molecular model from Chapter 2, we now explore the three mechanisms of heat transfer: <strong>conduction</strong> through vibrating lattices and free electrons, <strong>convection</strong> through moving fluids, and <strong>radiation</strong> through electromagnetic waves.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
+        <span>3 Interactive Molecular Simulations</span>
+        <span>·</span>
+        <span>Step-by-Step Worked Examples</span>
+        <span>·</span>
+        <span>Instant Concept Checks</span>
+      </div>
+          <div data-bridge="from" class="mt-6 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700 max-w-2xl">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Connecting from Chapter 2</span>
+        In <a href="heat-ch2-internal-energy.html" class="font-medium text-teal-700 hover:underline">Chapter 2</a>, we established that heat flows spontaneously from higher to lower temperature to change internal energy. Here we examine <em>how</em> that energy travels through solids, fluids, and even empty space.
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3.1: CONDUCTION (Points 1–5) -->
+    <!-- ========================================================= -->
+    <article id="sec-3-1" class="py-12 hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 3.1</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Conduction
+          <span class="zh-term">傳導</span>
+        </h2>
+      </div>
+
+      <!-- 1. Definition -->
+      <div class="space-y-4 text-slate-700 text-[15.5px] sm:text-base max-w-3xl">
+        <p>
+          <strong class="text-slate-900 font-semibold">Conduction</strong><span class="zh-term">（傳導）</span> is the process by which heat is transferred through a medium (mainly solids) from a region of higher temperature to a region of lower temperature <strong class="text-slate-900 font-semibold">without any overall movement of the medium itself</strong>.
+        </p>
+        <p>
+          Conduction occurs in two common situations:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li>
+            <strong class="text-slate-900 font-semibold">Conduction through a single body:</strong> Heat travels internally from the hotter region to the colder region of the same object (for example, along a metal rod heated at one end, or through the metal base of a cooking pot).
+          </li>
+          <li>
+            <strong class="text-slate-900 font-semibold">Conduction between two bodies in physical contact:</strong> Heat transfers directly across the touching boundary from the hotter object to the colder object as surface molecules collide (for example, from your warm hand to a cool steel spoon, or from a hot pan to a kitchen counter).
+          </li>
+        </ul>
+
+        <!-- 2. Conductors & Insulators -->
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">Conductors and Insulators <span class="zh-term">導體與絕緣體</span></h3>
+        <p>
+          Different materials conduct heat at very different rates. <strong class="text-slate-900 font-semibold">Good conductors</strong> (such as metals: silver, copper, aluminium, and iron) transfer heat rapidly. <strong class="text-slate-900 font-semibold">Poor conductors</strong>—also called <strong class="text-slate-900 font-semibold">insulators</strong> (such as wood, plastic, glass, water, and especially trapped air)—transfer heat very slowly.
+        </p>
+
+        <div class="overflow-x-auto pt-1">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="hairline-b text-slate-500 text-xs uppercase tracking-wider">
+                <th class="py-2 pr-4 font-semibold">Category</th>
+                <th class="py-2 px-4 font-semibold">Common Materials</th>
+                <th class="py-2 pl-4 font-semibold">Typical Role</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="py-2 pr-4 font-medium text-slate-900">Good conductors</td>
+                <td class="py-2 px-4">Copper, aluminium, steel, silver</td>
+                <td class="py-2 pl-4">Cooking pan bases, heat sinks, kettle elements</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-medium text-slate-900">Poor conductors (Insulators)</td>
+                <td class="py-2 px-4">Plastic, wood, glass, wool, polystyrene, air</td>
+                <td class="py-2 pl-4">Pan handles, winter clothing, double-glazed windows</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3. Factors Affecting Conduction -->
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">Factors Affecting the Rate of Conduction</h3>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong class="text-slate-900 font-semibold">Material:</strong> Metals conduct heat far faster than non-metals or gases.</li>
+          <li><strong class="text-slate-900 font-semibold">Temperature difference (&Delta;<span class="math-var">T</span>):</strong> A larger temperature difference between the hot and cold ends drives a faster rate of heat flow.</li>
+          <li><strong class="text-slate-900 font-semibold">Cross-sectional area:</strong> A thicker or wider bar provides more pathways for heat to travel, increasing the conduction rate.</li>
+          <li><strong class="text-slate-900 font-semibold">Length (distance):</strong> A shorter or thinner layer allows heat to pass through more quickly.</li>
+        </ul>
+
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">General Methods to Enhance or Reduce Conduction</h3>
+        <div class="overflow-x-auto pt-1">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="hairline-b text-slate-500 text-xs uppercase tracking-wider">
+                <th class="py-2 pr-4 font-semibold text-teal-700">To Enhance Conduction</th>
+                <th class="py-2 pl-4 font-semibold text-slate-700">To Reduce Conduction</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="py-2 pr-4">Use good conductors (metals such as copper or aluminium)</td>
+                <td class="py-2 pl-4">Use poor conductors / insulators (plastic, wood, foam, trapped air)</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4">Use thinner walls or shorter conducting paths</td>
+                <td class="py-2 pl-4">Increase wall thickness or path length</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4">Increase cross-sectional or physical contact area (e.g. thermal paste)</td>
+                <td class="py-2 pl-4">Minimise contact area or separate bodies with a vacuum</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4. Examples of Conduction -->
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">Everyday Examples</h3>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong class="text-slate-900 font-semibold">Cookware:</strong> A frying pan uses a metal base to conduct heat quickly from the stove to the food, paired with a wooden or plastic handle to prevent heat from reaching your hand.</li>
+          <li><strong class="text-slate-900 font-semibold">Winter clothing &amp; foam cups:</strong> Down jackets, woollen sweaters, and expanded polystyrene cups trap tiny pockets of <em>still air</em>—an excellent insulator—greatly slowing heat loss by conduction.</li>
+          <li><strong class="text-slate-900 font-semibold">Why metal feels colder than wood:</strong> Even when both are at the same room temperature (22 °C), metal conducts heat away from your warm hand (37 °C) much faster than wood, making the metal feel colder.</li>
+        </ul>
+
+        <!-- 5. Qualitative Explanation Using the Molecular Model -->
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">Molecular Explanation of Conduction</h3>
+        <p>
+          How does heat travel through a solid if the atoms stay locked in place?
+        </p>
+        <p class="pl-4 border-l-2 border-slate-900 text-slate-900">
+          <strong>1. Lattice vibration (all solids):</strong> When one end of a solid is heated, molecules at the hot end gain kinetic energy and <strong>vibrate more vigorously</strong> about their fixed positions. They collide with neighbouring molecules, passing kinetic energy along the lattice from molecule to molecule toward the cold end. In non-metals, this is the only mechanism, so conduction is slow.
+        </p>
+        <p class="pl-4 border-l-2 border-teal-700 text-slate-800">
+          <strong>2. Free electron diffusion (metals only):</strong> Metals also contain large numbers of <strong>free electrons</strong><span class="zh-term">（自由電子）</span> that move freely throughout the lattice. At the hot end, free electrons gain kinetic energy and move rapidly to the cold end, colliding with distant metal ions and transferring energy much faster than lattice vibration alone. This is why metals are vastly better conductors than non-metals.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 3.1: MOLECULAR CONDUCTION SIMULATOR -->
+      <div class="mt-10 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 3.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Molecular Conduction: Lattice Vibration vs. Free Electrons</h3>
+          </div>
+          <span id="condStatus" class="text-xs font-mono-num text-teal-700">Metal (Copper) · Free electrons active</span>
+        </div>
+        <p class="text-sm text-slate-500 mb-4">
+          Turn on the heat source at the left end and compare how fast thermal energy reaches the right end in a <strong>Metal</strong> (lattice vibration + fast free electrons) versus a <strong>Non-Metal</strong> (lattice vibration only).
+        </p>
+
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="condCanvas" class="h-[250px] sm:h-[270px]"></canvas>
+        </div>
+
+        <!-- Live Temperature Probes -->
+        <div class="grid grid-cols-3 gap-3 py-3.5 hairline-b text-center font-mono-num text-sm">
+          <div>
+            <div class="text-xs font-sans uppercase text-slate-400">Left (Hot End)</div>
+            <div id="condTLeft" class="font-semibold text-red-600 mt-0.5">25 °C</div>
+          </div>
+          <div class="border-x border-slate-200">
+            <div class="text-xs font-sans uppercase text-slate-400">Middle</div>
+            <div id="condTMid" class="font-semibold text-slate-900 mt-0.5">25 °C</div>
+          </div>
+          <div>
+            <div class="text-xs font-sans uppercase text-slate-400">Right (Cold End)</div>
+            <div id="condTRight" class="font-semibold text-blue-600 mt-0.5">25 °C</div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="condMetalBtn" class="ctrl-btn active">Metal (Copper)</button>
+            <button type="button" id="condGlassBtn" class="ctrl-btn">Non-Metal (Glass)</button>
+            <button type="button" id="condHeatBtn" class="ctrl-btn accent-active">Turn Heater On</button>
+            <button type="button" id="condResetBtn" class="ctrl-btn">Reset</button>
+          </div>
+          <div class="flex items-center gap-3 min-w-[190px] flex-1 sm:flex-initial">
+            <label for="condSourceSlider" class="text-xs font-medium text-slate-600 shrink-0">Heater Temp:</label>
+            <input id="condSourceSlider" type="range" min="60" max="150" value="100" class="slider-hot" />
+            <span id="condSourceVal" class="text-xs font-mono-num font-semibold text-slate-900 w-12">100 °C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 3.1 -->
+      <div class="mt-10 zone-example" data-example="ex31">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Worked Example 3.1</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-4">
+          A stainless-steel spoon and a wooden spoon are left on a kitchen counter at <span class="font-mono-num">22 °C</span> for several hours.
+          <br />(a) Which spoon is at a lower temperature?
+          <br />(b) Explain, in terms of molecules and free electrons, why the steel spoon feels colder when you touch it.
+        </p>
+        <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-slate-200">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Part (a): Compare temperatures</div>
+            <p class="mt-0.5">Neither—both spoons are in thermal equilibrium with the room, so both are at the <strong class="text-teal-700">same temperature (22 °C)</strong>.</p>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · Part (b): Explain using conduction and free electrons</div>
+            <p class="mt-0.5">Steel is a metal containing <strong class="text-slate-900">free electrons</strong> that rapidly transfer kinetic energy away from the point of contact, whereas wood has no free electrons and conducts heat only slowly via lattice vibrations. Therefore, steel conducts heat away from your warm skin (37 °C) much faster, making it feel colder.</p>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-400 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 3.1 -->
+      <div class="mt-10 zone-quiz" data-quiz="q31">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quick Concept Check 3.1</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          Why is copper a much better thermal conductor than glass?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A">A. Copper atoms travel physically from the hot end to the cold end.</button>
+          <button type="button" class="quiz-opt" data-choice="B" data-correct="true">B. Copper has mobile free electrons that rapidly carry kinetic energy from the hot end to the cold end, in addition to lattice vibrations.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. Glass molecules do not vibrate when heated.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3.2: CONVECTION (Points 6–8) -->
+    <!-- ========================================================= -->
+    <article id="sec-3-2" class="py-12 hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 3.2</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Convection
+          <span class="zh-term">對流</span>
+        </h2>
+      </div>
+
+      <!-- 6. Definition + Molecular Mechanism -->
+      <div class="space-y-4 text-slate-700 text-[15.5px] sm:text-base max-w-3xl">
+        <p>
+          <strong class="text-slate-900 font-semibold">Convection</strong><span class="zh-term">（對流）</span> is the transfer of heat through a <strong class="text-slate-900 font-semibold">fluid (liquid or gas)</strong> by the <strong class="text-slate-900 font-semibold">movement of the heated fluid itself</strong>. Convection cannot occur in solids because solid molecules are locked in fixed positions and cannot flow.
+        </p>
+        <p class="pl-4 border-l-2 border-teal-700 text-slate-800">
+          <strong>Molecular explanation of a convection current:</strong> When fluid near a heat source is warmed, its molecules gain kinetic energy and move faster, pushing slightly farther apart. The heated fluid therefore <strong>expands</strong> and becomes <strong>less dense</strong> than the cooler surrounding fluid. The less dense warm fluid <strong>rises</strong>, while cooler, denser fluid <strong>sinks</strong> to take its place—creating a continuous circulating flow called a <strong>convection current</strong><span class="zh-term">（對流）</span>.
+        </p>
+        <figure data-visual-aid="ch3-sea-breeze" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Real-World Convection: Daytime Sea Breeze</div>
+          <svg viewBox="0 0 680 198" class="w-full h-auto max-h-[215px]" role="img" aria-label="Daytime sea breeze convection loop between cool sea and warm land">
+      <!-- Sun -->
+      <circle cx="585" cy="36" r="16" fill="rgba(166,118,62,0.25)" stroke="#A6763E" stroke-width="1.6"/>
+      <text x="585" y="66" text-anchor="middle" font-size="10" font-weight="600" fill="#A6763E">Daytime Sun</text>
+      <!-- Sea & Land Base -->
+      <rect x="26" y="146" width="310" height="36" fill="rgba(71,104,133,0.20)" stroke="#476885" stroke-width="1.4"/>
+      <text x="180" y="169" text-anchor="middle" font-size="11.5" font-weight="600" fill="#476885">Cooler Sea (high specific heat capacity)</text>
+      <rect x="336" y="146" width="318" height="36" fill="rgba(166,118,62,0.20)" stroke="#A6763E" stroke-width="1.4"/>
+      <text x="495" y="169" text-anchor="middle" font-size="11.5" font-weight="600" fill="#996A36">Warmer Land (heats up rapidly)</text>
+      <!-- Convection Loop Arrows -->
+      <!-- Warm air rises over land -->
+      <path d="M 480 134 L 480 56" fill="none" stroke="#B85642" stroke-width="2.4"/>
+      <polygon points="480,48 474,59 486,59" fill="#B85642"/>
+      <text x="492" y="92" font-size="10.5" font-weight="600" fill="#B85642">Warm air expands,</text>
+      <text x="492" y="106" font-size="10" fill="#6B635A">lower density → rises</text>
+      <!-- Upper air drifts toward sea -->
+      <path d="M 464 46 L 196 46" fill="none" stroke="#857C73" stroke-width="2" stroke-dasharray="5 3"/>
+      <polygon points="188,46 199,40 199,52" fill="#857C73"/>
+      <text x="330" y="36" text-anchor="middle" font-size="10" fill="#6B635A">Upper air cools &amp; moves seaward</text>
+      <!-- Cool air sinks over sea -->
+      <path d="M 180 58 L 180 128" fill="none" stroke="#476885" stroke-width="2.4"/>
+      <polygon points="180,136 174,125 186,125" fill="#476885"/>
+      <text x="166" y="92" text-anchor="end" font-size="10.5" font-weight="600" fill="#476885">Cool air contracts,</text>
+      <text x="166" y="106" text-anchor="end" font-size="10" fill="#6B635A">higher density → sinks</text>
+      <!-- Sea Breeze along surface -->
+      <path d="M 206 130 L 456 130" fill="none" stroke="#5A7357" stroke-width="2.8"/>
+      <polygon points="464,130 453,124 453,136" fill="#5A7357"/>
+      <text x="335" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#5A7357">Cool Sea Breeze blows inland</text>
+    </svg>
+        </figure>
+
+        <!-- 7. Factors Affecting Convection -->
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">Factors Affecting Convection</h3>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong class="text-slate-900 font-semibold">Position of the heater or cooler:</strong> Heating must be placed near the <em>bottom</em> so warm fluid can rise through the rest of the fluid; cooling must be placed near the <em>top</em> so cold, dense fluid sinks through the space below.</li>
+          <li><strong class="text-slate-900 font-semibold">Temperature difference:</strong> A greater temperature difference creates a larger density difference, driving a faster convection current.</li>
+          <li><strong class="text-slate-900 font-semibold">Freedom of fluid movement:</strong> Barriers or narrow trapped pockets (such as fibres in a blanket or double glazing) block fluid flow and suppress convection.</li>
+        </ul>
+
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">General Methods to Enhance or Reduce Convection</h3>
+        <div class="overflow-x-auto pt-1">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="hairline-b text-slate-500 text-xs uppercase tracking-wider">
+                <th class="py-2 pr-4 font-semibold text-teal-700">To Enhance Convection</th>
+                <th class="py-2 pl-4 font-semibold text-slate-700">To Reduce Convection</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="py-2 pr-4">Place heaters near the bottom and coolers near the top</td>
+                <td class="py-2 pl-4">Trap air or liquid in tiny pockets (feathers, wool, foam, double glazing)</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4">Keep airflow paths open and unobstructed</td>
+                <td class="py-2 pl-4">Cover containers with lids to block rising warm fluid</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4">Use fans or pumps to drive faster fluid circulation (forced convection)</td>
+                <td class="py-2 pl-4">Remove the fluid completely using a vacuum</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 8. Examples of Convection -->
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">Everyday Examples</h3>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong class="text-slate-900 font-semibold">Electric kettle:</strong> The heating coil is fixed at the bottom so hot water rises and cold water sinks until all the water boils evenly.</li>
+          <li><strong class="text-slate-900 font-semibold">Air-conditioner:</strong> Mounted high on the wall so cool, dense air sinks to cool the whole room while warm air rises to be cooled.</li>
+          <li><strong class="text-slate-900 font-semibold">Sea breeze &amp; land breeze:</strong> During the day, land warms faster than the sea; warm air over land rises and cool air from the sea blows inward (<em>sea breeze</em>). At night, the sea stays warmer than the land, reversing the cycle (<em>land breeze</em>).</li>
+        </ul>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 3.2: MOLECULAR CONVECTION SIMULATOR -->
+      <div class="mt-10 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 3.2</span>
+            <h3 class="text-lg font-semibold text-slate-900">Molecular Convection Current &amp; Placement Lab</h3>
+          </div>
+          <span id="convStatus" class="text-xs font-mono-num text-teal-700">Heater at Bottom · Strong convection loop</span>
+        </div>
+        <p class="text-sm text-slate-500 mb-4">
+          Compare placing a <strong>heater at the bottom</strong> (like a kettle), a <strong>heater at the top</strong>, or a <strong>cooler at the top</strong> (like an air-conditioner). Watch how individual fluid molecules speed up, expand, rise, or sink.
+        </p>
+
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button type="button" id="convBotHeatBtn" class="ctrl-btn active">Heater at Bottom (Kettle)</button>
+          <button type="button" id="convTopHeatBtn" class="ctrl-btn">Heater at Top (Trapped)</button>
+          <button type="button" id="convTopCoolBtn" class="ctrl-btn">Cooler at Top (Air-Con)</button>
+          <button type="button" id="convArrowBtn" class="ctrl-btn active">Flow Arrows: On</button>
+        </div>
+
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="convCanvas" class="h-[270px] sm:h-[290px]"></canvas>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3.5 hairline-b text-sm font-mono-num">
+          <div>
+            <span class="text-xs font-sans uppercase text-slate-400 block">Upper Air Temp</span>
+            <span id="convTTop" class="font-semibold text-slate-900">25 °C</span>
+          </div>
+          <div>
+            <span class="text-xs font-sans uppercase text-slate-400 block">Lower Air Temp</span>
+            <span id="convTBot" class="font-semibold text-slate-900">25 °C</span>
+          </div>
+          <div>
+            <span class="text-xs font-sans uppercase text-slate-400 block">Warm Air Density</span>
+            <span id="convDensHot" class="font-semibold text-red-600">Low (Expanded)</span>
+          </div>
+          <div>
+            <span class="text-xs font-sans uppercase text-slate-400 block">Cool Air Density</span>
+            <span id="convDensCool" class="font-semibold text-blue-600">High (Dense)</span>
+          </div>
+        </div>
+        <p id="convNote" class="mt-3 text-sm text-slate-600">
+          <strong>Heater at Bottom:</strong> Heated air molecules move faster and spread farther apart, so <strong>air density decreases</strong> and hot air rises. Cooler, higher-density air sinks along the sides to replace the rising hot air, forming a continuous convection current.
+        </p>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 3.2 -->
+      <div class="mt-10 zone-quiz" data-quiz="q32">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quick Concept Check 3.2</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          Why does placing an electric heater near the ceiling fail to warm the lower half of a room effectively?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A" data-correct="true">A. Warm air is less dense than cool air, so it stays trapped near the ceiling and no downward convection current forms.</button>
+          <button type="button" class="quiz-opt" data-choice="B">B. Air molecules near the ceiling cannot gain kinetic energy.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. Convection only happens in liquids, never in air.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3.3: RADIATION (Points 9–12) -->
+    <!-- ========================================================= -->
+    <article id="sec-3-3" class="py-12 scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 3.3</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Radiation
+          <span class="zh-term">輻射</span>
+        </h2>
+      </div>
+
+      <!-- 9. Definition + Molecular Connection -->
+      <div class="space-y-4 text-slate-700 text-[15.5px] sm:text-base max-w-3xl">
+        <p>
+          <strong class="text-slate-900 font-semibold">Radiation</strong><span class="zh-term">（輻射）</span> is the transfer of heat in the form of <strong class="text-slate-900 font-semibold">electromagnetic waves</strong> (primarily <strong class="text-slate-900 font-semibold">infra-red radiation</strong>). Unlike conduction and convection, radiation <strong class="text-slate-900 font-semibold">requires no medium (no molecules are needed)</strong>—it can travel straight through a vacuum, which is how the Sun's energy crosses empty space to warm the Earth.
+        </p>
+        <p class="pl-4 border-l-2 border-slate-900 text-slate-900">
+          <strong>Molecular connection:</strong> Every object above absolute zero (0 K) contains vibrating atoms and molecules that continuously emit infra-red radiation. When these waves strike another object, its molecules absorb the energy and vibrate more vigorously—raising its temperature.
+        </p>
+
+        <!-- 10. Radiator, Emitter, Absorber, Reflector -->
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">Radiator, Emitter, Absorber &amp; Reflector</h3>
+        <p>
+          These four terms describe how an object or surface interacts with thermal radiation—do not mix them up:
+        </p>
+        <figure data-visual-aid="ch3-vacuum-flask" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Vacuum Flask: Stopping All Three Heat Transfer Modes</div>
+          <svg viewBox="0 0 680 210" class="w-full h-auto max-h-[230px]" role="img" aria-label="Cross-section of a vacuum flask showing stopper, vacuum gap, silvered walls, and insulated support">
+      <!-- Outer Case -->
+      <rect x="260" y="48" width="128" height="142" rx="14" fill="#F4EFE6" stroke="#6B635A" stroke-width="2"/>
+      <!-- Vacuum Gap -->
+      <rect x="272" y="56" width="104" height="122" rx="10" fill="#FFFDF9" stroke="#AEA59B" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <!-- Inner Silvered Wall & Hot Liquid -->
+      <rect x="284" y="64" width="80" height="104" rx="7" fill="rgba(184,86,66,0.16)" stroke="#5A7357" stroke-width="2.2"/>
+      <text x="324" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#B85642">Hot Tea</text>
+      <!-- Plastic / Cork Stopper -->
+      <rect x="294" y="28" width="60" height="32" rx="4" fill="#D5C2A8" stroke="#996A36" stroke-width="1.6"/>
+      <!-- Left Labels -->
+      <text x="24" y="44" font-size="11" font-weight="600" fill="#996A36">1. Plastic / Cork Stopper</text>
+      <text x="24" y="59" font-size="9.5" fill="#6B635A">Reduces conduction, convection</text>
+      <text x="24" y="72" font-size="9.5" fill="#6B635A">&amp; evaporation from top</text>
+      <line x1="176" y1="44" x2="292" y2="44" stroke="#AEA59B" stroke-width="1.2"/>
+
+      <text x="24" y="126" font-size="11" font-weight="600" fill="#476885">2. Vacuum Layer</text>
+      <text x="24" y="141" font-size="9.5" fill="#6B635A">No particles → stops conduction</text>
+      <text x="24" y="154" font-size="9.5" fill="#6B635A">&amp; convection across walls</text>
+      <line x1="168" y1="126" x2="276" y2="126" stroke="#AEA59B" stroke-width="1.2"/>
+
+      <!-- Right Labels -->
+      <text x="438" y="84" font-size="11" font-weight="600" fill="#5A7357">3. Shiny Silvered Walls</text>
+      <text x="438" y="99" font-size="9.5" fill="#6B635A">Poor emitter &amp; good reflector →</text>
+      <text x="438" y="112" font-size="9.5" fill="#6B635A">minimises heat loss by radiation</text>
+      <line x1="432" y1="84" x2="366" y2="84" stroke="#AEA59B" stroke-width="1.2"/>
+
+      <text x="438" y="160" font-size="11" font-weight="600" fill="#3A3530">4. Insulating Cork Pad</text>
+      <text x="438" y="175" font-size="9.5" fill="#6B635A">Reduces conduction to outer case</text>
+      <line x1="432" y1="160" x2="352" y2="174" stroke="#AEA59B" stroke-width="1.2"/>
+    </svg>
+        </figure>
+
+        <div class="overflow-x-auto pt-1">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="hairline-b text-slate-500 text-xs uppercase tracking-wider">
+                <th class="py-2.5 pr-4 font-semibold">Term</th>
+                <th class="py-2.5 px-4 font-semibold">Definition</th>
+                <th class="py-2.5 pl-4 font-semibold">Best Surface Type</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-slate-900">Radiator <span class="zh-term">輻射體</span></td>
+                <td class="py-2.5 px-4">Any object that gives out heat by radiation (often refers to the whole heat-giving body, e.g. a hot stove or heater).</td>
+                <td class="py-2.5 pl-4">Dull, rough, dark (black)</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-slate-900">Emitter <span class="zh-term">發射體</span></td>
+                <td class="py-2.5 px-4">A surface that <strong>gives out</strong> radiant energy (used interchangeably with radiator when comparing surfaces).</td>
+                <td class="py-2.5 pl-4">Dull, rough, dark (black)</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-slate-900">Absorber <span class="zh-term">吸收體</span></td>
+                <td class="py-2.5 px-4">A surface that <strong>takes in</strong> incoming radiant energy and converts it into internal energy.</td>
+                <td class="py-2.5 pl-4">Dull, rough, dark (black)</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-slate-900">Reflector <span class="zh-term">反射體</span></td>
+                <td class="py-2.5 px-4">A surface that <strong>bounces back</strong> incoming radiant energy instead of absorbing it.</td>
+                <td class="py-2.5 pl-4">Shiny, smooth, silvery / white</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="pl-4 border-l-2 border-teal-700 text-slate-800">
+          <strong>Key rule of surfaces:</strong> A <strong>dull black</strong> surface is both a <strong>good emitter</strong> and a <strong>good absorber</strong> (and a poor reflector). A <strong>shiny silvery</strong> surface is a <strong>good reflector</strong>, and therefore a <strong>poor absorber</strong> and a <strong>poor emitter</strong>.
+        </p>
+
+        <!-- 11. Factors Affecting Radiation -->
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">Factors Affecting the Rate of Radiation</h3>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong class="text-slate-900 font-semibold">Surface nature and colour:</strong> Dull, rough, dark surfaces emit and absorb much faster than shiny, smooth, light-coloured surfaces.</li>
+          <li><strong class="text-slate-900 font-semibold">Temperature of the object:</strong> The higher an object's temperature above its surroundings, the faster it radiates heat.</li>
+          <li><strong class="text-slate-900 font-semibold">Surface area:</strong> A larger exposed surface area radiates or absorbs energy faster (which is why heat sinks and engine blocks have fins).</li>
+        </ul>
+
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">General Methods to Enhance or Reduce Radiation</h3>
+        <div class="overflow-x-auto pt-1">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="hairline-b text-slate-500 text-xs uppercase tracking-wider">
+                <th class="py-2 pr-4 font-semibold text-teal-700">To Enhance Radiation</th>
+                <th class="py-2 pl-4 font-semibold text-slate-700">To Reduce Radiation</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="py-2 pr-4">Paint surfaces dull, rough, and dark (black) for high emission/absorption</td>
+                <td class="py-2 pl-4">Polish or coat surfaces shiny, smooth, and silvery/white to reflect waves</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4">Increase exposed surface area (e.g. radiator fins on heat sinks)</td>
+                <td class="py-2 pl-4">Reduce exposed surface area</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4">Maintain a larger temperature difference with surroundings</td>
+                <td class="py-2 pl-4">Place shiny reflective shields (e.g. foil) between hot and cold surfaces</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 12. Everyday Examples -->
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">Everyday Examples</h3>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong class="text-slate-900 font-semibold">Clothing &amp; sunshades:</strong> Light-coloured summer clothes and silvery car windshield shades reflect sunlight (poor absorbers), keeping you cooler.</li>
+          <li><strong class="text-slate-900 font-semibold">Solar panels &amp; cooling fins:</strong> Solar water-heating pipes are painted dull black to maximise absorption; cooling fins at the back of refrigerators are painted black to maximise emission.</li>
+          <li><strong class="text-slate-900 font-semibold">Emergency foil blankets &amp; vacuum flasks:</strong> Shiny silvery surfaces reflect body radiation back inward (poor emitters/good reflectors). In a <strong class="text-slate-900 font-semibold">vacuum flask</strong>, the vacuum prevents conduction and convection, while the silvery glass walls reduce heat transfer by radiation.</li>
+        </ul>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 3.3: RADIATION SURFACE LAB -->
+      <div class="mt-10 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 3.3</span>
+            <h3 class="text-lg font-semibold text-slate-900">Radiation Lab: Emitter, Absorber &amp; Reflector</h3>
+          </div>
+          <span id="radStatus" class="text-xs font-mono-num text-teal-700">Heating Mode · Absorber vs. Reflector</span>
+        </div>
+        <p class="text-sm text-slate-500 mb-4">
+          Switch between <strong>Heating Mode</strong> (lamp shining infra-red waves onto a Dull Black absorber vs. a Shiny Silvery reflector) and <strong>Cooling Mode</strong> (two hot flasks at 90 °C radiating heat into a cool room as good vs. poor emitters).
+        </p>
+
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button type="button" id="radModeHeat" class="ctrl-btn active">Heating: Absorber vs. Reflector</button>
+          <button type="button" id="radModeCool" class="ctrl-btn">Cooling: Good vs. Poor Emitter</button>
+          <button type="button" id="radResetBtn" class="ctrl-btn">Reset Temperatures</button>
+        </div>
+
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="radCanvas" class="h-[270px] sm:h-[290px]"></canvas>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 py-3.5 hairline-b text-sm font-mono-num">
+          <div>
+            <span class="text-xs font-sans uppercase text-slate-400 block">Dull Black Surface</span>
+            <span id="radTBlack" class="font-semibold text-slate-900">25.0 °C</span>
+          </div>
+          <div class="text-right">
+            <span class="text-xs font-sans uppercase text-slate-400 block">Shiny Silvery Surface</span>
+            <span id="radTSilver" class="font-semibold text-slate-900">25.0 °C</span>
+          </div>
+        </div>
+        <p id="radNote" class="mt-3 text-sm text-slate-600">
+          <strong>Absorber vs. Reflector:</strong> Most infra-red waves are absorbed by the dull black surface—making its molecules vibrate faster—while the shiny silvery surface reflects most waves away.
+        </p>
+      </div>
+
+      <!-- WORKED EXAMPLE 3.3 -->
+      <div class="mt-10 zone-example" data-example="ex33">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Worked Example 3.3</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-4">
+          A vacuum flask keeps hot soup warm for hours. Explain how each design feature reduces heat loss:
+          <br />(a) the vacuum between the double glass walls, and
+          <br />(b) the shiny silvery coating on the glass walls.
+        </p>
+        <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-slate-200">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Part (a): Vacuum layer</div>
+            <p class="mt-0.5">Both <strong class="text-slate-900">conduction</strong> and <strong class="text-slate-900">convection</strong> require molecules (a medium) to transfer heat. Because a vacuum contains virtually no molecules, it prevents heat loss by <strong class="text-teal-700">conduction and convection</strong>.</p>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · Part (b): Shiny silvery walls</div>
+            <p class="mt-0.5">Radiation can still cross a vacuum. The shiny silvery inner wall is a <strong class="text-teal-700">poor emitter</strong> and a <strong class="text-teal-700">good reflector</strong> of infra-red radiation, reflecting radiant heat back into the soup and minimising heat loss by <strong class="text-slate-900">radiation</strong>.</p>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-400 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 3.3 -->
+      <div class="mt-10 zone-quiz" data-quiz="q33">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quick Concept Check 3.3</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          Two identical metal teapots—one painted dull black and one polished shiny silver—are filled with boiling tea at 95 °C and left in a 22 °C room. Which teapot cools down faster, and why?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A" data-correct="true">A. The dull black teapot cools faster because a dull black surface is a better emitter of radiation.</button>
+          <button type="button" class="quiz-opt" data-choice="B">B. The shiny silver teapot cools faster because silver reflects heat out of the tea.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. Both cool at the exact same rate because radiation does not depend on surface colour.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- Chapter Footer Navigation -->
+        <!-- Storyline Bridge to Next Chapter -->
+    <section data-bridge="to" class="mt-8 mb-8 bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+      <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1.5">Looking Ahead · Chapter 4: Heat Capacity & Specific Heat Capacity</div>
+      <p class="text-sm text-slate-700 leading-relaxed max-w-3xl">Knowing how heat moves is only half the story. <a href="heat-ch4-heat-capacity.html" class="font-medium text-teal-700 hover:underline">Chapter 4 (Heat Capacity)</a> quantifies <em>how much</em> temperature rises when a given amount of heat enters a substance (Q = mcΔT), and applies Chapter 3's insulation principles to real laboratory calorimetry.</p>
+    </section>
+
+    <!-- Chapter Footer Navigation -->
+    <footer class="pt-8 hairline-t space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><a href="heat-ch2-internal-energy.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">&larr; Ch. 2 Heat & Internal Energy</a></div>
+        <div class="flex items-center gap-2">
+          <a href="index.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">Table of Contents</a>
+        </div>
+        <div><a href="heat-ch4-heat-capacity.html" class="ctrl-btn accent-active inline-flex items-center justify-center text-xs sm:text-sm no-underline">Ch. 4 Heat Capacity &rarr;</a></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2">
+        <span>HKDSE Physics Live Textbook · Unit 1: Heat and Gases · Chapter 3</span>
+        <a href="#sec-3-1" class="text-slate-500 hover:text-slate-900 font-medium">Back to top &uarr;</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+       * 0. HEADER, BILINGUAL TOGGLE, READING PROGRESS & NAV SPY
+       * ========================================================= */
+      const zhToggleBtn = document.getElementById('zhToggleBtn');
+      zhToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('show-zh');
+        const on = document.body.classList.contains('show-zh');
+        zhToggleBtn.classList.toggle('bg-slate-900', on);
+        zhToggleBtn.classList.toggle('text-white', on);
+        zhToggleBtn.classList.toggle('border-slate-900', on);
+      });
+
+      const progressEl = document.getElementById('readProgress');
+      const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+      const sections = navPills.map(p => document.getElementById(p.dataset.section)).filter(Boolean);
+
+      function updateScrollUI() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressEl.style.width = pct.toFixed(1) + '%';
+        let currentId = sections[0]?.id || '';
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 150) currentId = sec.id;
+        }
+        navPills.forEach(p => p.classList.toggle('active', p.dataset.section === currentId));
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      function fitCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(300, Math.floor(rect.width));
+        const h = Math.max(200, Math.floor(rect.height));
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function tempColor(t) {
+        const u = Math.max(0, Math.min(1, (t - 20) / 85));
+        const r = Math.round(37 + u * (220 - 37));
+        const g = Math.round(99 - Math.abs(u - 0.5) * 40 + (u < 0.5 ? 20 : -45));
+        const b = Math.round(235 - u * (235 - 38));
+        return `rgb(${r}, ${Math.max(38, Math.min(145, g))}, ${b})`;
+      }
+
+      /* =========================================================
+       * 1. SIM 3.1: MOLECULAR CONDUCTION (LATTICE + FREE ELECTRONS)
+       * ========================================================= */
+      const condCanvas = document.getElementById('condCanvas');
+      const condMetalBtn = document.getElementById('condMetalBtn');
+      const condGlassBtn = document.getElementById('condGlassBtn');
+      const condHeatBtn = document.getElementById('condHeatBtn');
+      const condResetBtn = document.getElementById('condResetBtn');
+      const condSourceSlider = document.getElementById('condSourceSlider');
+      const condSourceVal = document.getElementById('condSourceVal');
+      const condStatus = document.getElementById('condStatus');
+      const condTLeft = document.getElementById('condTLeft');
+      const condTMid = document.getElementById('condTMid');
+      const condTRight = document.getElementById('condTRight');
+
+      const COLS = 12, ROWS = 3;
+      const cond = {
+        material: 'metal', // 'metal' or 'glass'
+        heating: false,
+        sourceT: 100,
+        colTemps: Array(COLS).fill(25),
+        phase: 0,
+        electrons: Array.from({ length: 24 }, () => ({
+          x: Math.random(),
+          y: 0.15 + Math.random() * 0.7,
+          vx: (Math.random() > 0.5 ? 1 : -1) * (0.45 + Math.random() * 0.45),
+          vy: (Math.random() - 0.5) * 0.5
+        }))
+      };
+
+      function resetCond() {
+        cond.colTemps = Array(COLS).fill(25);
+        cond.heating = false;
+        condHeatBtn.textContent = 'Turn Heater On';
+        condHeatBtn.classList.add('accent-active');
+        condHeatBtn.classList.remove('active');
+        updateCondReadouts();
+      }
+
+      function updateCondReadouts() {
+        condTLeft.textContent = `${cond.colTemps[0].toFixed(0)} °C`;
+        condTMid.textContent = `${cond.colTemps[Math.floor(COLS / 2)].toFixed(0)} °C`;
+        condTRight.textContent = `${cond.colTemps[COLS - 1].toFixed(0)} °C`;
+        condStatus.textContent = cond.material === 'metal'
+          ? 'Metal (Copper) · Lattice vibration + free electrons'
+          : 'Non-Metal (Glass) · Lattice vibration only (slow)';
+      }
+
+      condMetalBtn.addEventListener('click', () => {
+        cond.material = 'metal';
+        condMetalBtn.classList.add('active'); condGlassBtn.classList.remove('active');
+        resetCond();
+      });
+      condGlassBtn.addEventListener('click', () => {
+        cond.material = 'glass';
+        condGlassBtn.classList.add('active'); condMetalBtn.classList.remove('active');
+        resetCond();
+      });
+      condHeatBtn.addEventListener('click', () => {
+        cond.heating = !cond.heating;
+        condHeatBtn.textContent = cond.heating ? 'Pause Heater' : 'Turn Heater On';
+        condHeatBtn.classList.toggle('active', cond.heating);
+        condHeatBtn.classList.toggle('accent-active', !cond.heating);
+      });
+      condResetBtn.addEventListener('click', resetCond);
+      condSourceSlider.addEventListener('input', () => {
+        cond.sourceT = Number(condSourceSlider.value);
+        condSourceVal.textContent = `${cond.sourceT} °C`;
+      });
+
+      function drawConduction(dt) {
+        const { ctx, w, h } = fitCanvas(condCanvas);
+        ctx.clearRect(0, 0, w, h);
+        cond.phase += dt;
+
+        // 1D thermal diffusion along the rod
+        const alpha = cond.material === 'metal' ? 2.6 : 0.28;
+        if (cond.heating) {
+          cond.colTemps[0] += (cond.sourceT - cond.colTemps[0]) * Math.min(1, dt * 4.5);
+        }
+        const next = cond.colTemps.slice();
+        for (let i = 0; i < COLS; i++) {
+          let sum = 0, cnt = 0;
+          if (i > 0) { sum += cond.colTemps[i - 1] - cond.colTemps[i]; cnt++; }
+          if (i < COLS - 1) { sum += cond.colTemps[i + 1] - cond.colTemps[i]; cnt++; }
+          if (i === 0 && cond.heating) continue;
+          next[i] += sum * alpha * dt;
+        }
+        cond.colTemps = next;
+        updateCondReadouts();
+
+        // Bar geometry
+        const barX = 68, barW = w - 96;
+        const barH = 120, barY = (h - barH) / 2;
+
+        // Heat source block on left
+        ctx.fillStyle = cond.heating ? '#B85642' : '#E6DFD3';
+        ctx.beginPath();
+        ctx.roundRect(14, barY + 12, 44, barH - 24, 6);
+        ctx.fill();
+        ctx.fillStyle = cond.heating ? '#FFFFFF' : '#6B635A';
+        ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(cond.heating ? 'HEAT' : 'OFF', 36, barY + barH / 2 + 4);
+
+        // Rod container
+        ctx.fillStyle = '#FAFAFA';
+        ctx.fillRect(barX, barY, barW, barH);
+        ctx.strokeStyle = '#AEA59B';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(barX, barY, barW, barH);
+
+        // Draw vibrating lattice atoms
+        const dx = barW / (COLS + 0.6);
+        const dy = barH / (ROWS + 0.8);
+        for (let c = 0; c < COLS; c++) {
+          const tc = cond.colTemps[c];
+          const amp = 0.9 + Math.max(0, (tc - 20) / 100) * 6.2;
+          const col = tempColor(tc);
+          for (let r = 0; r < ROWS; r++) {
+            const cx0 = barX + (c + 0.8) * dx;
+            const cy0 = barY + (r + 0.9) * dy;
+            const vx = Math.sin(cond.phase * (10 + tc * 0.16) + c * 1.7 + r * 2.3) * amp;
+            const vy = Math.cos(cond.phase * (11 + tc * 0.15) + c * 2.1 + r * 1.3) * amp;
+            ctx.fillStyle = col;
+            ctx.beginPath();
+            ctx.arc(cx0 + vx, cy0 + vy, 7.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Draw fast-moving free electrons in Metal mode
+        if (cond.material === 'metal') {
+          for (const e of cond.electrons) {
+            const colIdx = Math.max(0, Math.min(COLS - 1, Math.floor(e.x * COLS)));
+            const localT = cond.colTemps[colIdx];
+            const spdBoost = 0.55 + (localT - 20) / 70;
+            e.x += e.vx * spdBoost * dt;
+            e.y += e.vy * spdBoost * dt;
+            if (e.x < 0.02) { e.x = 0.02; e.vx = Math.abs(e.vx); }
+            if (e.x > 0.98) { e.x = 0.98; e.vx = -Math.abs(e.vx); }
+            if (e.y < 0.08) { e.y = 0.08; e.vy = Math.abs(e.vy); }
+            if (e.y > 0.92) { e.y = 0.92; e.vy = -Math.abs(e.vy); }
+
+            const ex = barX + e.x * barW;
+            const ey = barY + e.y * barH;
+            ctx.fillStyle = '#3A3530';
+            ctx.beginPath();
+            ctx.arc(ex, ey, 2.7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Clean bottom legend
+        ctx.fillStyle = '#6B635A';
+        ctx.font = '11px "Zen Kaku Gothic New", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Large dots = Lattice atoms / ions', barX, h - 14);
+        if (cond.material === 'metal') {
+          ctx.fillStyle = '#3A3530';
+          ctx.textAlign = 'right';
+          ctx.fillText('Small black dots = Free electrons', barX + barW, h - 14);
+        }
+      }
+
+      /* =========================================================
+       * 2. SIM 3.2: MOLECULAR CONVECTION CURRENT LAB
+       * ========================================================= */
+      const convCanvas = document.getElementById('convCanvas');
+      const convBotHeatBtn = document.getElementById('convBotHeatBtn');
+      const convTopHeatBtn = document.getElementById('convTopHeatBtn');
+      const convTopCoolBtn = document.getElementById('convTopCoolBtn');
+      const convArrowBtn = document.getElementById('convArrowBtn');
+      const convStatus = document.getElementById('convStatus');
+      const convTTop = document.getElementById('convTTop');
+      const convTBot = document.getElementById('convTBot');
+      const convNote = document.getElementById('convNote');
+
+      const conv = {
+        mode: 'botHeat', // 'botHeat', 'topHeat', 'topCool'
+        showArrows: true,
+        mols: []
+      };
+
+      function initConvMols() {
+        const initT = conv.mode === 'topCool' ? 34 : 24;
+        conv.mols = [];
+        for (let i = 0; i < 64; i++) {
+          // Distribute particles cleanly across left & right convection cells (avoiding dead vortex centres)
+          const cellCenter = i % 2 === 0 ? 0.25 : 0.75;
+          const ang = (i / 32) * Math.PI * 2 + Math.random() * 0.3;
+          const rx = 0.09 + Math.random() * 0.12;
+          const ry = 0.16 + Math.random() * 0.24;
+          conv.mols.push({
+            x: Math.max(0.05, Math.min(0.95, cellCenter + Math.cos(ang) * rx)),
+            y: Math.max(0.08, Math.min(0.92, 0.5 + Math.sin(ang) * ry)),
+            vx: 0,
+            vy: 0,
+            temp: initT
+          });
+        }
+      }
+
+      function setConvMode(mode) {
+        conv.mode = mode;
+        convBotHeatBtn.classList.toggle('active', mode === 'botHeat');
+        convTopHeatBtn.classList.toggle('active', mode === 'topHeat');
+        convTopCoolBtn.classList.toggle('active', mode === 'topCool');
+        initConvMols();
+
+        if (mode === 'botHeat') {
+          convStatus.textContent = 'Heater at Bottom · Strong convection loop';
+          convNote.innerHTML = '<strong>Heater at Bottom:</strong> Warmed molecules move faster and expand (lower density), rising up the centre while cooler, denser fluid sinks along the sides—heating the entire tank evenly.';
+        } else if (mode === 'topHeat') {
+          convStatus.textContent = 'Heater at Top · Warm fluid trapped at top';
+          convNote.innerHTML = '<strong>Heater at Top:</strong> Warm, less dense fluid is already at the top and cannot sink. No convection current forms, so the lower region stays cold.';
+        } else {
+          convStatus.textContent = 'Cooler at Top · Cold dense fluid sinks';
+          convNote.innerHTML = '<strong>Cooler at Top (Air-Conditioner):</strong> Cooled molecules slow down and pack closer (higher density), sinking downward while warmer air rises to be cooled—cooling the whole room.';
+        }
+      }
+
+      convBotHeatBtn.addEventListener('click', () => setConvMode('botHeat'));
+      convTopHeatBtn.addEventListener('click', () => setConvMode('topHeat'));
+      convTopCoolBtn.addEventListener('click', () => setConvMode('topCool'));
+      convArrowBtn.addEventListener('click', () => {
+        conv.showArrows = !conv.showArrows;
+        convArrowBtn.textContent = conv.showArrows ? 'Flow Arrows: On' : 'Flow Arrows: Off';
+        convArrowBtn.classList.toggle('active', conv.showArrows);
+      });
+      initConvMols();
+
+      function drawConvection(dt) {
+        const { ctx, w, h } = fitCanvas(convCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const padX = Math.max(24, w * 0.14);
+        const padY = 20;
+        const bw = w - padX * 2;
+        const bh = h - padY * 2;
+
+        // Tank outline
+        ctx.fillStyle = '#FAFAFA';
+        ctx.fillRect(padX, padY, bw, bh);
+        ctx.strokeStyle = '#AEA59B';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(padX, padY, bw, bh);
+
+        // Draw Heater or Cooler element
+        const elemW = bw * 0.36;
+        const elemX = padX + (bw - elemW) / 2;
+        if (conv.mode === 'botHeat') {
+          ctx.fillStyle = '#B85642';
+          ctx.fillRect(elemX, padY + bh - 12, elemW, 10);
+        } else if (conv.mode === 'topHeat') {
+          ctx.fillStyle = '#B85642';
+          ctx.fillRect(elemX, padY + 4, elemW, 10);
+        } else {
+          ctx.fillStyle = '#476885';
+          ctx.fillRect(elemX, padY + 4, elemW, 10);
+        }
+
+        // Update molecules & compute top/bottom average temps
+        let topSum = 0, topCnt = 0, botSum = 0, botCnt = 0;
+
+        for (const m of conv.mols) {
+          const nearCenter = Math.abs(m.x - 0.5) < 0.22;
+          const nearSide = m.x < 0.24 || m.x > 0.76;
+
+          if (conv.mode === 'botHeat' || conv.mode === 'topCool') {
+            // Divergence-free twin-cell Rayleigh-Benard convection streamfunction:
+            // psi(x, y) = sin(2*pi*x) * sin(pi*y)
+            // dir = -1 (botHeat): hot rises at centre (x=0.5), spreads outward at top, cools & sinks at sides, returns along bottom
+            // dir = +1 (topCool): cold sinks at centre (x=0.5), spreads outward at bottom, warms & rises at sides, returns along top
+            const dir = conv.mode === 'botHeat' ? -1 : 1;
+            const flowSpeed = 0.085;
+            const ux = dir * Math.PI * Math.sin(2 * Math.PI * m.x) * Math.cos(Math.PI * m.y) * flowSpeed;
+            const uy = -dir * 2 * Math.PI * Math.cos(2 * Math.PI * m.x) * Math.sin(Math.PI * m.y) * flowSpeed * 0.72;
+
+            // Gently nudge out of the two tiny vortex centres (0.25, 0.5) and (0.75, 0.5) so every particle circulates
+            const eyeX = m.x < 0.5 ? 0.25 : 0.75;
+            const ex = m.x - eyeX;
+            const ey = m.y - 0.5;
+            const ed = Math.hypot(ex, ey);
+            let nudgeX = 0, nudgeY = 0;
+            if (ed < 0.10 && ed > 0.001) {
+              nudgeX = (ex / ed) * 0.12;
+              nudgeY = (ey / ed) * 0.12;
+            }
+
+            m.vx = ux + nudgeX + (Math.random() - 0.5) * 0.03;
+            m.vy = uy + nudgeY + (Math.random() - 0.5) * 0.03;
+
+            // Temperature changes continuously around the loop:
+            if (conv.mode === 'botHeat') {
+              if (m.y > 0.70 && nearCenter) {
+                m.temp += (94 - m.temp) * Math.min(1, dt * 4.5);
+              } else if (m.y < 0.25 || nearSide) {
+                m.temp += (18 - m.temp) * Math.min(1, dt * 2.2);
+              } else if (m.y > 0.78) {
+                m.temp += (24 - m.temp) * Math.min(1, dt * 1.2);
+              }
+            } else {
+              if (m.y < 0.30 && nearCenter) {
+                m.temp += (12 - m.temp) * Math.min(1, dt * 4.5);
+              } else if (m.y > 0.75 || nearSide) {
+                m.temp += (48 - m.temp) * Math.min(1, dt * 2.0);
+              }
+            }
+          } else {
+            // Heater at top: hot air stays pinned at top; bottom stays cool with no convection loop
+            if (m.y < 0.26 && nearCenter) {
+              m.temp += (90 - m.temp) * Math.min(1, dt * 3.5);
+            } else if (m.y > 0.48) {
+              m.temp += (22 - m.temp) * Math.min(1, dt * 1.0);
+            }
+            const buoy = (m.temp - 36) * 0.012;
+            m.vy = (m.vy - buoy * dt * 1.2) * Math.pow(0.45, dt) + (Math.random() - 0.5) * 0.03;
+            m.vx = m.vx * Math.pow(0.45, dt) + (Math.random() - 0.5) * 0.04;
+          }
+
+          m.x += m.vx * dt;
+          m.y += m.vy * dt;
+          if (m.x < 0.04) { m.x = 0.04; m.vx = Math.abs(m.vx) * 0.5; }
+          if (m.x > 0.96) { m.x = 0.96; m.vx = -Math.abs(m.vx) * 0.5; }
+          if (m.y < 0.07) { m.y = 0.07; m.vy = Math.abs(m.vy) * 0.5; }
+          if (m.y > 0.93) { m.y = 0.93; m.vy = -Math.abs(m.vy) * 0.5; }
+
+          if (m.y < 0.42) { topSum += m.temp; topCnt++; }
+          if (m.y > 0.58) { botSum += m.temp; botCnt++; }
+
+          const px = padX + m.x * bw;
+          const py = padY + m.y * bh;
+          ctx.fillStyle = tempColor(m.temp);
+          ctx.beginPath();
+          ctx.arc(px, py, 5.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Explicit convection-current loops with directional arrowheads & air density callouts
+        function drawArrowHead(x, y, ang, color) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(ang);
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-9, -4.5);
+          ctx.lineTo(-9, 4.5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (conv.showArrows) {
+          if (conv.mode === 'botHeat') {
+            // Left & right closed convection loops
+            ctx.strokeStyle = 'rgba(220, 38, 38, 0.55)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padX + bw * 0.5, padY + bh * 0.80);
+            ctx.lineTo(padX + bw * 0.5, padY + bh * 0.18);
+            ctx.stroke();
+            drawArrowHead(padX + bw * 0.5, padY + bh * 0.18, -Math.PI / 2, '#B85642');
+
+            // Top outward flow & cool air sinking along sides to replace hot air
+            ctx.strokeStyle = 'rgba(37, 99, 235, 0.5)';
+            ctx.lineWidth = 1.8;
+            ctx.setLineDash([5, 4]);
+            // Left loop
+            ctx.beginPath();
+            ctx.moveTo(padX + bw * 0.45, padY + bh * 0.16);
+            ctx.lineTo(padX + bw * 0.14, padY + bh * 0.16);
+            ctx.lineTo(padX + bw * 0.14, padY + bh * 0.82);
+            ctx.lineTo(padX + bw * 0.36, padY + bh * 0.82);
+            ctx.stroke();
+            // Right loop
+            ctx.beginPath();
+            ctx.moveTo(padX + bw * 0.55, padY + bh * 0.16);
+            ctx.lineTo(padX + bw * 0.86, padY + bh * 0.16);
+            ctx.lineTo(padX + bw * 0.86, padY + bh * 0.82);
+            ctx.lineTo(padX + bw * 0.64, padY + bh * 0.82);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            drawArrowHead(padX + bw * 0.14, padY + bh * 0.55, Math.PI / 2, '#476885');
+            drawArrowHead(padX + bw * 0.86, padY + bh * 0.55, Math.PI / 2, '#476885');
+            drawArrowHead(padX + bw * 0.36, padY + bh * 0.82, 0, '#476885');
+            drawArrowHead(padX + bw * 0.64, padY + bh * 0.82, Math.PI, '#476885');
+
+            // Crisp density labels inside tank
+            ctx.fillStyle = 'rgba(255,255,255,0.88)';
+            ctx.fillRect(padX + bw * 0.5 - 66, padY + bh * 0.44 - 11, 132, 22);
+            ctx.fillStyle = '#B85642';
+            ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Hot air: lower density ↑', padX + bw * 0.5, padY + bh * 0.44 + 4);
+
+            ctx.fillStyle = 'rgba(255,255,255,0.88)';
+            ctx.fillRect(padX + 6, padY + bh * 0.62 - 11, 108, 22);
+            ctx.fillStyle = '#476885';
+            ctx.fillText('Cool air: denser ↓', padX + 60, padY + bh * 0.62 + 4);
+          } else if (conv.mode === 'topCool') {
+            // Cold dense air sinking down centre
+            ctx.strokeStyle = 'rgba(37, 99, 235, 0.6)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padX + bw * 0.5, padY + bh * 0.18);
+            ctx.lineTo(padX + bw * 0.5, padY + bh * 0.82);
+            ctx.stroke();
+            drawArrowHead(padX + bw * 0.5, padY + bh * 0.82, Math.PI / 2, '#476885');
+
+            // Warm air pushed up sides to replace cold air
+            ctx.strokeStyle = 'rgba(220, 38, 38, 0.45)';
+            ctx.lineWidth = 1.8;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.moveTo(padX + bw * 0.45, padY + bh * 0.84);
+            ctx.lineTo(padX + bw * 0.14, padY + bh * 0.84);
+            ctx.lineTo(padX + bw * 0.14, padY + bh * 0.18);
+            ctx.lineTo(padX + bw * 0.36, padY + bh * 0.18);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(padX + bw * 0.55, padY + bh * 0.84);
+            ctx.lineTo(padX + bw * 0.86, padY + bh * 0.84);
+            ctx.lineTo(padX + bw * 0.86, padY + bh * 0.18);
+            ctx.lineTo(padX + bw * 0.64, padY + bh * 0.18);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            drawArrowHead(padX + bw * 0.14, padY + bh * 0.48, -Math.PI / 2, '#B85642');
+            drawArrowHead(padX + bw * 0.86, padY + bh * 0.48, -Math.PI / 2, '#B85642');
+
+            ctx.fillStyle = 'rgba(255,255,255,0.88)';
+            ctx.fillRect(padX + bw * 0.5 - 66, padY + bh * 0.48 - 11, 132, 22);
+            ctx.fillStyle = '#476885';
+            ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Cool air: higher density ↓', padX + bw * 0.5, padY + bh * 0.48 + 4);
+          } else {
+            ctx.fillStyle = 'rgba(255,255,255,0.88)';
+            ctx.fillRect(padX + bw * 0.5 - 92, padY + bh * 0.25 - 11, 184, 22);
+            ctx.fillStyle = '#B85642';
+            ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Low-density hot air trapped at top', padX + bw * 0.5, padY + bh * 0.25 + 4);
+          }
+        }
+
+        if (topCnt > 0) convTTop.textContent = `${(topSum / topCnt).toFixed(0)} °C`;
+        if (botCnt > 0) convTBot.textContent = `${(botSum / botCnt).toFixed(0)} °C`;
+      }
+
+      /* =========================================================
+       * 3. SIM 3.3: RADIATION SURFACE LAB (EMITTER / ABSORBER / REFLECTOR)
+       * ========================================================= */
+      const radCanvas = document.getElementById('radCanvas');
+      const radModeHeat = document.getElementById('radModeHeat');
+      const radModeCool = document.getElementById('radModeCool');
+      const radResetBtn = document.getElementById('radResetBtn');
+      const radStatus = document.getElementById('radStatus');
+      const radTBlack = document.getElementById('radTBlack');
+      const radTSilver = document.getElementById('radTSilver');
+      const radNote = document.getElementById('radNote');
+
+      const rad = {
+        mode: 'heat', // 'heat' or 'cool'
+        tBlack: 25,
+        tSilver: 25,
+        phase: 0
+      };
+
+      function setRadMode(mode) {
+        rad.mode = mode;
+        radModeHeat.classList.toggle('active', mode === 'heat');
+        radModeCool.classList.toggle('active', mode === 'cool');
+        if (mode === 'heat') {
+          rad.tBlack = 25; rad.tSilver = 25;
+          radStatus.textContent = 'Heating Mode · Absorber vs. Reflector';
+          radNote.innerHTML = '<strong>Absorber vs. Reflector:</strong> Most infra-red waves are absorbed by the dull black surface—making its molecules vibrate faster—while the shiny silvery surface reflects most waves away.';
+        } else {
+          rad.tBlack = 90; rad.tSilver = 90;
+          radStatus.textContent = 'Cooling Mode · Good Emitter vs. Poor Emitter';
+          radNote.innerHTML = '<strong>Good vs. Poor Emitter:</strong> Starting at 90 °C in a 22 °C room, the dull black flask emits infra-red radiation much faster and cools rapidly, while the shiny silvery flask retains its heat much longer.';
+        }
+      }
+
+      radModeHeat.addEventListener('click', () => setRadMode('heat'));
+      radModeCool.addEventListener('click', () => setRadMode('cool'));
+      radResetBtn.addEventListener('click', () => setRadMode(rad.mode));
+
+      function drawWavyRay(ctx, x1, y1, x2, y2, phase, color) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 4) return;
+        const ang = Math.atan2(dy, dx);
+        ctx.save();
+        ctx.translate(x1, y1);
+        ctx.rotate(ang);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let s = 0; s <= len; s += 3) {
+          const y = Math.sin(s * 0.22 - phase * 6) * 3.5;
+          if (s === 0) ctx.moveTo(s, y); else ctx.lineTo(s, y);
+        }
+        ctx.stroke();
+        // Arrowhead
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(len, 0);
+        ctx.lineTo(len - 7, -4);
+        ctx.lineTo(len - 7, 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawRadiation(dt) {
+        const { ctx, w, h } = fitCanvas(radCanvas);
+        ctx.clearRect(0, 0, w, h);
+        rad.phase += dt;
+
+        // Update temperatures smoothly
+        if (rad.mode === 'heat') {
+          rad.tBlack += (85 - rad.tBlack) * Math.min(1, dt * 0.28);
+          rad.tSilver += (42 - rad.tSilver) * Math.min(1, dt * 0.14);
+        } else {
+          rad.tBlack += (22 - rad.tBlack) * Math.min(1, dt * 0.30);
+          rad.tSilver += (22 - rad.tSilver) * Math.min(1, dt * 0.08);
+        }
+        radTBlack.textContent = `${rad.tBlack.toFixed(1)} °C`;
+        radTSilver.textContent = `${rad.tSilver.toFixed(1)} °C`;
+
+        const mid = w / 2;
+        const leftX = w * 0.24;
+        const rightX = w * 0.76;
+        const cy = h * 0.54;
+
+        if (rad.mode === 'heat') {
+          // Central Infra-Red Radiator Lamp
+          ctx.fillStyle = '#FEF2F2';
+          ctx.strokeStyle = '#B85642';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(mid, cy, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#B85642';
+          ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('IR LAMP', mid, cy + 3);
+          ctx.fillStyle = '#857C73';
+          ctx.font = '10.5px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('Radiator', mid, cy + 36);
+
+          // Left plate: Dull Black (Good Absorber)
+          ctx.fillStyle = '#1E293B';
+          ctx.fillRect(leftX - 18, cy - 52, 36, 104);
+          ctx.fillStyle = '#3A3530';
+          ctx.font = '600 12px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('Dull Black', leftX, cy - 64);
+          ctx.fillStyle = '#5A7357';
+          ctx.font = '11px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('Good Absorber', leftX, cy + 70);
+
+          // Right plate: Shiny Silvery (Good Reflector)
+          const grad = ctx.createLinearGradient(rightX - 18, cy - 52, rightX + 18, cy + 52);
+          grad.addColorStop(0, '#E6DFD3');
+          grad.addColorStop(0.5, '#FFFFFF');
+          grad.addColorStop(1, '#DDD5C8');
+          ctx.fillStyle = grad;
+          ctx.fillRect(rightX - 18, cy - 52, 36, 104);
+          ctx.strokeStyle = '#857C73';
+          ctx.lineWidth = 1.4;
+          ctx.strokeRect(rightX - 18, cy - 52, 36, 104);
+          ctx.fillStyle = '#3A3530';
+          ctx.font = '600 12px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('Shiny Silvery', rightX, cy - 64);
+          ctx.fillStyle = '#476885';
+          ctx.font = '11px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('Good Reflector', rightX, cy + 70);
+
+          // Incoming IR waves to both plates
+          [-26, 0, 26].forEach(dy => {
+            drawWavyRay(ctx, mid - 26, cy + dy * 0.5, leftX + 22, cy + dy, rad.phase, '#B85642');
+            drawWavyRay(ctx, mid + 26, cy + dy * 0.5, rightX - 22, cy + dy, rad.phase, '#B85642');
+          });
+          // Reflected waves bouncing back from Shiny Silvery plate
+          [-16, 16].forEach(dy => {
+            drawWavyRay(ctx, rightX - 22, cy + dy, mid + 46, cy + dy * 2.1, rad.phase + 1.2, '#AEA59B');
+          });
+        } else {
+          // Cooling Mode: Two Hot Flasks emitting outward
+          // Left: Dull Black (strong emission)
+          ctx.fillStyle = '#1E293B';
+          ctx.beginPath();
+          ctx.roundRect(leftX - 28, cy - 42, 56, 84, 8);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '600 12px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${rad.tBlack.toFixed(0)}°C`, leftX, cy + 4);
+          ctx.fillStyle = '#3A3530';
+          ctx.font = '600 12px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('Dull Black Flask', leftX, cy - 58);
+          ctx.fillStyle = '#B85642';
+          ctx.font = '11px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('Good Emitter (Cools Fast)', leftX, cy + 62);
+
+          // Strong outward rays around black flask
+          const anglesBlack = [0, 0.78, 1.57, 2.35, 3.14, 3.92, 4.71, 5.50];
+          const rayLenB = 22 + ((rad.tBlack - 22) / 68) * 26;
+          anglesBlack.forEach(a => {
+            drawWavyRay(
+              ctx,
+              leftX + Math.cos(a) * 34, cy + Math.sin(a) * 34,
+              leftX + Math.cos(a) * (34 + rayLenB), cy + Math.sin(a) * (34 + rayLenB),
+              rad.phase, '#B85642'
+            );
+          });
+
+          // Right: Shiny Silvery (weak emission)
+          const grad = ctx.createLinearGradient(rightX - 28, cy - 42, rightX + 28, cy + 42);
+          grad.addColorStop(0, '#E6DFD3');
+          grad.addColorStop(0.5, '#FFFFFF');
+          grad.addColorStop(1, '#DDD5C8');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect(rightX - 28, cy - 42, 56, 84, 8);
+          ctx.fill();
+          ctx.strokeStyle = '#857C73';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = '#3A3530';
+          ctx.font = '600 12px "JetBrains Mono", monospace';
+          ctx.fillText(`${rad.tSilver.toFixed(0)}°C`, rightX, cy + 4);
+          ctx.font = '600 12px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('Shiny Silvery Flask', rightX, cy - 58);
+          ctx.fillStyle = '#476885';
+          ctx.font = '11px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('Poor Emitter (Stays Hot)', rightX, cy + 62);
+
+          // Few weak outward rays around silver flask
+          [0, Math.PI].forEach(a => {
+            drawWavyRay(
+              ctx,
+              rightX + Math.cos(a) * 34, cy + Math.sin(a) * 34,
+              rightX + Math.cos(a) * 58, cy + Math.sin(a) * 58,
+              rad.phase, '#AEA59B'
+            );
+          });
+        }
+      }
+
+      /* =========================================================
+       * 4. WORKED EXAMPLES & CONCEPT CHECKS
+       * ========================================================= */
+      document.querySelectorAll('[data-example]').forEach(container => {
+        const steps = Array.from(container.querySelectorAll('.step-item'));
+        const nextBtn = container.querySelector('.ex-next');
+        const allBtn = container.querySelector('.ex-all');
+        const resetBtn = container.querySelector('.ex-reset');
+        const hint = container.querySelector('.ex-hint');
+        let shown = 0;
+
+        function renderSteps() {
+          steps.forEach((s, idx) => s.classList.toggle('step-hidden', idx >= shown));
+          if (hint) {
+            hint.textContent = shown === 0
+              ? 'Click Next Step to reveal the solution line by line.'
+              : shown < steps.length
+                ? `Showing ${shown} of ${steps.length} steps.`
+                : 'Complete solution shown.';
+          }
+        }
+        nextBtn.addEventListener('click', () => { if (shown < steps.length) { shown++; renderSteps(); } });
+        allBtn.addEventListener('click', () => { shown = steps.length; renderSteps(); });
+        resetBtn.addEventListener('click', () => { shown = 0; renderSteps(); });
+        renderSteps();
+      });
+
+      const quizExplanations = {
+        q31: 'Correct! Metals contain mobile free electrons that move rapidly from the hot end to the cold end, transferring kinetic energy much faster than lattice vibrations alone.',
+        q32: 'Correct! Heated air expands, becomes less dense, and stays at the ceiling—preventing a downward convection current from warming the lower half of the room.',
+        q33: 'Correct! A dull black surface is a much better emitter of infra-red radiation than a shiny silver surface, so the black teapot loses heat faster.'
+      };
+
+      document.querySelectorAll('[data-quiz]').forEach(block => {
+        const qId = block.dataset.quiz;
+        const opts = Array.from(block.querySelectorAll('.quiz-opt'));
+        const fb = block.querySelector('.quiz-feedback');
+        opts.forEach(btn => {
+          btn.addEventListener('click', () => {
+            opts.forEach(o => o.classList.remove('correct', 'wrong'));
+            if (btn.dataset.correct === 'true') {
+              btn.classList.add('correct');
+              fb.className = 'quiz-feedback mt-3 text-sm leading-relaxed text-teal-800';
+              fb.textContent = quizExplanations[qId];
+            } else {
+              btn.classList.add('wrong');
+              fb.className = 'quiz-feedback mt-3 text-sm leading-relaxed text-red-700';
+              fb.textContent = 'Not quite—check the key idea in this section and try another option.';
+            }
+            fb.classList.remove('hidden');
+          });
+        });
+      });
+
+      /* =========================================================
+       * 5. UNIFIED 60FPS ANIMATION LOOP
+       * ========================================================= */
+      let lastTime = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        drawConduction(dt);
+        drawConvection(dt);
+        drawRadiation(dt);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
