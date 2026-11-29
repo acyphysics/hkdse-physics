@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heat &amp; Gases · Chapter 4: Heat Capacity &amp; Specific Heat Capacity — Live Physics Textbook</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #3A3530;
+      --muted: #6B635A;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+
+    .math-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .math-var {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+    }
+
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sub { bottom: -0.24em; }
+    sup { top: -0.45em; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2rem;
+      line-height: 1.2;
+    }
+
+    .frac-num {
+      padding: 0 0.35rem 0.15rem;
+      border-bottom: 1.25px solid var(--ink);
+      text-align: center;
+    }
+
+    .frac-den {
+      padding: 0.15rem 0.35rem 0;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: #E6DFD3;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #3A3530;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.15); }
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: #B85642; }
+    input[type="range"].slider-cold::-webkit-slider-thumb { background: #476885; }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: #5A7357; }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1px solid #DDD5C8;
+      background: #FFFFFF;
+      color: #3A3530;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .ctrl-btn:hover { border-color: #3A3530; background: #F8FAFC; }
+    .ctrl-btn.active { background: #3A3530; border-color: #3A3530; color: #FFFFFF; }
+    .ctrl-btn.accent-active { background: #5A7357; border-color: #5A7357; color: #FFFFFF; }
+
+    .nav-pill {
+      white-space: nowrap;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #857C73;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .nav-pill:hover { color: #3A3530; }
+    .nav-pill.active { color: #3A3530; border-bottom-color: #3A3530; }
+
+    .step-item { transition: opacity 0.25s ease; }
+    .step-hidden { display: none; }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.7rem 0.95rem;
+      border: 1px solid #E6DFD3;
+      border-radius: 6px;
+      background: #FFFFFF;
+      font-size: 0.92rem;
+      color: #3A3530;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .quiz-opt:hover { border-color: #AEA59B; background: #F8FAFC; }
+    .quiz-opt.correct { border-color: #5A7357; background: #F0FDFA; color: #115E59; }
+    .quiz-opt.wrong { border-color: #B85642; background: #FEF2F2; color: #991B1B; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .zh-term {
+      display: none;
+      color: #857C73;
+      font-weight: 400;
+      font-size: 0.88em;
+      margin-left: 0.25rem;
+    }
+    body.show-zh .zh-term { display: inline; }
+
+    canvas { display: block; width: 100%; }
+
+    /* Subtle Japanese minimalist visual distinction for functional zones */
+    .zone-lab {
+      background-color: #F3F8F8;
+      border: 1px solid #D8E7E7;
+      border-radius: 12px;
+      padding: 1.4rem 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .zone-lab { padding: 1.75rem 1.9rem; }
+    }
+    .zone-lab canvas, .zone-lab svg {
+      background-color: #FFFFFF;
+      border-radius: 8px;
+    }
+
+    .zone-example {
+      background-color: #FAF8F2;
+      border: 1px solid #EDE5D5;
+      border-left: 3.5px solid #A6763E;
+      border-radius: 0 12px 12px 0;
+      padding: 1.35rem 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .zone-example { padding: 1.55rem 1.85rem; }
+    }
+
+    .zone-quiz {
+      background-color: #F5F7FC;
+      border: 1px solid #E0E6F5;
+      border-left: 3.5px solid #476885;
+      border-radius: 0 12px 12px 0;
+      padding: 1.35rem 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .zone-quiz { padding: 1.55rem 1.85rem; }
+    }
+  
+    /* === Japanese Minimalist Editorial Theme (Washi / Sumi / Matcha / Hinoki) === */
+    :root {
+      --bg: #FAF7F2;
+      --paper: #FFFDF9;
+      --ink: #3A3530;
+      --body: #4E4740;
+      --muted: #857C73;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+      --accent-soft: #EFF4EE;
+      --hinoki: #A6763E;
+    }
+
+    body {
+      background-color: var(--bg) !important;
+      color: var(--body) !important;
+      font-family: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif !important;
+      font-size: 16px;
+      line-height: 1.92 !important;
+      letter-spacing: 0.012em;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Shippori Mincho', 'Newsreader', Georgia, serif !important;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    h1 { font-weight: 600 !important; line-height: 1.3 !important; }
+    h2 { font-weight: 600 !important; line-height: 1.38 !important; }
+    h3 { font-weight: 500 !important; line-height: 1.45 !important; }
+
+    .text-slate-900 { color: #3A3530 !important; }
+    .text-slate-800 { color: #4A433C !important; }
+    .text-slate-700 { color: #544D46 !important; }
+    .text-slate-600 { color: #6E665E !important; }
+    .text-slate-500 { color: #857C73 !important; }
+    .text-slate-400 { color: #9E958C !important; }
+    .text-slate-300 { color: #D4CCC0 !important; }
+    .bg-white, .bg-white\/95 { background-color: rgba(255, 253, 249, 0.94) !important; }
+    .bg-slate-50, .bg-slate-50\/70, .bg-slate-50\/80 { background-color: #F4EFE6 !important; }
+    .bg-slate-100 { background-color: #EAE3D7 !important; }
+    .border-slate-200, .border-slate-200\/80 { border-color: #E6DFD3 !important; }
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #E8E1D5 !important; }
+    .border-slate-900 { border-color: #5A524A !important; }
+
+    .text-teal-700, .text-teal-800 { color: #526B4F !important; }
+    .bg-teal-700 { background-color: #5A7357 !important; }
+    .bg-teal-50, .bg-teal-50\/60 { background-color: #EFF4EE !important; }
+    .border-teal-700, .border-l-teal-700 { border-color: #5A7357 !important; }
+    .border-teal-200 { border-color: #D1DDD0 !important; }
+
+    .text-amber-700, .text-amber-800 { color: #996A36 !important; }
+    .border-amber-300 { border-color: #D8C5A8 !important; }
+    .text-indigo-700 { color: #4A6580 !important; }
+    .text-blue-600, .text-blue-700 { color: #476885 !important; }
+    .text-red-600, .text-red-700 { color: #B85642 !important; }
+
+    header.sticky {
+      background-color: rgba(250, 247, 242, 0.92) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    article {
+      padding-top: 3.75rem !important;
+      padding-bottom: 3.75rem !important;
+    }
+    article .max-w-3xl { max-width: 66ch; }
+
+    .hairline-t { border-top: 1px solid var(--hairline) !important; }
+    .hairline-b { border-bottom: 1px solid var(--hairline) !important; }
+
+    .ctrl-btn {
+      border-color: #D9D1C3 !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      border-radius: 8px !important;
+    }
+    .ctrl-btn:hover { border-color: #9E9489 !important; background: #F3EEE5 !important; }
+    .ctrl-btn.active { background: var(--ink) !important; border-color: var(--ink) !important; color: #FAF7F2 !important; }
+    .ctrl-btn.accent-active { background: var(--accent) !important; border-color: var(--accent) !important; color: #FAF7F2 !important; }
+
+    .nav-pill { color: var(--muted) !important; border-bottom-width: 1.5px !important; }
+    .nav-pill:hover { color: var(--ink) !important; }
+    .nav-pill.active { color: var(--ink) !important; border-bottom-color: var(--accent) !important; }
+
+    .quiz-opt {
+      border-color: #DFD8CC !important;
+      border-radius: 8px !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+    }
+    .quiz-opt:hover { border-color: #A89E92 !important; background: #F6F1E9 !important; }
+    .quiz-opt.correct { border-color: #5A7357 !important; background: #EFF4EE !important; color: #3D523B !important; }
+    .quiz-opt.wrong { border-color: #B85642 !important; background: #FBF1EE !important; color: #8B3B2B !important; }
+
+    input[type="range"] { height: 3px !important; background: #D9D0C3 !important; }
+    input[type="range"]::-webkit-slider-thumb { background: var(--ink) !important; border: 2.5px solid var(--paper) !important; }
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: var(--hot) !important; }
+    input[type="range"].slider-cold::-webkit-slider-thumb { background: var(--cold) !important; }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: var(--accent) !important; }
+
+    .zone-lab {
+      background-color: #F2F5F0 !important;
+      border: 1px solid #DCE4D8 !important;
+      border-radius: 14px !important;
+      padding: 1.65rem 1.35rem !important;
+    }
+    @media (min-width: 640px) { .zone-lab { padding: 2.1rem 2.25rem !important; } }
+    .zone-lab canvas { background-color: var(--paper) !important; border-radius: 10px !important; border: 1px solid #E2E8DF; }
+
+    .zone-example {
+      background-color: #F5F0E6 !important;
+      border: 1px solid #E5DBC9 !important;
+      border-left: 3px solid var(--hinoki) !important;
+      border-radius: 0 14px 14px 0 !important;
+      padding: 1.55rem 1.35rem !important;
+    }
+    @media (min-width: 640px) { .zone-example { padding: 1.85rem 2.15rem !important; } }
+
+    .zone-quiz {
+      background-color: #F1F4F7 !important;
+      border: 1px solid #DCE2EA !important;
+      border-left: 3px solid var(--cold) !important;
+      border-radius: 0 14px 14px 0 !important;
+      padding: 1.55rem 1.35rem !important;
+    }
+    @media (min-width: 640px) { .zone-quiz { padding: 1.85rem 2.15rem !important; } }
+
+    /* Table of Contents Chapter Cards */
+    .chapter-card {
+      background-color: var(--paper) !important;
+      border-color: var(--hairline) !important;
+      border-radius: 14px !important;
+    }
+    .chapter-card:hover {
+      border-color: #B8C7B5 !important;
+      background-color: #FDFBF7 !important;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Minimalist Ebook Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur hairline-b">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8">
+            <div class="flex items-center justify-between h-14 gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="index.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-teal-700 hover:border-slate-900 hover:text-slate-900 transition shrink-0 whitespace-nowrap">Contents</a>
+          <span class="text-slate-300 hidden sm:inline">/</span>
+          <span class="text-sm font-medium text-slate-900 truncate">Ch. 4 Heat Capacity</span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="heat-ch3-heat-transfer.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 3 Heat Transfer Processes">&larr; Prev</a>
+          <a href="heat-ch5-latent-heat.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 5 Latent Heat">Next &rarr;</a>
+          <button id="zhToggleBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Toggle Chinese key terms">
+            EN / 繁中
+          </button>
+        </div>
+      </div>
+      <!-- Section Jump Navigation -->
+      <nav aria-label="Chapter sections" class="flex items-center gap-1 sm:gap-4 overflow-x-auto no-scrollbar -mb-px">
+        <a href="#sec-4-1" class="nav-pill active" data-section="sec-4-1">4.1 Definitions &amp; Water</a>
+        <a href="#sec-4-2" class="nav-pill" data-section="sec-4-2">4.2 Q = mcΔT &amp; Lab</a>
+        <a href="#sec-4-3" class="nav-pill" data-section="sec-4-3">4.3 Mixtures</a>
+        <a href="#sec-4-4" class="nav-pill" data-section="sec-4-4">4.4 Theory vs Actual</a>
+      </nav>
+    </div>
+    <div class="h-[2px] w-full bg-slate-100">
+      <div id="readProgress" class="h-full bg-teal-700 transition-all duration-150" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-8 pt-10 pb-24">
+
+    <!-- Chapter Title Block -->
+    <section class="pb-10 hairline-b">
+      <p class="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-2">HKDSE Physics · Live Textbook · Chapter 4</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight mb-4">
+        Heat Capacity and Specific Heat Capacity
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        Why does a metal pan heat up in seconds while a pot of water on the same stove takes minutes? In this chapter, you will quantify how much energy is needed to change temperature, explore why water's unusually high specific heat capacity shapes our climate and technology, calculate final temperatures of multi-object mixtures, and analyse real-world energy loss.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
+        <span>3 Interactive Simulations</span>
+        <span>·</span>
+        <span>Step-by-Step Worked Examples (2- &amp; 3-Object Mixtures)</span>
+        <span>·</span>
+        <span>Instant Concept Checks</span>
+      </div>
+          <div data-bridge="from" class="mt-6 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700 max-w-2xl">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Connecting from Chapter 3</span>
+        In <a href="heat-ch3-heat-transfer.html" class="font-medium text-teal-700 hover:underline">Chapter 3</a>, we saw how conduction, convection, and radiation transfer heat—and why polystyrene cups, lids, and cotton wool minimise heat loss to the surroundings. Now we calculate the exact temperature change produced by that heat transfer.
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4.1: DEFINITIONS, HIGH CAPACITY & WATER (Points 1–3) -->
+    <!-- ========================================================= -->
+    <article id="sec-4-1" class="py-12 hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 4.1</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Heat Capacity, Specific Heat Capacity &amp; Water
+          <span class="zh-term">熱容量、比熱容量與水</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 text-[15.5px] sm:text-base max-w-3xl">
+        <!-- 1. Definitions -->
+        <p>
+          <strong class="text-slate-900 font-semibold">Heat capacity (<span class="math-var">C</span>)</strong><span class="zh-term">（熱容量）</span> of an object is the <strong class="text-slate-900 font-semibold">energy transferred to raise the temperature of the whole object by 1 °C</strong> (or 1 K). It depends on both the <em>material</em> and the <em>mass</em> of the object:
+        </p>
+        <div class="py-1.5 flex flex-wrap items-center gap-6">
+          <div class="math-eq">
+            <span class="math-var">C</span> =
+            <span class="frac"><span class="frac-num"><span class="math-var">Q</span></span><span class="frac-den">&Delta;<span class="math-var">T</span></span></span>
+          </div>
+          <span class="text-sm font-mono-num text-slate-500">Unit: J °C⁻¹ (or J K⁻¹)</span>
+        </div>
+
+        <p>
+          To compare <em>materials</em> fairly regardless of size, we define <strong class="text-slate-900 font-semibold">specific heat capacity (<span class="math-var">c</span>)</strong><span class="zh-term">（比熱容量）</span> as the <strong class="text-slate-900 font-semibold">energy transferred to raise the temperature of 1 kg of a substance by 1 °C</strong> (or 1 K):
+        </p>
+        <div class="py-1.5 flex flex-wrap items-center gap-6">
+          <div class="math-eq">
+            <span class="math-var">c</span> =
+            <span class="frac"><span class="frac-num"><span class="math-var">Q</span></span><span class="frac-den"><span class="math-var">m</span>&Delta;<span class="math-var">T</span></span></span>
+          </div>
+          <span class="text-sm font-mono-num text-slate-500">Unit: J kg⁻¹ °C⁻¹ &nbsp;·&nbsp; Note: C = mc</span>
+        </div>
+
+        <!-- 2. Interpretation of 'high' capacity -->
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">Interpreting a "High" Heat Capacity</h3>
+        <p class="pl-4 border-l-2 border-teal-700 text-slate-800">
+          <strong>Thermal inertia:</strong> A substance with a <strong>high specific heat capacity</strong> resists temperature change. For the same mass, it absorbs a <strong>large amount of energy</strong> for a small temperature rise (so it <strong>heats up slowly</strong>), and it releases a <strong>large amount of energy</strong> for a small temperature drop (so it <strong>cools down slowly</strong>).
+        </p>
+        <figure data-visual-aid="ch4-water-high-c" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Why Water's High Specific Heat Capacity Matters</div>
+          <svg viewBox="0 0 680 185" class="w-full h-auto max-h-[205px]" role="img" aria-label="Comparing equal energy input into 1 kg water versus 1 kg aluminium showing water warms much less">
+      <text x="340" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A3530">Same Mass (1 kg) + Same Heat Supplied (+42 000 J)</text>
+      <!-- Water Card -->
+      <rect x="46" y="34" width="268" height="122" rx="10" fill="rgba(71,104,133,0.10)" stroke="#476885" stroke-width="1.6"/>
+      <text x="180" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#476885">1 kg Water (c = 4200 J kg⁻¹ °C⁻¹)</text>
+      <rect x="86" y="72" width="188" height="22" rx="4" fill="#FFFDF9" stroke="#DDD5C8"/>
+      <rect x="86" y="72" width="36" height="22" rx="4" fill="#476885"/>
+      <text x="180" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#476885">ΔT = +10 °C only</text>
+      <text x="180" y="136" text-anchor="middle" font-size="10" fill="#6B635A">Huge thermal buffer → ideal coolant &amp; coastal moderator</text>
+
+      <!-- Aluminium Card -->
+      <rect x="366" y="34" width="268" height="122" rx="10" fill="rgba(184,86,66,0.10)" stroke="#B85642" stroke-width="1.6"/>
+      <text x="500" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#B85642">1 kg Aluminium (c = 900 J kg⁻¹ °C⁻¹)</text>
+      <rect x="406" y="72" width="188" height="22" rx="4" fill="#FFFDF9" stroke="#DDD5C8"/>
+      <rect x="406" y="72" width="168" height="22" rx="4" fill="#B85642"/>
+      <text x="500" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#B85642">ΔT = +46.7 °C!</text>
+      <text x="500" y="136" text-anchor="middle" font-size="10" fill="#6B635A">Heats up &amp; cools down 4.7× faster than water</text>
+    </svg>
+        </figure>
+
+        <!-- 3. Water as an example & applications -->
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">Water: High Specific Heat Capacity &amp; Applications</h3>
+        <p>
+          Water has an exceptionally high specific heat capacity of <strong class="font-mono-num text-slate-900">4200 J kg⁻¹ °C⁻¹</strong>—more than 4 times that of aluminium (<span class="font-mono-num">900</span>) and over 10 times that of copper (<span class="font-mono-num">385</span>). This makes water remarkably useful:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong class="text-slate-900 font-semibold">Car engine coolant:</strong> Water circulates around a hot engine, absorbing huge amounts of heat without its own temperature rising dangerously high.</li>
+          <li><strong class="text-slate-900 font-semibold">Coastal climate &amp; sea/land breezes:</strong> Because the sea has a much higher specific heat capacity than land, coastal cities like Hong Kong experience milder day–night and seasonal temperature swings.</li>
+          <li><strong class="text-slate-900 font-semibold">Human body temperature regulation:</strong> Our bodies are roughly 60–70% water, helping keep core body temperature steady near 37 °C despite changes in outside weather.</li>
+          <li><strong class="text-slate-900 font-semibold">Hot-water bags &amp; cooking:</strong> Hot water stores large thermal energy and cools slowly, keeping you warm for hours.</li>
+        </ul>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 4.1: HIGH VS LOW SPECIFIC HEAT CAPACITY -->
+      <div class="mt-10 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 4.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">High vs. Low Specific Heat Capacity: Heating &amp; Cooling Race</h3>
+          </div>
+          <span id="raceBadge" class="text-xs font-mono-num text-teal-700">Equal mass (1.0 kg) · Equal power (500 W)</span>
+        </div>
+        <p class="text-sm text-slate-500 mb-4">
+          Supply the exact same heating power to <strong>1.0 kg of Water</strong> and <strong>1.0 kg of another substance</strong>, and watch both temperatures plot live against time. Notice how high specific heat capacity produces a much gentler slope!
+        </p>
+
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button type="button" id="raceStartBtn" class="ctrl-btn accent-active">Start Heating</button>
+          <button type="button" id="raceCoolBtn" class="ctrl-btn">Test Cooling (from 90 °C)</button>
+          <button type="button" id="raceResetBtn" class="ctrl-btn">Reset</button>
+          <select id="raceSubSelect" aria-label="Compare substance" class="ctrl-btn text-xs !min-h-[40px]">
+            <option value="oil">vs. Cooking Oil (2000 J kg⁻¹ °C⁻¹)</option>
+            <option value="al" selected>vs. Aluminium (900 J kg⁻¹ °C⁻¹)</option>
+            <option value="cu">vs. Copper (385 J kg⁻¹ °C⁻¹)</option>
+          </select>
+        </div>
+
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="raceCanvas" class="h-[260px] sm:h-[280px]"></canvas>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 py-3.5 hairline-b text-center font-mono-num text-sm">
+          <div>
+            <span class="text-xs font-sans uppercase text-slate-400 block">Water (c = 4200)</span>
+            <span id="raceTWater" class="font-semibold text-blue-600">20.0 °C</span>
+          </div>
+          <div class="border-x border-slate-200">
+            <span class="text-xs font-sans uppercase text-slate-400 block">Energy Supplied</span>
+            <span id="raceEnergy" class="font-semibold text-slate-900">0 kJ</span>
+          </div>
+          <div>
+            <span id="raceOtherLbl" class="text-xs font-sans uppercase text-slate-400 block">Aluminium (c = 900)</span>
+            <span id="raceTOther" class="font-semibold text-red-600">20.0 °C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 4.1 -->
+      <div class="mt-10 zone-quiz" data-quiz="q41">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quick Concept Check 4.1</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          Equal masses of water (<span class="font-mono-num">c = 4200 J kg⁻¹ °C⁻¹</span>) and oil (<span class="font-mono-num">c = 2000 J kg⁻¹ °C⁻¹</span>) at 20 °C are heated by identical heaters for 3 minutes. Assuming no heat loss, which statement is correct?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A">A. Water absorbs more energy than oil.</button>
+          <button type="button" class="quiz-opt" data-choice="B" data-correct="true">B. Both absorb the same energy, but oil reaches a much higher temperature.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. Water reaches a higher temperature because its heat capacity is higher.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4.2: Q = mcΔT & EXPERIMENT (Point 4) -->
+    <!-- ========================================================= -->
+    <article id="sec-4-2" class="py-12 hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 4.2</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          The Formula <span class="math-var">Q</span> = <span class="math-var">mc</span>&Delta;<span class="math-var">T</span> &amp; Measuring Specific Heat Capacity
+          <span class="zh-term">公式與測量比熱容量實驗</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 text-[15.5px] sm:text-base max-w-3xl">
+        <p>
+          Rearranging the definition of specific heat capacity gives the central formula for heating or cooling without a change of state:
+        </p>
+        <div class="py-2 flex flex-wrap items-center gap-6">
+          <div class="math-eq text-xl">
+            <span class="math-var">Q</span> = <span class="math-var">mc</span>&Delta;<span class="math-var">T</span> = <span class="math-var">C</span>&Delta;<span class="math-var">T</span>
+          </div>
+          <div class="text-sm text-slate-500 font-mono-num">
+            With an electrical heater of power P for time t: &nbsp; Pt = mcΔT
+          </div>
+        </div>
+
+        <h3 class="text-lg font-semibold text-slate-900 pt-2">Laboratory Experiment: Measuring <span class="math-var">c</span> of an Aluminium Block or Water</h3>
+        <p>
+          To measure the specific heat capacity of an aluminium block (or water) in the laboratory, we supply a known amount of electrical energy <span class="math-var">E</span> = <span class="math-var">Pt</span> (read from a joulemeter or calculated from power &times; time) using an immersion heater and record the initial temperature <span class="math-var">T</span><sub>1</sub> and maximum final temperature <span class="math-var">T</span><sub>2</sub>:
+        </p>
+        <div class="py-1">
+          <div class="math-eq">
+            <span class="math-var">c</span><sub>exp</sub> =
+            <span class="frac"><span class="frac-num"><span class="math-var">E</span></span><span class="frac-den"><span class="math-var">m</span>(<span class="math-var">T</span><sub>2</sub> &minus; <span class="math-var">T</span><sub>1</sub>)</span></span>
+          </div>
+        </div>
+
+        <p class="text-sm text-slate-600 font-semibold pt-1">Key experimental precautions (frequently tested in HKDSE):</p>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
+          <li><strong class="text-slate-900">Wrap with cotton wool / place on polystyrene mat:</strong> Reduces heat loss to the surroundings by conduction and convection.</li>
+          <li><strong class="text-slate-900">Add a few drops of oil into the holes of a metal block:</strong> Ensures good thermal contact between the heater/thermometer and the block.</li>
+          <li><strong class="text-slate-900">Stir water gently and continuously (for liquid experiment):</strong> Ensures uniform temperature throughout the water.</li>
+          <li><strong class="text-slate-900">Wait for the highest reading after switching off the heater:</strong> Heat continues to conduct from the hot heater into the block/water for a short time after power is cut.</li>
+        </ul>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 4.2: FULL GUIDED VIRTUAL LAB (PROCEDURE -> DATA -> GRAPH -> ERROR ANALYSIS) -->
+      <div class="mt-10 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 4.2 · Guided Virtual Lab</span>
+            <h3 id="labTitle" class="text-lg font-semibold text-slate-900">Virtual Lab: Measuring Specific Heat Capacity of Water</h3>
+          </div>
+          <span id="labBadge" class="text-xs font-mono-num text-teal-700">Water · m = 0.50 kg · True c = 4200 J kg⁻¹ °C⁻¹</span>
+        </div>
+        <p id="labDesc" class="text-sm text-slate-500 mb-4">
+          Walk through the complete scientific investigation: review the <strong>Procedure</strong>, collect timed readings in the <strong>Data Table</strong>, plot the <strong>E–ΔT Graph</strong> to calculate <span class="math-var">c</span> from the slope, and evaluate <strong>Error Analysis</strong>.
+        </p>
+
+        <!-- Setup & Condition Controls -->
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button type="button" id="labModeWater" class="ctrl-btn active">Water (Polystyrene Cup)</button>
+          <button type="button" id="labModeAl" class="ctrl-btn">Aluminium Block</button>
+          <button type="button" id="labInsulOn" class="ctrl-btn active">Insulation: Ideal</button>
+          <button type="button" id="labInsulOff" class="ctrl-btn">Poor Insulation (Heat Loss)</button>
+        </div>
+
+        <!-- 4-Stage Guided Lab Tabs -->
+        <div class="flex items-center gap-1 sm:gap-4 overflow-x-auto no-scrollbar hairline-t hairline-b mb-4">
+          <button type="button" id="labStep1Tab" class="nav-pill active !py-2.5">1. Setup &amp; Procedure</button>
+          <button type="button" id="labStep2Tab" class="nav-pill !py-2.5">2. Run &amp; Data Table</button>
+          <button type="button" id="labStep3Tab" class="nav-pill !py-2.5">3. Plot Graph &amp; Slope</button>
+          <button type="button" id="labStep4Tab" class="nav-pill !py-2.5">4. Error Analysis</button>
+        </div>
+
+        <!-- STAGE 1 & 2 SHARED APPARATUS CANVAS -->
+        <div id="labApparatusWrap">
+          <div class="w-full hairline-b">
+            <canvas id="labCanvas" class="h-[325px] sm:h-[345px]"></canvas>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3.5 hairline-b text-sm font-mono-num">
+            <div>
+              <span class="text-xs font-sans uppercase text-slate-400 block">Time / Energy E</span>
+              <span id="labEnergyOut" class="font-semibold text-slate-900">0 s · 0 J</span>
+            </div>
+            <div>
+              <span class="text-xs font-sans uppercase text-slate-400 block">Temp Rise ΔT</span>
+              <span id="labDtOut" class="font-semibold text-red-600">0.0 °C</span>
+            </div>
+            <div>
+              <span class="text-xs font-sans uppercase text-slate-400 block">Measured <span class="math-var">c</span><sub>exp</sub></span>
+              <span id="labCExpOut" class="font-semibold text-teal-700">—</span>
+            </div>
+            <div>
+              <span id="labTrueLbl" class="text-xs font-sans uppercase text-slate-400 block">vs. True c (4200)</span>
+              <span id="labCompOut" class="font-semibold text-slate-600">Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STAGE 1 PANEL: PROCEDURE -->
+        <div id="labPanel1" class="pt-4 space-y-3 text-sm text-slate-700">
+          <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Step-by-Step Procedure</div>
+          <ol id="labProcList" class="list-decimal pl-5 space-y-1.5">
+            <li>Measure the mass of an empty polystyrene cup, add water, and weigh again to obtain the exact mass of water (<span class="font-mono-num">m = 0.50 kg</span>).</li>
+            <li>Submerge the <span class="font-mono-num">210 W</span> immersion heater completely in the water and place the thermometer bulb in the water (not touching the heater or cup bottom).</li>
+            <li>Cover the cup with a polystyrene lid to reduce heat loss and evaporation, and record the initial temperature <span class="font-mono-num">T₀ = 22.0 °C</span> at <span class="font-mono-num">t = 0 s</span>.</li>
+            <li>Switch on the power supply and stir gently and continuously. Record the joulemeter reading <span class="font-mono-num">E</span> and temperature <span class="font-mono-num">T</span> at regular intervals until <span class="font-mono-num">100 s</span>.</li>
+            <li>Switch off the heater, keep stirring, and record the maximum temperature reached before analysing the data on a graph.</li>
+          </ol>
+          <div class="pt-2">
+            <button type="button" id="labGoStep2" class="ctrl-btn accent-active">Proceed to Step 2: Run &amp; Collect Data &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STAGE 2 PANEL: LIVE RUN & DATA COLLECTION TABLE -->
+        <div id="labPanel2" class="hidden pt-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="labRunBtn" class="ctrl-btn accent-active">Start Trial &amp; Auto-Log Data</button>
+              <button type="button" id="labResetBtn" class="ctrl-btn">Reset Trial</button>
+            </div>
+            <button type="button" id="labGoStep3" class="ctrl-btn text-xs">Next: Plot Graph &rarr;</button>
+          </div>
+          <p class="text-xs text-slate-500">
+            <strong>Why collect 6 readings instead of just 1?</strong> Taking multiple pairs of <span class="font-mono-num">(ΔT, E)</span> lets us plot a graph to check linearity and reduce random reading error.
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm font-mono-num">
+              <thead>
+                <tr class="hairline-b text-slate-500 text-xs font-sans uppercase tracking-wider">
+                  <th class="py-2 pr-3 font-semibold">Time t (s)</th>
+                  <th class="py-2 px-3 font-semibold">Energy E (J)</th>
+                  <th class="py-2 px-3 font-semibold">Temp T (°C)</th>
+                  <th class="py-2 pl-3 font-semibold">ΔT = T &minus; T₀ (°C)</th>
+                </tr>
+              </thead>
+              <tbody id="labDataTbody" class="divide-y divide-slate-200 text-slate-700">
+                <tr><td colspan="4" class="py-4 text-center font-sans text-slate-400">Tap "Start Trial &amp; Auto-Log Data" to begin collecting measurements.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- STAGE 3 PANEL: GRAPH PLOTTING & SLOPE ANALYSIS -->
+        <div id="labPanel3" class="hidden pt-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Graph Analysis: Energy E (J) vs. Temperature Rise ΔT (°C)</div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="labFitBtn" class="ctrl-btn accent-active text-xs !min-h-[34px] !py-1 !px-3">Draw Best-Fit Line &amp; Slope</button>
+              <button type="button" id="labGoStep4" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-3">Next: Error Analysis &rarr;</button>
+            </div>
+          </div>
+          <div class="w-full hairline-t hairline-b">
+            <canvas id="labGraphCanvas" class="h-[265px] sm:h-[285px]"></canvas>
+          </div>
+          <div id="labSlopeCalcBox" class="text-sm text-slate-700 space-y-1.5 bg-slate-50 px-4 py-3 rounded">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">How to Find c From the Graph</div>
+            <p>Since <span class="font-mono-num text-slate-900">E = mc ΔT</span> has the straight-line form <span class="font-mono-num text-slate-900">y = slope &times; x</span>, the <strong>slope</strong> of the <span class="font-mono-num">E</span>–<span class="font-mono-num">ΔT</span> graph equals <span class="font-mono-num">mc</span>, so <strong class="text-teal-700 font-mono-num">c = slope / m</strong>.</p>
+            <p id="labSlopeResult" class="font-mono-num text-slate-900 pt-1">Run the trial in Step 2 first, then tap "Draw Best-Fit Line &amp; Slope".</p>
+          </div>
+        </div>
+
+        <!-- STAGE 4 PANEL: ERROR ANALYSIS & IMPROVEMENTS -->
+        <div id="labPanel4" class="hidden pt-4 space-y-4 text-sm text-slate-700">
+          <div id="labErrSummary" class="grid grid-cols-1 sm:grid-cols-3 gap-3 py-3.5 hairline-t hairline-b font-mono-num text-center">
+            <div>
+              <span class="text-xs font-sans uppercase text-slate-400 block">Standard Value (<span class="math-var">c</span><sub>true</sub>)</span>
+              <span id="labErrTrue" class="font-semibold text-slate-900">4200 J kg⁻¹ °C⁻¹</span>
+            </div>
+            <div class="sm:border-x border-slate-200">
+              <span class="text-xs font-sans uppercase text-slate-400 block">Your Experimental <span class="math-var">c</span><sub>exp</sub></span>
+              <span id="labErrExp" class="font-semibold text-teal-700">—</span>
+            </div>
+            <div>
+              <span class="text-xs font-sans uppercase text-slate-400 block">Percentage Error</span>
+              <span id="labErrPct" class="font-semibold text-slate-600">Run trial first</span>
+            </div>
+          </div>
+
+          <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Key Sources of Error &amp; Improvements</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="hairline-b text-slate-500 text-xs uppercase tracking-wider">
+                  <th class="py-2 pr-3 font-semibold">Source of Error</th>
+                  <th class="py-2 px-3 font-semibold">Effect on <span class="math-var">c</span><sub>exp</sub></th>
+                  <th class="py-2 pl-3 font-semibold">Practical Improvement</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr>
+                  <td class="py-2 pr-3 font-medium text-slate-900">Heat loss to surroundings &amp; evaporation</td>
+                  <td class="py-2 px-3">ΔT is smaller than ideal &rarr; <strong class="text-red-600"><span class="math-var">c</span><sub>exp</sub> overestimated</strong></td>
+                  <td class="py-2 pl-3">Use a polystyrene cup with a lid; pre-cool water slightly below room temperature.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-3 font-medium text-slate-900">Energy absorbed by cup, stirrer &amp; heater</td>
+                  <td class="py-2 px-3">Less energy reaches water &rarr; <strong class="text-red-600"><span class="math-var">c</span><sub>exp</sub> overestimated</strong></td>
+                  <td class="py-2 pl-3">Use a lightweight polystyrene cup (negligible heat capacity) rather than a glass beaker.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-3 font-medium text-slate-900">Non-uniform temperature in water</td>
+                  <td class="py-2 px-3">Random reading error in T</td>
+                  <td class="py-2 pl-3">Stir gently and continuously; keep thermometer away from the heater and walls.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-3 font-medium text-slate-900">Residual heat left in heater after switch-off</td>
+                  <td class="py-2 px-3">Under-records final ΔT &rarr; <strong class="text-red-600"><span class="math-var">c</span><sub>exp</sub> overestimated</strong></td>
+                  <td class="py-2 pl-3">Continue stirring after switching off and record the <strong>highest</strong> temperature reached.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pt-1">
+            <button type="button" id="labTryLossBtn" class="ctrl-btn text-xs">Switch Insulation &amp; Re-Run Trial to Compare</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 4.2 -->
+      <div class="mt-10 zone-example" data-example="ex42">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Worked Example 4.2</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-4">
+          A <span class="font-mono-num">2000 W</span> electric kettle heats <span class="font-mono-num">1.5 kg</span> of water from <span class="font-mono-num">20 °C</span> to <span class="font-mono-num">100 °C</span>. Assuming no heat loss to the surroundings, calculate the time required. (Specific heat capacity of water = <span class="font-mono-num">4200 J kg⁻¹ °C⁻¹</span>.)
+        </p>
+        <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-slate-200">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Calculate energy required using Q = mcΔT</div>
+            <p class="mt-0.5 font-mono-num">Q = 1.5 &times; 4200 &times; (100 &minus; 20) = 1.5 &times; 4200 &times; 80 = 504 000 J</p>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · Find time using E = Pt</div>
+            <p class="mt-0.5 font-mono-num">t = Q / P = 504 000 / 2000 = <strong class="text-teal-700">252 s</strong> (4 minutes 12 seconds)</p>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-400 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4.3: ENERGY CONSERVATION IN MIXTURES (Points 5–6) -->
+    <!-- ========================================================= -->
+    <article id="sec-4-3" class="py-12 hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 4.3</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Energy Conservation in Mixtures (2 &amp; More Objects)
+          <span class="zh-term">混合與能量守恆</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 text-[15.5px] sm:text-base max-w-3xl">
+        <p>
+          When two or more objects at different temperatures are mixed in a well-insulated container (assuming <strong class="text-slate-900 font-semibold">no heat exchange with the surroundings</strong>), heat flows from the hotter object(s) to the colder object(s) until all reach a single common <strong class="text-slate-900 font-semibold">final equilibrium temperature (<span class="math-var">T<sub>f</sub></span>)</strong>.
+        </p>
+        <p class="pl-4 border-l-2 border-slate-900 text-slate-900">
+          <strong>Principle of Conservation of Energy:</strong><br />
+          <span class="font-mono-num text-sm sm:text-base">Total energy lost by hotter object(s) = Total energy gained by colder object(s)</span>
+        </p>
+
+        <h3 class="text-lg font-semibold text-slate-900 pt-2">Mixture of Two Objects</h3>
+        <p>
+          If Object 1 (hotter, <span class="math-var">T</span><sub>1</sub>) is mixed with Object 2 (colder, <span class="math-var">T</span><sub>2</sub>), then <span class="math-var">T</span><sub>1</sub> &gt; <span class="math-var">T<sub>f</sub></span> &gt; <span class="math-var">T</span><sub>2</sub>:
+        </p>
+        <div class="py-1 font-mono-num text-sm sm:text-base text-slate-900">
+          <span class="math-var">m</span><sub>1</sub><span class="math-var">c</span><sub>1</sub>(<span class="math-var">T</span><sub>1</sub> &minus; <span class="math-var">T</span><sub>f</sub>) = <span class="math-var">m</span><sub>2</sub><span class="math-var">c</span><sub>2</sub>(<span class="math-var">T</span><sub>f</sub> &minus; <span class="math-var">T</span><sub>2</sub>)
+        </div>
+
+        <h3 class="text-lg font-semibold text-slate-900 pt-2">Mixture of Three or More Objects</h3>
+        <p>
+          When <strong>three or more objects</strong> are mixed (such as a hot metal block dropped into cold water held inside a metal calorimeter cup), you can use the universal zero-sum form—which works automatically even before you know which middle-temperature object gains or loses heat!
+        </p>
+        <div class="py-1 font-mono-num text-sm sm:text-base text-teal-800">
+          <span class="math-var">m</span><sub>1</sub><span class="math-var">c</span><sub>1</sub>(<span class="math-var">T</span><sub>f</sub> &minus; <span class="math-var">T</span><sub>1</sub>) + <span class="math-var">m</span><sub>2</sub><span class="math-var">c</span><sub>2</sub>(<span class="math-var">T</span><sub>f</sub> &minus; <span class="math-var">T</span><sub>2</sub>) + <span class="math-var">m</span><sub>3</sub><span class="math-var">c</span><sub>3</sub>(<span class="math-var">T</span><sub>f</sub> &minus; <span class="math-var">T</span><sub>3</sub>) = 0
+        </div>
+        <div class="py-1.5 flex flex-wrap items-center gap-3 text-sm text-slate-600">
+          <span>Solving directly gives the heat-capacity weighted average:</span>
+          <span class="math-eq text-base">
+            <span class="math-var">T</span><sub>f</sub> =
+            <span class="frac">
+              <span class="frac-num"><span class="math-var">m</span><sub>1</sub><span class="math-var">c</span><sub>1</sub><span class="math-var">T</span><sub>1</sub> + <span class="math-var">m</span><sub>2</sub><span class="math-var">c</span><sub>2</sub><span class="math-var">T</span><sub>2</sub> + <span class="math-var">m</span><sub>3</sub><span class="math-var">c</span><sub>3</sub><span class="math-var">T</span><sub>3</sub></span>
+              <span class="frac-den"><span class="math-var">m</span><sub>1</sub><span class="math-var">c</span><sub>1</sub> + <span class="math-var">m</span><sub>2</sub><span class="math-var">c</span><sub>2</sub> + <span class="math-var">m</span><sub>3</sub><span class="math-var">c</span><sub>3</sub></span>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 4.3: 2-OBJECT & 3-OBJECT MIXTURE LAB -->
+      <div class="mt-10 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 4.3</span>
+            <h3 class="text-lg font-semibold text-slate-900">Thermal Mixing Lab: 2-Object &amp; 3-Object Energy Conservation</h3>
+          </div>
+          <span id="mixBadge" class="text-xs font-mono-num text-teal-700">Theoretical <span class="math-var">T</span><sub>f</sub> = 28.4 °C</span>
+        </div>
+        <p class="text-sm text-slate-500 mb-4">
+          Switch between a <strong>2-Object Mixture</strong> (Hot Copper + Cold Water) and a <strong>3-Object Mixture</strong> (Hot Copper + Cold Water + Aluminium Cup), adjust temperatures, and toggle <strong>Heat Loss to Room (22 °C)</strong> to compare theoretical vs. actual final temperature.
+        </p>
+
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button type="button" id="mixMode2" class="ctrl-btn active">2 Objects (Copper + Water)</button>
+          <button type="button" id="mixMode3" class="ctrl-btn">3 Objects (+ Aluminium Cup)</button>
+          <button type="button" id="mixLossToggle" class="ctrl-btn">Room Heat Loss: Off (Ideal)</button>
+          <button type="button" id="mixStartBtn" class="ctrl-btn accent-active">Mix Objects</button>
+          <button type="button" id="mixResetBtn" class="ctrl-btn">Reset</button>
+        </div>
+
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="mixCanvas" class="h-[250px] sm:h-[270px]"></canvas>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+              <label for="mixHotSlider">Hot Copper Block (0.5 kg, c = 385) Initial Temp</label>
+              <span id="mixHotVal" class="font-mono-num text-slate-900">100 °C</span>
+            </div>
+            <input id="mixHotSlider" type="range" min="50" max="150" value="100" class="slider-hot" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+              <label for="mixColdSlider">Cold Water (0.4 kg, c = 4200) Initial Temp</label>
+              <span id="mixColdVal" class="font-mono-num text-slate-900">20 °C</span>
+            </div>
+            <input id="mixColdSlider" type="range" min="5" max="40" value="20" class="slider-cold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 py-3.5 mt-3 hairline-t hairline-b text-sm font-mono-num">
+          <div>
+            <span class="text-xs font-sans uppercase text-slate-400 block">Theoretical <span class="math-var">T</span><sub>f</sub> (Ideal)</span>
+            <span id="mixTheoOut" class="font-semibold text-teal-700">28.2 °C</span>
+          </div>
+          <div>
+            <span class="text-xs font-sans uppercase text-slate-400 block">Actual <span class="math-var">T</span><sub>f</sub> (Live)</span>
+            <span id="mixActualOut" class="font-semibold text-slate-900">—</span>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <span class="text-xs font-sans uppercase text-slate-400 block">Energy Balance</span>
+            <span id="mixBalOut" class="font-semibold text-slate-600">Ready to mix</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 4.3A: TWO-OBJECT MIXTURE -->
+      <div class="mt-10 zone-example" data-example="ex43a">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Worked Example 4.3 · Two-Object Mixture</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-4">
+          A <span class="font-mono-num">0.40 kg</span> iron block (<span class="font-mono-num">c = 450 J kg⁻¹ °C⁻¹</span>) at <span class="font-mono-num">120 °C</span> is dropped into <span class="font-mono-num">0.50 kg</span> of water (<span class="font-mono-num">c = 4200 J kg⁻¹ °C⁻¹</span>) at <span class="font-mono-num">20 °C</span> in an insulated container. Find the final temperature <span class="math-var">T<sub>f</sub></span>.
+        </p>
+        <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-slate-200">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Set up Energy Lost = Energy Gained</div>
+            <p class="mt-0.5 font-mono-num"><span class="math-var">m</span><sub>iron</sub> <span class="math-var">c</span><sub>iron</sub> (120 &minus; <span class="math-var">T</span><sub>f</sub>) = <span class="math-var">m</span><sub>w</sub> <span class="math-var">c</span><sub>w</sub> (<span class="math-var">T</span><sub>f</sub> &minus; 20)</p>
+            <p class="mt-0.5 font-mono-num">0.40 &times; 450 &times; (120 &minus; <span class="math-var">T</span><sub>f</sub>) = 0.50 &times; 4200 &times; (<span class="math-var">T</span><sub>f</sub> &minus; 20)</p>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · Simplify and solve for <span class="math-var">T</span><sub>f</sub></div>
+            <p class="mt-0.5 font-mono-num">180 (120 &minus; <span class="math-var">T</span><sub>f</sub>) = 2100 (<span class="math-var">T</span><sub>f</sub> &minus; 20)</p>
+            <p class="mt-0.5 font-mono-num">21 600 &minus; 180 <span class="math-var">T</span><sub>f</sub> = 2100 <span class="math-var">T</span><sub>f</sub> &minus; 42 000 &nbsp;&rArr;&nbsp; 2280 <span class="math-var">T</span><sub>f</sub> = 63 600</p>
+            <p class="mt-0.5 font-mono-num"><span class="math-var">T</span><sub>f</sub> = 63 600 / 2280 = <strong class="text-teal-700">27.9 °C</strong> (notice <span class="math-var">T</span><sub>f</sub> stays close to water's 20 °C because water has a much larger heat capacity!)</p>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-400 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+      </div>
+
+      <!-- WORKED EXAMPLE 4.3B: ADVANCED THREE-OBJECT MIXTURE -->
+      <div class="mt-10 zone-example" data-example="ex43b">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Worked Example 4.4 · Advanced 3-Object Mixture</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-4">
+          An aluminium calorimeter cup (<span class="font-mono-num">m = 0.20 kg, c = 900 J kg⁻¹ °C⁻¹</span>) contains <span class="font-mono-num">0.30 kg</span> of cold water (<span class="font-mono-num">c = 4200 J kg⁻¹ °C⁻¹</span>), both initially at <span class="font-mono-num">15 °C</span>. A hot copper block (<span class="font-mono-num">m = 0.50 kg, c = 385 J kg⁻¹ °C⁻¹</span>) at <span class="font-mono-num">100 °C</span> AND <span class="font-mono-num">0.20 kg</span> of warm water at <span class="font-mono-num">60 °C</span> are added together. Assuming no heat loss to the surroundings, find the final temperature <span class="math-var">T<sub>f</sub></span>.
+        </p>
+        <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-slate-200">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Compute heat capacity (C = mc) of each object</div>
+            <p class="mt-0.5 font-mono-num"><span class="math-var">C</span><sub>cup</sub> = 0.20 &times; 900 = 180 J °C⁻¹ &nbsp;(at 15 °C)</p>
+            <p class="mt-0.5 font-mono-num"><span class="math-var">C</span><sub>cold</sub> = 0.30 &times; 4200 = 1260 J °C⁻¹ &nbsp;(at 15 °C)</p>
+            <p class="mt-0.5 font-mono-num"><span class="math-var">C</span><sub>Cu</sub> = 0.50 &times; 385 = 192.5 J °C⁻¹ &nbsp;(at 100 °C)</p>
+            <p class="mt-0.5 font-mono-num"><span class="math-var">C</span><sub>warm</sub> = 0.20 &times; 4200 = 840 J °C⁻¹ &nbsp;(at 60 °C)</p>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · Apply zero-sum energy conservation (Σ Cᵢ(<span class="math-var">T</span><sub>f</sub> − Tᵢ) = 0)</div>
+            <p class="mt-0.5 font-mono-num">180(<span class="math-var">T</span><sub>f</sub> &minus; 15) + 1260(<span class="math-var">T</span><sub>f</sub> &minus; 15) + 192.5(<span class="math-var">T</span><sub>f</sub> &minus; 100) + 840(<span class="math-var">T</span><sub>f</sub> &minus; 60) = 0</p>
+          </div>
+          <div class="step-item step-hidden" data-step="3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 3 · Collect <span class="math-var">T</span><sub>f</sub> terms and solve</div>
+            <p class="mt-0.5 font-mono-num">(180 + 1260 + 192.5 + 840) <span class="math-var">T</span><sub>f</sub> = 180(15) + 1260(15) + 192.5(100) + 840(60)</p>
+            <p class="mt-0.5 font-mono-num">2472.5 <span class="math-var">T</span><sub>f</sub> = 2700 + 18 900 + 19 250 + 50 400 = 91 250</p>
+            <p class="mt-0.5 font-mono-num"><span class="math-var">T</span><sub>f</sub> = 91 250 / 2472.5 = <strong class="text-teal-700">36.9 °C</strong></p>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-400 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4.4: THEORETICAL VS ACTUAL RESULT & ENERGY LOSS (Point 7) -->
+    <!-- ========================================================= -->
+    <article id="sec-4-4" class="py-12 scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 4.4</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Theoretical Result vs. Actual Result: Energy Loss
+          <span class="zh-term">理論值、實驗值與能量散失</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 text-[15.5px] sm:text-base max-w-3xl">
+        <p>
+          In textbook calculations, we usually assume <strong class="text-slate-900 font-semibold">no heat exchange with the surroundings</strong>. In real laboratory experiments, however, perfect thermal insulation is impossible—some energy always escapes to (or enters from) the room, the container, and the thermometer.
+        </p>
+
+        <div class="overflow-x-auto pt-2">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="hairline-b text-slate-500 text-xs uppercase tracking-wider">
+                <th class="py-2.5 pr-4 font-semibold">Experiment</th>
+                <th class="py-2.5 px-4 font-semibold">What Actually Happens</th>
+                <th class="py-2.5 pl-4 font-semibold">Actual vs. Theoretical Result</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-slate-900">Measuring <span class="math-var">c</span> with an immersion heater</td>
+                <td class="py-2.5 px-4">Part of the heater's energy <span class="math-var">E</span> is lost to the air and absorbed by the cup/heater, so the actual temperature rise &Delta;<span class="math-var">T</span> is <strong>smaller</strong> than ideal.</td>
+                <td class="py-2.5 pl-4">Since <span class="font-mono-num">c = E / (mΔT)</span> has a smaller denominator, <strong><span class="math-var">c</span><sub>actual</sub> &gt; <span class="math-var">c</span><sub>theoretical</sub></strong> (overestimated).</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-slate-900">Mixing hot object + cold water (above room temp)</td>
+                <td class="py-2.5 px-4">Heat is lost to the cooler room and absorbed by the container during mixing.</td>
+                <td class="py-2.5 pl-4"><strong>Actual <span class="math-var">T<sub>f</sub></span> &lt; Theoretical <span class="math-var">T<sub>f</sub></span></strong>.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-slate-900">Mixing very cold mixture (below room temp)</td>
+                <td class="py-2.5 px-4">Heat is <em>gained</em> from the warmer room air through the cup walls.</td>
+                <td class="py-2.5 pl-4"><strong>Actual <span class="math-var">T<sub>f</sub></span> &gt; Theoretical <span class="math-var">T<sub>f</sub></span></strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="pl-4 border-l-2 border-teal-700 text-slate-800">
+          <strong>Smart lab trick (pre-cooling):</strong> In the heater experiment, if room temperature is 25 °C and you heat water from 20 °C to 30 °C, heat gained from the room during the first half (20 &rarr; 25 °C) roughly cancels heat lost to the room during the second half (25 &rarr; 30 °C)!
+        </p>
+        <figure data-visual-aid="ch4-energy-loss-flow" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Why Measured Specific Heat Capacity Exceeds the True Value</div>
+          <svg viewBox="0 0 680 190" class="w-full h-auto max-h-[210px]" role="img" aria-label="Energy flow diagram showing electrical energy supplied splitting into useful heat absorbed and heat lost to surroundings">
+      <!-- Heater Input Box -->
+      <rect x="26" y="58" width="168" height="72" rx="10" fill="#F5F0E6" stroke="#A6763E" stroke-width="1.8"/>
+      <text x="110" y="84" text-anchor="middle" font-size="11.5" font-weight="600" fill="#996A36">Electrical Energy Supplied</text>
+      <text x="110" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#3A3530">E = P t</text>
+      <text x="110" y="120" text-anchor="middle" font-size="9.5" fill="#6B635A">(recorded by joulemeter)</text>
+
+      <!-- Upper Path: Useful Heat -->
+      <path d="M 194 82 C 250 82 260 54 314 54" fill="none" stroke="#5A7357" stroke-width="3"/>
+      <polygon points="322,54 311,48 311,60" fill="#5A7357"/>
+      <rect x="326" y="20" width="328" height="64" rx="10" fill="#EFF4EE" stroke="#5A7357" stroke-width="1.6"/>
+      <text x="490" y="44" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5A7357">Useful Heat Absorbed by Object (mcΔT)</text>
+      <text x="490" y="64" text-anchor="middle" font-size="10" fill="#4E4740">Raises the temperature of the water / metal block</text>
+
+      <!-- Lower Path: Heat Loss -->
+      <path d="M 194 108 C 250 108 260 136 314 136" fill="none" stroke="#B85642" stroke-width="2.4" stroke-dasharray="5 3"/>
+      <polygon points="322,136 311,130 311,142" fill="#B85642"/>
+      <rect x="326" y="102" width="328" height="64" rx="10" fill="rgba(184,86,66,0.08)" stroke="#B85642" stroke-width="1.6"/>
+      <text x="490" y="126" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B85642">Heat Lost to Surroundings (Q<tspan dy="2.5" font-size="8.5">loss</tspan><tspan dy="-2.5">)</tspan></text>
+      <text x="490" y="146" text-anchor="middle" font-size="10" fill="#4E4740">Makes ΔT smaller than ideal → c<tspan dy="2.5" font-size="8">measured</tspan><tspan dy="-2.5"> = E/(mΔT) &gt; c</tspan><tspan dy="2.5" font-size="8">true</tspan></text>
+    </svg>
+        </figure>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 4.4 -->
+      <div class="mt-10 zone-quiz" data-quiz="q44">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quick Concept Check 4.4</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          A student measures the specific heat capacity of water using an immersion heater in an uninsulated beaker and obtains <span class="font-mono-num">4850 J kg⁻¹ °C⁻¹</span> instead of the standard <span class="font-mono-num">4200 J kg⁻¹ °C⁻¹</span>. What is the main reason for this higher value?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A" data-correct="true">A. Some supplied energy was lost to the surroundings and beaker, causing a smaller temperature rise ΔT for the same energy E.</button>
+          <button type="button" class="quiz-opt" data-choice="B">B. Water gained extra heat from the heater that the joulemeter failed to count.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. The student stirred the water too gently, making ΔT much larger than ideal.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- Chapter Footer Navigation -->
+        <!-- Storyline Bridge to Next Chapter -->
+    <section data-bridge="to" class="mt-8 mb-8 bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+      <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1.5">Looking Ahead · Chapter 5: Latent Heat & Change of State</div>
+      <p class="text-sm text-slate-700 leading-relaxed max-w-3xl">What happens when you keep heating ice at 0 °C or boiling water at 100 °C and the thermometer stops rising? <a href="heat-ch5-latent-heat.html" class="font-medium text-teal-700 hover:underline">Chapter 5 (Latent Heat)</a> explains where that energy goes—into molecular potential energy (Q = ml) rather than kinetic energy.</p>
+    </section>
+
+    <!-- Chapter Footer Navigation -->
+    <footer class="pt-8 hairline-t space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><a href="heat-ch3-heat-transfer.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">&larr; Ch. 3 Heat Transfer Processes</a></div>
+        <div class="flex items-center gap-2">
+          <a href="index.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">Table of Contents</a>
+        </div>
+        <div><a href="heat-ch5-latent-heat.html" class="ctrl-btn accent-active inline-flex items-center justify-center text-xs sm:text-sm no-underline">Ch. 5 Latent Heat &rarr;</a></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2">
+        <span>HKDSE Physics Live Textbook · Unit 1: Heat and Gases · Chapter 4</span>
+        <a href="#sec-4-1" class="text-slate-500 hover:text-slate-900 font-medium">Back to top &uarr;</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+       * 0. HEADER, BILINGUAL TOGGLE, READING PROGRESS & NAV SPY
+       * ========================================================= */
+      const zhToggleBtn = document.getElementById('zhToggleBtn');
+      zhToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('show-zh');
+        const on = document.body.classList.contains('show-zh');
+        zhToggleBtn.classList.toggle('bg-slate-900', on);
+        zhToggleBtn.classList.toggle('text-white', on);
+        zhToggleBtn.classList.toggle('border-slate-900', on);
+      });
+
+      const progressEl = document.getElementById('readProgress');
+      const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+      const sections = navPills.map(p => document.getElementById(p.dataset.section)).filter(Boolean);
+
+      function updateScrollUI() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressEl.style.width = pct.toFixed(1) + '%';
+        let currentId = sections[0]?.id || '';
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 150) currentId = sec.id;
+        }
+        navPills.forEach(p => p.classList.toggle('active', p.dataset.section === currentId));
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      function fitCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(300, Math.floor(rect.width));
+        const h = Math.max(200, Math.floor(rect.height));
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      /* =========================================================
+       * 1. SIM 4.1: HIGH VS LOW SPECIFIC HEAT CAPACITY RACE
+       * ========================================================= */
+      const raceCanvas = document.getElementById('raceCanvas');
+      const raceStartBtn = document.getElementById('raceStartBtn');
+      const raceCoolBtn = document.getElementById('raceCoolBtn');
+      const raceResetBtn = document.getElementById('raceResetBtn');
+      const raceSubSelect = document.getElementById('raceSubSelect');
+      const raceTWater = document.getElementById('raceTWater');
+      const raceTOther = document.getElementById('raceTOther');
+      const raceEnergy = document.getElementById('raceEnergy');
+      const raceOtherLbl = document.getElementById('raceOtherLbl');
+
+      const substances = {
+        oil: { name: 'Cooking Oil', c: 2000 },
+        al: { name: 'Aluminium', c: 900 },
+        cu: { name: 'Copper', c: 385 }
+      };
+
+      const race = {
+        mode: 'heat', // 'heat' or 'cool'
+        running: false,
+        subKey: 'al',
+        t: 0,
+        maxT: 120, // simulated seconds
+        tempW: 20,
+        tempO: 20,
+        histW: [{ t: 0, T: 20 }],
+        histO: [{ t: 0, T: 20 }]
+      };
+
+      function resetRace(mode) {
+        race.mode = mode || 'heat';
+        race.running = false;
+        race.t = 0;
+        const startT = race.mode === 'heat' ? 20 : 90;
+        race.tempW = startT;
+        race.tempO = startT;
+        race.histW = [{ t: 0, T: startT }];
+        race.histO = [{ t: 0, T: startT }];
+        raceStartBtn.textContent = race.mode === 'heat' ? 'Start Heating' : 'Start Cooling';
+        const sub = substances[race.subKey];
+        raceOtherLbl.textContent = `${sub.name} (c = ${sub.c})`;
+        updateRaceReadouts();
+      }
+
+      function updateRaceReadouts() {
+        raceTWater.textContent = `${race.tempW.toFixed(1)} °C`;
+        raceTOther.textContent = `${race.tempO.toFixed(1)} °C`;
+        const energyKJ = (500 * race.t) / 1000;
+        raceEnergy.textContent = `${energyKJ.toFixed(1)} kJ`;
+      }
+
+      raceStartBtn.addEventListener('click', () => {
+        if (race.t >= race.maxT) resetRace(race.mode);
+        race.running = !race.running;
+        raceStartBtn.textContent = race.running ? 'Pause' : (race.mode === 'heat' ? 'Resume Heating' : 'Resume Cooling');
+      });
+      raceCoolBtn.addEventListener('click', () => {
+        resetRace('cool');
+        race.running = true;
+        raceStartBtn.textContent = 'Pause';
+      });
+      raceResetBtn.addEventListener('click', () => resetRace('heat'));
+      raceSubSelect.addEventListener('change', () => {
+        race.subKey = raceSubSelect.value;
+        resetRace(race.mode);
+      });
+      resetRace('heat');
+
+      function drawRace(dt) {
+        const { ctx, w, h } = fitCanvas(raceCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        if (race.running && race.t < race.maxT) {
+          const simDt = dt * 18; // 18 sim-seconds per real second
+          race.t = Math.min(race.maxT, race.t + simDt);
+          const P = 500; // W
+          const sub = substances[race.subKey];
+          const sign = race.mode === 'heat' ? 1 : -1;
+          race.tempW = Math.max(10, Math.min(115, race.tempW + sign * (P * simDt) / 4200));
+          race.tempO = Math.max(10, Math.min(115, race.tempO + sign * (P * simDt) / sub.c));
+          race.histW.push({ t: race.t, T: race.tempW });
+          race.histO.push({ t: race.t, T: race.tempO });
+          if (race.t >= race.maxT) {
+            race.running = false;
+            raceStartBtn.textContent = 'Replay';
+          }
+          updateRaceReadouts();
+        }
+
+        const padL = 52, padR = 24, padT = 38, padB = 42;
+        const gw = w - padL - padR, gh = h - padT - padB;
+
+        const tToX = (t) => padL + (t / race.maxT) * gw;
+        const TToY = (T) => padT + gh - ((T - 10) / 110) * gh;
+
+        // Grid
+        ctx.strokeStyle = '#F1F5F9';
+        ctx.lineWidth = 1;
+        for (let T = 20; T <= 120; T += 20) {
+          const y = TToY(T);
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + gw, y); ctx.stroke();
+        }
+
+        // Axes
+        ctx.strokeStyle = '#857C73';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT);
+        ctx.lineTo(padL, padT + gh);
+        ctx.lineTo(padL + gw, padT + gh);
+        ctx.stroke();
+
+        ctx.fillStyle = '#6B635A';
+        ctx.font = '10.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'right';
+        for (let T = 20; T <= 120; T += 20) {
+          ctx.fillText(`${T}°`, padL - 7, TToY(T) + 3.5);
+        }
+        ctx.textAlign = 'center';
+        [0, 30, 60, 90, 120].forEach(t => ctx.fillText(`${t}s`, tToX(t), padT + gh + 16));
+        ctx.font = '500 11px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillText('Time t (s)  [Constant Power = 500 W]', padL + gw / 2, h - 8);
+
+        // Plot Water curve
+        ctx.strokeStyle = '#476885';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        race.histW.forEach((p, idx) => {
+          const x = tToX(p.t), y = TToY(p.T);
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Plot Other substance curve
+        ctx.strokeStyle = '#B85642';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        race.histO.forEach((p, idx) => {
+          const x = tToX(p.t), y = TToY(p.T);
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Endpoint dots & labels
+        const lw = race.histW[race.histW.length - 1];
+        const lo = race.histO[race.histO.length - 1];
+        ctx.fillStyle = '#476885';
+        ctx.beginPath(); ctx.arc(tToX(lw.t), TToY(lw.T), 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#B85642';
+        ctx.beginPath(); ctx.arc(tToX(lo.t), TToY(lo.T), 4.5, 0, Math.PI * 2); ctx.fill();
+
+        // Dedicated top legend band (never overlaps curves)
+        ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#476885';
+        ctx.fillText('— Water (high c: gentle slope)', padL, 16);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#B85642';
+        ctx.fillText(`— ${substances[race.subKey].name} (lower c: steeper slope)`, padL + gw, 16);
+      }
+
+      /* =========================================================
+       * 2. SIM 4.2: FULL 4-STAGE GUIDED VIRTUAL LAB (WATER + AL)
+       * ========================================================= */
+      const labCanvas = document.getElementById('labCanvas');
+      const labGraphCanvas = document.getElementById('labGraphCanvas');
+      const labApparatusWrap = document.getElementById('labApparatusWrap');
+      const labModeWater = document.getElementById('labModeWater');
+      const labModeAl = document.getElementById('labModeAl');
+      const labTitle = document.getElementById('labTitle');
+      const labBadge = document.getElementById('labBadge');
+      const labTrueLbl = document.getElementById('labTrueLbl');
+      const labProcList = document.getElementById('labProcList');
+      const labRunBtn = document.getElementById('labRunBtn');
+      const labInsulOn = document.getElementById('labInsulOn');
+      const labInsulOff = document.getElementById('labInsulOff');
+      const labResetBtn = document.getElementById('labResetBtn');
+      const labEnergyOut = document.getElementById('labEnergyOut');
+      const labDtOut = document.getElementById('labDtOut');
+      const labCExpOut = document.getElementById('labCExpOut');
+      const labCompOut = document.getElementById('labCompOut');
+      const labDataTbody = document.getElementById('labDataTbody');
+      const labFitBtn = document.getElementById('labFitBtn');
+      const labSlopeResult = document.getElementById('labSlopeResult');
+      const labErrTrue = document.getElementById('labErrTrue');
+      const labErrExp = document.getElementById('labErrExp');
+      const labErrPct = document.getElementById('labErrPct');
+      const labTryLossBtn = document.getElementById('labTryLossBtn');
+
+      const stepTabs = [
+        document.getElementById('labStep1Tab'),
+        document.getElementById('labStep2Tab'),
+        document.getElementById('labStep3Tab'),
+        document.getElementById('labStep4Tab')
+      ];
+      const stepPanels = [
+        document.getElementById('labPanel1'),
+        document.getElementById('labPanel2'),
+        document.getElementById('labPanel3'),
+        document.getElementById('labPanel4')
+      ];
+
+      const labConfigs = {
+        water: {
+          title: 'Virtual Lab: Measuring Specific Heat Capacity of Water',
+          badge: 'Water · m = 0.50 kg · True c = 4200 J kg⁻¹ °C⁻¹',
+          mass: 0.50,
+          trueC: 4200,
+          power: 210,
+          duration: 100,
+          stepInterval: 20,
+          proc: [
+            'Measure the mass of an empty polystyrene cup, add water, and weigh again to obtain the exact mass of water (<span class="font-mono-num">m = 0.50 kg</span>).',
+            'Submerge the <span class="font-mono-num">210 W</span> immersion heater completely in the water and place the thermometer bulb in the water (away from the heater and walls).',
+            'Cover the cup with a polystyrene lid to reduce heat loss and evaporation, and record the initial temperature <span class="font-mono-num">T₀ = 22.0 °C</span> at <span class="font-mono-num">t = 0 s</span>.',
+            'Switch on the heater and stir gently and continuously. Log joulemeter energy <span class="font-mono-num">E</span> and temperature <span class="font-mono-num">T</span> every <span class="font-mono-num">20 s</span> up to <span class="font-mono-num">100 s</span>.',
+            'Switch off the heater, keep stirring, and record the highest temperature before plotting <span class="font-mono-num">E</span> against <span class="font-mono-num">ΔT</span>.'
+          ]
+        },
+        al: {
+          title: 'Virtual Lab: Measuring Specific Heat Capacity of an Aluminium Block',
+          badge: 'Aluminium · m = 1.0 kg · True c = 900 J kg⁻¹ °C⁻¹',
+          mass: 1.0,
+          trueC: 900,
+          power: 150,
+          duration: 60,
+          stepInterval: 12,
+          proc: [
+            'Measure the mass of the aluminium block (<span class="font-mono-num">m = 1.0 kg</span>) and wrap it in cotton wool on a polystyrene mat.',
+            'Add a few drops of oil into both holes for good thermal contact, then insert the <span class="font-mono-num">150 W</span> immersion heater and thermometer.',
+            'Record the initial temperature <span class="font-mono-num">T₀ = 22.0 °C</span> at <span class="font-mono-num">t = 0 s</span>.',
+            'Switch on the heater and log joulemeter energy <span class="font-mono-num">E</span> and temperature <span class="font-mono-num">T</span> every <span class="font-mono-num">12 s</span> up to <span class="font-mono-num">60 s</span>.',
+            'Switch off the heater and wait for the highest thermometer reading before plotting <span class="font-mono-num">E</span> against <span class="font-mono-num">ΔT</span>.'
+          ]
+        }
+      };
+
+      const lab = {
+        mode: 'water',
+        stage: 0, // 0..3
+        running: false,
+        insulated: true,
+        t: 0,
+        temp: 22.0,
+        startT: 22.0,
+        phase: 0,
+        records: [],
+        nextLogT: 0,
+        showFit: false
+      };
+
+      function setLabStage(idx) {
+        lab.stage = idx;
+        stepTabs.forEach((b, i) => b.classList.toggle('active', i === idx));
+        stepPanels.forEach((p, i) => p.classList.toggle('hidden', i !== idx));
+        labApparatusWrap.classList.toggle('hidden', idx >= 2);
+        if (idx === 2) drawLabGraph();
+        if (idx === 3) updateLabErrorPanel();
+      }
+
+      stepTabs.forEach((btn, idx) => btn.addEventListener('click', () => setLabStage(idx)));
+      document.getElementById('labGoStep2').addEventListener('click', () => setLabStage(1));
+      document.getElementById('labGoStep3').addEventListener('click', () => setLabStage(2));
+      document.getElementById('labGoStep4').addEventListener('click', () => setLabStage(3));
+
+      function renderLabTable() {
+        if (lab.records.length === 0) {
+          labDataTbody.innerHTML = '<tr><td colspan="4" class="py-4 text-center font-sans text-slate-400">Tap "Start Trial &amp; Auto-Log Data" to begin collecting measurements.</td></tr>';
+          return;
+        }
+        labDataTbody.innerHTML = lab.records.map(r => `
+          <tr>
+            <td class="py-2 pr-3">${r.t.toFixed(0)}</td>
+            <td class="py-2 px-3">${r.E.toFixed(0)}</td>
+            <td class="py-2 px-3">${r.T.toFixed(2)}</td>
+            <td class="py-2 pl-3 text-teal-700 font-semibold">${r.dT.toFixed(2)}</td>
+          </tr>
+        `).join('');
+      }
+
+      function computeLabSlope() {
+        if (lab.records.length < 2) return null;
+        // Least-squares slope through origin E = slope * dT
+        let num = 0, den = 0;
+        for (const r of lab.records) {
+          num += r.dT * r.E;
+          den += r.dT * r.dT;
+        }
+        return den > 0 ? num / den : null;
+      }
+
+      function updateLabErrorPanel() {
+        const cfg = labConfigs[lab.mode];
+        labErrTrue.textContent = `${cfg.trueC} J kg⁻¹ °C⁻¹`;
+        const slope = computeLabSlope();
+        if (!slope) {
+          labErrExp.textContent = '—';
+          labErrPct.textContent = 'Run trial in Step 2 first';
+          labErrPct.className = 'font-semibold text-slate-500';
+          return;
+        }
+        const cExp = slope / cfg.mass;
+        const pct = ((cExp - cfg.trueC) / cfg.trueC) * 100;
+        labErrExp.textContent = `${cExp.toFixed(0)} J kg⁻¹ °C⁻¹`;
+        if (Math.abs(pct) < 2) {
+          labErrPct.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}% (Ideal match)`;
+          labErrPct.className = 'font-semibold text-teal-700';
+        } else {
+          labErrPct.textContent = `+${pct.toFixed(1)}% (Overestimated due to heat loss)`;
+          labErrPct.className = 'font-semibold text-red-600';
+        }
+      }
+
+      function resetLab() {
+        const cfg = labConfigs[lab.mode];
+        lab.running = false;
+        lab.t = 0;
+        lab.temp = lab.startT;
+        lab.records = [];
+        lab.nextLogT = 0;
+        lab.showFit = false;
+        labTitle.textContent = cfg.title;
+        labBadge.textContent = cfg.badge;
+        labTrueLbl.textContent = `vs. True c (${cfg.trueC})`;
+        labProcList.innerHTML = cfg.proc.map(s => `<li>${s}</li>`).join('');
+        labRunBtn.textContent = 'Start Trial & Auto-Log Data';
+        labEnergyOut.textContent = '0 s · 0 J';
+        labDtOut.textContent = '0.0 °C';
+        labCExpOut.textContent = '—';
+        labCompOut.textContent = 'Ready';
+        labCompOut.className = 'font-semibold text-slate-600';
+        labSlopeResult.textContent = 'Run the trial in Step 2 first, then tap "Draw Best-Fit Line & Slope".';
+        renderLabTable();
+        if (lab.stage === 2) drawLabGraph();
+        if (lab.stage === 3) updateLabErrorPanel();
+      }
+
+      labModeWater.addEventListener('click', () => {
+        lab.mode = 'water';
+        labModeWater.classList.add('active'); labModeAl.classList.remove('active');
+        resetLab();
+      });
+      labModeAl.addEventListener('click', () => {
+        lab.mode = 'al';
+        labModeAl.classList.add('active'); labModeWater.classList.remove('active');
+        resetLab();
+      });
+      labInsulOn.addEventListener('click', () => {
+        lab.insulated = true;
+        labInsulOn.classList.add('active'); labInsulOff.classList.remove('active');
+        resetLab();
+      });
+      labInsulOff.addEventListener('click', () => {
+        lab.insulated = false;
+        labInsulOff.classList.add('active'); labInsulOn.classList.remove('active');
+        resetLab();
+      });
+      labRunBtn.addEventListener('click', () => {
+        const cfg = labConfigs[lab.mode];
+        if (lab.t >= cfg.duration) resetLab();
+        if (lab.records.length === 0) {
+          lab.records.push({ t: 0, E: 0, T: lab.startT, dT: 0 });
+          lab.nextLogT = cfg.stepInterval;
+          renderLabTable();
+        }
+        lab.running = !lab.running;
+        labRunBtn.textContent = lab.running ? 'Pause Trial' : 'Resume Trial';
+      });
+      labResetBtn.addEventListener('click', resetLab);
+      labFitBtn.addEventListener('click', () => {
+        lab.showFit = true;
+        const cfg = labConfigs[lab.mode];
+        const slope = computeLabSlope();
+        if (!slope) {
+          labSlopeResult.textContent = 'No data yet — run the trial in Step 2 first!';
+        } else {
+          const cExp = slope / cfg.mass;
+          labSlopeResult.innerHTML = `Slope = ΔE / Δ(ΔT) = <strong>${slope.toFixed(0)} J °C⁻¹</strong> &nbsp;&rArr;&nbsp; <span class="math-var">c</span><sub>exp</sub> = ${slope.toFixed(0)} / ${cfg.mass.toFixed(2)} = <strong class="text-teal-700">${cExp.toFixed(0)} J kg⁻¹ °C⁻¹</strong>`;
+        }
+        drawLabGraph();
+      });
+      labTryLossBtn.addEventListener('click', () => {
+        lab.insulated = !lab.insulated;
+        labInsulOn.classList.toggle('active', lab.insulated);
+        labInsulOff.classList.toggle('active', !lab.insulated);
+        resetLab();
+        setLabStage(1);
+      });
+      resetLab();
+
+      function drawLabGraph() {
+        const { ctx, w, h } = fitCanvas(labGraphCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const cfg = labConfigs[lab.mode];
+        const maxDT = 12;
+        const maxE = cfg.power * cfg.duration * 1.12;
+
+        const padL = 64, padR = 28, padT = 38, padB = 46;
+        const gw = w - padL - padR, gh = h - padT - padB;
+        const xToPx = (dT) => padL + (dT / maxDT) * gw;
+        const yToPy = (E) => padT + gh - (E / maxE) * gh;
+
+        // Subtle grid
+        ctx.strokeStyle = '#F1F5F9';
+        ctx.lineWidth = 1;
+        for (let dtTick = 0; dtTick <= maxDT; dtTick += 2) {
+          const px = xToPx(dtTick);
+          ctx.beginPath(); ctx.moveTo(px, padT); ctx.lineTo(px, padT + gh); ctx.stroke();
+        }
+        for (let i = 0; i <= 4; i++) {
+          const py = padT + (gh / 4) * i;
+          ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(padL + gw, py); ctx.stroke();
+        }
+
+        // Axes
+        ctx.strokeStyle = '#857C73';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT);
+        ctx.lineTo(padL, padT + gh);
+        ctx.lineTo(padL + gw, padT + gh);
+        ctx.stroke();
+
+        ctx.fillStyle = '#6B635A';
+        ctx.font = '10.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        for (let dtTick = 0; dtTick <= maxDT; dtTick += 2) {
+          ctx.fillText(String(dtTick), xToPx(dtTick), padT + gh + 16);
+        }
+        ctx.textAlign = 'right';
+        for (let i = 0; i <= 4; i++) {
+          const eVal = (maxE / 4) * (4 - i);
+          ctx.fillText(`${(eVal / 1000).toFixed(1)}k`, padL - 7, padT + (gh / 4) * i + 3.5);
+        }
+
+        ctx.fillStyle = '#4E4740';
+        ctx.font = '500 11px "Zen Kaku Gothic New", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Temperature Rise ΔT (°C)', padL + gw / 2, h - 8);
+        ctx.save();
+        ctx.translate(16, padT + gh / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText('Energy Supplied E (J)', 0, 0);
+        ctx.restore();
+
+        // Theoretical ideal dashed line (E = m * trueC * dT)
+        const idealSlope = cfg.mass * cfg.trueC;
+        const idealEndDT = Math.min(maxDT, maxE / idealSlope);
+        ctx.strokeStyle = '#AEA59B';
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(xToPx(0), yToPy(0));
+        ctx.lineTo(xToPx(idealEndDT), yToPy(idealEndDT * idealSlope));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#857C73';
+        ctx.font = '500 10.5px "Zen Kaku Gothic New", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`--- Theoretical line (c = ${cfg.trueC})`, padL, 16);
+        ctx.fillStyle = lab.insulated ? '#5A7357' : '#B85642';
+        ctx.textAlign = 'right';
+        ctx.fillText('— Experimental best-fit line', padL + gw, 16);
+
+        // Plot collected data points as crisp crosses (x)
+        ctx.strokeStyle = '#3A3530';
+        ctx.lineWidth = 1.8;
+        for (const r of lab.records) {
+          const px = xToPx(r.dT), py = yToPy(r.E);
+          ctx.beginPath();
+          ctx.moveTo(px - 4, py - 4); ctx.lineTo(px + 4, py + 4);
+          ctx.moveTo(px + 4, py - 4); ctx.lineTo(px - 4, py + 4);
+          ctx.stroke();
+        }
+
+        // Best-fit line + slope triangle when clicked
+        const slope = computeLabSlope();
+        if (lab.showFit && slope) {
+          const lastDT = lab.records[lab.records.length - 1].dT;
+          const endDT = Math.min(maxDT, Math.max(lastDT, maxE / slope));
+          ctx.strokeStyle = lab.insulated ? '#5A7357' : '#B85642';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(xToPx(0), yToPy(0));
+          ctx.lineTo(xToPx(endDT), yToPy(endDT * slope));
+          ctx.stroke();
+
+          // Rise/Run triangle between 20% and 80% of data range
+          const x1 = lastDT * 0.25, x2 = lastDT * 0.85;
+          const y1 = x1 * slope, y2 = x2 * slope;
+          ctx.strokeStyle = '#476885';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(xToPx(x1), yToPy(y1));
+          ctx.lineTo(xToPx(x2), yToPy(y1));
+          ctx.lineTo(xToPx(x2), yToPy(y2));
+          ctx.stroke();
+
+          ctx.fillStyle = '#476885';
+          ctx.font = '600 10.5px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`Δ(ΔT) = ${(x2 - x1).toFixed(1)}°C`, (xToPx(x1) + xToPx(x2)) / 2, Math.min(padT + gh - 4, yToPy(y1) + 15));
+          const deX = xToPx(x2);
+          const placeLeft = deX > padL + gw - 95;
+          ctx.textAlign = placeLeft ? 'right' : 'left';
+          ctx.fillText(`ΔE = ${(y2 - y1).toFixed(0)} J`, placeLeft ? deX - 8 : deX + 8, (yToPy(y1) + yToPy(y2)) / 2 + 4);
+        }
+      }
+
+      function drawPointerLabel(ctx, text, tx, ty, lx, ly, align) {
+        ctx.strokeStyle = '#AEA59B';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(lx, ly);
+        ctx.stroke();
+        ctx.fillStyle = '#4E4740';
+        ctx.font = '500 10.5px "Zen Kaku Gothic New", sans-serif';
+        ctx.textAlign = align || 'left';
+        ctx.fillText(text, lx + (align === 'right' ? -4 : 4), ly + 3.5);
+      }
+
+      function drawLab(dt) {
+        const cfg = labConfigs[lab.mode];
+        lab.phase += dt;
+
+        if (lab.running && lab.t < cfg.duration) {
+          const simDt = dt * (cfg.duration / 5.0);
+          lab.t = Math.min(cfg.duration, lab.t + simDt);
+          const dE = cfg.power * simDt;
+          const eff = lab.insulated ? 1.0 : 0.78;
+          lab.temp += (dE * eff) / (cfg.mass * cfg.trueC);
+
+          const E = cfg.power * lab.t;
+          const dT = lab.temp - lab.startT;
+          labEnergyOut.textContent = `${lab.t.toFixed(0)} s · ${E.toFixed(0)} J`;
+          labDtOut.textContent = `+${dT.toFixed(2)} °C`;
+          if (dT > 0.2) {
+            const cExp = E / (cfg.mass * dT);
+            labCExpOut.textContent = `${cExp.toFixed(0)} J kg⁻¹ °C⁻¹`;
+            if (lab.insulated) {
+              labCompOut.textContent = 'Matches true c';
+              labCompOut.className = 'font-semibold text-teal-700';
+            } else {
+              labCompOut.textContent = 'Overestimated (+28%)';
+              labCompOut.className = 'font-semibold text-red-600';
+            }
+          }
+
+          // Auto-log timed data points into the observation table
+          if (lab.t >= lab.nextLogT - 0.01 && lab.nextLogT <= cfg.duration) {
+            // Add tiny realistic thermometer reading noise (+/- 0.04 C) when poor insulation
+            const noise = lab.insulated ? 0 : (Math.random() - 0.5) * 0.08;
+            const loggedDT = Math.max(0.1, dT + noise);
+            lab.records.push({ t: lab.nextLogT, E: cfg.power * lab.nextLogT, T: lab.startT + loggedDT, dT: loggedDT });
+            lab.nextLogT += cfg.stepInterval;
+            renderLabTable();
+          }
+
+          if (lab.t >= cfg.duration) {
+            lab.running = false;
+            labRunBtn.textContent = 'Run Again';
+          }
+        }
+
+        if (lab.stage >= 2) return;
+        const { ctx, w, h } = fitCanvas(labCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.42;
+        const jx = Math.min(w - 150, cx + 135);
+
+        if (lab.mode === 'water') {
+          const cupTopW = 148, cupBotW = 114, cupH = 132;
+          const cupBotY = h - 38;
+          const cupTopY = cupBotY - cupH;
+          const xTL = cx - cupTopW / 2, xTR = cx + cupTopW / 2;
+          const xBL = cx - cupBotW / 2, xBR = cx + cupBotW / 2;
+
+          ctx.strokeStyle = '#DDD5C8';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(cx - 110, cupBotY + 1); ctx.lineTo(cx + 110, cupBotY + 1); ctx.stroke();
+
+          const waterTopY = cupTopY + 26;
+          const wl = xTL + (xBL - xTL) * (26 / cupH);
+          const wr = xTR + (xBR - xTR) * (26 / cupH);
+          const warmFrac = Math.min(1, (lab.temp - 22) / 10);
+          ctx.fillStyle = `rgba(${Math.round(37 + warmFrac * 80)}, ${Math.round(145 - warmFrac * 35)}, ${Math.round(235 - warmFrac * 60)}, 0.18)`;
+          ctx.beginPath();
+          ctx.moveTo(wl + 3, waterTopY); ctx.lineTo(wr - 3, waterTopY);
+          ctx.lineTo(xBR - 3, cupBotY - 2); ctx.lineTo(xBL + 3, cupBotY - 2);
+          ctx.closePath(); ctx.fill();
+
+          ctx.strokeStyle = '#38BDF8';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(wl + 3, waterTopY); ctx.lineTo(wr - 3, waterTopY); ctx.stroke();
+
+          if (lab.running) {
+            ctx.fillStyle = 'rgba(220, 38, 38, 0.35)';
+            for (let i = 0; i < 6; i++) {
+              const bx = cx - 22 + ((i * 11) % 30);
+              const by = cupBotY - 18 - ((lab.phase * 38 + i * 19) % (cupH - 42));
+              ctx.beginPath(); ctx.arc(bx, by, 2.2, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+
+          ctx.strokeStyle = lab.insulated ? '#857C73' : '#AEA59B';
+          ctx.lineWidth = lab.insulated ? 5.5 : 1.8;
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(xTL, cupTopY); ctx.lineTo(xBL, cupBotY);
+          ctx.lineTo(xBR, cupBotY); ctx.lineTo(xTR, cupTopY);
+          ctx.stroke();
+
+          if (lab.insulated) {
+            ctx.fillStyle = '#F1F5F9';
+            ctx.strokeStyle = '#857C73';
+            ctx.lineWidth = 1.4;
+            ctx.fillRect(xTL - 6, cupTopY - 8, cupTopW + 12, 9);
+            ctx.strokeRect(xTL - 6, cupTopY - 8, cupTopW + 12, 9);
+            ctx.fillStyle = '#5A7357';
+            ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Polystyrene Cup + Lid (Minimal Heat Loss)', cx, h - 10);
+          } else {
+            if (lab.temp > lab.startT + 0.4) {
+              ctx.strokeStyle = 'rgba(220, 38, 38, 0.55)';
+              ctx.lineWidth = 1.4;
+              for (let i = -1; i <= 1; i++) {
+                const sx = cx + i * 26;
+                const sy = cupTopY - 6 - ((lab.phase * 22 + (i + 1) * 9) % 24);
+                ctx.beginPath();
+                ctx.moveTo(sx, sy);
+                ctx.quadraticCurveTo(sx + 5, sy - 7, sx, sy - 14);
+                ctx.stroke();
+              }
+            }
+            ctx.fillStyle = '#B85642';
+            ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Open Glass Beaker: Heat Escaping to Room!', cx, h - 10);
+          }
+
+          const hx = cx - 22;
+          ctx.strokeStyle = '#6B635A';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(hx - 4, cupTopY - 30); ctx.lineTo(hx - 4, cupBotY - 26); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(hx + 4, cupTopY - 30); ctx.lineTo(hx + 4, cupBotY - 26); ctx.stroke();
+          ctx.strokeStyle = lab.running ? '#B85642' : '#857C73';
+          ctx.lineWidth = 3.2;
+          ctx.beginPath(); ctx.roundRect(hx - 9, cupBotY - 56, 18, 36, 4); ctx.stroke();
+
+          ctx.strokeStyle = '#6B635A';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(hx - 4, cupTopY - 30); ctx.lineTo(hx - 4, 22);
+          ctx.lineTo(jx + 67, 22); ctx.lineTo(jx + 67, cupTopY + 18);
+          ctx.stroke();
+
+          const thx = cx + 28;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#6B635A';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.roundRect(thx - 4.5, cupTopY - 52, 9, 140, 4.5); ctx.fill(); ctx.stroke();
+          const colH = 26 + ((lab.temp - 20) / 14) * 84;
+          ctx.fillStyle = '#B85642';
+          ctx.fillRect(thx - 2, cupTopY + 86 - colH, 4, colH);
+          ctx.beginPath(); ctx.arc(thx, cupTopY + 88, 6, 0, Math.PI * 2); ctx.fill();
+
+          const stirOff = lab.running ? Math.sin(lab.phase * 5) * 12 : 0;
+          const stx = cx - 48;
+          ctx.strokeStyle = '#3A3530';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(stx, cupTopY - 26 + stirOff); ctx.lineTo(stx, cupBotY - 26 + stirOff);
+          ctx.moveTo(stx - 8, cupBotY - 26 + stirOff); ctx.lineTo(stx + 8, cupBotY - 26 + stirOff);
+          ctx.stroke();
+
+          if (w > 430) {
+            const leftLblX = xTL - 26;
+            // Strictly spaced vertical slots (minimum 34px gap between labels — zero overlap)
+            drawPointerLabel(ctx, '210 W Heater', hx - 6, cupTopY - 40, leftLblX, cupTopY - 58, 'right');
+            drawPointerLabel(ctx, 'Stirrer', stx - 3, cupTopY - 20, leftLblX, cupTopY - 24, 'right');
+            if (lab.insulated) {
+              drawPointerLabel(ctx, 'Polystyrene lid', xTL - 6, cupTopY - 4, leftLblX, cupTopY + 12, 'right');
+            }
+            drawPointerLabel(ctx, 'Water (0.50 kg)', wl + 8, waterTopY + 30, leftLblX, waterTopY + 32, 'right');
+            drawPointerLabel(ctx, lab.insulated ? 'Polystyrene cup' : 'Glass beaker', xBL + 4, cupBotY - 24, leftLblX, cupBotY - 20, 'right');
+            // Thermometer label cleanly on the right side of the stem, well below the wire
+            drawPointerLabel(ctx, 'Thermometer', thx + 6, cupTopY - 38, thx + 26, cupTopY - 38, 'left');
+          }
+
+          const jy = cupTopY + 18;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#3A3530';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.roundRect(jx, jy, 134, 84, 6); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#857C73';
+          ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('POWER + JOULEMETER', jx + 67, jy + 18);
+          ctx.fillStyle = '#5A7357';
+          ctx.font = '600 16px "JetBrains Mono", monospace';
+          ctx.fillText(`${(cfg.power * lab.t).toFixed(0)} J`, jx + 67, jy + 46);
+          ctx.fillStyle = '#6B635A';
+          ctx.font = '11px "JetBrains Mono", monospace';
+          ctx.fillText(`T = ${lab.temp.toFixed(1)} °C`, jx + 67, jy + 68);
+        } else {
+          const blockW = 140, blockH = 122;
+          const bx = cx - blockW / 2, by = h - blockH - 42;
+          if (lab.insulated) {
+            ctx.fillStyle = '#F1F5F9';
+            ctx.strokeStyle = '#AEA59B';
+            ctx.setLineDash([4, 3]);
+            ctx.lineWidth = 1.4;
+            ctx.fillRect(bx - 16, by - 4, blockW + 32, blockH + 18);
+            ctx.strokeRect(bx - 16, by - 4, blockW + 32, blockH + 18);
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#5A7357';
+            ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Polystyrene & Cotton Wool Insulation', cx, h - 10);
+          } else {
+            ctx.fillStyle = '#B85642';
+            ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Uninsulated Block: Heat Escaping to Room!', cx, h - 10);
+          }
+          ctx.fillStyle = '#E6DFD3';
+          ctx.strokeStyle = '#6B635A';
+          ctx.lineWidth = 1.6;
+          ctx.fillRect(bx, by, blockW, blockH);
+          ctx.strokeRect(bx, by, blockW, blockH);
+          ctx.fillStyle = lab.running ? '#B85642' : '#857C73';
+          ctx.fillRect(bx + 32, by - 26, 16, 84);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#6B635A';
+          ctx.lineWidth = 1.2;
+          ctx.fillRect(bx + 94, by - 34, 10, 92);
+          ctx.strokeRect(bx + 94, by - 34, 10, 92);
+          const colH = 22 + ((lab.temp - 20) / 15) * 52;
+          ctx.fillStyle = '#B85642';
+          ctx.fillRect(bx + 97, by + 56 - colH, 4, colH);
+          if (w > 430) {
+            drawPointerLabel(ctx, '150 W Heater', bx + 32, by - 22, bx - 24, by - 28, 'right');
+            drawPointerLabel(ctx, 'Aluminium block (1.0 kg)', bx, by + 64, bx - 24, by + 64, 'right');
+            drawPointerLabel(ctx, 'Thermometer', bx + 105, by - 26, bx + 132, by - 26, 'left');
+          }
+          const jy = by + 18;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#3A3530';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.roundRect(jx, jy, 134, 84, 6); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#857C73';
+          ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('POWER + JOULEMETER', jx + 67, jy + 18);
+          ctx.fillStyle = '#5A7357';
+          ctx.font = '600 16px "JetBrains Mono", monospace';
+          ctx.fillText(`${(cfg.power * lab.t).toFixed(0)} J`, jx + 67, jy + 46);
+          ctx.fillStyle = '#6B635A';
+          ctx.font = '11px "JetBrains Mono", monospace';
+          ctx.fillText(`T = ${lab.temp.toFixed(1)} °C`, jx + 67, jy + 68);
+        }
+      }
+
+      /* =========================================================
+       * 3. SIM 4.3: 2-OBJECT & 3-OBJECT MIXTURE LAB
+       * ========================================================= */
+      const mixCanvas = document.getElementById('mixCanvas');
+      const mixMode2 = document.getElementById('mixMode2');
+      const mixMode3 = document.getElementById('mixMode3');
+      const mixLossToggle = document.getElementById('mixLossToggle');
+      const mixStartBtn = document.getElementById('mixStartBtn');
+      const mixResetBtn = document.getElementById('mixResetBtn');
+      const mixHotSlider = document.getElementById('mixHotSlider');
+      const mixColdSlider = document.getElementById('mixColdSlider');
+      const mixHotVal = document.getElementById('mixHotVal');
+      const mixColdVal = document.getElementById('mixColdVal');
+      const mixTheoOut = document.getElementById('mixTheoOut');
+      const mixActualOut = document.getElementById('mixActualOut');
+      const mixBalOut = document.getElementById('mixBalOut');
+      const mixBadge = document.getElementById('mixBadge');
+
+      const mix = {
+        threeObj: false,
+        heatLoss: false,
+        mixing: false,
+        tHotInit: 100,
+        tColdInit: 20,
+        tCupInit: 20,
+        tHot: 100,
+        tCold: 20,
+        tCup: 20,
+        prog: 0
+      };
+
+      function calcTheoTf() {
+        const C_cu = 0.5 * 385;   // 192.5 J/C
+        const C_w = 0.4 * 4200;   // 1680 J/C
+        const C_cup = mix.threeObj ? 0.25 * 900 : 0; // 225 J/C (Al cup at cold temp)
+        return (C_cu * mix.tHotInit + C_w * mix.tColdInit + C_cup * mix.tCupInit) / (C_cu + C_w + C_cup);
+      }
+
+      function resetMix() {
+        mix.mixing = false;
+        mix.prog = 0;
+        mix.tHot = mix.tHotInit;
+        mix.tCold = mix.tColdInit;
+        mix.tCup = mix.tColdInit;
+        mix.tCupInit = mix.tColdInit;
+        const tf = calcTheoTf();
+        mixTheoOut.textContent = `${tf.toFixed(1)} °C`;
+        mixBadge.innerHTML = `Theoretical <span class="math-var">T</span><sub>f</sub> = ${tf.toFixed(1)} °C`;
+        mixActualOut.textContent = '—';
+        mixBalOut.textContent = 'Ready to mix';
+        mixStartBtn.textContent = 'Mix Objects';
+      }
+
+      mixMode2.addEventListener('click', () => {
+        mix.threeObj = false;
+        mixMode2.classList.add('active'); mixMode3.classList.remove('active');
+        resetMix();
+      });
+      mixMode3.addEventListener('click', () => {
+        mix.threeObj = true;
+        mixMode3.classList.add('active'); mixMode2.classList.remove('active');
+        resetMix();
+      });
+      mixLossToggle.addEventListener('click', () => {
+        mix.heatLoss = !mix.heatLoss;
+        mixLossToggle.textContent = mix.heatLoss ? 'Room Heat Loss: On (22 °C)' : 'Room Heat Loss: Off (Ideal)';
+        mixLossToggle.classList.toggle('active', mix.heatLoss);
+        resetMix();
+      });
+      mixHotSlider.addEventListener('input', () => {
+        mix.tHotInit = Number(mixHotSlider.value);
+        mixHotVal.textContent = `${mix.tHotInit} °C`;
+        resetMix();
+      });
+      mixColdSlider.addEventListener('input', () => {
+        mix.tColdInit = Number(mixColdSlider.value);
+        mixColdVal.textContent = `${mix.tColdInit} °C`;
+        resetMix();
+      });
+      mixStartBtn.addEventListener('click', () => {
+        if (mix.prog >= 1) resetMix();
+        mix.mixing = true;
+        mixStartBtn.textContent = 'Mixing...';
+      });
+      mixResetBtn.addEventListener('click', resetMix);
+      resetMix();
+
+      function drawMix(dt) {
+        const { ctx, w, h } = fitCanvas(mixCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const tfTheo = calcTheoTf();
+        const roomT = 22;
+        // With room heat loss, actual Tf shifts 18% toward room temperature
+        const tfActual = mix.heatLoss ? tfTheo + (roomT - tfTheo) * 0.22 : tfTheo;
+
+        if (mix.mixing && mix.prog < 1) {
+          mix.prog = Math.min(1, mix.prog + dt * 0.55);
+          const ease = 1 - Math.pow(1 - mix.prog, 3);
+          mix.tHot = mix.tHotInit + (tfActual - mix.tHotInit) * ease;
+          mix.tCold = mix.tColdInit + (tfActual - mix.tColdInit) * ease;
+          mix.tCup = mix.tCupInit + (tfActual - mix.tCupInit) * ease;
+          mixActualOut.textContent = `${mix.tCold.toFixed(1)} °C`;
+          if (mix.prog >= 1) {
+            mix.mixing = false;
+            mixStartBtn.textContent = 'Remix';
+            mixBalOut.textContent = mix.heatLoss
+              ? `Actual < Theoretical (heat lost to room)`
+              : `Energy Lost = Energy Gained`;
+          } else {
+            mixBalOut.textContent = 'Exchanging heat...';
+          }
+        }
+
+        // Visual bars for each object's live temperature + dashed Theoretical Tf line
+        const padL = 56, padR = 30, padT = 40, padB = 46;
+        const gw = w - padL - padR, gh = h - padT - padB;
+        const tToY = (T) => padT + gh - (Math.max(0, Math.min(155, T)) / 155) * gh;
+
+        // Horizontal temperature grid
+        ctx.strokeStyle = '#F1F5F9';
+        ctx.lineWidth = 1;
+        [0, 50, 100, 150].forEach(T => {
+          const y = tToY(T);
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + gw, y); ctx.stroke();
+          ctx.fillStyle = '#AEA59B';
+          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText(`${T}°C`, padL - 8, y + 3.5);
+        });
+
+        const items = [
+          { name: 'Hot Copper', sub: '0.5 kg', T: mix.tHot, col: '#B85642' },
+          { name: 'Cold Water', sub: '0.4 kg', T: mix.tCold, col: '#476885' }
+        ];
+        if (mix.threeObj) {
+          items.push({ name: 'Al Cup', sub: '0.25 kg', T: mix.tCup, col: '#857C73' });
+        }
+
+        const slotW = gw / items.length;
+        const barW = Math.min(72, slotW * 0.45);
+        items.forEach((it, idx) => {
+          const cx = padL + slotW * (idx + 0.5);
+          const yTop = tToY(it.T);
+          const yBot = tToY(0);
+          ctx.fillStyle = it.col;
+          ctx.beginPath();
+          ctx.roundRect(cx - barW / 2, yTop, barW, Math.max(4, yBot - yTop), [5, 5, 0, 0]);
+          ctx.fill();
+
+          ctx.fillStyle = '#3A3530';
+          ctx.font = '600 12px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${it.T.toFixed(1)}°C`, cx, yTop - 8);
+
+          ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText(it.name, cx, yBot + 16);
+          ctx.fillStyle = '#857C73';
+          ctx.font = '10px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText(it.sub, cx, yBot + 30);
+        });
+
+        // Theoretical Tf dashed line
+        const yTheo = tToY(tfTheo);
+        ctx.strokeStyle = '#5A7357';
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(padL, yTheo);
+        ctx.lineTo(padL + gw, yTheo);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#5A7357';
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(`--- Theoretical Final T = ${tfTheo.toFixed(1)} °C`, padL + gw, 16);
+      }
+
+      /* =========================================================
+       * 4. WORKED EXAMPLES & CONCEPT CHECKS
+       * ========================================================= */
+      document.querySelectorAll('[data-example]').forEach(container => {
+        const steps = Array.from(container.querySelectorAll('.step-item'));
+        const nextBtn = container.querySelector('.ex-next');
+        const allBtn = container.querySelector('.ex-all');
+        const resetBtn = container.querySelector('.ex-reset');
+        const hint = container.querySelector('.ex-hint');
+        let shown = 0;
+
+        function renderSteps() {
+          steps.forEach((s, idx) => s.classList.toggle('step-hidden', idx >= shown));
+          if (hint) {
+            hint.textContent = shown === 0
+              ? 'Click Next Step to reveal the solution line by line.'
+              : shown < steps.length
+                ? `Showing ${shown} of ${steps.length} steps.`
+                : 'Complete solution shown.';
+          }
+        }
+        nextBtn.addEventListener('click', () => { if (shown < steps.length) { shown++; renderSteps(); } });
+        allBtn.addEventListener('click', () => { shown = steps.length; renderSteps(); });
+        resetBtn.addEventListener('click', () => { shown = 0; renderSteps(); });
+        renderSteps();
+      });
+
+      const quizExplanations = {
+        q41: 'Correct! Identical heaters for the same time supply the exact same energy Q. Since ΔT = Q / (mc), oil (smaller c) experiences a much larger temperature rise.',
+        q44: 'Correct! Heat lost to the surroundings and beaker means the water receives less energy than E, producing a smaller ΔT. Dividing the full E by this smaller ΔT overestimates c.'
+      };
+
+      document.querySelectorAll('[data-quiz]').forEach(block => {
+        const qId = block.dataset.quiz;
+        const opts = Array.from(block.querySelectorAll('.quiz-opt'));
+        const fb = block.querySelector('.quiz-feedback');
+        opts.forEach(btn => {
+          btn.addEventListener('click', () => {
+            opts.forEach(o => o.classList.remove('correct', 'wrong'));
+            if (btn.dataset.correct === 'true') {
+              btn.classList.add('correct');
+              fb.className = 'quiz-feedback mt-3 text-sm leading-relaxed text-teal-800';
+              fb.textContent = quizExplanations[qId];
+            } else {
+              btn.classList.add('wrong');
+              fb.className = 'quiz-feedback mt-3 text-sm leading-relaxed text-red-700';
+              fb.textContent = 'Not quite—check the formula and key idea in this section and try again.';
+            }
+            fb.classList.remove('hidden');
+          });
+        });
+      });
+
+      /* =========================================================
+       * 5. UNIFIED 60FPS ANIMATION LOOP
+       * ========================================================= */
+      let lastTime = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        drawRace(dt);
+        drawLab(dt);
+        drawMix(dt);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
