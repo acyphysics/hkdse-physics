@@ -338,7 +338,7 @@
       padding-top: 3.75rem !important;
       padding-bottom: 3.75rem !important;
     }
-    article .max-w-3xl { max-width: 66ch; }
+    
 
     .hairline-t { border-top: 1px solid var(--hairline) !important; }
     .hairline-b { border-bottom: 1px solid var(--hairline) !important; }
@@ -411,6 +411,165 @@
       background-color: #FDFBF7 !important;
     }
 
+  
+    /* Full-width responsive layout (classroom projector & wide-screen friendly) */
+    header > div, main {
+      max-width: 1440px !important;
+      width: 100% !important;
+      padding-left: clamp(1.25rem, 3vw, 3.25rem) !important;
+      padding-right: clamp(1.25rem, 3vw, 3.25rem) !important;
+    }
+    article .max-w-3xl,
+    main .max-w-3xl,
+    main .max-w-2xl {
+      max-width: 100% !important;
+    }
+    figure svg, div > svg:not(.sqrt-svg) {
+      max-height: 460px !important;
+      width: 100% !important;
+      height: auto !important;
+    }
+
+  
+    /* Interactive Misconception Buster (Terracotta-Washi accent) */
+    .zone-myth {
+      background-color: #FBF4F0;
+      border: 1px solid #EBD7CE;
+      border-left: 3.5px solid #B85642;
+      border-radius: 0 14px 14px 0;
+      padding: 1.45rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-myth { padding: 1.7rem 2.05rem; } }
+    .myth-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #DFC8BE;
+      border-radius: 8px;
+      background: #FFFDF9;
+      color: #3A3530;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .myth-btn:hover { border-color: #B85642; background: #F7ECE6; }
+    .myth-btn.picked-right { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .myth-btn.picked-trap { border-color: #B85642; background: #F8E5DF; color: #8B3B2B; }
+
+  
+    .sec-bridge {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      background: #F4EFE6;
+      border-left: 2.5px solid #5A7357;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #4E4740;
+    }
+  
+    /* === UNIFIED IPAD & SMARTPHONE RESPONSIVE ERGONOMICS === */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, .ctrl-btn, .myth-btn, .nav-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+    header nav, .overflow-x-auto, .math-display, .math-display-key {
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Safe-area support for iPhone/iPad landscape notches & home bar */
+    header > div, main {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    main {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    /* Touch-friendly range sliders & buttons on iPad & phones */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 6px;
+        margin: 0.35rem 0;
+        touch-action: pan-y;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.9rem;
+      }
+      .myth-btn {
+        min-height: 44px;
+        padding: 0.7rem 0.95rem;
+      }
+      .nav-pill {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+    }
+    /* iPad portrait: keep stacked Worked Example diagrams compact so steps stay in view */
+    @media (max-width: 1023px) {
+      .zone-example svg {
+        max-height: 260px;
+      }
+    }
+    /* Smartphone (<= 640px): clean breathing room, scrollable wide math without left clipping */
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+        line-height: 1.78;
+      }
+      .zone-lab, .zone-example, .zone-quiz, .zone-myth {
+        padding: 1rem 0.95rem;
+        border-radius: 10px;
+      }
+      .math-display, .math-display-key {
+        padding: 0.85rem 0.9rem;
+        align-items: flex-start;
+      }
+      .math-display .math-eq, .math-display-key .math-eq {
+        font-size: 1.02rem;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+      .math-align {
+        font-size: 1.0rem;
+        column-gap: 0.4rem;
+        row-gap: 0.58rem;
+        margin: 0 auto;
+      }
+      .sec-bridge {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.86rem;
+      }
+      header .h-14 {
+        height: auto;
+        min-height: 3.25rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+    }
+  
+    /* === UNIFIED DIAGRAM FONT & WORKED-EXAMPLE SCALE === */
+    svg text {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    .zone-example svg {
+      max-height: 195px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
   </style>
 </head>
 <body>
@@ -460,13 +619,6 @@
       <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
         How do we distinguish between how hot an object is and the thermal energy flowing between objects? In this chapter, you will explore temperature versus heat, the Zeroth Law of Thermodynamics, how thermometers work and are calibrated, common temperature scales and units across nature, and the mathematics of linear graphs that underpins measurement.
       </p>
-      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
-        <span>6 Interactive Diagrams</span>
-        <span>·</span>
-        <span>Step-by-Step Worked Examples</span>
-        <span>·</span>
-        <span>Instant Concept Checks</span>
-      </div>
     </section>
 
     <!-- ========================================================= -->
@@ -489,7 +641,7 @@
           <strong class="text-slate-900 font-semibold">Temperature</strong><span class="zh-term">（溫度）</span> is a measure of the <strong class="text-slate-900 font-semibold">degree of hotness</strong> of an object. It describes how hot or cold a body is, and it does <strong class="text-slate-900 font-semibold">not</strong> depend on the size or mass of the object—a small cup of boiling water and a huge pot of boiling water are at the exact same temperature (100 °C).
         </p>
         <figure data-visual-aid="ch1-temp-vs-heat" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
-          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Temperature (Hotness) vs. Heat (Energy Flow)</div>
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Temperature (Hotness) vs. Heat (Energy Flow)</div>
           <svg viewBox="0 0 680 195" class="w-full h-auto max-h-[215px]" role="img" aria-label="Comparison of temperature versus thermal energy and macroscopic heat flow to thermal equilibrium">
       <!-- Panel A: Sparkler vs Bathtub -->
       <text x="165" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A3530">A. High Temperature ≠ Large Energy</text>
@@ -655,12 +807,31 @@
         </div>
         <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
       </div>
+    
+      <!-- INTERACTIVE MISCONCEPTION BUSTER -->
+      <div class="mt-8 zone-myth" data-myth="m-ch1-1">
+        <span class="text-xs font-semibold uppercase tracking-widest text-red-600">Misconception Buster 1.1 · Test Your Intuition</span>
+        <p class="text-slate-900 font-medium text-[15.5px] mt-1.5 mb-3.5">
+          Think first: Does a glowing 1000 °C sparkler tip contain more thermal energy than a warm 40 °C bathtub?
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" class="myth-btn" data-guess="true">Sounds True to Me</button>
+          <button type="button" class="myth-btn" data-guess="myth">Wait — That's a Myth!</button>
+        </div>
+        <div class="myth-reveal hidden mt-4 pt-3.5 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <span class="myth-verdict"></span>Temperature only measures the degree of hotness, not total energy. Although the spark is far hotter (1000 °C), its tiny mass holds only a few joules—whereas the 40 °C bathtub has a huge mass of water storing millions of joules.
+        </div>
+      </div>
     </article>
 
     <!-- ========================================================= -->
     <!-- SECTION 1.2: ZEROTH LAW OF THERMODYNAMICS -->
     <!-- ========================================================= -->
     <article id="sec-1-2" class="py-12 hairline-b scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 1.1 to 1.2:</strong> Now that we know temperature controls the <em>direction</em> of heat flow, what happens when two objects at different temperatures stay in contact long enough? They reach <strong>thermal equilibrium</strong>—leading to the Zeroth Law.
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.2</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -734,6 +905,10 @@
     <!-- SECTION 1.3: INTRODUCTION OF THERMOMETER -->
     <!-- ========================================================= -->
     <article id="sec-1-3" class="py-12 hairline-b scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 1.2 to 1.3:</strong> Because the Zeroth Law lets a third body act as a reliable temperature reference, how do we build a practical instrument to measure temperature? We pick a physical property that changes smoothly with temperature inside a <strong>thermometer</strong>.
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.3</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -858,6 +1033,10 @@
     <!-- SECTION 1.4: CALIBRATION OF THERMOMETER -->
     <!-- ========================================================= -->
     <article id="sec-1-4" class="py-12 hairline-b scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 1.3 to 1.4:</strong> Knowing which physical property varies with temperature is only half the job. To turn a blank glass tube into a quantitative thermometer, we must <strong>calibrate</strong> it using two reproducible fixed points.
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.4</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -882,7 +1061,7 @@
           Assuming the liquid column length <span class="math-var">L</span> varies <strong class="text-slate-900 font-semibold">linearly</strong> with temperature <span class="math-var">T</span>, we divide the interval between <span class="math-var">L</span><sub>0</sub> and <span class="math-var">L</span><sub>100</sub> into 100 equal divisions. For any column length <span class="math-var">L<sub>T</sub></span>, the corresponding Celsius temperature is:
         </p>
         <figure data-visual-aid="ch1-fixed-points" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
-          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Finding the Two Fixed Points (0 °C and 100 °C)</div>
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Finding the Two Fixed Points (0 °C and 100 °C)</div>
           <svg viewBox="0 0 680 215" class="w-full h-auto max-h-[235px]" role="img" aria-label="Laboratory setup for lower fixed point in melting ice and upper fixed point in steam above boiling water">
       <!-- Left: Lower Fixed Point (Ice Point 0 C) -->
       <text x="165" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#476885">Lower Fixed Point (0 °C · Ice Point)</text>
@@ -1050,6 +1229,10 @@
     <!-- SECTION 1.5 (NEW): TEMPERATURE SCALES & UNITS -->
     <!-- ========================================================= -->
     <article id="sec-1-5" class="py-12 hairline-b scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 1.4 to 1.5:</strong> With a calibrated scale in degrees Celsius, we now ask a deeper question: is there a <em>true physical zero</em> where thermal motion stops, and how do we convert between Celsius and the <strong>Kelvin</strong> scale?
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.5</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -1195,12 +1378,31 @@
         </div>
         <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
       </div>
+    
+      <!-- INTERACTIVE MISCONCEPTION BUSTER -->
+      <div class="mt-8 zone-myth" data-myth="m-ch1-2">
+        <span class="text-xs font-semibold uppercase tracking-widest text-red-600">Misconception Buster 1.2 · Test Your Intuition</span>
+        <p class="text-slate-900 font-medium text-[15.5px] mt-1.5 mb-3.5">
+          Quick intuition check: Is a 40 °C summer day really twice as hot as a 20 °C spring day?
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" class="myth-btn" data-guess="true">Sounds True to Me</button>
+          <button type="button" class="myth-btn" data-guess="myth">Wait — That's a Myth!</button>
+        </div>
+        <div class="myth-reveal hidden mt-4 pt-3.5 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <span class="myth-verdict"></span>Only the Kelvin scale starts at true absolute zero (0 K). Converting to kelvin gives 20 °C = 293 K and 40 °C = 313 K—an increase of only about 7%, nowhere near double!
+        </div>
+      </div>
     </article>
 
     <!-- ========================================================= -->
     <!-- SECTION 1.6: MATH SUPPLEMENTARY CONTENT ABOUT SLOPE -->
     <!-- ========================================================= -->
     <article id="sec-1-6" class="py-12 scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 1.5 to 1.6:</strong> Throughout thermal physics, we read sensitivity and physical constants directly from straight-line graphs. Before moving to Chapter 2, let's sharpen our core graph-reading skill: <strong>calculating slope</strong>.
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.6 · Math Supplementary</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -2847,6 +3049,27 @@
         drawSimScale();
         drawSim5();
       });
+    
+      /* Interactive Misconception Buster Handler */
+      document.querySelectorAll('[data-myth]').forEach(card => {
+        const btns = Array.from(card.querySelectorAll('.myth-btn'));
+        const reveal = card.querySelector('.myth-reveal');
+        const verdict = card.querySelector('.myth-verdict');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('picked-right', 'picked-trap'));
+            const isMythBtn = btn.dataset.guess === 'myth';
+            btn.classList.add(isMythBtn ? 'picked-right' : 'picked-trap');
+            if (verdict) {
+              verdict.innerHTML = isMythBtn
+                ? '<strong style="color:#5A7357">Sharp instinct — it is a myth!</strong> '
+                : '<strong style="color:#B85642">Good guess — that is the exact trap most students fall into!</strong> ';
+            }
+            if (reveal) reveal.classList.remove('hidden');
+          });
+        });
+      });
+
     })();
   </script>
 </body>

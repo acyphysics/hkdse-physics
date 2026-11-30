@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE Physics · Book 2 Ch. 5: Moment of a Force &amp; Equilibrium</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --paper: #FFFDF9;
+      --ink: #3A3530;
+      --body: #4E4740;
+      --muted: #857C73;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+      --accent-soft: #EFF4EE;
+      --hinoki: #A6763E;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--body);
+      font-family: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif;
+      font-size: 16px;
+      line-height: 1.92;
+      letter-spacing: 0.012em;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Shippori Mincho', 'Newsreader', Georgia, serif;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    h1 { font-weight: 600 !important; line-height: 1.3 !important; }
+    h2 { font-weight: 600 !important; line-height: 1.38 !important; }
+    h3 { font-weight: 500 !important; line-height: 1.45 !important; }
+
+    .text-slate-900 { color: #3A3530 !important; }
+    .text-slate-800 { color: #4A433C !important; }
+    .text-slate-700 { color: #544D46 !important; }
+    .text-slate-600 { color: #6E665E !important; }
+    .text-slate-500 { color: #857C73 !important; }
+    .text-slate-400 { color: #9E958C !important; }
+    .text-slate-300 { color: #D4CCC0 !important; }
+    .bg-white, .bg-white\/95 { background-color: rgba(255, 253, 249, 0.94) !important; }
+    .bg-slate-50, .bg-slate-50\/70 { background-color: #F4EFE6 !important; }
+    .bg-slate-100 { background-color: #EAE3D7 !important; }
+    .border-slate-200 { border-color: #E6DFD3 !important; }
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #E8E1D5 !important; }
+    .border-slate-900 { border-color: #5A524A !important; }
+
+    .text-teal-700, .text-teal-800 { color: #526B4F !important; }
+    .bg-teal-700 { background-color: #5A7357 !important; }
+    .bg-teal-50\/60 { background-color: #EFF4EE !important; }
+    .border-teal-700, .border-l-teal-700 { border-color: #5A7357 !important; }
+    .border-teal-200 { border-color: #D1DDD0 !important; }
+
+    .text-amber-700 { color: #996A36 !important; }
+    .border-amber-300 { border-color: #D8C5A8 !important; }
+    .text-indigo-700 { color: #4A6580 !important; }
+    .text-blue-600 { color: #476885 !important; }
+    .text-red-600 { color: #B85642 !important; }
+
+    header.sticky {
+      background-color: rgba(250, 247, 242, 0.92) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    header > div, main {
+      max-width: 1440px !important;
+      width: 100% !important;
+      padding-left: clamp(1.25rem, 3vw, 3.25rem) !important;
+      padding-right: clamp(1.25rem, 3vw, 3.25rem) !important;
+    }
+    article { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    figure svg, div > svg:not(.sqrt-svg) { max-height: 460px !important; width: 100% !important; height: auto !important; }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.93em;
+    }
+
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+
+    .math-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+    .math-var { font-family: 'Newsreader', Georgia, serif; font-style: italic; }
+
+    sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    sub { bottom: -0.24em; }
+    sup { top: -0.45em; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.22rem;
+      line-height: 1.2;
+    }
+    .frac-num { padding: 0 0.42rem 0.18rem; border-bottom: 1.6px solid var(--ink); text-align: center; width: 100%; }
+    .frac-den { padding: 0.16rem 0.38rem 0; text-align: center; }
+
+    .math-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.15rem 0;
+      padding: 1.15rem 1.5rem;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .zone-example .math-display { background: #FFFDF9; border-color: #E7DEC8; }
+    .math-display-key {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.25rem 0;
+      padding: 1.25rem 1.6rem;
+      background: var(--accent-soft);
+      border: 1px solid #CDDACC;
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .math-display .math-eq, .math-display-key .math-eq { font-size: 1.28rem; gap: 0.42rem; }
+    .math-align {
+      display: grid;
+      grid-template-columns: auto auto;
+      column-gap: 0.55rem;
+      row-gap: 0.78rem;
+      align-items: center;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .math-lhs { text-align: right; white-space: nowrap; }
+    .math-rhs { text-align: left; display: flex; align-items: center; flex-wrap: wrap; gap: 0.36rem; }
+    .math-note {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-left: 0.65rem;
+      font-style: normal;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: #D9D0C3;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2.5px solid var(--paper);
+      box-shadow: 0 1px 4px rgba(58, 53, 48, 0.22);
+      cursor: pointer;
+    }
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: var(--hot); }
+    input[type="range"].slider-cold::-webkit-slider-thumb { background: var(--cold); }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: var(--accent); }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 0.48rem 1.05rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      border: 1px solid #D9D1C3;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .ctrl-btn:hover { border-color: #9E9489; background: #F3EEE5; }
+    .ctrl-btn.active { background: var(--ink); border-color: var(--ink); color: #FAF7F2; }
+    .ctrl-btn.accent-active { background: var(--accent); border-color: var(--accent); color: #FAF7F2; }
+
+    .nav-pill {
+      white-space: nowrap;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+    .nav-pill:hover { color: var(--ink); }
+    .nav-pill.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+    .step-item { transition: opacity 0.25s ease; }
+    .step-hidden { display: none; }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 1.05rem;
+      border: 1px solid #DFD8CC;
+      border-radius: 8px;
+      background: var(--paper);
+      font-size: 0.93rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+      touch-action: manipulation;
+    }
+    .quiz-opt:hover { border-color: #A89E92; background: #F6F1E9; }
+    .quiz-opt.correct { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .quiz-opt.wrong { border-color: #B85642; background: #FBF1EE; color: #8B3B2B; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .zh-term { display: none; color: var(--muted); font-weight: 400; font-size: 0.86em; margin-left: 0.3rem; }
+    body.show-zh .zh-term { display: inline; }
+
+    canvas { display: block; width: 100%; }
+
+    .zone-lab {
+      background-color: #F2F5F0;
+      border: 1px solid #DCE4D8;
+      border-radius: 14px;
+      padding: 1.65rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-lab { padding: 2.1rem 2.25rem; } }
+    .zone-lab canvas { background-color: var(--paper); border-radius: 10px; border: 1px solid #E2E8DF; }
+
+    .zone-example {
+      background-color: #F5F0E6;
+      border: 1px solid #E5DBC9;
+      border-left: 3px solid var(--hinoki);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-example { padding: 1.85rem 2.15rem; } }
+
+    .zone-quiz {
+      background-color: #F1F4F7;
+      border: 1px solid #DCE2EA;
+      border-left: 3px solid var(--cold);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-quiz { padding: 1.85rem 2.15rem; } }
+
+    .zone-myth {
+      background-color: #FBF4F0;
+      border: 1px solid #EBD7CE;
+      border-left: 3.5px solid #B85642;
+      border-radius: 0 14px 14px 0;
+      padding: 1.45rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-myth { padding: 1.7rem 2.05rem; } }
+    .myth-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #DFC8BE;
+      border-radius: 8px;
+      background: #FFFDF9;
+      color: #3A3530;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .myth-btn:hover { border-color: #B85642; background: #F7ECE6; }
+    .myth-btn.picked-right { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .myth-btn.picked-trap { border-color: #B85642; background: #F8E5DF; color: #8B3B2B; }
+
+    .sec-bridge {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      background: #F4EFE6;
+      border-left: 2.5px solid #5A7357;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #4E4740;
+    }
+  
+    /* === UNIFIED IPAD & SMARTPHONE RESPONSIVE ERGONOMICS === */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, .ctrl-btn, .myth-btn, .nav-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+    header nav, .overflow-x-auto, .math-display, .math-display-key {
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Safe-area support for iPhone/iPad landscape notches & home bar */
+    header > div, main {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    main {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    /* Touch-friendly range sliders & buttons on iPad & phones */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 6px;
+        margin: 0.35rem 0;
+        touch-action: pan-y;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.9rem;
+      }
+      .myth-btn {
+        min-height: 44px;
+        padding: 0.7rem 0.95rem;
+      }
+      .nav-pill {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+    }
+    /* iPad portrait: keep stacked Worked Example diagrams compact so steps stay in view */
+    @media (max-width: 1023px) {
+      .zone-example svg {
+        max-height: 260px;
+      }
+    }
+    /* Smartphone (<= 640px): clean breathing room, scrollable wide math without left clipping */
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+        line-height: 1.78;
+      }
+      .zone-lab, .zone-example, .zone-quiz, .zone-myth {
+        padding: 1rem 0.95rem;
+        border-radius: 10px;
+      }
+      .math-display, .math-display-key {
+        padding: 0.85rem 0.9rem;
+        align-items: flex-start;
+      }
+      .math-display .math-eq, .math-display-key .math-eq {
+        font-size: 1.02rem;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+      .math-align {
+        font-size: 1.0rem;
+        column-gap: 0.4rem;
+        row-gap: 0.58rem;
+        margin: 0 auto;
+      }
+      .sec-bridge {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.86rem;
+      }
+      header .h-14 {
+        height: auto;
+        min-height: 3.25rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+    }
+  
+    /* === UNIFIED DIAGRAM FONT & WORKED-EXAMPLE SCALE === */
+    svg text {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    .zone-example svg {
+      max-height: 195px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Japanese Minimalist Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur hairline-b">
+    <div class="mx-auto">
+      <div class="flex items-center justify-between h-14 gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="index.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-teal-700 hover:border-slate-900 hover:text-slate-900 transition shrink-0 whitespace-nowrap">Contents</a>
+          <span class="text-slate-300 hidden sm:inline">/</span>
+          <span class="text-sm font-medium text-slate-900 truncate">Book 2 · Ch. 5 Moment of a Force &amp; Equilibrium</span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="motion-ch4-more-forces.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 4 More Forces">&larr; Prev</a>
+          <a href="motion-ch6-work-energy.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 6 Work, Energy &amp; Power">Next &rarr;</a>
+          <button id="zhToggleBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Toggle Chinese key terms">
+            EN / 繁中
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Chapter sections" class="flex items-center gap-1 sm:gap-3 overflow-x-auto no-scrollbar -mb-px">
+        <a href="#sec-5-1" class="nav-pill active" data-section="sec-5-1">5.1 Turning Effect</a>
+        <a href="#sec-5-2" class="nav-pill" data-section="sec-5-2">5.2 Formula &amp; Examples</a>
+        <a href="#sec-5-3" class="nav-pill" data-section="sec-5-3">5.3 Centre of Gravity</a>
+        <a href="#sec-5-4" class="nav-pill" data-section="sec-5-4">5.4 Equilibrium</a>
+        <a href="#sec-5-5" class="nav-pill" data-section="sec-5-5">5.5 Toppling</a>
+        <a href="#sec-5-6" class="nav-pill" data-section="sec-5-6">5.6 Advanced Problems</a>
+      </nav>
+    </div>
+    <div class="h-[2px] w-full bg-slate-100">
+      <div id="readProgress" class="h-full bg-teal-700 transition-all duration-150" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="mx-auto pt-10 pb-24">
+
+    <!-- Chapter Title Block -->
+    <section class="pb-10 hairline-b">
+      <p class="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-2">HKDSE Physics · Book 2: Force &amp; Motion · Chapter 5</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight mb-4">
+        Moment of a Force &amp; Equilibrium
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        Up to now, we treated objects as single points that only slide in straight lines. Real objects—doors, spanners, seesaws, bridges, and double-decker buses—can also <strong>rotate</strong> and <strong>topple</strong>. Here we master the <strong>moment of a force (torque)</strong>, locate the <strong>centre of gravity</strong>, and solve full rigid-body equilibrium problems.
+      </p>
+      <div data-bridge="from" class="mt-6 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Connecting from Chapters 3 &amp; 4</span>
+        In Chapters 3 and 4, we checked whether <span class="math-var">F</span><sub>net</sub> = 0 to decide if an object accelerates linearly. Now we add the missing half of mechanics: even when <span class="math-var">F</span><sub>net</sub> = 0, an object can still spin unless its <em>turning effects</em> also balance!
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5.1: BEYOND LINEAR MOTION — TURNING EFFECT        -->
+    <!-- ========================================================= -->
+    <article id="sec-5-1" class="hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 5.1</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Rotation &amp; the Turning Effect of a Force
+          <span class="zh-term">轉動與力矩（力的轉動效應）</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          Motion is not always linear (straight-line translation). When you push open a classroom door, tighten a nut with a spanner, or sit on a seesaw, the force causes the object to <strong>rotate</strong> about a fixed axis called the <strong class="text-slate-900 font-semibold">pivot (or fulcrum)</strong><span class="zh-term">（支點）</span>.
+        </p>
+        <p>
+          The <strong class="text-slate-900 font-semibold">moment of a force</strong> (also called <strong class="text-slate-900 font-semibold">torque</strong>, symbol <span class="math-var">&tau;</span>)<span class="zh-term">（力矩）</span> is a measure of the <strong>turning effect</strong> of a force about a chosen pivot. Try opening a heavy door in three different ways—you immediately notice that the turning effect depends not only on <em>how hard</em> you push, but also on <em>where</em> and <em>at what angle</em> you push:
+        </p>
+
+        <figure class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-3">Why Door Handles Are Placed Far from the Hinges (Top View)</div>
+          <svg viewBox="0 0 740 190" class="w-full h-auto" role="img" aria-label="Top view of a hinged door comparing pushing far from hinge, pushing near hinge, and pushing straight into the hinge">
+            <!-- Case 1: Far from hinge -->
+            <text x="120" y="20" text-anchor="middle" font-size="11" font-weight="600" fill="#5A7357">1. Push at Handle (Easy)</text>
+            <rect x="34" y="88" width="12" height="24" rx="2" fill="#857C73"/>
+            <circle cx="46" cy="100" r="5" fill="#3A3530"/>
+            <rect x="46" y="95" width="145" height="10" rx="2" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.5"/>
+            <line x1="184" y1="152" x2="184" y2="112" stroke="#5A7357" stroke-width="2.6"/><polygon points="184,106 179,115 189,115" fill="#5A7357"/>
+            <text x="196" y="142" font-size="10.5" font-weight="600" fill="#5A7357">F</text>
+            <path d="M 162 84 A 28 28 0 0 0 132 66" fill="none" stroke="#5A7357" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <polygon points="127,65 135,61 134,70" fill="#5A7357"/>
+            <text x="120" y="176" text-anchor="middle" font-size="10" fill="#6B635A">Large d<tspan dy="2" font-size="7.5">&perp;</tspan><tspan dy="-2"> &rArr; large moment</tspan></text>
+
+            <line x1="246" y1="16" x2="246" y2="180" stroke="#E6DFD3" stroke-width="1.2"/>
+
+            <!-- Case 2: Near hinge -->
+            <text x="370" y="20" text-anchor="middle" font-size="11" font-weight="600" fill="#996A36">2. Push Near Hinge (Hard)</text>
+            <rect x="284" y="88" width="12" height="24" rx="2" fill="#857C73"/>
+            <circle cx="296" cy="100" r="5" fill="#3A3530"/>
+            <rect x="296" y="95" width="145" height="10" rx="2" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.5"/>
+            <line x1="334" y1="152" x2="334" y2="112" stroke="#A6763E" stroke-width="2.6"/><polygon points="334,106 329,115 339,115" fill="#A6763E"/>
+            <text x="346" y="142" font-size="10.5" font-weight="600" fill="#996A36">F</text>
+            <text x="370" y="176" text-anchor="middle" font-size="10" fill="#6B635A">Small d<tspan dy="2" font-size="7.5">&perp;</tspan><tspan dy="-2"> &rArr; small moment</tspan></text>
+
+            <line x1="494" y1="16" x2="494" y2="180" stroke="#E6DFD3" stroke-width="1.2"/>
+
+            <!-- Case 3: Along door into hinge -->
+            <text x="618" y="20" text-anchor="middle" font-size="11" font-weight="600" fill="#B85642">3. Push Into Hinge (No Turn)</text>
+            <rect x="530" y="88" width="12" height="24" rx="2" fill="#857C73"/>
+            <circle cx="542" cy="100" r="5" fill="#3A3530"/>
+            <rect x="542" y="95" width="125" height="10" rx="2" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.5"/>
+            <line x1="712" y1="100" x2="674" y2="100" stroke="#B85642" stroke-width="2.6"/><polygon points="668,100 677,95 677,105" fill="#B85642"/>
+            <text x="694" y="88" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">F</text>
+            <text x="618" y="176" text-anchor="middle" font-size="10" fill="#B85642">Line of action hits pivot &rArr; &tau; = 0</text>
+          </svg>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5.2: FORMULA OF TORQUE & EXAMPLES                 -->
+    <!-- ========================================================= -->
+    <article id="sec-5-2" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 5.1 to 5.2:</strong> Having seen qualitatively why distance and angle matter when turning a door, let's write down the exact quantitative formula for the moment of a force and practise applying it.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 5.2</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Formula of Torque &amp; Worked Examples
+          <span class="zh-term">力矩公式與計算例題</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          The magnitude of the moment (torque) <span class="math-var">&tau;</span> of a force <span class="math-var">F</span> about a pivot is the product of the force and the <strong class="text-slate-900 font-semibold">perpendicular distance</strong> <span class="math-var">d</span><sub>&perp;</sub> from the pivot to the <strong>line of action</strong> of the force:
+        </p>
+
+        <div class="math-display-key">
+          <div class="math-eq"><span><span class="math-var">&tau;</span></span><span>=</span><span><span class="math-var">F</span> (<span class="math-var">d</span> sin <span class="math-var">&theta;</span>)</span><span>=</span><span>(<span class="math-var">F</span> sin <span class="math-var">&theta;</span>) <span class="math-var">d</span></span></div>
+        </div>
+
+        <p>
+          Its SI unit is the <strong class="text-slate-900 font-semibold">newton-metre (<span class="font-mono-num">N m</span>)</strong>, and we always specify its sense of rotation: <strong class="text-slate-900 font-semibold">clockwise (CW)</strong><span class="zh-term">（順時針）</span> or <strong class="text-slate-900 font-semibold">anticlockwise (ACW)</strong><span class="zh-term">（逆時針）</span>. When a force acts at an angle <span class="math-var">&theta;</span> to the lever arm of length <span class="math-var">r</span>, two equivalent methods give the exact same answer:
+        </p>
+
+
+        <!-- Two Interpretations Comparison: F(d sin theta) vs (F sin theta)d -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm my-6">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
+            <div class="font-semibold text-teal-700">Interpretation A: <span class="math-var">&tau;</span> = <span class="math-var">F</span> (<span class="math-var">d</span> sin <span class="math-var">&theta;</span>)</div>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Keep the full force <span class="math-var">F</span> unchanged</strong> and find the <strong>perpendicular distance (moment arm)</strong> <span class="math-var">d</span><sub>&perp;</sub> = <span class="math-var">d</span> sin <span class="math-var">&theta;</span> from pivot O to the extended line of action of <span class="math-var">F</span>.</p>
+            <p class="text-xs text-slate-500 leading-relaxed"><em>Best used when:</em> the perpendicular distance from the pivot to a vertical or horizontal force is immediately obvious from geometry.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
+            <div class="font-semibold text-blue-600">Interpretation B: <span class="math-var">&tau;</span> = (<span class="math-var">F</span> sin <span class="math-var">&theta;</span>) <span class="math-var">d</span></div>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Keep the full lever arm <span class="math-var">d</span> unchanged</strong> and <strong>resolve <span class="math-var">F</span></strong> into <span class="math-var">F</span><sub>&perp;</sub> = <span class="math-var">F</span> sin <span class="math-var">&theta;</span> (perpendicular to the rod, producing <em>all</em> the torque) and <span class="math-var">F</span><sub>&parallel;</sub> = <span class="math-var">F</span> cos <span class="math-var">&theta;</span> (along the rod through O, producing <strong>zero</strong> torque).</p>
+            <p class="text-xs text-slate-500 leading-relaxed"><em>Best used when:</em> a force pulls at a known angle on the end of a rod or cable (e.g. Worked Example 5.6).</p>
+          </div>
+        </div>
+
+        <figure class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-3">Side-by-Side Distinction: F(d sin &theta;) vs. (F sin &theta;)d</div>
+          <svg viewBox="0 0 760 250" class="w-full h-auto" role="img" aria-label="Side-by-side comparison of tau equals F times d sin theta showing perpendicular distance d_perp versus tau equals F sin theta times d showing perpendicular force component F_perp">
+            <!-- LEFT: F (d sin theta) -->
+            <text x="186" y="20" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5A7357">A. &tau; = F &times; (d sin &theta;)</text>
+            <text x="186" y="36" text-anchor="middle" font-size="9.5" fill="#6B635A">Full force F &times; perpendicular distance d<tspan dy="2" font-size="7.5">&perp;</tspan></text>
+            <!-- Faint lever arm d -->
+            <line x1="66.0" y1="126.0" x2="232.0" y2="126.0" stroke="#BDB5AA" stroke-width="4" stroke-linecap="round"/>
+            <text x="149.0" y="118.0" text-anchor="middle" font-size="10" fill="#857C73">d</text>
+            <!-- Extended line of action -->
+            <line x1="98.0" y1="230.7" x2="307.6" y2="66.9" stroke="#B85642" stroke-width="1.4" stroke-dasharray="5 3"/>
+            <!-- Full Force F (bold) -->
+            <line x1="232.0" y1="126.0" x2="298.2" y2="74.3" stroke="#B85642" stroke-width="3"/>
+            <polygon points="298.2,74.3 294.0,82.2 289.5,76.5" fill="#B85642"/>
+            <text x="305.2" y="77.3" font-size="11" font-weight="600" fill="#B85642">Full F</text>
+            <!-- Angle theta -->
+            <path d="M 256.0 126.0 A 24 24 0 0 0 250.9 111.2" fill="none" stroke="#476885" stroke-width="1.3"/>
+            <text x="261.0" y="120.0" font-size="10" font-weight="600" fill="#476885">&theta;</text>
+            <!-- Exact 90-deg perpendicular distance d_perp = d sin theta (bold green) -->
+            <line x1="66.0" y1="126.0" x2="128.9" y2="206.5" stroke="#5A7357" stroke-width="2.8"/>
+            <polyline points="136.0,201.0 130.5,193.9 123.4,199.4" fill="none" stroke="#5A7357" stroke-width="1.5"/>
+            <text x="87.5" y="178.3" text-anchor="end" font-size="10.5" font-weight="600" fill="#5A7357">d<tspan dy="2" font-size="7.5">&perp;</tspan><tspan dy="-2"> = d sin &theta;</tspan></text>
+            <!-- Pivot O -->
+            <circle cx="66.0" cy="126.0" r="5.5" fill="#3A3530"/>
+            <text x="54.0" y="130.0" text-anchor="end" font-size="10" font-weight="600" fill="#3A3530">O</text>
+
+            <line x1="378" y1="14" x2="378" y2="236" stroke="#E6DFD3" stroke-width="1.2"/>
+
+            <!-- RIGHT: (F sin theta) d -->
+            <text x="570" y="20" text-anchor="middle" font-size="11.5" font-weight="600" fill="#476885">B. &tau; = (F sin &theta;) &times; d</text>
+            <text x="570" y="36" text-anchor="middle" font-size="9.5" fill="#6B635A">Perpendicular force F<tspan dy="2" font-size="7.5">&perp;</tspan><tspan dy="-2"> &times; full lever arm d</tspan></text>
+            <!-- Full lever arm d (bold) -->
+            <line x1="426.0" y1="126.0" x2="592.0" y2="126.0" stroke="#3A3530" stroke-width="5" stroke-linecap="round"/>
+            <text x="509.0" y="144.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3A3530">Full d</text>
+            <!-- Dashed projection lines for force resolution -->
+            <line x1="658.2" y1="74.3" x2="592.0" y2="74.3" stroke="#BDB5AA" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <line x1="658.2" y1="74.3" x2="658.2" y2="126.0" stroke="#BDB5AA" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <!-- Original force F (faint dashed) -->
+            <line x1="592.0" y1="126.0" x2="658.2" y2="74.3" stroke="#C98A7B" stroke-width="2" stroke-dasharray="4 3"/>
+            <polygon points="658.2,74.3 654.0,82.2 649.5,76.5" fill="#C98A7B"/>
+            <text x="664.2" y="76.3" font-size="10" fill="#B85642">F</text>
+            <!-- Angle theta -->
+            <path d="M 616.0 126.0 A 24 24 0 0 0 610.9 111.2" fill="none" stroke="#476885" stroke-width="1.3"/>
+            <text x="620.0" y="120.0" font-size="10" font-weight="600" fill="#476885">&theta;</text>
+            <!-- F_perp = F sin theta (bold blue, exact 90 deg to rod) -->
+            <line x1="592.0" y1="126.0" x2="592.0" y2="74.3" stroke="#476885" stroke-width="3"/>
+            <polygon points="592.0,74.3 595.7,82.5 588.3,82.5" fill="#476885"/>
+            <!-- Exact 90-deg square between rod and F_perp -->
+            <polyline points="583.0,126.0 583.0,117.0 592.0,117.0" fill="none" stroke="#476885" stroke-width="1.4"/>
+            <text x="582.0" y="100.1" text-anchor="end" font-size="10.5" font-weight="600" fill="#476885">F<tspan dy="2" font-size="7.5">&perp;</tspan><tspan dy="-2"> = F sin &theta;</tspan></text>
+            <!-- F_parallel = F cos theta (ochre along rod, tau = 0) -->
+            <line x1="592.0" y1="126.0" x2="658.2" y2="126.0" stroke="#A6763E" stroke-width="2.4"/>
+            <polygon points="658.2,126.0 650.0,129.7 650.0,122.3" fill="#A6763E"/>
+            <text x="631.1" y="144.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#996A36">F cos &theta; (&tau; = 0)</text>
+            <!-- Pivot O -->
+            <circle cx="426.0" cy="126.0" r="5.5" fill="#3A3530"/>
+            <text x="414.0" y="130.0" text-anchor="end" font-size="10" font-weight="600" fill="#3A3530">O</text>
+          </svg>
+        </figure>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 5.1: SPANNER TORQUE EXPLORER -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 5.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Spanner Torque &amp; Perpendicular Distance Explorer</h3>
+          </div>
+          <span id="torqBadge" class="text-xs font-mono-num font-semibold text-teal-700">Anticlockwise (ACW)</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 mb-2" id="torqStepGroup">
+          <button type="button" data-step="1" class="ctrl-btn text-xs !min-h-[30px] !py-1 !px-3">Step 1: Mark Pivot O &amp; Force F</button>
+          <button type="button" data-step="2" class="ctrl-btn text-xs !min-h-[30px] !py-1 !px-3">Step 2: Extend Line of Action</button>
+          <button type="button" data-step="3" class="ctrl-btn accent-active text-xs !min-h-[30px] !py-1 !px-3">Step 3: Drop 90&deg; Moment Arm d<sub>&perp;</sub></button>
+        </div>
+        <div id="torqStepNote" class="text-xs text-slate-600 bg-white/80 border border-slate-200 rounded-lg px-3 py-2 mb-3">
+          <strong>Step 3:</strong> Drop a 90&deg; perpendicular line from Pivot O to the extended line of action. That exact 90&deg; segment is the moment arm <span class="math-var">d</span><sub>&perp;</sub> = <span class="math-var">d</span> sin <span class="math-var">&theta;</span>.
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="torqCanvas" class="h-[250px] sm:h-[270px]"></canvas>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="torqF">Force (<span class="math-var">F</span>)</label><span id="torqFVal" class="font-mono-num text-slate-900">60 N</span></div>
+            <input id="torqF" type="range" min="10" max="100" step="5" value="60" class="slider-hot" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="torqR">Lever Arm (<span class="math-var">r</span>)</label><span id="torqRVal" class="font-mono-num text-slate-900">0.35 m</span></div>
+            <input id="torqR" type="range" min="0.10" max="0.50" step="0.05" value="0.35" class="slider-cold" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="torqAng">Angle (<span class="math-var">&theta;</span>)</label><span id="torqAngVal" class="font-mono-num text-slate-900">60°</span></div>
+            <input id="torqAng" type="range" min="0" max="180" step="5" value="60" class="slider-cold" />
+          </div>
+        </div>
+        <div id="torqSummary" class="pt-3 text-xs sm:text-sm font-mono-num text-teal-700 font-semibold text-center"></div>
+      </div>
+
+      <!-- WORKED EXAMPLE 5.1 -->
+      <div class="mt-8 zone-example" data-example="ex51">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 5.1</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Torque of an Angled Pull on a Spanner</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A mechanic pulls the end of a <span class="font-mono-num">0.35 m</span> spanner with a force of <span class="font-mono-num">60 N</span> at an angle of <span class="font-mono-num">30°</span> to the handle, as shown above. Calculate the moment of the force about the centre of the bolt.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal the solution step by step.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>Step 1 — State the torque formula and substitute values:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">&tau;</span></div><div class="math-rhs"><span>=</span><span><span class="math-var">F</span> <span class="math-var">d</span> sin <span class="math-var">&theta;</span></span></div>
+              <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span>60 &times; 0.35 &times; sin 30&deg;</span></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>Step 2 — Evaluate the final answer:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">&tau;</span></div><div class="math-rhs"><span>=</span><span>60 &times; 0.35 &times; 0.5</span></div>
+              <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>10.5 N m</strong><span class="math-note">(anticlockwise)</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 5.2 -->
+      <div class="mt-8 zone-example" data-example="ex52">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 5.2</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Net Moment of Multiple Forces on a Pivoted Bar</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+          A light horizontal bar is pivoted at O. A downward force of <span class="font-mono-num">25 N</span> acts <span class="font-mono-num">0.40 m</span> to the left of O, and a downward force of <span class="font-mono-num">15 N</span> acts <span class="font-mono-num">0.80 m</span> to the right of O. Find the net moment about O and state which way the bar turns.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class=" bg-white rounded-lg border border-slate-200 p-3">
+          <svg viewBox="0 0 560 120" class="w-full h-auto" role="img" aria-label="Pivoted bar with 25 N downward at 0.40 m left of O and 15 N downward at 0.80 m right of O">
+            <rect x="90" y="42" width="380" height="10" rx="2" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.5"/>
+            <!-- Pivot triangle -->
+            <polygon points="230,52 220,72 240,72" fill="#857C73"/>
+            <text x="230" y="88" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3A3530">O</text>
+            <!-- Left force 25 N -->
+            <line x1="130" y1="52" x2="130" y2="104" stroke="#476885" stroke-width="2.4"/><polygon points="130,110 125,101 135,101" fill="#476885"/>
+            <text x="118" y="96" text-anchor="end" font-size="10.5" font-weight="600" fill="#476885">25 N</text>
+            <text x="180" y="34" text-anchor="middle" font-size="10" fill="#6B635A">0.40 m</text>
+            <!-- Right force 15 N -->
+            <line x1="430" y1="52" x2="430" y2="96" stroke="#B85642" stroke-width="2.4"/><polygon points="430,102 425,93 435,93" fill="#B85642"/>
+            <text x="442" y="92" font-size="10.5" font-weight="600" fill="#B85642">15 N</text>
+            <text x="330" y="34" text-anchor="middle" font-size="10" fill="#6B635A">0.80 m</text>
+          </svg>
+        </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal each moment calculation.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>Step 1 — Calculate the ACW and CW moments separately:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">&tau;</span><sub>ACW</sub></div><div class="math-rhs"><span>=</span><span>25 &times; 0.40 = 10.0 N m</span></div>
+              <div class="math-lhs"><span class="math-var">&tau;</span><sub>CW</sub></div><div class="math-rhs"><span>=</span><span>15 &times; 0.80 = 12.0 N m</span></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>Step 2 — Find the net moment and sense of rotation:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">&tau;</span><sub>net</sub></div><div class="math-rhs"><span>=</span><span>12.0 &minus; 10.0</span></div>
+              <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>2.0 N m</strong><span class="math-note">(clockwise &rArr; bar rotates CW)</span></div>
+            </div></div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 5.1 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 5.1 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          A student pulls a <span class="font-mono-num">0.80 m</span> wide door straight outward away from the hinge with a force of <span class="font-mono-num">50 N</span> (parallel to the door). What is the moment about the hinge?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth51Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. 40 N m — because 50 N &times; 0.80 m = 40 N m.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. 0 N m — because the line of action passes right through the hinge.</button>
+        </div>
+        <div id="myth51Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — Always check the PERPENDICULAR distance <span class="math-var">d</span><sub>&perp;</sub>!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">Here <span class="math-var">&theta;</span> = 0&deg;, so <span class="math-var">d</span><sub>&perp;</sub> = 0.80 sin 0&deg; = 0. Whenever a force's line of action passes directly through the pivot, it produces <strong>zero turning effect</strong>—no matter how huge the force is.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5.3: CENTRE OF GRAVITY & HOW TO FIND IT           -->
+    <!-- ========================================================= -->
+    <article id="sec-5-3" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 5.2 to 5.3:</strong> Every real beam, block, or vehicle has its own weight distributed across billions of particles. Where should we place the single weight arrow <span class="math-var">W</span> so its moment matches all those particles combined? At the <strong>Centre of Gravity (CG)</strong>.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 5.3</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Centre of Gravity &amp; How to Find It
+          <span class="zh-term">重心與尋找重心的方法</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          The <strong class="text-slate-900 font-semibold">centre of gravity (CG)</strong><span class="zh-term">（重心）</span> of an object is the single point through which the <strong>entire weight of the object appears to act</strong>, regardless of how the object is oriented.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm my-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-teal-700">1. Uniform, Symmetrical Objects</div>
+            <p class="text-xs text-slate-600 leading-relaxed">For a uniform rod, rectangle, disc, or sphere made of uniform material, the CG lies directly at its <strong>geometric centre</strong> (where all axes of symmetry intersect).</p>
+            <p class="text-xs text-slate-600 leading-relaxed"><em>Note:</em> For hollow shapes (like a ring, boomerang, or L-shaped bracket), the CG can even lie in empty space <strong>outside the solid material</strong>!</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-blue-600">2. Irregular Flat Lamina (Plumb-Line Method)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">When an object hangs freely from a pin and settles at rest, its CG must lie <strong>directly vertically below the pin</strong> (otherwise its weight would create a turning moment about the pin!).</p>
+            <p class="text-xs text-slate-600 leading-relaxed">Hang the card from <strong>two different holes</strong>, trace the vertical plumb line each time, and their <strong>intersection point is the CG</strong> (check with a 3rd hole to verify).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIRTUAL LAB 5.1: ANIMATED STEP-BY-STEP PLUMB-LINE LAB -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Virtual Lab 5.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Finding the Centre of Gravity Using a Plumb Line (Animated Step-by-Step)</h3>
+          </div>
+          <span id="cgBadge" class="text-xs font-mono-num font-semibold text-teal-700">Interactive Plumb-Line Lab</span>
+        </div>
+        <p class="text-xs text-slate-600 mb-3">
+          Hang the lamina freely from <strong>Pin A</strong>, let it settle, and trace the vertical plumb line. Repeat from <strong>Pin B</strong>—the intersection marks the <strong>CG</strong> (confirm with <strong>Pin C</strong>).
+        </p>
+
+        <div class="space-y-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-shape="poly" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3 cg-shape-btn">Irregular Card</button>
+            <button type="button" data-shape="lshape" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3 cg-shape-btn">L-Shape (CG Outside!)</button>
+            <span class="mx-1 text-slate-300">|</span>
+            <button type="button" id="cgAutoBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Auto Step-by-Step</button>
+            <button type="button" id="cgPinA" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">1. Hang Pin A</button>
+            <button type="button" id="cgPinB" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">2. Hang Pin B</button>
+            <button type="button" id="cgPinC" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">3. Verify Pin C</button>
+            <button type="button" id="cgResetBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+          <div class="w-full hairline-t hairline-b">
+            <canvas id="cgCanvas" class="h-[260px] sm:h-[280px]"></canvas>
+          </div>
+          <div id="cgReadout" class="text-xs sm:text-sm font-mono-num text-teal-700 font-semibold text-center">Click "Auto Step-by-Step" or hang from Pin A, then Pin B to locate CG.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5.4: CONDITIONS FOR EQUILIBRIUM                   -->
+    <!-- ========================================================= -->
+    <article id="sec-5-4" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 5.3 to 5.4:</strong> Now that we can compute the moment of every force—including an object's own weight acting through its CG—when does a rigid body remain completely still without sliding or rotating?
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 5.4</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Conditions for Equilibrium of a Rigid Body
+          <span class="zh-term">剛體平衡的條件</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          For a rigid body to be in <strong class="text-slate-900 font-semibold">static equilibrium</strong><span class="zh-term">（靜力平衡）</span>, <strong>both</strong> of the following conditions must be satisfied simultaneously:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm my-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
+            <div class="font-semibold text-blue-600">Condition 1: No Net Force (Translational)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">The vector sum of all external forces acting on the body must be zero (so it does not accelerate linearly):</p>
+            <div class="math-display !my-2 !py-2">
+              <div class="math-eq !text-base"><span>&Sigma;<span class="math-var">F</span><sub>x</sub> = 0</span><span class="mx-2">and</span><span>&Sigma;<span class="math-var">F</span><sub>y</sub> = 0</span></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
+            <div class="font-semibold text-teal-700">Condition 2: No Net Moment (Rotational)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">About <strong>any</strong> chosen pivot, the sum of clockwise moments must equal the sum of anticlockwise moments (<strong>Principle of Moments</strong>):</p>
+            <div class="math-display !my-2 !py-2">
+              <div class="math-eq !text-base"><span>&Sigma;<span class="math-var">&tau;</span><sub>CW</sub></span><span>=</span><span>&Sigma;<span class="math-var">&tau;</span><sub>ACW</sub></span></div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- INTERACTIVE FIGURE 5.2: ANIMATED NON-EQUILIBRIUM & COUPLE SIMULATOR -->
+        <div class="mt-6 zone-lab">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 5.2</span>
+              <h3 class="text-lg font-semibold text-slate-900">Equilibrium, Non-Equilibrium &amp; Couple Motion (One-by-One Animation)</h3>
+            </div>
+            <span id="neqBadge" class="text-xs font-mono-num font-semibold text-teal-700">Case 1 · Equilibrium</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-3">
+            Select each scenario below and click <strong>Play</strong> to watch how a uniform bar on a smooth horizontal table (or a steering wheel) responds to each combination of <span class="math-var">F</span><sub>net</sub> and <span class="math-var">&tau;</span><sub>net</sub>:
+          </p>
+          <div class="flex flex-wrap gap-2 mb-3" id="neqCaseGroup">
+            <button type="button" data-case="eq" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">1. Equilibrium (F=0, &tau;=0)</button>
+            <button type="button" data-case="trans" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">2. Pure Translation (F&ne;0, &tau;=0)</button>
+            <button type="button" data-case="rot" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">3. Pure Rotation / Couple (F=0, &tau;&ne;0)</button>
+            <button type="button" data-case="both" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">4. Slide &amp; Spin (F&ne;0, &tau;&ne;0)</button>
+            <button type="button" data-case="wheel" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">5. Couple on Steering Wheel</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <button type="button" id="neqPlayBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3.5">Play Animation</button>
+            <button type="button" id="neqResetBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+          <div class="w-full hairline-t hairline-b">
+            <canvas id="neqCanvas" class="h-[245px] sm:h-[265px]"></canvas>
+          </div>
+          <div id="neqNote" class="pt-3 text-xs sm:text-sm text-slate-700 text-center"></div>
+        </div>
+
+        <!-- Concise Couple Formula & Pivot-Independence Box -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 my-6 space-y-2.5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-semibold text-slate-900">Special Case: Couple &amp; Torque of a Couple<span class="zh-term">（力偶與力偶矩）</span></h3>
+            <span class="text-xs font-mono-num text-amber-700 font-semibold">F<sub>net</sub> = 0 · Pure Rotation</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Cases 3 and 5 above show a <strong class="text-slate-900 font-semibold">couple</strong><span class="zh-term">（力偶）</span>: a pair of <strong>equal, opposite, parallel forces</strong> acting along <strong>different lines of action</strong> separated by perpendicular distance <span class="math-var">d</span>.
+          </p>
+          <div class="math-display-key !my-2 !py-2.5">
+            <div class="math-eq"><span><span class="math-var">&tau;</span><sub>couple</sub></span><span>=</span><span><span class="math-var">F</span> &times; <span class="math-var">d</span></span></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <strong>Pivot-independent:</strong> Taking moments about <em>any</em> point at distance <span class="math-var">x</span> from one force and (<span class="math-var">d</span> &minus; <span class="math-var">x</span>) from the other gives <span class="math-var">&tau;</span> = <span class="math-var">Fx</span> + <span class="math-var">F</span>(<span class="math-var">d</span> &minus; <span class="math-var">x</span>) = <strong><span class="math-var">Fd</span></strong>. The torque of a couple is identical about every pivot!
+          </p>
+        </div>
+
+        <!-- Couple Worked Example -->
+        <div class="zone-example my-6" data-example="ex53">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 5.3 · Torque of a Couple</span>
+            <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Turning a Car Steering Wheel</h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-3">
+            A driver turns a steering wheel of diameter <span class="font-mono-num">0.38 m</span> by applying two equal, opposite tangential forces of <span class="font-mono-num">15 N</span> on opposite sides of the rim (clockwise). Find (a) the net force on the steering wheel and (b) the torque of the couple.
+          </p>
+          <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal each part.</p>
+          <div class="space-y-3 text-sm text-slate-700">
+            <div class="step-item step-hidden">
+              <p><strong>(a) Net force on the steering wheel:</strong></p>
+              <div class="math-display"><div class="math-align">
+                <div class="math-lhs"><span class="math-var">F</span><sub>net</sub></div><div class="math-rhs"><span>=</span><span>15 &minus; 15</span></div>
+                <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>0 N</strong><span class="math-note">(pure rotation, no linear push on steering column)</span></div>
+              </div></div>
+            </div>
+            <div class="step-item step-hidden">
+              <p><strong>(b) Torque of the couple:</strong></p>
+              <div class="math-display"><div class="math-align">
+                <div class="math-lhs"><span class="math-var">&tau;</span><sub>couple</sub></div><div class="math-rhs"><span>=</span><span><span class="math-var">F</span> &times; <span class="math-var">d</span></span></div>
+                <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span>15 &times; 0.38</span></div>
+                <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>5.70 N m</strong><span class="math-note">(clockwise)</span></div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pl-4 border-l-2 border-amber-600 bg-amber-50/60 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+          <strong>Smart HKDSE Pivot Strategy:</strong> Because Condition 2 holds about <em>any</em> point, always choose your pivot at a point where an <strong>unknown force</strong> acts (such as a hinge or one of two supports). That unknown force has <span class="math-var">d</span><sub>&perp;</sub> = 0 and vanishes from your moment equation!
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 5.2: BALANCE BEAM & PRINCIPLE OF MOMENTS -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 5.3</span>
+            <h3 class="text-lg font-semibold text-slate-900">Principle of Moments &amp; Seesaw Equilibrium Lab</h3>
+          </div>
+          <span id="beamBadge" class="text-xs font-mono-num font-semibold text-teal-700">Balanced!</span>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="beamCanvas" class="h-[240px] sm:h-[260px]"></canvas>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="bmM1">Left Mass (<span class="math-var">m</span><sub>1</sub>)</label><span id="bmM1Val" class="font-mono-num text-slate-900">4 kg</span></div>
+            <input id="bmM1" type="range" min="1" max="10" step="1" value="4" class="slider-cold" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="bmD1">Left Distance (<span class="math-var">d</span><sub>1</sub>)</label><span id="bmD1Val" class="font-mono-num text-slate-900">1.5 m</span></div>
+            <input id="bmD1" type="range" min="0.5" max="2.5" step="0.25" value="1.5" class="slider-cold" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="bmM2">Right Mass (<span class="math-var">m</span><sub>2</sub>)</label><span id="bmM2Val" class="font-mono-num text-slate-900">3 kg</span></div>
+            <input id="bmM2" type="range" min="1" max="10" step="1" value="3" class="slider-hot" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="bmD2">Right Distance (<span class="math-var">d</span><sub>2</sub>)</label><span id="bmD2Val" class="font-mono-num text-slate-900">2.0 m</span></div>
+            <input id="bmD2" type="range" min="0.5" max="2.5" step="0.25" value="2.0" class="slider-hot" />
+          </div>
+        </div>
+        <div id="beamSummary" class="pt-3 text-xs sm:text-sm font-mono-num text-teal-700 font-semibold text-center"></div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 5.2 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 5.2 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          Your two hands push a steering wheel with equal and opposite forces (<span class="font-mono-num">10 N</span> right at the top, <span class="font-mono-num">10 N</span> left at the bottom). Since <span class="math-var">F</span><sub>net</sub> = 0, is the wheel in equilibrium?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth52Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. Yes — equal and opposite forces always cancel out completely.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. No — both forces turn the wheel clockwise, so net moment &ne; 0!</button>
+        </div>
+        <div id="myth52Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — Zero net force alone does NOT guarantee equilibrium!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">Two equal, opposite, parallel forces acting along <em>different</em> lines of action form a <strong>couple</strong><span class="zh-term">（力偶）</span>. Although <span class="math-var">F</span><sub>net</sub> = 0 (the wheel's centre doesn't slide), both forces create clockwise moments that <em>add up</em> to spin the wheel.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5.5: TOPPLING & STABILITY                         -->
+    <!-- ========================================================= -->
+    <article id="sec-5-5" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 5.4 to 5.5:</strong> What happens when an overturning moment exceeds the restoring moment of an object's own weight? The object lifts off its base and <strong>topples</strong>!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 5.5</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Toppling &amp; Stability
+          <span class="zh-term">傾倒與穩定性</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          When an object is tilted slightly, it pivots about its lowest contacting corner. Whether it falls back upright or topples over depends strictly on where the <strong>vertical line of action of its weight</strong> (drawn straight down from CG) falls relative to its <strong>base of support</strong>:
+        </p>
+
+        <figure class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-3">Why Tilted Objects Fall Back or Topple Over</div>
+          <svg viewBox="0 0 740 215" class="w-full h-auto" role="img" aria-label="Three tilted blocks showing weight inside base restoring upright, weight through pivot corner at verge of toppling, and weight outside base causing toppling">
+            <!-- Panel 1: Restores -->
+            <text x="120" y="20" text-anchor="middle" font-size="11" font-weight="600" fill="#5A7357">1. Weight Inside Base</text>
+            <line x1="36" y1="162" x2="206" y2="162" stroke="#857C73" stroke-width="1.8"/>
+            <g transform="translate(150,162) rotate(14)">
+              <rect x="-56" y="-92" width="56" height="92" rx="3" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+              <circle cx="-28" cy="-46" r="3.2" fill="#476885"/>
+            </g>
+            <!-- CG vertical weight line -->
+            <circle cx="150" cy="162" r="4" fill="#3A3530"/>
+            <line x1="134" y1="110" x2="134" y2="178" stroke="#476885" stroke-width="2.4"/><polygon points="134,184 129,175 139,175" fill="#476885"/>
+            <text x="122" y="178" text-anchor="end" font-size="10.5" font-weight="600" fill="#476885">W</text>
+            <text x="120" y="202" text-anchor="middle" font-size="9.5" fill="#5A7357">Restoring ACW moment &rArr; falls back</text>
+
+            <line x1="246" y1="16" x2="246" y2="204" stroke="#E6DFD3" stroke-width="1.2"/>
+
+            <!-- Panel 2: Verge of toppling -->
+            <text x="370" y="20" text-anchor="middle" font-size="11" font-weight="600" fill="#996A36">2. Verge of Toppling</text>
+            <line x1="286" y1="162" x2="456" y2="162" stroke="#857C73" stroke-width="1.8"/>
+            <g transform="translate(390,162) rotate(31)">
+              <rect x="-56" y="-92" width="56" height="92" rx="3" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+              <circle cx="-28" cy="-46" r="3.2" fill="#476885"/>
+            </g>
+            <circle cx="390" cy="162" r="4" fill="#3A3530"/>
+            <line x1="390" y1="108" x2="390" y2="178" stroke="#476885" stroke-width="2.4"/><polygon points="390,184 385,175 395,175" fill="#476885"/>
+            <text x="401" y="178" font-size="10.5" font-weight="600" fill="#476885">W</text>
+            <text x="370" y="202" text-anchor="middle" font-size="9.5" fill="#996A36">W passes through pivot (&tau; = 0)</text>
+
+            <line x1="494" y1="16" x2="494" y2="204" stroke="#E6DFD3" stroke-width="1.2"/>
+
+            <!-- Panel 3: Topples -->
+            <text x="618" y="20" text-anchor="middle" font-size="11" font-weight="600" fill="#B85642">3. Weight Outside Base</text>
+            <line x1="534" y1="162" x2="704" y2="162" stroke="#857C73" stroke-width="1.8"/>
+            <g transform="translate(612,162) rotate(46)">
+              <rect x="-56" y="-92" width="56" height="92" rx="3" fill="#FBF4F0" stroke="#B85642" stroke-width="1.6"/>
+              <circle cx="-28" cy="-46" r="3.2" fill="#476885"/>
+            </g>
+            <circle cx="612" cy="162" r="4" fill="#3A3530"/>
+            <line x1="626" y1="110" x2="626" y2="178" stroke="#476885" stroke-width="2.4"/><polygon points="626,184 621,175 631,175" fill="#476885"/>
+            <text x="638" y="178" font-size="10.5" font-weight="600" fill="#476885">W</text>
+            <text x="618" y="202" text-anchor="middle" font-size="9.5" fill="#B85642">Overturning CW moment &rArr; topples!</text>
+          </svg>
+        </figure>
+
+        <p>
+          Therefore, to make an object (such as a racing car, table lamp, or Hong Kong double-decker bus) <strong>more stable</strong>, engineers design it with a <strong>lower centre of gravity</strong> and a <strong>wider base of support</strong>—so it can tilt to a much larger angle before the line of action of <span class="math-var">W</span> crosses the edge.
+        </p>
+      </div>
+
+
+        <!-- Why CG Below Pivot Is More Stable Than CG Above Pivot -->
+        <div class="pt-4 space-y-3">
+          <h3 class="text-lg font-semibold text-slate-900">Pivoted Objects: Why CG Below the Pivot Is Much More Stable<span class="zh-term">（重心在支點下方為何更穩定）</span></h3>
+          <p>
+            For any object free to swing about a fixed pivot O (such as a hanging sign, a pendulum, a ship's keel, or a tightrope walker carrying a heavy curved pole), stability depends on whether the <strong>Centre of Gravity (CG)</strong> lies <strong>below</strong> or <strong>above</strong> the pivot:
+          </p>
+          <!-- INTERACTIVE FIGURE 5.4: ANIMATED SMALL TILT STABILITY LAB -->
+          <div class="mt-5 zone-lab">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 5.4</span>
+                <h4 class="text-base sm:text-lg font-semibold text-slate-900">Small Tilt Test: CG Below Pivot vs. CG Above Pivot (Animated)</h4>
+              </div>
+              <span id="stabBadge" class="text-xs font-mono-num font-semibold text-teal-700">Upright Equilibrium (&theta; = 0&deg;)</span>
+            </div>
+            <p class="text-xs text-slate-600 mb-3">
+              Click <strong>Nudge &amp; Release (22&deg; Tilt)</strong> to tilt both pivoted rods by the same small angle and watch how the weight's turning moment either <em>restores</em> or <em>topples</em> each rod:
+            </p>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <button type="button" id="stabNudgeBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3.5">Nudge &amp; Release (22&deg; Tilt)</button>
+              <button type="button" id="stabResetBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset Upright</button>
+            </div>
+            <div class="w-full hairline-t hairline-b">
+              <canvas id="stabCanvas" class="h-[245px] sm:h-[265px]"></canvas>
+            </div>
+            <div id="stabNote" class="pt-3 text-xs sm:text-sm text-slate-700 text-center">
+              Click <strong>Nudge &amp; Release (22&deg; Tilt)</strong> to compare the restoring moment (CG below pivot) vs. overturning moment (CG above pivot).
+            </div>
+          </div>
+        </div>
+
+      <!-- WORKED EXAMPLE 5.4: TOPPLING QUESTION -->
+      <div class="mt-8 zone-example" data-example="ex54">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 5.4 · Classic Toppling Question</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Minimum Horizontal Force to Topple a Block</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+          A uniform wooden cabinet of mass <span class="font-mono-num">8.0 kg</span>, width <span class="font-mono-num">0.40 m</span>, and height <span class="font-mono-num">0.80 m</span> rests on a rough floor (friction is large enough to prevent sliding). A horizontal pushing force <span class="math-var">P</span> is applied at the top-left edge. Find the minimum value of <span class="math-var">P</span> needed to just start <strong>toppling</strong> the cabinet about its bottom-right corner O (<span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>).
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class=" bg-white rounded-lg border border-slate-200 p-3">
+          <svg viewBox="0 0 560 185" class="w-full h-auto" role="img" aria-label="Uniform 0.40 m by 0.80 m cabinet pushed at top-left edge with force P, weight W from CG, and normal reaction R and friction f acting right through bottom-right pivot O">
+            <line x1="120" y1="152" x2="440" y2="152" stroke="#857C73" stroke-width="1.8"/>
+            <!-- True 1:2 ratio: width 60, height 120 -->
+            <rect x="250" y="32" width="60" height="120" rx="3" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+            <!-- CG dot & Weight W from CG (280, 92) -->
+            <circle cx="280" cy="92" r="3.2" fill="#476885"/>
+            <line x1="280" y1="92" x2="280" y2="164" stroke="#476885" stroke-width="2.4"/><polygon points="280,170 275,161 285,161" fill="#476885"/>
+            <text x="270" y="138" text-anchor="end" font-size="10.5" font-weight="600" fill="#476885">W</text>
+            <!-- Normal R & Friction f acting at Pivot O (310, 152) -->
+            <line x1="310" y1="152" x2="310" y2="96" stroke="#5A7357" stroke-width="2.3"/><polygon points="310,90 305,99 315,99" fill="#5A7357"/>
+            <text x="320" y="104" font-size="10" font-weight="600" fill="#5A7357">R</text>
+            <line x1="310" y1="152" x2="262" y2="152" stroke="#B85642" stroke-width="2.5"/><polygon points="256,152 265,147 265,157" fill="#B85642"/>
+            <text x="260" y="168" text-anchor="end" font-size="10" font-weight="600" fill="#B85642">f</text>
+            <circle cx="310" cy="152" r="4.5" fill="#B85642"/>
+            <text x="322" y="166" font-size="10.5" font-weight="600" fill="#B85642">Pivot O</text>
+            <!-- Horizontal push P at top-left -->
+            <line x1="186" y1="32" x2="244" y2="32" stroke="#A6763E" stroke-width="2.6"/><polygon points="250,32 241,27 241,37" fill="#A6763E"/>
+            <text x="214" y="23" text-anchor="middle" font-size="11" font-weight="600" fill="#996A36">P</text>
+            <!-- Dimensions -->
+            <text x="336" y="76" font-size="10" fill="#6B635A">0.80 m</text>
+            <text x="295" y="170" text-anchor="middle" font-size="9.5" fill="#6B635A">0.20 m</text>
+          </svg>
+        </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal the toppling analysis step by step.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>Step 1 — Identify the pivot and eliminate unknown contact forces:</strong> The instant the cabinet begins to topple about O, the base lifts off everywhere except O, so both <span class="math-var">R</span> and <span class="math-var">f</span> act right through O (zero moment about O!).</p>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>Step 2 — Set overturning CW moment equal to restoring ACW moment about O:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">&tau;</span><sub>CW</sub></div><div class="math-rhs"><span>=</span><span><span class="math-var">&tau;</span><sub>ACW</sub></span></div>
+              <div class="math-lhs"><span class="math-var">P</span> &times; 0.80</div><div class="math-rhs"><span>=</span><span><span class="math-var">W</span> &times; 0.20</span></div>
+              <div class="math-lhs"><span class="math-var">P</span> &times; 0.80</div><div class="math-rhs"><span>=</span><span>(8.0 &times; 9.81) &times; 0.20</span></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>Step 3 — Solve for minimum <span class="math-var">P</span>:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">P</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">15.70</span><span class="frac-den">0.80</span></span></div>
+              <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>19.6 N</strong></div>
+            </div></div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 5.1 -->
+      <div class="mt-8 zone-quiz">
+        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Quick Concept Check 5.1</span>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Hong Kong Double-Decker Bus Stability Test</h3>
+        <p class="text-sm text-slate-700 mb-3">
+          Before a double-decker bus enters service in Hong Kong, inspectors place sandbags on the <em>upper deck</em> (with the lower deck empty) and tilt the bus on a hydraulic platform to <span class="font-mono-num">28&deg;</span>. Why test with the upper deck loaded and the lower deck empty?
+        </p>
+        <div class="space-y-2" id="qcc51Btns">
+          <button type="button" data-ok="true" class="ctrl-btn w-full text-left text-xs">A. It raises the CG to the highest possible point—testing the worst-case (least stable) condition.</button>
+          <button type="button" data-ok="false" class="ctrl-btn w-full text-left text-xs">B. Adding mass to the upper deck lowers the CG and makes the bus more stable.</button>
+          <button type="button" data-ok="false" class="ctrl-btn w-full text-left text-xs">C. Total weight cancels out, so loading either deck makes no difference to stability.</button>
+        </div>
+        <div id="qcc51Feedback" class="hidden text-xs sm:text-sm p-3 rounded-lg border bg-white mt-3"></div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5.6: MORE ADVANCED EQUILIBRIUM EXAMPLES           -->
+    <!-- ========================================================= -->
+    <article id="sec-5-6" class="scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 5.5 to 5.6:</strong> Now let's combine <em>both</em> equilibrium conditions (<span class="math-var">&Sigma;F</span> = 0 and <span class="math-var">&Sigma;&tau;</span> = 0) to solve the two most common advanced HKDSE structural problems: a <strong>plank on two supports</strong> and a <strong>hinged rod held by an angled cable</strong>.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 5.6</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          More Advanced Equilibrium Examples
+          <span class="zh-term">進階剛體平衡例題</span>
+        </h2>
+      </div>
+
+      <!-- WORKED EXAMPLE 5.5: TWO SUPPORTS -->
+      <div class="mt-4 zone-example" data-example="ex55">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 5.5 · Plank on Two Supports</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Finding Normal Reactions at Two Supports</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+          A uniform wooden plank of length <span class="font-mono-num">6.0 m</span> and mass <span class="font-mono-num">20 kg</span> rests horizontally on two supports: A at the left end, and B at <span class="font-mono-num">1.0 m</span> from the right end (<span class="font-mono-num">5.0 m</span> from A). A painter of mass <span class="font-mono-num">50 kg</span> stands <span class="font-mono-num">1.5 m</span> from A. Find the normal reactions <span class="math-var">R</span><sub>A</sub> and <span class="math-var">R</span><sub>B</sub> (<span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>).
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class=" bg-white rounded-lg border border-slate-200 p-3">
+          <svg viewBox="0 0 600 140" class="w-full h-auto" role="img" aria-label="Uniform 6.0 m plank supported at A and B with painter weight at 1.5 m and plank weight at 3.0 m">
+            <rect x="70" y="54" width="460" height="12" rx="2" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+            <polygon points="70,66 61,80 79,80" fill="#857C73"/>
+            <polygon points="453,66 444,80 462,80" fill="#857C73"/>
+            <!-- Support A at x=70 (0 m) -->
+            <line x1="70" y1="66" x2="70" y2="18" stroke="#5A7357" stroke-width="2.5"/><polygon points="70,12 65,21 75,21" fill="#5A7357"/>
+            <text x="58" y="28" text-anchor="end" font-size="10.5" font-weight="600" fill="#5A7357">R<tspan dy="2" font-size="8">A</tspan></text>
+            <text x="70" y="96" text-anchor="middle" font-size="10" font-weight="600" fill="#3A3530">A (0 m)</text>
+            <!-- Support B at x=453 (5.0 m) -->
+            <line x1="453" y1="66" x2="453" y2="18" stroke="#5A7357" stroke-width="2.5"/><polygon points="453,12 448,21 458,21" fill="#5A7357"/>
+            <text x="465" y="28" font-size="10.5" font-weight="600" fill="#5A7357">R<tspan dy="2" font-size="8">B</tspan></text>
+            <text x="453" y="96" text-anchor="middle" font-size="10" font-weight="600" fill="#3A3530">B (5.0 m)</text>
+            <!-- Painter at 1.5 m -> x = 185 -->
+            <line x1="185" y1="54" x2="185" y2="118" stroke="#B85642" stroke-width="2.5"/><polygon points="185,124 180,115 190,115" fill="#B85642"/>
+            <text x="196" y="114" font-size="10" font-weight="600" fill="#B85642">W<tspan dy="2" font-size="7.5">p</tspan><tspan dy="-2"> (1.5 m)</tspan></text>
+            <!-- Plank CG at 3.0 m -> x = 300 -->
+            <circle cx="300" cy="60" r="3" fill="#476885"/>
+            <line x1="300" y1="60" x2="300" y2="114" stroke="#476885" stroke-width="2.4"/><polygon points="300,120 295,111 305,111" fill="#476885"/>
+            <text x="312" y="110" font-size="10" font-weight="600" fill="#476885">W<tspan dy="2" font-size="7.5">plank</tspan><tspan dy="-2"> (3.0 m)</tspan></text>
+          </svg>
+        </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal Step 1 and Step 2.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+          <p><strong>Step 1 — Take moments about A</strong> (this eliminates <span class="math-var">R</span><sub>A</sub> immediately!):</p>
+          <div class="math-display">
+            <div class="math-align">
+              <div class="math-lhs"><span class="math-var">&tau;</span><sub>ACW</sub></div>
+              <div class="math-rhs"><span>=</span><span><span class="math-var">&tau;</span><sub>CW</sub></span></div>
+              <div class="math-lhs"><span class="math-var">R</span><sub>B</sub> &times; 5.0</div>
+              <div class="math-rhs"><span>=</span><span>(50 &times; 9.81 &times; 1.5) + (20 &times; 9.81 &times; 3.0)</span></div>
+              <div class="math-lhs">5.0 <span class="math-var">R</span><sub>B</sub></div>
+              <div class="math-rhs"><span>=</span><span>735.75 + 588.6</span></div>
+              <div class="math-lhs"><span class="math-var">R</span><sub>B</sub></div>
+              <div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1324.35</span><span class="frac-den">5.0</span></span></div>
+              <div class="math-lhs"></div>
+              <div class="math-rhs"><span>=</span><strong>265 N</strong></div>
+            </div>
+          </div>
+          </div>
+          <div class="step-item step-hidden">
+          <p><strong>Step 2 — Use vertical force equilibrium (<span class="math-var">&Sigma;F</span><sub>y</sub> = 0) to find <span class="math-var">R</span><sub>A</sub>:</strong></p>
+          <div class="math-display">
+            <div class="math-align">
+              <div class="math-lhs"><span class="math-var">R</span><sub>A</sub> + <span class="math-var">R</span><sub>B</sub></div>
+              <div class="math-rhs"><span>=</span><span>(50 + 20) &times; 9.81</span></div>
+              <div class="math-lhs"><span class="math-var">R</span><sub>A</sub></div>
+              <div class="math-rhs"><span>=</span><span>686.7 &minus; 264.9</span></div>
+              <div class="math-lhs"></div>
+              <div class="math-rhs"><span>=</span><strong>422 N</strong></div>
+            </div>
+          </div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 5.6: HINGED ROD WITH ANGLED CABLE -->
+      <div class="mt-8 zone-example" data-example="ex56">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 5.6 · Advanced Hinged Rod &amp; Cable</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Uniform Rod Hinged to a Wall &amp; Supported by an Angled Cable</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+          A uniform horizontal rod of length <span class="font-mono-num">2.0 m</span> and weight <span class="font-mono-num">80 N</span> is smoothly hinged to a vertical wall at O. A lamp of weight <span class="font-mono-num">40 N</span> hangs <span class="font-mono-num">1.5 m</span> from O, and a light cable attached to the free end makes an angle of <span class="font-mono-num">30&deg;</span> above the rod. Find (a) the tension <span class="math-var">T</span> in the cable, and (b) the horizontal (<span class="math-var">H</span>) and vertical (<span class="math-var">V</span>) components of the hinge reaction force at O.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class=" bg-white rounded-lg border border-slate-200 p-3">
+          <svg viewBox="0 0 580 238" class="w-full h-auto" role="img" aria-label="Uniform 2.0 m rod hinged to wall at O with true 30-degree angled cable tension T, hinge reaction components H and V, rod weight 80 N at 1.0 m, and lamp weight 40 N at 1.5 m">
+            <!-- Wall -->
+            <rect x="136" y="10" width="14" height="210" fill="#E6DFD3" stroke="#857C73" stroke-width="1.4"/>
+            <!-- Rod (len = 260 px = 2.0 m) -->
+            <rect x="150" y="166" width="260" height="10" rx="2" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+            <circle cx="150" cy="171" r="4.5" fill="#3A3530"/>
+            <text x="128" y="175" text-anchor="end" font-size="10.5" font-weight="600" fill="#3A3530">O</text>
+            <!-- True 30-degree cable: dy = 260 * tan(30) = 150.1 px -->
+            <line x1="410" y1="166" x2="150" y2="15.9" stroke="#A6763E" stroke-width="1.8"/>
+            <!-- Tension T arrow strictly along cable -->
+            <line x1="410" y1="166" x2="327.7" y2="118.5" stroke="#A6763E" stroke-width="2.8"/>
+            <polygon points="327.7,118.5 336.7,119.4 333.0,125.8" fill="#A6763E"/>
+            <text x="341.7" y="112.5" font-size="11" font-weight="600" fill="#996A36">T</text>
+            <!-- True 30 deg arc -->
+            <path d="M 374 166 A 36 36 0 0 1 378.8 148" fill="none" stroke="#996A36" stroke-width="1.3"/>
+            <text x="358" y="159" text-anchor="end" font-size="10" font-weight="600" fill="#996A36">30&deg;</text>
+            <!-- Rod weight 80 N from CG (1.0 m -> x=280) -->
+            <circle cx="280" cy="171" r="3" fill="#476885"/>
+            <line x1="280" y1="171" x2="280" y2="222" stroke="#476885" stroke-width="2.4"/><polygon points="280,228 275,219 285,219" fill="#476885"/>
+            <text x="270" y="218" text-anchor="end" font-size="10" font-weight="600" fill="#476885">80 N</text>
+            <!-- Lamp weight 40 N at 1.5 m -> x=345 -->
+            <line x1="345" y1="176" x2="345" y2="216" stroke="#B85642" stroke-width="2.4"/><polygon points="345,222 340,213 350,213" fill="#B85642"/>
+            <text x="357" y="214" font-size="10" font-weight="600" fill="#B85642">40 N (1.5 m)</text>
+            <!-- Hinge reaction components H & V -->
+            <line x1="150" y1="171" x2="206" y2="171" stroke="#5A7357" stroke-width="2.4"/><polygon points="212,171 203,166 203,176" fill="#5A7357"/>
+            <text x="204" y="190" font-size="10.5" font-weight="600" fill="#5A7357">H</text>
+            <line x1="150" y1="171" x2="150" y2="118" stroke="#5A7357" stroke-width="2.4"/><polygon points="150,112 145,121 155,121" fill="#5A7357"/>
+            <text x="162" y="128" font-size="10.5" font-weight="600" fill="#5A7357">V</text>
+          </svg>
+        </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal (a) tension T and (b) hinge components H &amp; V.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+          <p><strong>(a) Take moments about hinge O</strong> (eliminates both unknown hinge components <span class="math-var">H</span> and <span class="math-var">V</span>!):</p>
+          <div class="math-display">
+            <div class="math-align">
+              <div class="math-lhs"><span class="math-var">&tau;</span><sub>ACW</sub></div>
+              <div class="math-rhs"><span>=</span><span><span class="math-var">&tau;</span><sub>CW</sub></span></div>
+              <div class="math-lhs">(<span class="math-var">T</span> sin 30&deg;) &times; 2.0</div>
+              <div class="math-rhs"><span>=</span><span>(80 &times; 1.0) + (40 &times; 1.5)</span></div>
+              <div class="math-lhs"><span class="math-var">T</span> &times; 0.5 &times; 2.0</div>
+              <div class="math-rhs"><span>=</span><span>80 + 60</span></div>
+              <div class="math-lhs"><span class="math-var">T</span></div>
+              <div class="math-rhs"><span>=</span><strong>140 N</strong></div>
+            </div>
+          </div>
+          </div>
+          <div class="step-item step-hidden">
+          <p><strong>(b) Apply horizontal and vertical force equilibrium (<span class="math-var">&Sigma;F</span><sub>x</sub> = 0, <span class="math-var">&Sigma;F</span><sub>y</sub> = 0):</strong></p>
+          <div class="math-display">
+            <div class="math-align">
+              <div class="math-lhs"><span class="math-var">H</span></div>
+              <div class="math-rhs"><span>=</span><span><span class="math-var">T</span> cos 30&deg;</span></div>
+              <div class="math-lhs"></div>
+              <div class="math-rhs"><span>=</span><span>140 &times; cos 30&deg;</span></div>
+              <div class="math-lhs"></div>
+              <div class="math-rhs"><span>=</span><strong>121 N</strong><span class="math-note">(to the right)</span></div>
+              <div class="math-lhs"><span class="math-var">V</span> + <span class="math-var">T</span> sin 30&deg;</div>
+              <div class="math-rhs"><span>=</span><span>80 + 40</span></div>
+              <div class="math-lhs"><span class="math-var">V</span></div>
+              <div class="math-rhs"><span>=</span><span>120 &minus; (140 &times; 0.5)</span></div>
+              <div class="math-lhs"></div>
+              <div class="math-rhs"><span>=</span><strong>50.0 N</strong><span class="math-note">(upward)</span></div>
+            </div>
+          </div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bridge to Next Chapter -->
+      <div data-bridge="to" class="mt-10 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Looking Ahead</span>
+        With linear forces and rotational moments completely mastered, we are ready to move from <em>forces</em> to <strong>Work, Energy, and Power</strong>—an alternative, remarkably powerful way to analyse motion!
+      </div>
+    </article>
+
+    <!-- Footer Navigation -->
+    <footer class="pt-8 hairline-t space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><a href="motion-ch4-more-forces.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">&larr; Ch. 4 More Forces</a></div>
+        <div><a href="index.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">Table of Contents</a></div>
+        <div><a href="motion-ch6-work-energy.html" class="ctrl-btn accent-active inline-flex items-center justify-center text-xs sm:text-sm no-underline">Ch. 6 Work, Energy &amp; Power &rarr;</a></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2">
+        <span>HKDSE Physics Live Textbook · Book 2: Force and Motion · Chapter 5</span>
+        <a href="#sec-5-1" class="text-slate-500 hover:text-slate-900 font-medium">Back to top &uarr;</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 0. HEADER, BILINGUAL TOGGLE, PROGRESS & NAV SPY */
+      const zhToggleBtn = document.getElementById('zhToggleBtn');
+      zhToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('show-zh');
+        zhToggleBtn.classList.toggle('bg-teal-700', document.body.classList.contains('show-zh'));
+        zhToggleBtn.classList.toggle('text-white', document.body.classList.contains('show-zh'));
+      });
+
+      const readProgress = document.getElementById('readProgress');
+      const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+      const sections = navPills.map(p => document.getElementById(p.dataset.section)).filter(Boolean);
+
+      function updateScrollUI() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        readProgress.style.width = `${docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0}%`;
+        let current = sections[0]?.id;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 160) current = sec.id;
+        }
+        navPills.forEach(p => p.classList.toggle('active', p.dataset.section === current));
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      function fitCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth || 640;
+        const h = canvas.clientHeight || 250;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.4, dashed = false) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 2) return;
+        const ang = Math.atan2(dy, dx);
+        const head = Math.min(9, len * 0.4);
+        ctx.save();
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
+        if (dashed) ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(ang) * (head * 0.6), y2 - Math.sin(ang) * (head * 0.6)); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+        ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+
+      /* 1. INTERACTIVE FIGURE 5.1: SPANNER TORQUE EXPLORER (WITH STEP-BY-STEP MOMENT ARM) */
+      const torqCanvas = document.getElementById('torqCanvas');
+      const torqF = document.getElementById('torqF'), torqR = document.getElementById('torqR'), torqAng = document.getElementById('torqAng');
+      const torqBadge = document.getElementById('torqBadge'), torqSummary = document.getElementById('torqSummary');
+      let torqStep = 3;
+
+      const torqStepNote = document.getElementById('torqStepNote');
+      const torqStepTexts = {
+        1: '<strong>Step 1:</strong> Identify Pivot O and the angled Force vector F. Do <em>not</em> multiply F directly by the rod length d when &theta; &ne; 90&deg;!',
+        2: '<strong>Step 2:</strong> Place a ruler along Force F and extend its dashed <strong>line of action</strong> forward and backward.',
+        3: '<strong>Step 3:</strong> Drop a strict 90&deg; perpendicular line from Pivot O to that line of action. That exact 90&deg; segment is the moment arm <strong>d<sub>&perp;</sub> = d sin &theta;</strong> (and &tau; = F &times; d<sub>&perp;</sub>).'
+      };
+      document.querySelectorAll('#torqStepGroup button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          torqStep = Number(btn.dataset.step);
+          document.querySelectorAll('#torqStepGroup button').forEach(b => b.classList.toggle('accent-active', b === btn));
+          torqStepNote.innerHTML = torqStepTexts[torqStep];
+          drawTorqLab();
+        });
+      });
+
+      function drawTorqLab() {
+        const F = Number(torqF.value), r = Number(torqR.value), deg = Number(torqAng.value);
+        const rad = deg * Math.PI / 180;
+        const dPerp = r * Math.sin(rad);
+        const fPerp = F * Math.sin(rad);
+        const tau = F * dPerp;
+
+        document.getElementById('torqFVal').textContent = `${F} N`;
+        document.getElementById('torqRVal').textContent = `${r.toFixed(2)} m`;
+        document.getElementById('torqAngVal').textContent = `${deg}°`;
+        torqBadge.textContent = tau < 0.05 ? 'Zero Turning Effect (Line of Action Hits Pivot)' : `Anticlockwise · τ = ${tau.toFixed(1)} N m`;
+        torqSummary.textContent = `d⊥ = r sin θ = ${dPerp.toFixed(3)} m  ·  F⊥ = F sin θ = ${fPerp.toFixed(1)} N  ·  τ = ${tau.toFixed(2)} N m`;
+
+        const { ctx, w, h } = fitCanvas(torqCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const ox = w * 0.32, oy = h * 0.56;
+        const rPx = r * Math.min(w * 0.62, 360);
+        const px = ox + rPx, py = oy;
+
+        // Spanner handle
+        ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.strokeStyle = '#F5F0E6'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(px, py); ctx.stroke();
+
+        // Hex bolt pivot
+        ctx.fillStyle = '#3A3530';
+        ctx.beginPath(); ctx.arc(ox, oy, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFDF9'; ctx.beginPath(); ctx.arc(ox, oy, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Pivot O', ox, oy - 16);
+
+        // Force direction (deg above +x handle)
+        const ux = Math.cos(rad), uy = -Math.sin(rad);
+        const fLen = 36 + F * 0.62;
+        const fx = px + ux * fLen, fy = py + uy * fLen;
+
+        // Step 2+: Extended dashed line of action
+        if (torqStep >= 2) {
+          ctx.strokeStyle = '#C98A7B'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.moveTo(px - ux * 280, py - uy * 280); ctx.lineTo(px + ux * 170, py + uy * 170); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Step 3: Exact 90-deg perpendicular from O to line of action + right-angle square
+        if (torqStep >= 3) {
+          const proj = (ox - px) * ux + (oy - py) * uy;
+          const footX = px + proj * ux, footY = py + proj * uy;
+          const distPx = Math.hypot(footX - ox, footY - oy);
+          if (distPx > 6) {
+            ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(footX, footY); ctx.stroke();
+            // Exact 90-degree square marker at foot
+            const vx = (ox - footX) / distPx, vy = (oy - footY) / distPx;
+            const sgn = proj < 0 ? 1 : -1;
+            const sq = Math.min(10, distPx * 0.35);
+            const s1x = footX + sgn * ux * sq, s1y = footY + sgn * uy * sq;
+            const s2x = s1x + vx * sq, s2y = s1y + vy * sq;
+            const s3x = footX + vx * sq, s3y = footY + vy * sq;
+            ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(s1x, s1y); ctx.lineTo(s2x, s2y); ctx.lineTo(s3x, s3y); ctx.stroke();
+
+            ctx.fillStyle = '#5A7357'; ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
+            ctx.fillText(`d⊥ = ${dPerp.toFixed(2)} m`, (ox + footX) / 2 - 8, (oy + footY) / 2 + 12);
+          }
+
+        }
+
+        // Step 1+: Force arrow F
+        drawArrow(ctx, px, py, fx, fy, '#B85642', 2.8);
+        ctx.fillStyle = '#B85642'; ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(`F = ${F} N`, fx + 6, fy - 4);
+      }
+      [torqF, torqR, torqAng].forEach(el => el.addEventListener('input', drawTorqLab));
+      drawTorqLab();
+
+      /* 2. VIRTUAL LAB 5.1: ANIMATED STEP-BY-STEP PLUMB-LINE CENTRE OF GRAVITY */
+      const cgBadge = document.getElementById('cgBadge'), cgCanvas = document.getElementById('cgCanvas'), cgReadout = document.getElementById('cgReadout');
+
+      const cgShapes = {
+        poly: {
+          pts: [[-55, -55], [52, -32], [62, 34], [-18, 56], [-62, 16]],
+          cg: [-2.73, 0.59],
+          pins: { A: [-44, -40], B: [44, -22], C: [-12, 44] }
+        },
+        lshape: {
+          pts: [[-60, -60], [-30, -60], [-30, 30], [60, 30], [60, 60], [-60, 60]],
+          cg: [-19.29, 19.29], // exact mathematical centroid — strictly OUTSIDE the L-shape!
+          pins: { A: [-45, -48], B: [46, 45], C: [-45, 45] }
+        }
+      };
+      let curShape = 'poly', activePin = null, tracedPins = [];
+      let cgAnimRaf = null, cgAnimStart = 0, cgSwingOffset = 0, cgTraceProgress = 0, cgAutoTimer = null;
+
+      function stopCgAnim() {
+        if (cgAnimRaf) { cancelAnimationFrame(cgAnimRaf); cgAnimRaf = null; }
+        if (cgAutoTimer) { clearTimeout(cgAutoTimer); cgAutoTimer = null; }
+      }
+
+
+
+      document.querySelectorAll('.cg-shape-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopCgAnim();
+          curShape = btn.dataset.shape; activePin = null; tracedPins = []; cgSwingOffset = 0; cgTraceProgress = 0;
+          document.querySelectorAll('.cg-shape-btn').forEach(b => b.classList.toggle('accent-active', b === btn));
+          cgReadout.textContent = 'Click "Auto Step-by-Step" or hang from Pin A, then Pin B to locate CG.';
+          drawCgLab();
+        });
+      });
+
+      function hangPin(pName, onDone) {
+        stopCgAnim();
+        activePin = pName;
+        cgAnimStart = performance.now();
+        cgTraceProgress = 0;
+        cgReadout.textContent = `Step ${pName === 'A' ? 1 : (pName === 'B' ? 2 : 3)}: Hanging from Pin ${pName} — swinging until CG settles directly below the pin...`;
+
+        function tick(now) {
+          const elapsed = (now - cgAnimStart) / 1000;
+          if (elapsed < 1.35) {
+            // Damped pendulum swing settling to equilibrium
+            cgSwingOffset = 0.65 * Math.exp(-2.8 * elapsed) * Math.cos(9.5 * elapsed);
+            cgTraceProgress = 0;
+            drawCgLab();
+            cgAnimRaf = requestAnimationFrame(tick);
+          } else if (elapsed < 2.15) {
+            // Settled: animate pencil tracing vertical plumb line downward
+            cgSwingOffset = 0;
+            cgTraceProgress = Math.min(1, (elapsed - 1.35) / 0.8);
+            cgReadout.textContent = `Settled! Tracing vertical plumb line from Pin ${pName}...`;
+            drawCgLab();
+            cgAnimRaf = requestAnimationFrame(tick);
+          } else {
+            cgSwingOffset = 0;
+            cgTraceProgress = 1;
+            if (!tracedPins.includes(pName)) tracedPins.push(pName);
+            if (tracedPins.length === 1) cgReadout.textContent = `Plumb line A recorded. Next, hang from Pin B to find the intersection!`;
+            else if (tracedPins.length === 2) cgReadout.textContent = `Intersection found! CG located${curShape === 'lshape' ? ' (strictly OUTSIDE the L-shape material!)' : ''}. Click "3. Verify Pin C" to confirm!`;
+            else cgReadout.textContent = `Verified! All 3 plumb lines pass through the exact same Centre of Gravity (CG).`;
+            drawCgLab();
+            cgAnimRaf = null;
+            if (onDone) onDone();
+          }
+        }
+        cgAnimRaf = requestAnimationFrame(tick);
+      }
+
+      document.getElementById('cgAutoBtn').addEventListener('click', () => {
+        stopCgAnim();
+        activePin = null; tracedPins = [];
+        hangPin('A', () => {
+          cgAutoTimer = setTimeout(() => {
+            hangPin('B', () => {
+              cgAutoTimer = setTimeout(() => hangPin('C'), 700);
+            });
+          }, 700);
+        });
+      });
+      document.getElementById('cgPinA').addEventListener('click', () => hangPin('A'));
+      document.getElementById('cgPinB').addEventListener('click', () => hangPin('B'));
+      document.getElementById('cgPinC').addEventListener('click', () => hangPin('C'));
+      document.getElementById('cgResetBtn').addEventListener('click', () => {
+        stopCgAnim();
+        activePin = null; tracedPins = []; cgSwingOffset = 0; cgTraceProgress = 0;
+        cgReadout.textContent = 'Click "Auto Step-by-Step" or hang from Pin A, then Pin B to locate CG.';
+        drawCgLab();
+      });
+
+      function drawCgLab() {
+        const { ctx, w, h } = fitCanvas(cgCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const shp = cgShapes[curShape];
+        const pinX = w / 2, pinY = 58;
+
+        let rot = 0, tx = w / 2, ty = h * 0.54;
+        if (activePin) {
+          const p = shp.pins[activePin];
+          const dx = shp.cg[0] - p[0], dy = shp.cg[1] - p[1];
+          rot = (Math.PI / 2 - Math.atan2(dy, dx)) + cgSwingOffset;
+          tx = pinX - (p[0] * Math.cos(rot) - p[1] * Math.sin(rot));
+          ty = pinY - (p[0] * Math.sin(rot) + p[1] * Math.cos(rot));
+        }
+
+        ctx.save();
+        ctx.translate(tx, ty);
+        ctx.rotate(rot);
+
+        // Draw lamina polygon
+        ctx.fillStyle = '#F5F0E6'; ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        shp.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        const colors = { A: '#476885', B: '#5A7357', C: '#A6763E' };
+        // Previously completed plumb lines
+        tracedPins.forEach(pn => {
+          const p = shp.pins[pn];
+          const vx = shp.cg[0] - p[0], vy = shp.cg[1] - p[1];
+          const len = Math.hypot(vx, vy) || 1;
+          const ex = p[0] + (vx / len) * 145, ey = p[1] + (vy / len) * 145;
+          ctx.strokeStyle = colors[pn]; ctx.lineWidth = 1.8; ctx.setLineDash([5, 3]);
+          ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(ex, ey); ctx.stroke();
+          ctx.setLineDash([]);
+        });
+
+        // Currently animating pencil trace on activePin
+        if (activePin && cgTraceProgress > 0 && !tracedPins.includes(activePin)) {
+          const p = shp.pins[activePin];
+          const vx = shp.cg[0] - p[0], vy = shp.cg[1] - p[1];
+          const len = Math.hypot(vx, vy) || 1;
+          const drawLen = 145 * cgTraceProgress;
+          ctx.strokeStyle = colors[activePin]; ctx.lineWidth = 2.2; ctx.setLineDash([5, 3]);
+          ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0] + (vx / len) * drawLen, p[1] + (vy / len) * drawLen); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Draw pins A, B, C
+        Object.entries(shp.pins).forEach(([k, p]) => {
+          ctx.fillStyle = k === activePin ? '#B85642' : '#3A3530';
+          ctx.beginPath(); ctx.arc(p[0], p[1], 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#3A3530'; ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText(k, p[0] + 7, p[1] - 4);
+        });
+
+        // Reveal CG once >= 2 pins traced
+        if (tracedPins.length >= 2) {
+          ctx.fillStyle = '#B85642';
+          ctx.beginPath(); ctx.arc(shp.cg[0], shp.cg[1], 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#FFFDF9'; ctx.lineWidth = 1.6; ctx.stroke();
+          ctx.fillStyle = '#B85642'; ctx.font = '700 11px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('CG', shp.cg[0] + 9, shp.cg[1] + 4);
+        }
+        ctx.restore();
+
+        // Live vertical plumb line & bob hanging straight down from support pin
+        if (activePin) {
+          ctx.strokeStyle = '#B85642'; ctx.lineWidth = 1.3; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(pinX, pinY); ctx.lineTo(pinX, h - 24); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#B85642'; ctx.beginPath(); ctx.arc(pinX, h - 20, 5.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      drawCgLab();
+
+
+      /* 2b. INTERACTIVE FIGURE 5.2: NON-EQUILIBRIUM & COUPLE ONE-BY-ONE ANIMATOR */
+      const neqCanvas = document.getElementById('neqCanvas');
+      const neqBadge = document.getElementById('neqBadge');
+      const neqNote = document.getElementById('neqNote');
+      const neqPlayBtn = document.getElementById('neqPlayBtn');
+      const neqResetBtn = document.getElementById('neqResetBtn');
+
+      const neqInfo = {
+        eq: {
+          badge: 'Case 1 · Equilibrium (F_net = 0, τ_net = 0)',
+          note: 'Equal and opposite forces act straight through the CG: <strong>no linear acceleration</strong> and <strong>no angular acceleration</strong>—the bar stays completely at rest.'
+        },
+        trans: {
+          badge: 'Case 2 · Pure Translation (F_net ≠ 0, τ_net = 0)',
+          note: 'A single force pushes directly through the CG (d⊥ = 0): the bar <strong>accelerates straight to the right</strong> with <strong>zero rotation</strong>.'
+        },
+        rot: {
+          badge: 'Case 3 · Pure Rotation / Couple (F_net = 0, τ_net ≠ 0)',
+          note: 'Two equal, opposite parallel forces act at opposite ends (a <strong>couple</strong>): <strong>F_net = 0</strong> so the CG stays fixed in place, while <strong>τ_net = F × d</strong> spins the bar faster and faster clockwise!'
+        },
+        both: {
+          badge: 'Case 4 · Slide & Spin (F_net ≠ 0, τ_net ≠ 0)',
+          note: 'A single off-centre force pushes at the top end: <strong>F_net ≠ 0</strong> accelerates the CG forward AND <strong>τ_net ≠ 0</strong> spins the bar clockwise at the same time!'
+        },
+        wheel: {
+          badge: 'Case 5 · Couple on Steering Wheel (τ = F × d)',
+          note: 'Two hands apply equal, opposite tangential forces on opposite sides of the rim: <strong>F_net = 0</strong> (no sideways push on the hub), producing pure rotational acceleration with <strong>τ_couple = F × d</strong>.'
+        }
+      };
+
+      let neqCase = 'eq', neqT = 0, neqRunning = false, neqRaf = null;
+
+      document.querySelectorAll('#neqCaseGroup button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          neqCase = btn.dataset.case;
+          document.querySelectorAll('#neqCaseGroup button').forEach(b => b.classList.toggle('accent-active', b === btn));
+          resetNeq();
+        });
+      });
+
+      function resetNeq() {
+        neqRunning = false;
+        if (neqRaf) { cancelAnimationFrame(neqRaf); neqRaf = null; }
+        neqT = 0;
+        neqPlayBtn.textContent = 'Play Animation';
+        neqBadge.textContent = neqInfo[neqCase].badge;
+        neqNote.innerHTML = neqInfo[neqCase].note;
+        drawNonEq();
+      }
+
+      function stepNeq() {
+        neqT += 0.032;
+        if (neqT >= 3.2) {
+          neqRunning = false;
+          neqPlayBtn.textContent = 'Replay Animation';
+          drawNonEq();
+          return;
+        }
+        drawNonEq();
+        if (neqRunning) neqRaf = requestAnimationFrame(stepNeq);
+      }
+
+      neqPlayBtn.addEventListener('click', () => {
+        if (neqT >= 3.2) neqT = 0;
+        neqRunning = !neqRunning;
+        neqPlayBtn.textContent = neqRunning ? 'Pause' : 'Resume';
+        if (neqRunning) stepNeq();
+        else if (neqRaf) cancelAnimationFrame(neqRaf);
+      });
+      neqResetBtn.addEventListener('click', resetNeq);
+
+      function drawNonEq() {
+        const { ctx, w, h } = fitCanvas(neqCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        // Faint tabletop grid
+        ctx.strokeStyle = '#EFEAE1'; ctx.lineWidth = 1;
+        for (let gx = 40; gx < w; gx += 48) { ctx.beginPath(); ctx.moveTo(gx, 14); ctx.lineTo(gx, h - 14); ctx.stroke(); }
+
+        const cy = h * 0.52;
+        const startX = (neqCase === 'trans' || neqCase === 'both') ? w * 0.26 : w * 0.50;
+
+        if (neqCase === 'wheel') {
+          const cx = w * 0.50, r = Math.min(h * 0.34, 72);
+          const ang = 0.5 * 1.15 * neqT * neqT; // angular acceleration CW
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(ang);
+          ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = '#F5F0E6'; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = '#857C73'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(-r + 4, 0); ctx.lineTo(r - 4, 0); ctx.moveTo(0, 0); ctx.lineTo(0, r - 4); ctx.stroke();
+          ctx.fillStyle = '#3A3530'; ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+
+          // Tangential couple forces (top right, bottom left)
+          drawArrow(ctx, cx, cy - r, cx + 82, cy - r, '#B85642', 2.8);
+          drawArrow(ctx, cx, cy + r, cx - 82, cy + r, '#B85642', 2.8);
+          ctx.fillStyle = '#B85642'; ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('F', cx + 48, cy - r - 8);
+          ctx.fillText('F', cx - 48, cy + r + 16);
+          // Diameter d bracket
+          const bx = cx + r + 38;
+          ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(bx, cy - r); ctx.lineTo(bx, cy + r); ctx.moveTo(bx - 6, cy - r); ctx.lineTo(bx + 6, cy - r); ctx.moveTo(bx - 6, cy + r); ctx.lineTo(bx + 6, cy + r); ctx.stroke();
+          ctx.fillStyle = '#5A7357'; ctx.textAlign = 'left'; ctx.fillText('d', bx + 10, cy + 4);
+          return;
+        }
+
+        // Uniform bar motion kinematics: s = 0.5 a t^2, theta = 0.5 alpha t^2
+        const aLin = (neqCase === 'trans' || neqCase === 'both') ? Math.min(w * 0.085, 52) : 0;
+        const alpha = (neqCase === 'rot') ? 1.45 : (neqCase === 'both' ? 1.05 : 0);
+        const cx = startX + 0.5 * aLin * neqT * neqT;
+        const ang = 0.5 * alpha * neqT * neqT;
+        const barW = 24, barH = 128;
+
+        // Dotted path of CG when translating
+        if (aLin > 0 && neqT > 0.05) {
+          ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.moveTo(startX, cy); ctx.lineTo(cx, cy); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(ang);
+        ctx.fillStyle = '#F5F0E6'; ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 1.8;
+        ctx.fillRect(-barW / 2, -barH / 2, barW, barH);
+        ctx.strokeRect(-barW / 2, -barH / 2, barW, barH);
+        // CG dot
+        ctx.fillStyle = '#3A3530'; ctx.beginPath(); ctx.arc(0, 0, 3.5, 0, Math.PI * 2); ctx.fill();
+
+        // Force arrows attached to bar
+        ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        if (neqCase === 'eq') {
+          drawArrow(ctx, barW / 2, 0, barW / 2 + 64, 0, '#5A7357', 2.6);
+          drawArrow(ctx, -barW / 2, 0, -barW / 2 - 64, 0, '#5A7357', 2.6);
+          ctx.fillStyle = '#5A7357'; ctx.fillText('F', barW / 2 + 34, -9); ctx.fillText('F', -barW / 2 - 34, -9);
+        } else if (neqCase === 'trans') {
+          drawArrow(ctx, barW / 2, 0, barW / 2 + 72, 0, '#476885', 2.8);
+          ctx.fillStyle = '#476885'; ctx.fillText('F (through CG)', barW / 2 + 44, -10);
+        } else if (neqCase === 'rot') {
+          drawArrow(ctx, barW / 2, -barH / 2 + 12, barW / 2 + 66, -barH / 2 + 12, '#A6763E', 2.8);
+          drawArrow(ctx, -barW / 2, barH / 2 - 12, -barW / 2 - 66, barH / 2 - 12, '#A6763E', 2.8);
+          ctx.fillStyle = '#996A36';
+          ctx.fillText('F', barW / 2 + 34, -barH / 2 + 2);
+          ctx.fillText('F', -barW / 2 - 34, barH / 2 + 6);
+        } else if (neqCase === 'both') {
+          drawArrow(ctx, barW / 2, -barH / 2 + 12, barW / 2 + 72, -barH / 2 + 12, '#B85642', 2.8);
+          ctx.fillStyle = '#B85642'; ctx.fillText('F (off-centre)', barW / 2 + 44, -barH / 2 + 2);
+        }
+        ctx.restore();
+      }
+      resetNeq();
+
+      /* 3. INTERACTIVE FIGURE 5.3: BALANCE BEAM & PRINCIPLE OF MOMENTS */
+      const beamCanvas = document.getElementById('beamCanvas');
+      const bmM1 = document.getElementById('bmM1'), bmD1 = document.getElementById('bmD1');
+      const bmM2 = document.getElementById('bmM2'), bmD2 = document.getElementById('bmD2');
+      const beamBadge = document.getElementById('beamBadge'), beamSummary = document.getElementById('beamSummary');
+
+      function drawBeamLab() {
+        const m1 = Number(bmM1.value), d1 = Number(bmD1.value);
+        const m2 = Number(bmM2.value), d2 = Number(bmD2.value);
+        const g = 9.81;
+        const tACW = m1 * g * d1;
+        const tCW = m2 * g * d2;
+        const diff = tCW - tACW;
+        const R = (m1 + m2) * g;
+
+        document.getElementById('bmM1Val').textContent = `${m1} kg`;
+        document.getElementById('bmD1Val').textContent = `${d1.toFixed(2)} m`;
+        document.getElementById('bmM2Val').textContent = `${m2} kg`;
+        document.getElementById('bmD2Val').textContent = `${d2.toFixed(2)} m`;
+
+        if (Math.abs(diff) < 0.2) beamBadge.textContent = 'Balanced! (Στ_CW = Στ_ACW)';
+        else if (diff > 0) beamBadge.textContent = `Tilts Clockwise (Net CW = ${diff.toFixed(1)} N m)`;
+        else beamBadge.textContent = `Tilts Anticlockwise (Net ACW = ${Math.abs(diff).toFixed(1)} N m)`;
+
+        beamSummary.textContent = `τ_ACW = ${tACW.toFixed(1)} N m  ·  τ_CW = ${tCW.toFixed(1)} N m  ·  Pivot Support R = ${R.toFixed(1)} N`;
+
+        const { ctx, w, h } = fitCanvas(beamCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2, cy = h * 0.62;
+        const halfW = Math.min(w * 0.42, 260);
+        const tilt = Math.max(-0.22, Math.min(0.22, diff / 220));
+
+        // Pivot triangle
+        ctx.fillStyle = '#857C73';
+        ctx.beginPath(); ctx.moveTo(cx, cy + 4); ctx.lineTo(cx - 18, cy + 42); ctx.lineTo(cx + 18, cy + 42); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(cx - 180, cy + 42); ctx.lineTo(cx + 180, cy + 42); ctx.stroke();
+
+        // Rotated beam
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(tilt);
+        ctx.fillStyle = '#F5F0E6'; ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 1.8;
+        ctx.fillRect(-halfW, -6, halfW * 2, 12); ctx.strokeRect(-halfW, -6, halfW * 2, 12);
+
+        // Distance ticks
+        ctx.strokeStyle = '#AEA59B'; ctx.lineWidth = 1;
+        for (let m = -2.5; m <= 2.5; m += 0.5) {
+          const tx = (m / 2.5) * (halfW - 14);
+          ctx.beginPath(); ctx.moveTo(tx, -6); ctx.lineTo(tx, 6); ctx.stroke();
+        }
+
+        // Left mass block
+        const x1 = -(d1 / 2.5) * (halfW - 14);
+        const s1 = 22 + m1 * 2.2;
+        ctx.fillStyle = '#476885'; ctx.fillRect(x1 - s1 / 2, -6 - s1, s1, s1);
+        ctx.fillStyle = '#FFFDF9'; ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+        ctx.fillText(`${m1}kg`, x1, -6 - s1 / 2 + 3);
+
+        // Right mass block
+        const x2 = (d2 / 2.5) * (halfW - 14);
+        const s2 = 22 + m2 * 2.2;
+        ctx.fillStyle = '#B85642'; ctx.fillRect(x2 - s2 / 2, -6 - s2, s2, s2);
+        ctx.fillStyle = '#FFFDF9'; ctx.fillText(`${m2}kg`, x2, -6 - s2 / 2 + 3);
+        ctx.restore();
+      }
+      [bmM1, bmD1, bmM2, bmD2].forEach(el => el.addEventListener('input', drawBeamLab));
+      drawBeamLab();
+
+      /* 4. MISCONCEPTION BUSTERS & CONCEPT CHECK */
+      function wireMyth(btnGroupId, revealId) {
+        const group = document.getElementById(btnGroupId);
+        const reveal = document.getElementById(revealId);
+        if (!group || !reveal) return;
+        group.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('button').forEach(b => b.classList.remove('picked-right', 'picked-trap'));
+            btn.classList.add(btn.dataset.ans === 'right' ? 'picked-right' : 'picked-trap');
+            reveal.classList.remove('hidden');
+          });
+        });
+      }
+      wireMyth('myth51Btns', 'myth51Reveal');
+      wireMyth('myth52Btns', 'myth52Reveal');
+
+      const qcc51Btns = document.getElementById('qcc51Btns');
+      const qcc51Feedback = document.getElementById('qcc51Feedback');
+      qcc51Btns.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          qcc51Btns.querySelectorAll('button').forEach(b => b.classList.remove('accent-active'));
+          btn.classList.add('accent-active');
+          const ok = btn.dataset.ok === 'true';
+          qcc51Feedback.classList.remove('hidden');
+          qcc51Feedback.className = `text-xs sm:text-sm p-3 rounded-lg border bg-white mt-3 ${ok ? 'border-teal-700 text-teal-800' : 'border-red-400 text-red-700'}`;
+          qcc51Feedback.innerHTML = ok
+            ? '<strong>Spot on!</strong> Loading only the upper deck raises the combined CG to its highest position. If the bus passes the 28° tilt test in this worst-case state without its weight line crossing the wheels, it is guaranteed safe in normal service.'
+            : '<strong>Think about CG height:</strong> Placing mass high up raises the CG, making the vertical weight line cross the outer wheels at a <em>smaller</em> tilt angle—so loading only the upper deck tests the most unstable worst-case scenario!';
+        });
+      });
+
+
+      /* 5. INTERACTIVE FIGURE 5.4: ANIMATED SMALL TILT STABILITY TEST */
+      const stabCanvas = document.getElementById('stabCanvas');
+      const stabNudgeBtn = document.getElementById('stabNudgeBtn');
+      const stabResetBtn = document.getElementById('stabResetBtn');
+      const stabBadge = document.getElementById('stabBadge');
+      const stabNote = document.getElementById('stabNote');
+
+      let stabT = 0, stabRunning = false, stabRaf = null;
+      let thBelow = 0, thAbove = 0;
+
+      function resetStab() {
+        stabRunning = false;
+        if (stabRaf) { cancelAnimationFrame(stabRaf); stabRaf = null; }
+        stabT = 0; thBelow = 0; thAbove = 0;
+        stabBadge.textContent = 'Upright Equilibrium (θ = 0°)';
+        stabNote.innerHTML = 'Click <strong>Nudge &amp; Release (22&deg; Tilt)</strong> to compare the restoring moment (CG below pivot) vs. overturning moment (CG above pivot).';
+        drawStab();
+      }
+
+      function nudgeStab() {
+        if (stabRaf) { cancelAnimationFrame(stabRaf); stabRaf = null; }
+        stabT = 0;
+        const initRad = 22 * Math.PI / 180;
+        thBelow = initRad;
+        thAbove = initRad;
+        stabRunning = true;
+        stabBadge.textContent = 'Released from 22° Tilt!';
+        stabNote.innerHTML = '<strong>Left:</strong> Weight pulls back toward vertical (restoring moment) &rarr; swings and settles. &nbsp;|&nbsp; <strong>Right:</strong> Weight pulls <em>further</em> from vertical (overturning moment) &rarr; topples!';
+
+        let omegaAbove = 0;
+        const dt = 0.024;
+        function tick() {
+          stabT += dt;
+          thBelow = initRad * Math.exp(-0.85 * stabT) * Math.cos(4.6 * stabT);
+          if (thAbove < 2.62) {
+            const alphaAbove = 7.2 * Math.sin(thAbove);
+            omegaAbove += alphaAbove * dt;
+            thAbove = Math.min(2.62, thAbove + omegaAbove * dt);
+          }
+          drawStab();
+          if (stabT < 5.5) {
+            stabRaf = requestAnimationFrame(tick);
+          } else {
+            stabRunning = false;
+            stabBadge.textContent = 'Left Settled Upright · Right Toppled!';
+          }
+        }
+        stabRaf = requestAnimationFrame(tick);
+      }
+
+      function drawStab() {
+        const { ctx, w, h } = fitCanvas(stabCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const mid = w / 2;
+        ctx.strokeStyle = '#E6DFD3'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(mid, 14); ctx.lineTo(mid, h - 14); ctx.stroke();
+
+        const L = Math.min(h * 0.36, 78);
+
+        // LEFT: CG Below Pivot (Stable)
+        const pBx = mid * 0.5, pBy = 54;
+        ctx.fillStyle = '#5A7357'; ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('1. CG Below Pivot (Stable)', pBx, 20);
+        ctx.strokeStyle = '#D5CFC4'; ctx.lineWidth = 1.3; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(pBx, 38); ctx.lineTo(pBx, pBy + L + 34); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#857C73'; ctx.fillRect(pBx - 24, pBy - 8, 48, 6);
+
+        const cgBx = pBx + L * Math.sin(thBelow);
+        const cgBy = pBy + L * Math.cos(thBelow);
+        ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(pBx, pBy); ctx.lineTo(cgBx, cgBy); ctx.stroke();
+        ctx.fillStyle = '#3A3530'; ctx.beginPath(); ctx.arc(pBx, pBy, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText('Pivot O', pBx - 10, pBy + 4);
+
+        ctx.fillStyle = '#F5F0E6'; ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(cgBx, cgBy, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#476885'; ctx.beginPath(); ctx.arc(cgBx, cgBy, 2.8, 0, Math.PI * 2); ctx.fill();
+        drawArrow(ctx, cgBx, cgBy, cgBx, Math.min(h - 14, cgBy + 48), '#476885', 2.4);
+        ctx.fillStyle = '#476885'; ctx.textAlign = 'left'; ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillText('W', cgBx + 14, Math.min(h - 16, cgBy + 44));
+
+        // RIGHT: CG Above Pivot (Unstable)
+        const pAx = mid + mid * 0.5, pAy = h * 0.64;
+        ctx.fillStyle = '#B85642'; ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('2. CG Above Pivot (Unstable)', pAx, 20);
+        ctx.strokeStyle = '#D5CFC4'; ctx.lineWidth = 1.3; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(pAx, 38); ctx.lineTo(pAx, pAy); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#857C73';
+        ctx.beginPath(); ctx.moveTo(pAx, pAy); ctx.lineTo(pAx - 12, pAy + 18); ctx.lineTo(pAx + 12, pAy + 18); ctx.closePath(); ctx.fill();
+
+        const cgAx = pAx + L * Math.sin(thAbove);
+        const cgAy = pAy - L * Math.cos(thAbove);
+        ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(pAx, pAy); ctx.lineTo(cgAx, cgAy); ctx.stroke();
+        ctx.fillStyle = '#3A3530'; ctx.beginPath(); ctx.arc(pAx, pAy, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText('Pivot O', pAx - 12, pAy + 4);
+
+        ctx.fillStyle = '#FBF4F0'; ctx.strokeStyle = '#B85642'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(cgAx, cgAy, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#476885'; ctx.beginPath(); ctx.arc(cgAx, cgAy, 2.8, 0, Math.PI * 2); ctx.fill();
+        drawArrow(ctx, cgAx, cgAy, cgAx, Math.min(h - 14, cgAy + 48), '#476885', 2.4);
+        ctx.fillStyle = '#476885'; ctx.textAlign = 'left'; ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillText('W', cgAx + 14, Math.min(h - 16, cgAy + 44));
+      }
+
+      stabNudgeBtn.addEventListener('click', nudgeStab);
+      stabResetBtn.addEventListener('click', resetStab);
+      resetStab();
+
+      window.addEventListener('resize', () => { drawTorqLab(); drawBeamLab(); drawCgLab(); drawNonEq(); drawStab(); });
+    
+      /* WORKED EXAMPLES: STEP-BY-STEP PROGRESSIVE REVEAL */
+      document.querySelectorAll('[data-example]').forEach(box => {
+        const steps = Array.from(box.querySelectorAll('.step-item'));
+        const hint = box.querySelector('.ex-hint');
+        let shown = 0;
+        function sync() {
+          steps.forEach((s, idx) => s.classList.toggle('step-hidden', idx >= shown));
+          if (hint) hint.classList.toggle('hidden', shown > 0);
+        }
+        sync();
+        box.querySelector('.ex-next')?.addEventListener('click', () => { if (shown < steps.length) shown++; sync(); });
+        box.querySelector('.ex-all')?.addEventListener('click', () => { shown = steps.length; sync(); });
+        box.querySelector('.ex-reset')?.addEventListener('click', () => { shown = 0; sync(); });
+      });
+
+    })();
+  </script>
+</body>
+</html>

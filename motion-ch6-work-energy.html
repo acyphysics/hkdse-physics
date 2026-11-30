@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE Physics · Book 2 Ch. 6: Work, Energy and Power</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --paper: #FFFDF9;
+      --ink: #3A3530;
+      --body: #4E4740;
+      --muted: #857C73;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+      --accent-soft: #EFF4EE;
+      --hinoki: #A6763E;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--body);
+      font-family: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif;
+      font-size: 16px;
+      line-height: 1.92;
+      letter-spacing: 0.012em;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Shippori Mincho', 'Newsreader', Georgia, serif;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    h1 { font-weight: 600 !important; line-height: 1.3 !important; }
+    h2 { font-weight: 600 !important; line-height: 1.38 !important; }
+    h3 { font-weight: 500 !important; line-height: 1.45 !important; }
+
+    .text-slate-900 { color: #3A3530 !important; }
+    .text-slate-800 { color: #4A433C !important; }
+    .text-slate-700 { color: #544D46 !important; }
+    .text-slate-600 { color: #6E665E !important; }
+    .text-slate-500 { color: #857C73 !important; }
+    .text-slate-400 { color: #9E958C !important; }
+    .text-slate-300 { color: #D4CCC0 !important; }
+    .bg-white, .bg-white\/95 { background-color: rgba(255, 253, 249, 0.94) !important; }
+    .bg-slate-50, .bg-slate-50\/70 { background-color: #F4EFE6 !important; }
+    .bg-slate-100 { background-color: #EAE3D7 !important; }
+    .border-slate-200 { border-color: #E6DFD3 !important; }
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #E8E1D5 !important; }
+    .border-slate-900 { border-color: #5A524A !important; }
+
+    .text-teal-700, .text-teal-800 { color: #526B4F !important; }
+    .bg-teal-700 { background-color: #5A7357 !important; }
+    .bg-teal-50\/60 { background-color: #EFF4EE !important; }
+    .border-teal-700, .border-l-teal-700 { border-color: #5A7357 !important; }
+    .border-teal-200 { border-color: #D1DDD0 !important; }
+
+    .text-amber-700 { color: #996A36 !important; }
+    .border-amber-300 { border-color: #D8C5A8 !important; }
+    .text-indigo-700 { color: #4A6580 !important; }
+    .text-blue-600 { color: #476885 !important; }
+    .text-red-600 { color: #B85642 !important; }
+
+    header.sticky {
+      background-color: rgba(250, 247, 242, 0.92) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    header > div, main {
+      max-width: 1440px !important;
+      width: 100% !important;
+      padding-left: clamp(1.25rem, 3vw, 3.25rem) !important;
+      padding-right: clamp(1.25rem, 3vw, 3.25rem) !important;
+    }
+    article { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    figure svg, div > svg:not(.sqrt-svg) { max-height: 460px !important; width: 100% !important; height: auto !important; }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.93em;
+    }
+
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+
+    .math-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+    .math-var { font-family: 'Newsreader', Georgia, serif; font-style: italic; }
+
+    sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    sub { bottom: -0.24em; }
+    sup { top: -0.45em; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.22rem;
+      line-height: 1.2;
+    }
+    .frac-num { padding: 0 0.42rem 0.18rem; border-bottom: 1.6px solid var(--ink); text-align: center; width: 100%; }
+    .frac-den { padding: 0.16rem 0.38rem 0; text-align: center; }
+
+    .math-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.15rem 0;
+      padding: 1.15rem 1.5rem;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .zone-example .math-display { background: #FFFDF9; border-color: #E7DEC8; }
+    .math-display-key {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.25rem 0;
+      padding: 1.25rem 1.6rem;
+      background: var(--accent-soft);
+      border: 1px solid #CDDACC;
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .math-display .math-eq, .math-display-key .math-eq { font-size: 1.28rem; gap: 0.42rem; }
+    .math-align {
+      display: grid;
+      grid-template-columns: auto auto;
+      column-gap: 0.55rem;
+      row-gap: 0.78rem;
+      align-items: center;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .math-lhs { text-align: right; white-space: nowrap; }
+    .math-rhs { text-align: left; display: flex; align-items: center; flex-wrap: wrap; gap: 0.36rem; }
+    .math-note {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-left: 0.65rem;
+      font-style: normal;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: #D9D0C3;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2.5px solid var(--paper);
+      box-shadow: 0 1px 4px rgba(58, 53, 48, 0.22);
+      cursor: pointer;
+    }
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: var(--hot); }
+    input[type="range"].slider-cold::-webkit-slider-thumb { background: var(--cold); }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: var(--accent); }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 0.48rem 1.05rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      border: 1px solid #D9D1C3;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .ctrl-btn:hover { border-color: #9E9489; background: #F3EEE5; }
+    .ctrl-btn.active { background: var(--ink); border-color: var(--ink); color: #FAF7F2; }
+    .ctrl-btn.accent-active { background: var(--accent); border-color: var(--accent); color: #FAF7F2; }
+
+    .nav-pill {
+      white-space: nowrap;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+    .nav-pill:hover { color: var(--ink); }
+    .nav-pill.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+    .step-item { transition: opacity 0.25s ease; }
+    .step-hidden { display: none; }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 1.05rem;
+      border: 1px solid #DFD8CC;
+      border-radius: 8px;
+      background: var(--paper);
+      font-size: 0.93rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+      touch-action: manipulation;
+    }
+    .quiz-opt:hover { border-color: #A89E92; background: #F6F1E9; }
+    .quiz-opt.correct { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .quiz-opt.wrong { border-color: #B85642; background: #FBF1EE; color: #8B3B2B; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .zh-term { display: none; color: var(--muted); font-weight: 400; font-size: 0.86em; margin-left: 0.3rem; }
+    body.show-zh .zh-term { display: inline; }
+
+    canvas { display: block; width: 100%; }
+
+    .zone-lab {
+      background-color: #F2F5F0;
+      border: 1px solid #DCE4D8;
+      border-radius: 14px;
+      padding: 1.65rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-lab { padding: 2.1rem 2.25rem; } }
+    .zone-lab canvas { background-color: var(--paper); border-radius: 10px; border: 1px solid #E2E8DF; }
+
+    .zone-example {
+      background-color: #F5F0E6;
+      border: 1px solid #E5DBC9;
+      border-left: 3px solid var(--hinoki);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-example { padding: 1.85rem 2.15rem; } }
+
+    .zone-quiz {
+      background-color: #F1F4F7;
+      border: 1px solid #DCE2EA;
+      border-left: 3px solid var(--cold);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-quiz { padding: 1.85rem 2.15rem; } }
+
+    .zone-myth {
+      background-color: #FBF4F0;
+      border: 1px solid #EBD7CE;
+      border-left: 3.5px solid #B85642;
+      border-radius: 0 14px 14px 0;
+      padding: 1.45rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-myth { padding: 1.7rem 2.05rem; } }
+    .myth-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #DFC8BE;
+      border-radius: 8px;
+      background: #FFFDF9;
+      color: #3A3530;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .myth-btn:hover { border-color: #B85642; background: #F7ECE6; }
+    .myth-btn.picked-right { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .myth-btn.picked-trap { border-color: #B85642; background: #F8E5DF; color: #8B3B2B; }
+
+    .sec-bridge {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      background: #F4EFE6;
+      border-left: 2.5px solid #5A7357;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #4E4740;
+    }
+  
+    /* === UNIFIED IPAD & SMARTPHONE RESPONSIVE ERGONOMICS === */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, .ctrl-btn, .myth-btn, .nav-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+    header nav, .overflow-x-auto, .math-display, .math-display-key {
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Safe-area support for iPhone/iPad landscape notches & home bar */
+    header > div, main {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    main {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    /* Touch-friendly range sliders & buttons on iPad & phones */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 6px;
+        margin: 0.35rem 0;
+        touch-action: pan-y;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.9rem;
+      }
+      .myth-btn {
+        min-height: 44px;
+        padding: 0.7rem 0.95rem;
+      }
+      .nav-pill {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+    }
+    /* iPad portrait: keep stacked Worked Example diagrams compact so steps stay in view */
+    @media (max-width: 1023px) {
+      .zone-example svg {
+        max-height: 260px;
+      }
+    }
+    /* Smartphone (<= 640px): clean breathing room, scrollable wide math without left clipping */
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+        line-height: 1.78;
+      }
+      .zone-lab, .zone-example, .zone-quiz, .zone-myth {
+        padding: 1rem 0.95rem;
+        border-radius: 10px;
+      }
+      .math-display, .math-display-key {
+        padding: 0.85rem 0.9rem;
+        align-items: flex-start;
+      }
+      .math-display .math-eq, .math-display-key .math-eq {
+        font-size: 1.02rem;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+      .math-align {
+        font-size: 1.0rem;
+        column-gap: 0.4rem;
+        row-gap: 0.58rem;
+        margin: 0 auto;
+      }
+      .sec-bridge {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.86rem;
+      }
+      header .h-14 {
+        height: auto;
+        min-height: 3.25rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+    }
+  
+    /* === UNIFIED DIAGRAM FONT & WORKED-EXAMPLE SCALE === */
+    svg text {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    .zone-example svg {
+      max-height: 195px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Japanese Minimalist Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur hairline-b">
+    <div class="mx-auto">
+      <div class="flex items-center justify-between h-14 gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="index.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-teal-700 hover:border-slate-900 hover:text-slate-900 transition shrink-0 whitespace-nowrap">Contents</a>
+          <span class="text-slate-300 hidden sm:inline">/</span>
+          <span class="text-sm font-medium text-slate-900 truncate">Book 2 · Ch. 6 Work, Energy &amp; Power</span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="motion-ch5-moment.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 5 Moment of a Force &amp; Equilibrium">&larr; Prev</a>
+          <a href="motion-ch7-momentum.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 7 Linear Momentum &amp; Collisions">Next &rarr;</a>
+          <button id="zhToggleBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Toggle Chinese key terms">
+            EN / 繁中
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Chapter sections" class="flex items-center gap-1 sm:gap-3 overflow-x-auto no-scrollbar -mb-px">
+        <a href="#sec-6-1" class="nav-pill active" data-section="sec-6-1">6.1 Work &amp; Net Work</a>
+        <a href="#sec-6-2" class="nav-pill" data-section="sec-6-2">6.2 Power (P = Fv)</a>
+        <a href="#sec-6-3" class="nav-pill" data-section="sec-6-3">6.3 Kinetic Energy</a>
+        <a href="#sec-6-4" class="nav-pill" data-section="sec-6-4">6.4 Potential Energy</a>
+        <a href="#sec-6-5" class="nav-pill" data-section="sec-6-5">6.5 Conservation of Energy</a>
+        <a href="#sec-6-6" class="nav-pill" data-section="sec-6-6">6.6 Mastery Examples</a>
+      </nav>
+    </div>
+    <div class="h-[2px] w-full bg-slate-100">
+      <div id="readProgress" class="h-full bg-teal-700 transition-all duration-150" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="mx-auto pt-10 pb-24">
+
+    <!-- Chapter Title Block -->
+    <section class="pb-10 hairline-b">
+      <p class="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-2">HKDSE Physics · Book 2: Force &amp; Motion · Chapter 6</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight mb-4">
+        Work, Energy and Power
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        Newton's Laws are brilliant when forces stay constant along straight lines—but what happens on a curving roller coaster or swinging pendulum where acceleration changes at every instant? In this chapter, we build the <strong>energy approach</strong> from first principles: <strong>work</strong>, <strong>power</strong>, <strong>kinetic &amp; potential energy</strong>, and <strong>conservation of energy</strong>.
+      </p>
+      <div data-bridge="from" class="mt-6 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Connecting from Chapters 3–5</span>
+        In Chapters 3–5, we analysed how forces cause linear acceleration (<span class="math-var">F</span><sub>net</sub> = <span class="math-var">ma</span>) and rotation (<span class="math-var">&tau;</span> = <span class="math-var">Fd</span><sub>&perp;</sub>). Now we ask what happens when a force pushes an object through a <em>displacement</em>—transferring <strong>energy</strong> from one form to another!
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6.1: WORK, NEGATIVE WORK & NET WORK               -->
+    <!-- ========================================================= -->
+    <article id="sec-6-1" class="hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 6.1</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Work Done, Negative Work &amp; Net Work
+          <span class="zh-term">功、負功與淨功</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          In everyday English, holding a heavy box motionless feels like "hard work". In physics, <strong class="text-slate-900 font-semibold">work (<span class="math-var">W</span>)</strong><span class="zh-term">（功）</span> has a strict meaning: it is the <strong>mechanical transfer of energy</strong> that occurs when a force moves an object through a displacement. Work is a <strong>scalar</strong> quantity measured in <strong class="text-slate-900 font-semibold">joules (<span class="font-mono-num">J</span>)</strong>, where <span class="font-mono-num">1 J = 1 N m</span>.
+        </p>
+        <p>
+          For a constant force <span class="math-var">F</span> acting at an angle <span class="math-var">&theta;</span> to the displacement <span class="math-var">s</span>, only the component of force <strong>parallel to the displacement</strong> (<span class="math-var">F</span> cos <span class="math-var">&theta;</span>) does work:
+        </p>
+
+        <div class="math-display-key">
+          <div class="math-eq"><span><span class="math-var">W</span></span><span>=</span><span>(<span class="math-var">F</span> cos <span class="math-var">&theta;</span>) <span class="math-var">s</span></span><span>=</span><span><span class="math-var">F</span> <span class="math-var">s</span> cos <span class="math-var">&theta;</span></span></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm my-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-teal-700">Positive Work (<span class="math-var">&theta;</span> &lt; 90&deg;)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Force has a component <strong>in the same direction</strong> as displacement (<span class="math-var">W</span> &gt; 0). Energy is transferred <strong>into</strong> the object (e.g. pulling a suitcase forward).</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-slate-700">Zero Work (<span class="math-var">&theta;</span> = 90&deg; or <span class="math-var">s</span> = 0)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Force is <strong>perpendicular</strong> to displacement (cos 90&deg; = 0), or the object does not move. No energy is transferred (e.g. normal reaction <span class="math-var">R</span> on a flat floor).</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-red-600">Negative Work (<span class="math-var">&theta;</span> &gt; 90&deg;)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Force has a component <strong>opposite</strong> to displacement (cos <span class="math-var">&theta;</span> &lt; 0 &rArr; <span class="math-var">W</span> &lt; 0). Energy is <strong>removed</strong> from the object (e.g. friction opposing sliding, or gravity on a rising ball).</p>
+          </div>
+        </div>
+
+
+        <!-- DEDICATED SUBSECTION: UNDERSTANDING NEGATIVE WORK -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 my-6 space-y-3">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-semibold text-red-700">Understanding Negative Work: What Does the Minus Sign Actually Mean?<span class="zh-term">（深入理解負功）</span></h3>
+            <span class="text-xs font-mono-num text-red-600 font-semibold">Scalar · Energy Removed</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Students often ask: <em>"If work is a scalar, why can it be negative?"</em> Because for a scalar energy transfer, the plus or minus sign does <strong>not</strong> indicate a direction in space (like left or right)—it indicates the <strong>direction of energy flow</strong>, just like money in a bank account:
+          </p>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 pl-5 list-disc">
+            <li><strong>Positive work (<span class="math-var">W</span> &gt; 0) = Deposit:</strong> The force pushes <em>with</em> the motion and transfers mechanical energy <strong>into</strong> the object.</li>
+            <li><strong>Negative work (<span class="math-var">W</span> &lt; 0) = Withdrawal:</strong> The force pulls or pushes <em>against</em> the motion (<span class="math-var">&theta;</span> &gt; 90&deg;) and <strong>removes</strong> mechanical energy from the object (slowing it down or converting KE into heat or PE).</li>
+          </ul>
+          <figure class="my-3 bg-slate-50/70 rounded-lg border border-slate-200 p-3">
+            <svg viewBox="0 0 740 160" class="w-full h-auto" role="img" aria-label="Three everyday examples of negative work: friction on a sliding box, gravity on a rising ball, and upward hand force lowering a heavy weight">
+              <!-- Case 1: Friction -->
+              <text x="120" y="18" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">1. Friction on Sliding Box</text>
+              <line x1="36" y1="96" x2="206" y2="96" stroke="#857C73" stroke-width="1.6"/>
+              <rect x="92" y="64" width="46" height="32" rx="3" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.5"/>
+              <line x1="138" y1="76" x2="188" y2="76" stroke="#5A7357" stroke-width="2.3"/><polygon points="194,76 185,71 185,81" fill="#5A7357"/>
+              <text x="166" y="68" text-anchor="middle" font-size="9.5" font-weight="600" fill="#5A7357">s &rarr;</text>
+              <line x1="115" y1="96" x2="54" y2="96" stroke="#B85642" stroke-width="2.6"/><polygon points="48,96 57,91 57,101" fill="#B85642"/>
+              <text x="72" y="112" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B85642">f (&theta; = 180&deg;)</text>
+              <text x="120" y="138" text-anchor="middle" font-size="9.5" fill="#4E4740">W<tspan dy="2" font-size="7">f</tspan><tspan dy="-2"> = &minus;fs &lt; 0 (KE &rarr; Heat)</tspan></text>
+
+              <line x1="246" y1="14" x2="246" y2="148" stroke="#E6DFD3" stroke-width="1.2"/>
+
+              <!-- Case 2: Gravity on Rising Ball -->
+              <text x="370" y="18" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">2. Gravity on Rising Ball</text>
+              <circle cx="370" cy="76" r="14" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.5"/>
+              <line x1="398" y1="94" x2="398" y2="46" stroke="#5A7357" stroke-width="2.3"/><polygon points="398,40 393,49 403,49" fill="#5A7357"/>
+              <text x="412" y="64" font-size="9.5" font-weight="600" fill="#5A7357">s &uarr;</text>
+              <circle cx="370" cy="76" r="2.5" fill="#476885"/>
+              <line x1="370" y1="76" x2="370" y2="116" stroke="#B85642" stroke-width="2.5"/><polygon points="370,122 365,113 375,113" fill="#B85642"/>
+              <text x="356" y="112" text-anchor="end" font-size="9.5" font-weight="600" fill="#B85642">mg &darr;</text>
+              <text x="370" y="142" text-anchor="middle" font-size="9.5" fill="#4E4740">W<tspan dy="2" font-size="7">g</tspan><tspan dy="-2"> = &minus;mgh &lt; 0 (KE &rarr; PE)</tspan></text>
+
+              <line x1="494" y1="14" x2="494" y2="148" stroke="#E6DFD3" stroke-width="1.2"/>
+
+              <!-- Case 3: Lowering Heavy Weight Slowly -->
+              <text x="618" y="18" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">3. Hands Lowering a Weight</text>
+              <rect x="598" y="66" width="40" height="28" rx="3" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.5"/>
+              <line x1="618" y1="66" x2="618" y2="34" stroke="#B85642" stroke-width="2.5"/><polygon points="618,28 613,37 623,37" fill="#B85642"/>
+              <text x="606" y="46" text-anchor="end" font-size="9.5" font-weight="600" fill="#B85642">F<tspan dy="2" font-size="7">hand</tspan><tspan dy="-2"> &uarr;</tspan></text>
+              <line x1="654" y1="56" x2="654" y2="104" stroke="#5A7357" stroke-width="2.3"/><polygon points="654,110 649,101 659,101" fill="#5A7357"/>
+              <text x="668" y="88" font-size="9.5" font-weight="600" fill="#5A7357">s &darr;</text>
+              <text x="618" y="142" text-anchor="middle" font-size="9.5" fill="#4E4740">W<tspan dy="2" font-size="7">hand</tspan><tspan dy="-2"> = &minus;Fh &lt; 0 (removes PE)</tspan></text>
+            </svg>
+          </figure>
+          <div class="pl-3.5 border-l-2 border-amber-600 bg-amber-50/60 rounded-r-lg py-2 pr-3 text-xs text-slate-700">
+            <strong>HKDSE Wording Alert:</strong> Watch out for the wording! <em>"Work done <strong>by</strong> friction"</em> is negative (<span class="font-mono-num">&minus;fs</span>), whereas <em>"work done <strong>against</strong> friction"</em> refers to the positive amount of energy converted to heat (<span class="font-mono-num">+fs</span>).
+          </div>
+        </div>
+
+        <p>
+          When several forces act on an object simultaneously, the <strong class="text-slate-900 font-semibold">net work (<span class="math-var">W</span><sub>net</sub>)</strong><span class="zh-term">（淨功）</span> is simply the <strong>algebraic sum</strong> of the work done by each individual force (including negative signs!), which also equals the work done by the resultant force <span class="math-var">F</span><sub>net</sub>:
+        </p>
+        <div class="math-display">
+          <div class="math-eq"><span><span class="math-var">W</span><sub>net</sub></span><span>=</span><span><span class="math-var">W</span><sub>1</sub> + <span class="math-var">W</span><sub>2</sub> + &hellip;</span><span>=</span><span><span class="math-var">F</span><sub>net</sub> <span class="math-var">s</span> cos <span class="math-var">&theta;</span></span></div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 6.1: ANIMATED WORK & NET WORK EXPLORER -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 6.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Positive, Zero, Negative &amp; Net Work Animator</h3>
+          </div>
+          <span id="wkBadge" class="text-xs font-mono-num font-semibold text-teal-700">Ready to Pull</span>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <button type="button" id="wkPlayBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3.5">Pull Crate (s = 5.0 m)</button>
+          <button type="button" id="wkResetBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="wkCanvas" class="h-[245px] sm:h-[265px]"></canvas>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="wkF">Applied Force (<span class="math-var">F</span>)</label><span id="wkFVal" class="font-mono-num text-slate-900">40 N</span></div>
+            <input id="wkF" type="range" min="10" max="60" step="5" value="40" class="slider-cold" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="wkAng">Pull Angle (<span class="math-var">&theta;</span>)</label><span id="wkAngVal" class="font-mono-num text-slate-900">30&deg;</span></div>
+            <input id="wkAng" type="range" min="0" max="180" step="15" value="30" class="slider-cold" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="wkFric">Friction (<span class="math-var">f</span>)</label><span id="wkFricVal" class="font-mono-num text-slate-900">15 N</span></div>
+            <input id="wkFric" type="range" min="0" max="30" step="5" value="15" class="slider-hot" />
+          </div>
+        </div>
+        <div id="wkSummary" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-4">
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Displacement (<span class="math-var">s</span>)</div>
+            <div id="wkOutS" class="text-sm sm:text-base font-mono-num font-semibold text-slate-900 mt-0.5">0.0 m</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Work by Pull (<span class="math-var">W</span><sub>F</sub>)</div>
+            <div id="wkOutF" class="text-sm sm:text-base font-mono-num font-semibold text-teal-700 mt-0.5">+0.0 J</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Work by Friction (<span class="math-var">W</span><sub>f</sub>)</div>
+            <div id="wkOutFric" class="text-sm sm:text-base font-mono-num font-semibold text-red-600 mt-0.5">0.0 J</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500"><span class="math-var">W</span><sub>R</sub> &amp; <span class="math-var">W</span><sub>mg</sub> (&perp;)</div>
+            <div class="text-sm sm:text-base font-mono-num font-semibold text-slate-500 mt-0.5">0 J</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-teal-50/70 rounded-lg border border-teal-200 px-3 py-2 text-center">
+            <div class="text-[11px] font-medium text-teal-800">Net Work (<span class="math-var">W</span><sub>net</sub>)</div>
+            <div id="wkOutNet" class="text-sm sm:text-base font-mono-num font-bold text-teal-800 mt-0.5">+0.0 J</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 6.1 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 6.1 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          A waiter carries a heavy <span class="font-mono-num">40 N</span> tray horizontally across a <span class="font-mono-num">10 m</span> dining room at constant height and constant speed. How much work does the waiter's upward supporting force do on the tray?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth61Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. 400 J — because 40 N &times; 10 m = 400 J.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. 0 J — because the upward force is perpendicular (90&deg;) to the horizontal displacement.</button>
+        </div>
+        <div id="myth61Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — 0 J of mechanical work!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">The supporting force points straight <strong>upward</strong> while displacement is strictly <strong>horizontal</strong> (<span class="math-var">&theta;</span> = 90&deg;), so <span class="math-var">W</span> = 40 &times; 10 &times; cos 90&deg; = <strong>0 J</strong>. The waiter's arm muscles feel tired because biological muscle fibres repeatedly contract and burn chemical energy into heat—not because mechanical work is being done on the tray!</p>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 6.1: POSITIVE, NEGATIVE & NET WORK -->
+      <div class="mt-8 zone-example" data-example="ex61new">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 6.1 · Positive, Negative &amp; Net Work</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Pulling a Suitcase Across a Rough Floor</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A traveller pulls a <span class="font-mono-num">10 kg</span> suitcase <span class="font-mono-num">6.0 m</span> horizontally across a rough floor with a strap tension of <span class="font-mono-num">50 N</span> at <span class="font-mono-num">37&deg;</span> above the horizontal, against a constant friction of <span class="font-mono-num">20 N</span>. Find (a) the work done by the pulling force, (b) the work done by friction, (c) the work done by weight &amp; normal reaction, and (d) the net work <span class="math-var">W</span><sub>net</sub>.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class="bg-white rounded-lg border border-slate-200 p-3">
+              <svg viewBox="-110 0 560 155" class="w-full h-auto" role="img" aria-label="10 kg suitcase pulled 6.0 m right by 50 N force at 37 degrees against 20 N friction along the floor">
+                <line x1="20" y1="108" x2="320" y2="108" stroke="#857C73" stroke-width="1.8"/>
+                <rect x="125" y="64" width="66" height="44" rx="4" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+                <!-- Normal R from floor -->
+                <line x1="146" y1="108" x2="146" y2="26" stroke="#857C73" stroke-width="2"/><polygon points="146,20 142,28 150,28" fill="#857C73"/>
+                <text x="138" y="34" text-anchor="end" font-size="10" font-weight="600" fill="#6B635A">R</text>
+                <!-- Weight W from CG -->
+                <circle cx="158" cy="86" r="2.8" fill="#476885"/>
+                <line x1="158" y1="86" x2="158" y2="142" stroke="#857C73" stroke-width="2"/><polygon points="158,148 154,140 162,140" fill="#857C73"/>
+                <text x="168" y="142" font-size="10" font-weight="600" fill="#6B635A">W</text>
+                <!-- Pull 50 N at 37 deg -->
+                <line x1="191" y1="74" x2="265" y2="30" stroke="#5A7357" stroke-width="2.6"/><polygon points="270,27 260,28 265,36" fill="#5A7357"/>
+                <line x1="191" y1="74" x2="255" y2="74" stroke="#AEA59B" stroke-width="1.1" stroke-dasharray="3 3"/>
+                <text x="234" y="68" font-size="9.5" font-weight="600" fill="#5A7357">37&deg;</text>
+                <text x="274" y="34" font-size="10.5" font-weight="600" fill="#5A7357">50 N</text>
+                <!-- Friction 20 N along floor -->
+                <line x1="150" y1="108" x2="72" y2="108" stroke="#B85642" stroke-width="2.6"/><polygon points="66,108 75,103 75,113" fill="#B85642"/>
+                <text x="94" y="124" text-anchor="middle" font-size="10" font-weight="600" fill="#B85642">f = 20 N</text>
+                <text x="260" y="126" text-anchor="middle" font-size="10" font-weight="600" fill="#476885">s = 6.0 m &rarr;</text>
+              </svg>
+            </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to calculate each force's work and the net work.</p>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="step-item step-hidden">
+                <p><strong>(a) Work done by the pulling force (positive):</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">W</span><sub>pull</sub></div><div class="math-rhs"><span>=</span><span><span class="math-var">F</span> <span class="math-var">s</span> cos <span class="math-var">&theta;</span></span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span>50 &times; 6.0 &times; cos 37&deg;</span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>+240 J</strong></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(b) Work done by friction (negative, <span class="math-var">&theta;</span> = 180&deg;):</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">W</span><sub>f</sub></div><div class="math-rhs"><span>=</span><span>20 &times; 6.0 &times; cos 180&deg;</span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>&minus;120 J</strong><span class="math-note">(120 J converted to heat)</span></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(c) Weight &amp; Normal reaction:</strong> Both act at 90&deg; to horizontal displacement &rArr; <strong><span class="math-var">W</span><sub>mg</sub> = 0 J</strong> and <strong><span class="math-var">W</span><sub>R</sub> = 0 J</strong>.</p>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(d) Net work done on the suitcase:</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">W</span><sub>net</sub></div><div class="math-rhs"><span>=</span><span>240 + (&minus;120) + 0 + 0</span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>+120 J</strong><span class="math-note">(net energy gained as KE!)</span></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6.2: POWER & DERIVATION OF P = Fv                 -->
+    <!-- ========================================================= -->
+    <article id="sec-6-2" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 6.1 to 6.2:</strong> Lifting a 50 kg sack up one flight of stairs takes the exact same work whether you walk up in 20 seconds or sprint up in 4 seconds. To distinguish <em>how fast</em> work is done, we introduce <strong>power</strong>.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 6.2</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Power &amp; Derivation of <span class="math-var">P</span> = <span class="math-var">Fv</span>
+          <span class="zh-term">功率與 P = Fv 推導</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          <strong class="text-slate-900 font-semibold">Power (<span class="math-var">P</span>)</strong><span class="zh-term">（功率）</span> is defined as the <strong>rate of doing work</strong> (or rate of energy transfer). It is a scalar quantity with SI unit <strong class="text-slate-900 font-semibold">watt (<span class="font-mono-num">W</span>)</strong>, where <span class="font-mono-num">1 W = 1 J s<sup>&minus;1</sup></span>:
+        </p>
+
+        <div class="math-display-key">
+          <div class="math-eq"><span><span class="math-var">P</span></span><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">W</span></span><span class="frac-den"><span class="math-var">t</span></span></span><span>=</span><span class="frac"><span class="frac-num">&Delta;<span class="math-var">E</span></span><span class="frac-den"><span class="math-var">t</span></span></span></div>
+        </div>
+
+        <p>
+          <strong>Deriving <span class="math-var">P</span> = <span class="math-var">Fv</span>:</strong> When a constant force <span class="math-var">F</span> pushes an object in the direction of its motion through displacement <span class="math-var">s</span> in time <span class="math-var">t</span>:
+        </p>
+        <div class="math-display">
+          <div class="math-align">
+            <div class="math-lhs"><span class="math-var">P</span></div>
+            <div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">W</span></span><span class="frac-den"><span class="math-var">t</span></span></span></div>
+            <div class="math-lhs"></div>
+            <div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">F</span> <span class="math-var">s</span></span><span class="frac-den"><span class="math-var">t</span></span></span></div>
+            <div class="math-lhs"></div>
+            <div class="math-rhs"><span>=</span><span><span class="math-var">F</span> &times;</span><span class="frac"><span class="frac-num"><span class="math-var">s</span></span><span class="frac-den"><span class="math-var">t</span></span></span></div>
+            <div class="math-lhs"></div>
+            <div class="math-rhs"><span>=</span><strong><span class="math-var">Fv</span></strong><span class="math-note">(instantaneous power at speed <span class="math-var">v</span>, or average power with average <span class="math-var">v</span>)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 6.1 -->
+      <div class="mt-8 zone-example" data-example="ex61">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 6.2 · Power of a Moving Car</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Driving Power at Constant Speed</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A car of mass <span class="font-mono-num">1200 kg</span> cruises along a flat highway at a constant speed of <span class="font-mono-num">25 m s<sup>&minus;1</sup></span> against a total resistive force of <span class="font-mono-num">800 N</span>. Find (a) the useful output power of the engine, and (b) the work done against resistance in <span class="font-mono-num">1.0 minute</span>.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class="bg-white rounded-lg border border-slate-200 p-3">
+              <svg viewBox="-100 0 560 125" class="w-full h-auto" role="img" aria-label="Car moving at constant 25 m/s with forward driving force F equal to backward resistance 800 N">
+                <line x1="20" y1="92" x2="340" y2="92" stroke="#857C73" stroke-width="1.8"/>
+                <rect x="122" y="54" width="116" height="32" rx="6" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+                <circle cx="148" cy="88" r="9" fill="#3A3530"/><circle cx="212" cy="88" r="9" fill="#3A3530"/>
+                <text x="180" y="74" text-anchor="middle" font-size="10" font-weight="600" fill="#4E4740">v = 25 m/s</text>
+                <!-- Driving force F right -->
+                <line x1="238" y1="70" x2="314" y2="70" stroke="#5A7357" stroke-width="2.6"/><polygon points="320,70 311,65 311,75" fill="#5A7357"/>
+                <text x="280" y="61" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5A7357">F = 800 N</text>
+                <!-- Resistance 800 N left -->
+                <line x1="122" y1="70" x2="46" y2="70" stroke="#B85642" stroke-width="2.6"/><polygon points="40,70 49,65 49,75" fill="#B85642"/>
+                <text x="80" y="61" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">f = 800 N</text>
+                <text x="180" y="114" text-anchor="middle" font-size="9.5" fill="#6B635A">Constant speed &rArr; F<tspan dy="2" font-size="7.5">net</tspan><tspan dy="-2"> = 0 &rArr; F = f</tspan></text>
+              </svg>
+            </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal each part.</p>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="step-item step-hidden">
+                <p><strong>(a) Find useful engine power <span class="math-var">P</span> = <span class="math-var">Fv</span>:</strong> Since speed is constant, driving force <span class="math-var">F</span> = <span class="math-var">f</span> = 800 N.</p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">P</span></div><div class="math-rhs"><span>=</span><span><span class="math-var">Fv</span></span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span>800 &times; 25</span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>20 000 W</strong><span class="math-note">(20.0 kW)</span></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(b) Work done against resistance in <span class="math-var">t</span> = 60 s:</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">W</span></div><div class="math-rhs"><span>=</span><span><span class="math-var">Pt</span></span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span>20 000 &times; 60</span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>1.20 &times; 10<sup>6</sup> J</strong><span class="math-note">(1.20 MJ)</span></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6.3: DERIVING KINETIC ENERGY                      -->
+    <!-- ========================================================= -->
+    <article id="sec-6-3" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 6.2 to 6.3:</strong> When a net force does positive work on a free object, the object speeds up. Exactly how much <strong>energy of motion</strong> does it gain? Let's derive the <strong>Kinetic Energy</strong> formula directly from Newton's Second Law and SUVAT.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 6.3</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Deriving Kinetic Energy &amp; the Work–Energy Theorem
+          <span class="zh-term">動能公式推導與功能定理</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          Suppose a constant net force <span class="math-var">F</span><sub>net</sub> accelerates a mass <span class="math-var">m</span> from initial velocity <span class="math-var">u</span> to final velocity <span class="math-var">v</span> over a displacement <span class="math-var">s</span>. From Chapter 2 (<span class="math-var">v</span><sup>2</sup> = <span class="math-var">u</span><sup>2</sup> + 2<span class="math-var">as</span> &rArr; <span class="math-var">as</span> = <span class="frac"><span class="frac-num"><span class="math-var">v</span><sup>2</sup> &minus; <span class="math-var">u</span><sup>2</sup></span><span class="frac-den">2</span></span>) and Chapter 3 (<span class="math-var">F</span><sub>net</sub> = <span class="math-var">ma</span>):
+        </p>
+
+        <div class="math-display">
+          <div class="math-align">
+            <div class="math-lhs"><span class="math-var">W</span><sub>net</sub></div>
+            <div class="math-rhs"><span>=</span><span><span class="math-var">F</span><sub>net</sub> <span class="math-var">s</span></span></div>
+            <div class="math-lhs"></div>
+            <div class="math-rhs"><span>=</span><span>(<span class="math-var">ma</span>) <span class="math-var">s</span></span></div>
+            <div class="math-lhs"></div>
+            <div class="math-rhs"><span>=</span><span><span class="math-var">m</span></span><span class="frac"><span class="frac-num"><span class="math-var">v</span><sup>2</sup> &minus; <span class="math-var">u</span><sup>2</sup></span><span class="frac-den">2</span></span></div>
+            <div class="math-lhs"></div>
+            <div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">mv</span><sup>2</sup> &minus;</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">mu</span><sup>2</sup></span></div>
+            <div class="math-lhs"></div>
+            <div class="math-rhs"><span>=</span><strong>&Delta;<span class="math-var">KE</span></strong><span class="math-note">(Work–Energy Theorem)</span></div>
+          </div>
+        </div>
+
+        <p>
+          Setting <span class="math-var">u</span> = 0 gives the <strong class="text-slate-900 font-semibold">kinetic energy (<span class="math-var">KE</span>)</strong><span class="zh-term">（動能）</span> of an object of mass <span class="math-var">m</span> moving at speed <span class="math-var">v</span>:
+        </p>
+
+        <div class="math-display-key">
+          <div class="math-eq"><span><span class="math-var">KE</span></span><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">mv</span><sup>2</sup></span><span class="math-note">(doubles <span class="math-var">v</span> &rArr; quadruples <span class="math-var">KE</span> &amp; braking distance!)</span></div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 my-5 space-y-3">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-900">What the Work–Energy Theorem Tells Us (<span class="math-var">W</span><sub>net</sub> = &Delta;<span class="math-var">KE</span>)<span class="zh-term">（功能定理的物理意義）</span></h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            The Work–Energy Theorem is a universal bridge between <strong>forces</strong> and <strong>speed</strong>—and it holds even when forces vary along curved paths! Notice that it is the <strong>net work</strong> <span class="math-var">W</span><sub>net</sub> (all forces combined, not just one push) that determines whether an object's speed changes:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-teal-50/60 border border-teal-200/70">
+              <div class="font-semibold text-teal-800 mb-1"><span class="math-var">W</span><sub>net</sub> &gt; 0 &rArr; &Delta;<span class="math-var">KE</span> &gt; 0</div>
+              <p class="text-slate-600">Net energy enters the object &rArr; it <strong>speeds up</strong> (<span class="math-var">v</span> &gt; <span class="math-var">u</span>).</p>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-semibold text-slate-800 mb-1"><span class="math-var">W</span><sub>net</sub> = 0 &rArr; &Delta;<span class="math-var">KE</span> = 0</div>
+              <p class="text-slate-600">Positive and negative works cancel &rArr; <strong>constant speed</strong> (<span class="math-var">v</span> = <span class="math-var">u</span>).</p>
+            </div>
+            <div class="p-3 rounded-lg bg-red-50/60 border border-red-200/70">
+              <div class="font-semibold text-red-700 mb-1"><span class="math-var">W</span><sub>net</sub> &lt; 0 &rArr; &Delta;<span class="math-var">KE</span> &lt; 0</div>
+              <p class="text-slate-600">Negative net work removes KE &rArr; it <strong>slows down</strong> (<span class="math-var">v</span> &lt; <span class="math-var">u</span>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 6.3: WORK-ENERGY THEOREM & BRAKING DISTANCE -->
+      <div class="mt-8 zone-example" data-example="ex63wet">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 6.3 · Work–Energy Theorem &amp; Braking</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Finding Average Braking Force Using <span class="math-var">W</span><sub>net</sub> = &Delta;<span class="math-var">KE</span></h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A <span class="font-mono-num">1200 kg</span> car travelling at <span class="font-mono-num">20 m s<sup>&minus;1</sup></span> applies its brakes and stops uniformly in <span class="font-mono-num">40 m</span> on a flat road. Using the Work–Energy Theorem, find (a) the net work done on the car, (b) the average braking force, and (c) the stopping distance if the car had been travelling at <span class="font-mono-num">40 m s<sup>&minus;1</sup></span> (twice as fast) with the same braking force.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal each part.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>(a) Net work equals change in KE:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">W</span><sub>net</sub></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">mv</span><sup>2</sup> &minus;</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">mu</span><sup>2</sup></span></div>
+              <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span>0 &minus;</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span>(1200)(20)<sup>2</sup></span></div>
+              <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>&minus;240 000 J</strong><span class="math-note">(negative work removes all KE!)</span></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(b) Average braking force <span class="math-var">f</span> (from <span class="math-var">W</span><sub>net</sub> = &minus;<span class="math-var">fs</span>):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs">&minus;<span class="math-var">f</span> &times; 40</div><div class="math-rhs"><span>=</span><span>&minus;240 000</span></div>
+              <div class="math-lhs"><span class="math-var">f</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">240 000</span><span class="frac-den">40</span></span></div>
+              <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>6000 N</strong><span class="math-note">(backward)</span></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(c) At double the speed (<span class="math-var">u</span> = 40 m s<sup>&minus;1</sup>):</strong> Since <span class="math-var">fs</span> = &frac12;<span class="math-var">mu</span><sup>2</sup>, braking distance <span class="math-var">s</span> &prop; <span class="math-var">u</span><sup>2</sup> &rArr; doubling speed <strong>quadruples</strong> braking distance to 4 &times; 40 = <strong>160 m</strong>!</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6.4: GPE DERIVATION, STATE FUNCTION & ZERO LEVEL  -->
+    <!-- ========================================================= -->
+    <article id="sec-6-4" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 6.3 to 6.4:</strong> What if you lift a heavy stone slowly at <em>constant speed</em> (<span class="math-var">&Delta;KE</span> = 0)? You did positive work, yet its speed didn't increase—where did that energy go? It is stored as <strong>Gravitational Potential Energy (GPE)</strong>.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 6.4</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Gravitational Potential Energy, State Function &amp; Reference Level
+          <span class="zh-term">重力勢能、狀態函數與零勢能參考面</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          To lift a mass <span class="math-var">m</span> vertically by height <span class="math-var">h</span> at constant velocity (so <span class="math-var">&Delta;KE</span> = 0), you must exert an upward lifting force <span class="math-var">F</span> = <span class="math-var">mg</span> balancing its weight:
+        </p>
+        <div class="math-display-key">
+          <div class="math-eq"><span><span class="math-var">PE</span></span><span>=</span><span><span class="math-var">W</span><sub>lift</sub></span><span>=</span><span><span class="math-var">F</span> &times; <span class="math-var">h</span></span><span>=</span><span><span class="math-var">mgh</span></span></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm my-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-teal-700">1. GPE Is a State Function (Path-Independent)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Whether you lift a crate straight up vertically, slide it up a smooth ramp, or carry it up a spiral staircase to the same height <span class="math-var">h</span>, the gain in GPE depends <strong>only on the vertical height difference &Delta;<span class="math-var">h</span></strong>—never on the path taken!</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-blue-600">2. Freedom to Choose the Zero Reference Level (<span class="math-var">h</span> = 0)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">You may set <span class="math-var">PE</span> = 0 at <em>any</em> convenient horizontal level (ground, floor, or tabletop). Below that level, <span class="math-var">h</span> &lt; 0 so <strong>GPE is negative</strong>—yet the physically meaningful <strong>change &Delta;<span class="math-var">PE</span> = <span class="math-var">mg</span>&Delta;<span class="math-var">h</span></strong> is <em>always identical</em>!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 6.2: GPE REFERENCE LEVEL & PATH INDEPENDENCE -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 6.2</span>
+            <h3 class="text-lg font-semibold text-slate-900">GPE Reference Level &amp; Path-Independence Explorer</h3>
+          </div>
+          <span id="gpeBadge" class="text-xs font-mono-num font-semibold text-teal-700">h = 0 at Ground</span>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span class="text-xs font-medium text-slate-600 self-center">Set PE = 0 at:</span>
+          <button type="button" data-ref="0" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3 gpe-ref-btn">Ground (0 m)</button>
+          <button type="button" data-ref="1.5" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3 gpe-ref-btn">Tabletop (1.5 m)</button>
+          <button type="button" data-ref="4.0" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3 gpe-ref-btn">Top Shelf (4.0 m)</button>
+          <span class="mx-1 text-slate-300">|</span>
+          <button type="button" id="gpeAnimBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Animate All 3 Paths</button>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="gpeCanvas" class="h-[240px] sm:h-[260px]"></canvas>
+        </div>
+        <div id="gpeSummary" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-4">
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Initial <span class="math-var">PE</span><sub>i</sub> (m = 2.0 kg)</div>
+            <div id="gpeOutI" class="text-sm sm:text-base font-mono-num font-semibold text-slate-900 mt-0.5">0.0 J</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Final <span class="math-var">PE</span><sub>f</sub> (Top Shelf)</div>
+            <div id="gpeOutF" class="text-sm sm:text-base font-mono-num font-semibold text-blue-700 mt-0.5">+78.5 J</div>
+          </div>
+          <div class="bg-teal-50/70 rounded-lg border border-teal-200 px-3 py-2 text-center">
+            <div class="text-[11px] font-medium text-teal-800">Change &Delta;<span class="math-var">PE</span> (All 3 Paths Identical)</div>
+            <div id="gpeOutD" class="text-sm sm:text-base font-mono-num font-bold text-teal-800 mt-0.5">+78.5 J</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 6.4: GPE REFERENCE LEVEL & NEGATIVE GPE -->
+      <div class="mt-8 zone-example" data-example="ex64gpe">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 6.4 · Zero Reference Level &amp; Negative GPE</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Proving &Delta;<span class="math-var">PE</span> Is Independent of Reference Level</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A <span class="font-mono-num">2.0 kg</span> flower pot is lowered from a balcony (<span class="font-mono-num">12.0 m</span> above the street) to a lower ledge (<span class="font-mono-num">4.0 m</span> above the street). Calculate <span class="math-var">PE</span><sub>i</sub>, <span class="math-var">PE</span><sub>f</sub>, and &Delta;<span class="math-var">PE</span> taking (a) the street as <span class="math-var">PE</span> = 0, and (b) the balcony as <span class="math-var">PE</span> = 0.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to compare both reference levels.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>(a) Reference level at the street (<span class="math-var">h</span><sub>i</sub> = +12.0 m, <span class="math-var">h</span><sub>f</sub> = +4.0 m):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">PE</span><sub>i</sub></div><div class="math-rhs"><span>=</span><span>2.0 &times; 9.81 &times; 12.0 = +235.4 J</span></div>
+              <div class="math-lhs"><span class="math-var">PE</span><sub>f</sub></div><div class="math-rhs"><span>=</span><span>2.0 &times; 9.81 &times; 4.0 = +78.5 J</span></div>
+              <div class="math-lhs">&Delta;<span class="math-var">PE</span></div><div class="math-rhs"><span>=</span><span>78.5 &minus; 235.4 =</span><strong>&minus;157 J</strong></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(b) Reference level at the balcony (<span class="math-var">h</span><sub>i</sub> = 0 m, <span class="math-var">h</span><sub>f</sub> = &minus;8.0 m):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">PE</span><sub>i</sub></div><div class="math-rhs"><span>=</span><span>0 J</span></div>
+              <div class="math-lhs"><span class="math-var">PE</span><sub>f</sub></div><div class="math-rhs"><span>=</span><span>2.0 &times; 9.81 &times; (&minus;8.0) = &minus;157 J</span></div>
+              <div class="math-lhs">&Delta;<span class="math-var">PE</span></div><div class="math-rhs"><span>=</span><span>&minus;157 &minus; 0 =</span><strong>&minus;157 J</strong><span class="math-note">(identical change!)</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6.5: MECHANICAL ENERGY & CONSERVATION OF ENERGY   -->
+    <!-- ========================================================= -->
+    <article id="sec-6-5" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 6.4 to 6.5:</strong> Now put kinetic energy and potential energy together! Watch what happens to their sum as an object falls, swings, or glides along a track.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 6.5</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Mechanical Energy &amp; Conservation of Energy
+          <span class="zh-term">機械能與能量守恆定律</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          The <strong class="text-slate-900 font-semibold">total mechanical energy (<span class="math-var">E</span><sub>mech</sub>)</strong><span class="zh-term">（總機械能）</span> of an object is the sum of its kinetic energy and potential energy:
+        </p>
+        <div class="math-display">
+          <div class="math-eq"><span><span class="math-var">E</span><sub>mech</sub></span><span>=</span><span><span class="math-var">KE</span> + <span class="math-var">PE</span></span><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">mv</span><sup>2</sup> + <span class="math-var">mgh</span></span></div>
+        </div>
+        <p>
+          By the <strong class="text-slate-900 font-semibold">Principle of Conservation of Energy</strong><span class="zh-term">（能量守恆定律）</span>, energy can neither be created nor destroyed—it only transforms from one form to another:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm my-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
+            <div class="font-semibold text-teal-700">Case A: No Friction / Air Resistance (Ideal)</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Total <strong>mechanical energy is conserved</strong> (loss in PE = gain in KE):</p>
+            <div class="math-display !my-1 !py-2">
+              <div class="math-eq !text-base"><span><span class="math-var">KE</span><sub>i</sub> + <span class="math-var">PE</span><sub>i</sub></span><span>=</span><span><span class="math-var">KE</span><sub>f</sub> + <span class="math-var">PE</span><sub>f</sub></span></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
+            <div class="font-semibold text-red-600">Case B: With Friction / Resistive Forces</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Mechanical energy decreases, converted into <strong>thermal energy (heat)</strong> equal to work done against friction (<span class="math-var">W</span><sub>f</sub> = <span class="math-var">fs</span>):</p>
+            <div class="math-display !my-1 !py-2">
+              <div class="math-eq !text-base"><span><span class="math-var">KE</span><sub>i</sub> + <span class="math-var">PE</span><sub>i</sub></span><span>=</span><span><span class="math-var">KE</span><sub>f</sub> + <span class="math-var">PE</span><sub>f</sub> + <span class="math-var">W</span><sub>f</sub></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 6.3: ANIMATED ROLLER-COASTER ENERGY CONSERVATION LAB -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 6.3</span>
+            <h3 class="text-lg font-semibold text-slate-900">Roller-Coaster Energy Conservation Simulator</h3>
+          </div>
+          <span id="rcBadge" class="text-xs font-mono-num font-semibold text-teal-700">Frictionless Track</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <button type="button" id="rcPlayBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3.5">Release Car</button>
+          <button type="button" id="rcResetBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          <span class="mx-1 text-slate-300">|</span>
+          <button type="button" id="rcSmoothBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Smooth (No Friction)</button>
+          <button type="button" id="rcRoughBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Rough (With Friction)</button>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="rcCanvas" class="h-[255px] sm:h-[275px]"></canvas>
+        </div>
+        <div id="rcSummary" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-4">
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Potential (<span class="math-var">PE</span>)</div>
+            <div id="rcOutPE" class="text-sm sm:text-base font-mono-num font-semibold text-teal-700 mt-0.5">0.0 J</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Kinetic (<span class="math-var">KE</span>)</div>
+            <div id="rcOutKE" class="text-sm sm:text-base font-mono-num font-semibold text-blue-700 mt-0.5">0.0 J</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Thermal (Heat)</div>
+            <div id="rcOutEth" class="text-sm sm:text-base font-mono-num font-semibold text-red-600 mt-0.5">0.0 J</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Speed (<span class="math-var">v</span>)</div>
+            <div id="rcOutV" class="text-sm sm:text-base font-mono-num font-semibold text-slate-900 mt-0.5">0.0 m/s</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-amber-50/70 rounded-lg border border-amber-200 px-3 py-2 text-center">
+            <div class="text-[11px] font-medium text-amber-800">Total Energy</div>
+            <div id="rcOutTot" class="text-sm sm:text-base font-mono-num font-bold text-amber-800 mt-0.5">0.0 J</div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- VIRTUAL LAB 6.1: VERIFYING CONSERVATION OF MECHANICAL ENERGY (SMART CART ON INCLINE) -->
+      <div class="mt-8 zone-lab" id="vl61">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Virtual Lab 6.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Verifying Conservation of Mechanical Energy (Smart Cart on an Incline)</h3>
+          </div>
+          <span id="vl61Badge" class="text-xs font-mono-num font-semibold text-teal-700">Stage 1 · Setup &amp; Procedure</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pb-4 mb-4 hairline-b" id="vl61TabBar">
+          <button type="button" data-vltab="1" id="vl61Stage1Btn" class="ctrl-btn accent-active text-xs !min-h-[36px] !py-1.5 !px-3.5">1. Setup &amp; Procedure</button>
+          <button type="button" data-vltab="2" id="vl61Stage2Btn" class="ctrl-btn text-xs !min-h-[36px] !py-1.5 !px-3.5">2. Collect Data &amp; Plot Graph</button>
+          <button type="button" data-vltab="3" id="vl61Stage3Btn" class="ctrl-btn text-xs !min-h-[36px] !py-1.5 !px-3.5">3. Data Analysis</button>
+          <button type="button" data-vltab="4" id="vl61Stage4Btn" class="ctrl-btn text-xs !min-h-[36px] !py-1.5 !px-3.5">4. Error Analysis</button>
+        </div>
+
+        <!-- Stage 1: Full-Width Setup Diagram + Procedure -->
+        <div id="vl61Stage1Panel" class="space-y-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700 mb-2">Experimental Setup · Inclined Runway &amp; Wireless Smart Cart</div>
+            <svg viewBox="0 0 740 245" class="w-full h-auto" role="img" aria-label="Inclined low-friction runway supported by wooden blocks, with a wireless Smart Cart released from rest to travel distance s and drop vertical height h = s sin theta while streaming velocity to a data-logger">
+              <!-- Bench line -->
+              <line x1="36" y1="208" x2="704" y2="208" stroke="#857C73" stroke-width="2"/>
+              <!-- Wooden support block under left end -->
+              <rect x="78" y="106" width="52" height="102" rx="2" fill="#D5C2A8" stroke="#996A36" stroke-width="1.5"/>
+              <text x="104" y="162" text-anchor="middle" font-size="10" font-weight="600" fill="#6B4E24">Support</text>
+              <!-- Inclined low-friction runway polygon (matching Ch 3 style) -->
+              <polygon points="72,88 576,194 576,208 72,102" fill="#EFEAE1" stroke="#6B635A" stroke-width="1.8"/>
+              <!-- Rubber end stop -->
+              <rect x="568" y="178" width="10" height="16" rx="2" fill="#B85642"/>
+              <!-- Angle theta arc -->
+              <path d="M 484 208 A 92 92 0 0 1 490 176" fill="none" stroke="#476885" stroke-width="1.5"/>
+              <text x="470" y="198" text-anchor="end" font-size="11.5" font-weight="600" fill="#476885">&theta;</text>
+              <!-- Smart Cart at start position (released from rest) -->
+              <g transform="translate(168, 108) rotate(11.9)">
+                <rect x="-38" y="-30" width="76" height="22" rx="5" fill="#EFF4EE" stroke="#5A7357" stroke-width="1.8"/>
+                <circle cx="-22" cy="-5" r="6" fill="#3A3530"/>
+                <circle cx="22" cy="-5" r="6" fill="#3A3530"/>
+                <text x="0" y="-15" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3D523B">Smart Cart</text>
+              </g>
+              <!-- Wireless signal arcs from Smart Cart to tablet/data-logger -->
+              <path d="M 206 74 Q 216 64 226 74 M 202 66 Q 216 52 230 66" fill="none" stroke="#5A7357" stroke-width="1.5"/>
+              <line x1="236" y1="62" x2="544" y2="54" stroke="#5A7357" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <!-- Data-Logger / Tablet -->
+              <rect x="550" y="24" width="142" height="58" rx="6" fill="#F1F4F7" stroke="#476885" stroke-width="1.8"/>
+              <text x="621" y="46" text-anchor="middle" font-size="11" font-weight="600" fill="#476885">Data-Logger / iPad</text>
+              <text x="621" y="64" text-anchor="middle" font-size="9.5" fill="#6B635A">Logs s(t) &amp; v(t) live</text>
+              <!-- Ghost Smart Cart at lower position after travelling distance s -->
+              <g transform="translate(464, 170) rotate(11.9)" opacity="0.48">
+                <rect x="-38" y="-30" width="76" height="22" rx="5" fill="#F5F0E6" stroke="#A6763E" stroke-width="1.6" stroke-dasharray="4 2"/>
+                <circle cx="-22" cy="-5" r="6" fill="#996A36"/>
+                <circle cx="22" cy="-5" r="6" fill="#996A36"/>
+              </g>
+              <!-- Travel distance s arrow along runway -->
+              <line x1="210" y1="90" x2="462" y2="143" stroke="#A6763E" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <text x="346" y="106" text-anchor="middle" font-size="11.5" font-weight="600" fill="#996A36">Distance s</text>
+              <!-- Vertical drop h = s sin theta -->
+              <line x1="168" y1="108" x2="168" y2="170" stroke="#5A7357" stroke-width="1.8"/>
+              <line x1="168" y1="170" x2="464" y2="170" stroke="#5A7357" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <text x="158" y="144" text-anchor="end" font-size="11" font-weight="600" fill="#5A7357">h = s sin &theta;</text>
+              <!-- Bottom caption -->
+              <text x="370" y="232" text-anchor="middle" font-size="10.5" fill="#6B635A">Built-in wheel encoder measures instantaneous displacement s and speed v without external light gates</text>
+            </svg>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Experimental Procedure</div>
+            <ol class="list-decimal pl-5 space-y-1.5 leading-relaxed">
+              <li>Measure the mass <span class="math-var">m</span> of the Smart Cart (<span class="font-mono-num">0.250 kg</span>) and elevate one end of the low-friction runway to a known angle <span class="math-var">&theta;</span>.</li>
+              <li>Connect the Smart Cart wirelessly, zero its built-in motion sensor at the starting mark, and hold the cart at rest.</li>
+              <li>Start data logging and release the cart cleanly from rest without pushing. Read its speed <span class="math-var">v</span> after travelling distance <span class="math-var">s</span> down the track, and calculate the vertical drop <span class="math-var">h</span> = <span class="math-var">s</span> sin <span class="math-var">&theta;</span>.</li>
+              <li>Repeat across multiple distances and angles to compare <strong>PE lost (<span class="math-var">mgh</span>)</strong> with <strong>KE gained (&frac12;<span class="math-var">mv</span><sup>2</sup>)</strong> and plot <strong><span class="math-var">v</span><sup>2</sup> against <span class="math-var">h</span></strong>.</li>
+            </ol>
+            <div class="pt-3">
+              <button type="button" id="vl61GoStage2Btn" class="ctrl-btn accent-active text-xs !min-h-[36px] !py-1.5 !px-4">Proceed to Stage 2: Collect Data &amp; Plot Graph &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 2: Live Responsive Apparatus + Data Logger + Graph + Analysis & Error -->
+        <div id="vl61Stage2Panel" class="hidden space-y-4">
+          <div class="w-full hairline-t hairline-b">
+            <canvas id="vl61Canvas" class="h-[265px] sm:h-[285px]"></canvas>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="vl61Ang">Track Angle (<span class="math-var">&theta;</span>)</label><span id="vl61AngVal" class="font-mono-num text-slate-900">20&deg;</span></div>
+              <input id="vl61Ang" type="range" min="10" max="30" step="5" value="20" class="slider-cold" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="vl61S">Travel Distance (<span class="math-var">s</span>)</label><span id="vl61SVal" class="font-mono-num text-slate-900">0.80 m</span></div>
+              <input id="vl61S" type="range" min="0.20" max="1.20" step="0.20" value="0.80" class="slider-hot" />
+            </div>
+            <div class="flex flex-wrap gap-2 justify-start sm:justify-end">
+              <button type="button" id="vl61DropBtn" class="ctrl-btn accent-active text-xs !min-h-[36px] !py-1 !px-4">Release &amp; Log Data</button>
+              <button type="button" id="vl61ClearBtn" class="ctrl-btn text-xs !min-h-[36px] !py-1 !px-3.5">Clear Data</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+              <div class="text-[11px] text-slate-500">Vertical Drop (<span class="math-var">h</span>)</div>
+              <div id="vl61OutH" class="text-sm font-mono-num font-semibold text-slate-900 mt-0.5">—</div>
+            </div>
+            <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+              <div class="text-[11px] text-slate-500">Sensor Speed (<span class="math-var">v</span>)</div>
+              <div id="vl61OutV" class="text-sm font-mono-num font-semibold text-blue-700 mt-0.5">—</div>
+            </div>
+            <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+              <div class="text-[11px] text-slate-500">PE Lost (<span class="math-var">mgh</span>)</div>
+              <div id="vl61OutPE" class="text-sm font-mono-num font-semibold text-teal-700 mt-0.5">—</div>
+            </div>
+            <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+              <div class="text-[11px] text-slate-500">KE Gained (&frac12;<span class="math-var">mv</span><sup>2</sup>)</div>
+              <div id="vl61OutKE" class="text-sm font-mono-num font-semibold text-amber-700 mt-0.5">—</div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs font-mono-num border-collapse bg-white rounded-lg overflow-hidden border border-slate-200">
+              <thead>
+                <tr class="bg-slate-50 text-slate-500 hairline-b text-left">
+                  <th class="py-2 px-3">&theta; (&deg;)</th>
+                  <th class="py-2 px-3">s (m)</th>
+                  <th class="py-2 px-3">h = s sin &theta; (m)</th>
+                  <th class="py-2 px-3">v (m s<sup>&minus;1</sup>)</th>
+                  <th class="py-2 px-3">v<sup>2</sup> (m<sup>2</sup> s<sup>&minus;2</sup>)</th>
+                  <th class="py-2 px-3">PE lost (J)</th>
+                  <th class="py-2 px-3">KE gained (J)</th>
+                </tr>
+              </thead>
+              <tbody id="vl61TableBody" class="divide-y divide-slate-100 text-slate-700">
+                <tr><td colspan="7" class="py-2.5 px-3 text-slate-400 text-center">Adjust &theta; and s, then click "Release &amp; Log Data" to record sensor readings and plot v&sup2; vs. h.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- Stage 3: Dedicated Data Analysis Panel -->
+        <div id="vl61Stage3Panel" class="hidden space-y-4 text-xs sm:text-sm text-slate-700">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Mathematical Model &amp; Graph Interpretation</div>
+            <p class="leading-relaxed">If mechanical energy is conserved as the Smart Cart rolls down vertical drop <span class="math-var">h</span> = <span class="math-var">s</span> sin <span class="math-var">&theta;</span> from rest:</p>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs">Loss in <span class="math-var">PE</span></div><div class="math-rhs"><span>=</span><span>Gain in <span class="math-var">KE</span></span></div>
+                <div class="math-lhs"><span class="math-var">mgh</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">mv</span><sup>2</sup></span></div>
+                <div class="math-lhs"><span class="math-var">v</span><sup>2</sup></div><div class="math-rhs"><span>=</span><strong>2<span class="math-var">gh</span></strong><span class="math-note">(mass <span class="math-var">m</span> and angle <span class="math-var">&theta;</span> both cancel!)</span></div>
+              </div>
+            </div>
+            <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+              <li><strong>Linear test:</strong> Plotting <span class="math-var">v</span><sup>2</sup> against <span class="math-var">h</span> should produce a <strong>straight line passing through the origin</strong>, confirming <span class="math-var">v</span><sup>2</sup> &prop; <span class="math-var">h</span> even when readings from different track angles are combined.</li>
+              <li><strong>Expected slope:</strong> The slope equals <strong>2<span class="math-var">g</span> &approx; 19.6 m s<sup>&minus;2</sup></strong>.</li>
+            </ul>
+            <div id="vl61LiveAnalysis" class="mt-2 p-3 rounded-lg bg-teal-50/60 border border-teal-200/70 text-xs font-mono-num text-teal-800">
+              Log at least 2 runs in Tab 2 to compare your experimental slope against theoretical 2g = 19.62 m s⁻².
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 4: Dedicated Error Analysis & Precautions Panel -->
+        <div id="vl61Stage4Panel" class="hidden space-y-4 text-xs sm:text-sm text-slate-700">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-red-600">Sources of Error, Physical Effect &amp; Precautions</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse bg-white rounded-lg overflow-hidden border border-slate-200">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-500 hairline-b text-left">
+                    <th class="py-2 px-3">Source of Error</th>
+                    <th class="py-2 px-3">Effect on Result</th>
+                    <th class="py-2 px-3">How to Minimise</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td class="py-2 px-3 font-medium">Track &amp; wheel friction</td>
+                    <td class="py-2 px-3">Negative work converts PE to heat &rArr; <strong>KE gained &lt; PE lost</strong>; slope &lt; 2<span class="math-var">g</span>.</td>
+                    <td class="py-2 px-3">Clean the runway and use a low-friction Smart Cart.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-medium">Rotational KE of wheels</td>
+                    <td class="py-2 px-3">Some PE spins the wheels instead of increasing linear speed <span class="math-var">v</span> &rArr; translational KE &lt; PE lost.</td>
+                    <td class="py-2 px-3">Use a cart with lightweight, low-inertia wheels.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-medium">Accidental push at release</td>
+                    <td class="py-2 px-3">Adds initial KE (&gt; 0) &rArr; overestimates <span class="math-var">v</span><sup>2</sup> and shifts the <span class="math-var">v</span><sup>2</sup>–<span class="math-var">h</span> line upward.</td>
+                    <td class="py-2 px-3">Release cleanly from rest against a fixed stop and zero sensor first.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 6.2 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 6.2 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          Two identical marbles are released from rest from the <em>same height <span class="math-var">h</span></em>: Marble A drops straight down, while Marble B glides down a long, smooth curved ramp. Which marble has the <strong>greater speed</strong> at the bottom?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth62Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. Marble A — because it falls steeply at full g = 9.81 m s<sup>&minus;2</sup>.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. Both reach the <strong>exact same speed</strong> (v = &radic;(2gh)) — though Marble A arrives earlier!</button>
+        </div>
+        <div id="myth62Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — Same height drop &rArr; same final speed!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">With zero friction, normal reaction <span class="math-var">R</span> is always perpendicular to the curved track and does <strong>zero work</strong>. Therefore <span class="math-var">mgh</span> = &frac12;<span class="math-var">mv</span><sup>2</sup> &rArr; <strong><span class="math-var">v</span> = &radic;(2<span class="math-var">gh</span>)</strong> for both marbles! Marble A arrives in less <em>time</em>, but both finish at the exact same <em>speed</em>.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6.6: MASTERY EXAMPLES (ENERGY VS FORCE APPROACH)  -->
+    <!-- ========================================================= -->
+    <article id="sec-6-6" class="scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 6.5 to 6.6:</strong> Now let's apply Conservation of Energy to solve real HKDSE problems—including a curved-path problem that demonstrates <strong>why the Work–Energy approach is often far superior to the Force (<span class="math-var">F</span> = <span class="math-var">ma</span>) approach</strong>.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 6.6</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Worked Examples: Work–Energy vs. Force Approach
+          <span class="zh-term">能量守恆例題與功－能法優勢</span>
+        </h2>
+      </div>
+
+      <!-- WORKED EXAMPLE 6.2: ROUGH RAMP -->
+      <div class="mt-4 zone-example" data-example="ex62">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 6.5 · Conservation of Energy with Friction</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Block Sliding Down a Rough Ramp</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A wooden block of mass <span class="font-mono-num">2.0 kg</span> is released from rest at the top of a rough ramp of length <span class="font-mono-num">5.0 m</span> and vertical height <span class="font-mono-num">2.0 m</span>. A constant friction force of <span class="font-mono-num">4.0 N</span> opposes its motion. Find its speed at the bottom (<span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>).
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class="bg-white rounded-lg border border-slate-200 p-3">
+              <svg viewBox="-110 0 560 165" class="w-full h-auto" role="img" aria-label="2.0 kg block sliding down a 5.0 m long, 2.0 m high rough ramp with friction 4.0 N">
+                <polygon points="35,140 295,140 295,46" fill="#FAF7F2" stroke="#857C73" stroke-width="1.8"/>
+                <g transform="translate(240,66) rotate(-20)">
+                  <rect x="-20" y="-22" width="40" height="22" rx="3" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+                  <!-- Friction along contact interface -->
+                  <line x1="0" y1="0" x2="48" y2="0" stroke="#B85642" stroke-width="2.5"/><polygon points="54,0 45,-5 45,5" fill="#B85642"/>
+                </g>
+                <text x="278" y="38" font-size="10" font-weight="600" fill="#B85642">f = 4.0 N</text>
+                <text x="152" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#476885">s = 5.0 m</text>
+                <text x="306" y="98" font-size="10.5" font-weight="600" fill="#5A7357">h = 2.0 m</text>
+                <text x="64" y="156" font-size="10" fill="#6B635A">Bottom: PE = 0, v = ?</text>
+              </svg>
+            </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal the energy balance step by step.</p>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="step-item step-hidden">
+                <p><strong>Step 1 — Write the energy conservation equation (initial PE &rarr; final KE + work against friction):</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">mgh</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">mv</span><sup>2</sup> + <span class="math-var">fs</span></span></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>Step 2 — Substitute values and find final KE:</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs">2.0 &times; 9.81 &times; 2.0</div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span>(2.0)<span class="math-var">v</span><sup>2</sup> + (4.0 &times; 5.0)</span></div>
+                  <div class="math-lhs">39.24</div><div class="math-rhs"><span>=</span><span><span class="math-var">v</span><sup>2</sup> + 20.0</span></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>Step 3 — Solve for speed <span class="math-var">v</span>:</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">v</span><sup>2</sup></div><div class="math-rhs"><span>=</span><span>19.24</span></div>
+                  <div class="math-lhs"><span class="math-var">v</span></div><div class="math-rhs"><span>=</span><strong>4.39 m s<sup>&minus;1</sup></strong></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- WORKED EXAMPLE 6.3: BOTH FORCE APPROACH & WORK-ENERGY APPROACH COMPARED -->
+      <div class="mt-8 zone-example" data-example="ex63cmp">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 6.6 · Force Approach vs. Work–Energy Approach</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Same Problem Solved Two Ways: Why Work–Energy Is Faster</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A <span class="font-mono-num">3.0 kg</span> crate slides from rest down a <span class="font-mono-num">4.0 m</span> long ramp inclined at <span class="font-mono-num">30&deg;</span> to the horizontal against a constant friction force of <span class="font-mono-num">6.0 N</span>. Find its speed at the bottom using <strong>both</strong> (1) Newton's Second Law + SUVAT and (2) the Work–Energy approach (<span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>).
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class="bg-white rounded-lg border border-slate-200 p-3">
+              <svg viewBox="-110 0 560 175" class="w-full h-auto" role="img" aria-label="3.0 kg crate sliding down a 4.0 m ramp at 30 degrees with weight W from CG, normal reaction R from surface, and friction 6.0 N along contact surface">
+                <polygon points="35,148 295,148 295,38" fill="#FAF7F2" stroke="#857C73" stroke-width="1.8"/>
+                <text x="88" y="141" font-size="10.5" font-weight="600" fill="#476885">30&deg;</text>
+                <g transform="translate(212,73) rotate(-23)">
+                  <rect x="-20" y="-22" width="40" height="22" rx="3" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+                  <!-- Normal R from contact surface -->
+                  <line x1="0" y1="0" x2="0" y2="-48" stroke="#5A7357" stroke-width="2.2"/><polygon points="0,-54 -4.5,-45 4.5,-45" fill="#5A7357"/>
+                  <!-- Friction f along contact surface -->
+                  <line x1="0" y1="0" x2="46" y2="0" stroke="#B85642" stroke-width="2.5"/><polygon points="52,0 43,-4.5 43,4.5" fill="#B85642"/>
+                </g>
+                <!-- Weight W strictly vertical from CG -->
+                <circle cx="208" cy="63" r="2.8" fill="#476885"/>
+                <line x1="208" y1="63" x2="208" y2="122" stroke="#476885" stroke-width="2.3"/><polygon points="208,128 203.5,119 212.5,119" fill="#476885"/>
+                <text x="198" y="118" text-anchor="end" font-size="10" font-weight="600" fill="#476885">W</text>
+                <text x="176" y="34" font-size="10" font-weight="600" fill="#5A7357">R</text>
+                <text x="266" y="42" font-size="10" font-weight="600" fill="#B85642">f = 6.0 N</text>
+                <text x="145" y="90" text-anchor="middle" font-size="10" font-weight="600" fill="#4E4740">s = 4.0 m</text>
+                <text x="303" y="96" font-size="10" font-weight="600" fill="#5A7357">h = 2.0 m</text>
+              </svg>
+            </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to compare Method 1 (Force + SUVAT) against Method 2 (Work–Energy).</p>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="step-item step-hidden">
+                <p><strong>Method 1 (Force + SUVAT — 4 steps):</strong> First resolve weight along the slope, find <span class="math-var">F</span><sub>net</sub>, then acceleration <span class="math-var">a</span>, then plug into <span class="math-var">v</span><sup>2</sup> = <span class="math-var">u</span><sup>2</sup> + 2<span class="math-var">as</span>:</p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">F</span><sub>net</sub></div><div class="math-rhs"><span>=</span><span><span class="math-var">mg</span> sin 30&deg; &minus; <span class="math-var">f</span></span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span>3.0 &times; 9.81 &times; 0.5 &minus; 6.0 = 8.715 N</span></div>
+                  <div class="math-lhs"><span class="math-var">a</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">8.715</span><span class="frac-den">3.0</span></span><span>= 2.905 m s<sup>&minus;2</sup></span></div>
+                  <div class="math-lhs"><span class="math-var">v</span><sup>2</sup></div><div class="math-rhs"><span>=</span><span>0 + 2(2.905)(4.0) = 23.24</span></div>
+                  <div class="math-lhs"><span class="math-var">v</span></div><div class="math-rhs"><span>=</span><strong>4.82 m s<sup>&minus;1</sup></strong></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>Method 2 (Work–Energy — just 2 steps!):</strong> Vertical drop <span class="math-var">h</span> = 4.0 sin 30&deg; = 2.0 m. Apply <span class="math-var">mgh</span> = &frac12;<span class="math-var">mv</span><sup>2</sup> + <span class="math-var">fs</span> directly—<em>no force resolution and no acceleration needed!</em></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs">3.0 &times; 9.81 &times; 2.0</div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span>(3.0)<span class="math-var">v</span><sup>2</sup> + (6.0 &times; 4.0)</span></div>
+                  <div class="math-lhs">58.86 &minus; 24.0</div><div class="math-rhs"><span>=</span><span>1.5 <span class="math-var">v</span><sup>2</sup></span></div>
+                  <div class="math-lhs"><span class="math-var">v</span></div><div class="math-rhs"><span>=</span><strong>4.82 m s<sup>&minus;1</sup></strong><span class="math-note">(exact same answer, half the steps!)</span></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <div class="pl-3.5 border-l-2 border-teal-700 bg-teal-50/50 rounded-r-lg py-2.5 pr-3 text-xs sm:text-sm text-slate-700">
+                  <strong>Why Work–Energy Wins:</strong> Whenever a question asks for <strong>speed and distance/height</strong> (without asking for time <span class="math-var">t</span> or acceleration <span class="math-var">a</span>), the scalar Work–Energy method skips vector resolution and intermediate acceleration completely—and as Example 6.7 shows next, it even solves <em>curved</em> paths where SUVAT fails!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 6.4: ADVANCED CURVED-PATH PENDULUM (WHERE ONLY ENERGY WORKS!) -->
+      <div class="mt-8 zone-example" data-example="ex64">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 6.7 · Advanced: Curved Path Where Force + SUVAT Fails</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Swinging Pendulum on a Curved Arc</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A pendulum bob of mass <span class="font-mono-num">0.50 kg</span> on a light <span class="font-mono-num">1.20 m</span> string is released from rest at <span class="font-mono-num">60&deg;</span> to the vertical (neglect air resistance). (a) Explain why SUVAT equations (<span class="math-var">v</span><sup>2</sup> = <span class="math-var">u</span><sup>2</sup> + 2<span class="math-var">as</span>) <em>cannot</em> be used here, and (b) find the bob's speed at the lowest point B using Conservation of Energy.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class="bg-white rounded-lg border border-slate-200 p-3">
+              <svg viewBox="-110 0 560 205" class="w-full h-auto" role="img" aria-label="Pendulum of length 1.20 m released at 60 degrees from vertical swinging along a curved arc down to lowest point B">
+                <!-- Ceiling & pivot -->
+                <rect x="80" y="14" width="120" height="7" rx="2" fill="#857C73"/>
+                <circle cx="140" cy="21" r="4" fill="#3A3530"/>
+                <!-- Vertical line to B (L = 135 px) -->
+                <line x1="140" y1="21" x2="140" y2="156" stroke="#857C73" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <!-- Curved arc from A (60 deg) to B -->
+                <path d="M 256.9 88.5 A 135 135 0 0 1 140 156" fill="none" stroke="#B85642" stroke-width="1.6" stroke-dasharray="5 3"/>
+                <!-- String at 60 deg: dx = 135*sin(60) = 116.9, dy = 135*cos(60) = 67.5 -->
+                <line x1="140" y1="21" x2="256.9" y2="88.5" stroke="#6B635A" stroke-width="2"/>
+                <path d="M 140 54 A 33 33 0 0 0 168.6 37.5" fill="none" stroke="#476885" stroke-width="1.4"/>
+                <text x="168" y="56" font-size="10.5" font-weight="600" fill="#476885">60&deg;</text>
+                <!-- Horizontal dashed line from A to vertical axis showing L cos 60 and h -->
+                <line x1="140" y1="88.5" x2="256.9" y2="88.5" stroke="#5A7357" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <text x="132" y="58" text-anchor="end" font-size="9.5" fill="#6B635A">L cos 60&deg;</text>
+                <text x="132" y="126" text-anchor="end" font-size="10.5" font-weight="600" fill="#5A7357">&Delta;h</text>
+                <!-- Bob at A and B -->
+                <circle cx="256.9" cy="88.5" r="10" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.8"/>
+                <text x="274" y="92" font-size="10.5" font-weight="600" fill="#3A3530">A (u = 0)</text>
+                <circle cx="140" cy="156" r="10" fill="#F2F5F0" stroke="#5A7357" stroke-width="1.8"/>
+                <text x="140" y="184" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5A7357">B (PE = 0, v = ?)</text>
+              </svg>
+            </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to compare the Force vs. Energy approaches.</p>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="step-item step-hidden">
+                <p><strong>(a) Why the Force / SUVAT approach fails here:</strong> Along the circular arc, both the <strong>magnitude and direction of acceleration change continuously</strong> at every angle—so constant-acceleration SUVAT equations do <em>not</em> apply! By contrast, string tension <span class="math-var">T</span> is always perpendicular to the bob's motion (<strong>zero work!</strong>), so Conservation of Energy solves it effortlessly.</p>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(b) Step 1 — Find the vertical height drop &Delta;<span class="math-var">h</span> from A to B:</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs">&Delta;<span class="math-var">h</span></div><div class="math-rhs"><span>=</span><span><span class="math-var">L</span> &minus; <span class="math-var">L</span> cos 60&deg;</span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span>1.20 &times; (1 &minus; 0.5)</span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span>0.60 m</span></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>Step 2 — Apply Conservation of Mechanical Energy (<span class="math-var">mg</span>&Delta;<span class="math-var">h</span> = &frac12;<span class="math-var">mv</span><sup>2</sup>):</strong> Notice mass <span class="math-var">m</span> cancels!</p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">v</span></div><div class="math-rhs"><span>=</span><span>&radic;(2<span class="math-var">g</span>&Delta;<span class="math-var">h</span>)</span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span>&radic;(2 &times; 9.81 &times; 0.60)</span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>3.43 m s<sup>&minus;1</sup></strong></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bridge to Next Chapter -->
+      <div data-bridge="to" class="mt-10 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Looking Ahead</span>
+        Energy conservation is unbeatable when we care about <em>speed and height</em>—even on curved tracks. Next, when objects <strong>collide or explode</strong> and kinetic energy turns into heat and sound, we will need one more great conservation law: <strong>Momentum</strong>!
+      </div>
+    </article>
+
+    <!-- Footer Navigation -->
+    <footer class="pt-8 hairline-t space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><a href="motion-ch5-moment.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">&larr; Ch. 5 Moment &amp; Equilibrium</a></div>
+        <div><a href="index.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">Table of Contents</a></div>
+        <div><a href="motion-ch7-momentum.html" class="ctrl-btn accent-active inline-flex items-center justify-center text-xs sm:text-sm no-underline">Ch. 7 Linear Momentum &rarr;</a></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2">
+        <span>HKDSE Physics Live Textbook · Book 2: Force and Motion · Chapter 6</span>
+        <a href="#sec-6-1" class="text-slate-500 hover:text-slate-900 font-medium">Back to top &uarr;</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 0. HEADER, BILINGUAL TOGGLE, PROGRESS & NAV SPY */
+      const zhToggleBtn = document.getElementById('zhToggleBtn');
+      zhToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('show-zh');
+        zhToggleBtn.classList.toggle('bg-teal-700', document.body.classList.contains('show-zh'));
+        zhToggleBtn.classList.toggle('text-white', document.body.classList.contains('show-zh'));
+      });
+
+      const readProgress = document.getElementById('readProgress');
+      const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+      const sections = navPills.map(p => document.getElementById(p.dataset.section)).filter(Boolean);
+
+      function updateScrollUI() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        readProgress.style.width = `${docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0}%`;
+        let current = sections[0]?.id;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 160) current = sec.id;
+        }
+        navPills.forEach(p => p.classList.toggle('active', p.dataset.section === current));
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      function fitCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth || 640;
+        const h = canvas.clientHeight || 250;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.4, dashed = false) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 2) return;
+        const ang = Math.atan2(dy, dx);
+        const head = Math.min(9, len * 0.4);
+        ctx.save();
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
+        if (dashed) ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(ang) * (head * 0.6), y2 - Math.sin(ang) * (head * 0.6)); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+        ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+
+      /* 1. INTERACTIVE FIGURE 6.1: POSITIVE, ZERO, NEGATIVE & NET WORK ANIMATOR */
+      const wkCanvas = document.getElementById('wkCanvas');
+      const wkF = document.getElementById('wkF'), wkAng = document.getElementById('wkAng'), wkFric = document.getElementById('wkFric');
+      const wkBadge = document.getElementById('wkBadge'), wkSummary = document.getElementById('wkSummary');
+      const wkPlayBtn = document.getElementById('wkPlayBtn'), wkResetBtn = document.getElementById('wkResetBtn');
+      let wkS = 0, wkRaf = null;
+
+      function drawWk() {
+        const F = Number(wkF.value), deg = Number(wkAng.value), fr = Number(wkFric.value);
+        const rad = deg * Math.PI / 180;
+        const wF = F * wkS * Math.cos(rad);
+        const wFric = -fr * wkS;
+        const wNet = wF + wFric;
+
+        document.getElementById('wkFVal').textContent = `${F} N`;
+        document.getElementById('wkAngVal').textContent = `${deg}°`;
+        document.getElementById('wkFricVal').textContent = `${fr} N`;
+
+        if (deg < 90) wkBadge.textContent = `Positive Work by F (θ = ${deg}° < 90°)`;
+        else if (deg === 90) wkBadge.textContent = `Zero Work by F (θ = 90° ⊥ to s)`;
+        else wkBadge.textContent = `Negative Work by F (θ = ${deg}° > 90°)`;
+
+        document.getElementById('wkOutS').textContent = `${wkS.toFixed(1)} m`;
+        const outF = document.getElementById('wkOutF');
+        outF.textContent = `${wF > 0.05 ? '+' : ''}${wF.toFixed(1)} J`;
+        outF.className = `text-sm sm:text-base font-mono-num font-semibold mt-0.5 ${wF > 0.05 ? 'text-teal-700' : (wF < -0.05 ? 'text-red-600' : 'text-slate-500')}`;
+        document.getElementById('wkOutFric').textContent = `${wFric.toFixed(1)} J`;
+        const outNet = document.getElementById('wkOutNet');
+        outNet.textContent = `${wNet > 0.05 ? '+' : ''}${wNet.toFixed(1)} J`;
+        outNet.className = `text-sm sm:text-base font-mono-num font-bold mt-0.5 ${wNet >= -0.05 ? 'text-teal-800' : 'text-red-700'}`;
+
+        const { ctx, w, h } = fitCanvas(wkCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const floorY = h * 0.72;
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(20, floorY); ctx.lineTo(w - 20, floorY); ctx.stroke();
+
+        const xStart = w * 0.20, xSpan = w * 0.52;
+        const bx = xStart + (wkS / 5.0) * xSpan;
+        const bw = 64, bh = 40, by = floorY - bh;
+
+        // Displacement arrow along floor
+        if (wkS > 0.1) {
+          drawArrow(ctx, xStart + bw / 2, floorY + 24, bx + bw / 2, floorY + 24, '#5A7357', 2.2);
+          ctx.fillStyle = '#5A7357'; ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+          ctx.fillText(`s = ${wkS.toFixed(1)} m →`, (xStart + bx + bw) / 2, floorY + 42);
+        }
+
+        // Crate
+        ctx.fillStyle = '#F5F0E6'; ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 1.7;
+        ctx.fillRect(bx, by, bw, bh); ctx.strokeRect(bx, by, bw, bh);
+        const cgX = bx + bw / 2, cgY = by + bh / 2;
+
+        // Weight from CG & Normal from floor (perpendicular -> zero work)
+        ctx.fillStyle = '#476885'; ctx.beginPath(); ctx.arc(cgX, cgY, 3, 0, Math.PI * 2); ctx.fill();
+        drawArrow(ctx, cgX, cgY, cgX, floorY + 38, '#95A5B4', 1.8);
+        drawArrow(ctx, cgX - 10, floorY, cgX - 10, by - 36, '#95A5B4', 1.8);
+        ctx.fillStyle = '#857C73'; ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText('R (W=0)', cgX - 16, by - 22);
+
+        // Friction along contact interface (always negative work!)
+        if (fr > 0) {
+          const fl = 20 + fr * 1.4;
+          drawArrow(ctx, cgX, floorY, cgX - fl, floorY, '#B85642', 2.6);
+          ctx.fillStyle = '#B85642'; ctx.textAlign = 'center'; ctx.fillText(`f=${fr}N`, cgX - fl / 2, floorY + 15);
+        }
+
+        // Applied force F at angle deg
+        const fLen = 28 + F * 1.1;
+        const fx = cgX + fLen * Math.cos(rad), fy = cgY - fLen * Math.sin(rad);
+        const fCol = deg < 90 ? '#5A7357' : (deg === 90 ? '#857C73' : '#B85642');
+        drawArrow(ctx, cgX, cgY, fx, fy, fCol, 2.8);
+        ctx.fillStyle = fCol; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(`F=${F}N`, fx + 6, fy - 4);
+      }
+
+      wkPlayBtn.addEventListener('click', () => {
+        if (wkRaf) cancelAnimationFrame(wkRaf);
+        wkS = 0;
+        function step() {
+          wkS = Math.min(5.0, wkS + 0.08);
+          drawWk();
+          if (wkS < 5.0) wkRaf = requestAnimationFrame(step);
+          else wkRaf = null;
+        }
+        wkRaf = requestAnimationFrame(step);
+      });
+      wkResetBtn.addEventListener('click', () => { if (wkRaf) { cancelAnimationFrame(wkRaf); wkRaf = null; } wkS = 0; drawWk(); });
+      [wkF, wkAng, wkFric].forEach(el => el.addEventListener('input', drawWk));
+      drawWk();
+
+      /* 2. INTERACTIVE FIGURE 6.2: GPE REFERENCE LEVEL & PATH INDEPENDENCE */
+      const gpeCanvas = document.getElementById('gpeCanvas');
+      const gpeBadge = document.getElementById('gpeBadge'), gpeSummary = document.getElementById('gpeSummary');
+      let gpeRef = 0, gpeProg = 1, gpeRaf = null;
+
+      document.querySelectorAll('.gpe-ref-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          gpeRef = Number(btn.dataset.ref);
+          document.querySelectorAll('.gpe-ref-btn').forEach(b => b.classList.toggle('accent-active', b === btn));
+          gpeBadge.textContent = gpeRef === 0 ? 'h = 0 at Ground' : (gpeRef === 1.5 ? 'h = 0 at Tabletop (1.5 m)' : 'h = 0 at Top Shelf (4.0 m)');
+          drawGpe();
+        });
+      });
+
+      document.getElementById('gpeAnimBtn').addEventListener('click', () => {
+        if (gpeRaf) cancelAnimationFrame(gpeRaf);
+        gpeProg = 0;
+        function step() {
+          gpeProg = Math.min(1, gpeProg + 0.014);
+          drawGpe();
+          if (gpeProg < 1) gpeRaf = requestAnimationFrame(step);
+          else gpeRaf = null;
+        }
+        gpeRaf = requestAnimationFrame(step);
+      });
+
+      function drawGpe() {
+        const m = 2.0, g = 9.81;
+        const hStart = 0.0, hEnd = 4.0;
+        const peI = m * g * (hStart - gpeRef);
+        const peF = m * g * (hEnd - gpeRef);
+        const dPE = peF - peI;
+        document.getElementById('gpeOutI').textContent = `${peI > 0.05 ? '+' : ''}${peI.toFixed(1)} J`;
+        document.getElementById('gpeOutF').textContent = `${peF > 0.05 ? '+' : ''}${peF.toFixed(1)} J`;
+        document.getElementById('gpeOutD').textContent = `+${dPE.toFixed(1)} J`;
+
+        const { ctx, w, h } = fitCanvas(gpeCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const yGround = h - 32, yTop = 44;
+        const mapY = hm => yGround - (hm / 4.0) * (yGround - yTop);
+
+        // Reference level dashed green line
+        const yRef = mapY(gpeRef);
+        ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 1.8; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(20, yRef); ctx.lineTo(w - 20, yRef); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#5A7357'; ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
+        ctx.fillText('PE = 0 Reference', w - 24, yRef - 6);
+
+        // Ground & Top shelf lines
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(20, yGround); ctx.lineTo(w - 20, yGround); ctx.stroke();
+
+        const cols = [w * 0.18, w * 0.50, w * 0.80];
+        const titles = ['Path 1: Vertical Lift', 'Path 2: Smooth Ramp', 'Path 3: Stairs'];
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        titles.forEach((t, idx) => ctx.fillText(t, cols[idx], 22));
+
+        // Path 1: Vertical lift
+        ctx.strokeStyle = '#476885'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(cols[0], yGround); ctx.lineTo(cols[0], yTop); ctx.stroke();
+        ctx.setLineDash([]);
+        const p1y = yGround - gpeProg * (yGround - yTop);
+        ctx.fillStyle = '#476885'; ctx.fillRect(cols[0] - 12, p1y - 12, 24, 16);
+
+        // Path 2: Smooth ramp
+        const rX1 = cols[1] - 75, rX2 = cols[1] + 55;
+        ctx.strokeStyle = '#A6763E'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(rX1, yGround); ctx.lineTo(rX2, yTop); ctx.stroke();
+        const p2x = rX1 + gpeProg * (rX2 - rX1), p2y = yGround - gpeProg * (yGround - yTop);
+        ctx.fillStyle = '#A6763E'; ctx.fillRect(p2x - 12, p2y - 12, 24, 16);
+
+        // Path 3: Stairs (4 steps)
+        const sX1 = cols[2] - 65, sW = 110;
+        ctx.strokeStyle = '#B85642'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(sX1, yGround);
+        for (let k = 0; k < 4; k++) {
+          const sxA = sX1 + (k / 4) * sW, sxB = sX1 + ((k + 1) / 4) * sW;
+          const sy = yGround - ((k + 1) / 4) * (yGround - yTop);
+          ctx.lineTo(sxA, sy); ctx.lineTo(sxB, sy);
+        }
+        ctx.stroke();
+        const p3x = sX1 + gpeProg * sW, p3y = yGround - gpeProg * (yGround - yTop);
+        ctx.fillStyle = '#B85642'; ctx.fillRect(p3x - 12, p3y - 12, 24, 16);
+      }
+      drawGpe();
+
+      /* 3. INTERACTIVE FIGURE 6.3: ANIMATED ROLLER-COASTER ENERGY CONSERVATION LAB */
+      const rcCanvas = document.getElementById('rcCanvas');
+      const rcBadge = document.getElementById('rcBadge'), rcSummary = document.getElementById('rcSummary');
+      const rcPlayBtn = document.getElementById('rcPlayBtn'), rcResetBtn = document.getElementById('rcResetBtn');
+      const rcSmoothBtn = document.getElementById('rcSmoothBtn'), rcRoughBtn = document.getElementById('rcRoughBtn');
+
+      let rcX = 0.08, rcV = 0, rcEth = 0, rcFriction = false, rcRunning = false, rcRaf = null;
+      const rcM = 1.0, rcG = 9.81;
+      // Smooth height profile h(u) in metres for u in [0, 1]: starts at 5.0 m, valley at 0.4 m, second hill at 3.8 m, end at 5.0 m
+      function trackH(u) {
+        return 2.7 + 2.3 * Math.cos(u * Math.PI * 2) - 0.55 * Math.sin(u * Math.PI * 3) * Math.sin(u * Math.PI);
+      }
+      function trackSlope(u) {
+        const du = 0.002;
+        return (trackH(u + du) - trackH(u - du)) / (2 * du);
+      }
+      const rcE0 = rcM * rcG * trackH(0.08);
+
+      function resetRc() {
+        rcRunning = false;
+        if (rcRaf) { cancelAnimationFrame(rcRaf); rcRaf = null; }
+        rcX = 0.08; rcV = 0; rcEth = 0;
+        rcPlayBtn.textContent = 'Release Car';
+        drawRc();
+      }
+
+      rcSmoothBtn.addEventListener('click', () => {
+        rcFriction = false;
+        rcSmoothBtn.classList.add('accent-active'); rcRoughBtn.classList.remove('accent-active');
+        rcBadge.textContent = 'Smooth Track (Mechanical Energy Conserved)';
+        resetRc();
+      });
+      rcRoughBtn.addEventListener('click', () => {
+        rcFriction = true;
+        rcRoughBtn.classList.add('accent-active'); rcSmoothBtn.classList.remove('accent-active');
+        rcBadge.textContent = 'Rough Track (Mechanical → Thermal Energy)';
+        resetRc();
+      });
+
+      function stepRc() {
+        const dt = 0.012;
+        const scaleX = 12.0;
+        for (let sub = 0; sub < 3; sub++) {
+          const dhdu = trackSlope(rcX);
+          const dhdx = dhdu / scaleX;
+          const sinTh = dhdx / Math.hypot(1, dhdx);
+          const cosTh = 1 / Math.hypot(1, dhdx);
+          const gTang = -rcG * sinTh;
+          const mu = 0.22;
+          const fMaxAccel = mu * rcG * cosTh;
+
+          if (rcFriction && Math.abs(rcV) < 0.06 && Math.abs(gTang) <= fMaxAccel) {
+            // Static friction holds the ball completely at rest -> strictly v = 0, KE = 0!
+            rcV = 0;
+            rcRunning = false;
+            rcPlayBtn.textContent = 'Replay';
+            rcBadge.textContent = 'Rough Track · Stopped at Rest (KE = 0 J)';
+            break;
+          }
+
+          let a = gTang;
+          if (rcFriction && Math.abs(rcV) > 0.001) {
+            const fDecel = fMaxAccel * Math.sign(rcV);
+            const vNext = rcV + (a - fDecel) * dt;
+            if (Math.sign(vNext) !== Math.sign(rcV) && Math.abs(gTang) <= fMaxAccel) {
+              rcV = 0;
+            } else {
+              rcV = vNext;
+            }
+          } else {
+            rcV += a * dt;
+          }
+
+          const ds = rcV * dt;
+          const dx = ds * cosTh;
+          rcX += dx / scaleX;
+          if (rcX < 0.04) { rcX = 0.04; rcV = Math.abs(rcV) * (rcFriction ? 0.7 : 1.0); }
+          if (rcX > 0.96) { rcX = 0.96; rcV = -Math.abs(rcV) * (rcFriction ? 0.7 : 1.0); }
+
+          // Keep smooth track strictly energy-conserving
+          if (!rcFriction) {
+            const keExact = Math.max(0, rcE0 - rcM * rcG * Math.max(0, trackH(rcX)));
+            if (Math.abs(rcV) > 0.05) rcV = Math.sign(rcV) * Math.sqrt((2 * keExact) / rcM);
+          }
+        }
+        drawRc();
+        if (rcRunning) rcRaf = requestAnimationFrame(stepRc);
+      }
+
+      rcPlayBtn.addEventListener('click', () => {
+        if (!rcRunning && rcFriction && rcV === 0 && rcX > 0.12) resetRc();
+        rcRunning = !rcRunning;
+        rcPlayBtn.textContent = rcRunning ? 'Pause' : 'Resume';
+        if (rcRunning) stepRc();
+        else if (rcRaf) cancelAnimationFrame(rcRaf);
+      });
+      rcResetBtn.addEventListener('click', resetRc);
+
+      function drawRc() {
+        const hCur = Math.max(0, trackH(rcX));
+        const pe = rcM * rcG * hCur;
+        const ke = rcFriction ? (0.5 * rcM * rcV * rcV) : Math.max(0, rcE0 - pe);
+        const eth = rcFriction ? Math.max(0, rcE0 - pe - ke) : 0;
+        const spd = Math.sqrt((2 * ke) / rcM);
+
+        document.getElementById('rcOutPE').textContent = `${pe.toFixed(1)} J`;
+        document.getElementById('rcOutKE').textContent = `${ke.toFixed(1)} J`;
+        document.getElementById('rcOutEth').textContent = `${eth.toFixed(1)} J`;
+        document.getElementById('rcOutV').textContent = `${spd.toFixed(1)} m/s`;
+        document.getElementById('rcOutTot').textContent = `${(pe + ke + eth).toFixed(1)} J`;
+
+        const { ctx, w, h } = fitCanvas(rcCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const split = w * 0.64;
+        ctx.strokeStyle = '#E6DFD3'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(split, 14); ctx.lineTo(split, h - 14); ctx.stroke();
+
+        // LEFT: Curved Roller-Coaster Track
+        const tx0 = 24, tw = split - 44, tyBase = h - 28, tyTop = 34;
+        const mapY = hm => tyBase - (hm / 5.5) * (tyBase - tyTop);
+        ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const u = i / 100;
+          const px = tx0 + u * tw, py = mapY(trackH(u));
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Car dot
+        const cx = tx0 + rcX * tw, cy = mapY(hCur) - 9;
+        ctx.fillStyle = '#B85642'; ctx.strokeStyle = '#FFFDF9'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, 8.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // RIGHT: Live Energy Bar Chart (KE, PE, Thermal, Total)
+        const bx0 = split + 20, bwArea = w - split - 34;
+        const barBase = h - 38, maxH = h - 82;
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Live Energy Bars (J)', split + (w - split) / 2, 22);
+
+        const bars = [
+          ['KE', ke, '#476885'],
+          ['PE', pe, '#5A7357'],
+          ['Heat', eth, '#B85642'],
+          ['Total', pe + ke + eth, '#A6763E']
+        ];
+        const colW = bwArea / 4, bW = Math.min(28, colW * 0.62);
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(bx0, barBase); ctx.lineTo(bx0 + bwArea, barBase); ctx.stroke();
+
+        bars.forEach(([lbl, val, col], idx) => {
+          const x = bx0 + idx * colW + (colW - bW) / 2;
+          const bh = Math.min(maxH, (val / (rcE0 * 1.08)) * maxH);
+          ctx.fillStyle = col; ctx.fillRect(x, barBase - bh, bW, bh);
+          ctx.fillStyle = '#3A3530'; ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(lbl, x + bW / 2, barBase + 15);
+        });
+      }
+      resetRc();
+
+      /* 4. MISCONCEPTION BUSTERS & WORKED EXAMPLES PROGRESSIVE REVEAL */
+      function wireMyth(btnGroupId, revealId) {
+        const group = document.getElementById(btnGroupId);
+        const reveal = document.getElementById(revealId);
+        if (!group || !reveal) return;
+        group.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('button').forEach(b => b.classList.remove('picked-right', 'picked-trap'));
+            btn.classList.add(btn.dataset.ans === 'right' ? 'picked-right' : 'picked-trap');
+            reveal.classList.remove('hidden');
+          });
+        });
+      }
+      wireMyth('myth61Btns', 'myth61Reveal');
+      wireMyth('myth62Btns', 'myth62Reveal');
+
+      document.querySelectorAll('[data-example]').forEach(box => {
+        const steps = Array.from(box.querySelectorAll('.step-item'));
+        const hint = box.querySelector('.ex-hint');
+        let shown = 0;
+        function sync() {
+          steps.forEach((s, idx) => s.classList.toggle('step-hidden', idx >= shown));
+          if (hint) hint.classList.toggle('hidden', shown > 0);
+        }
+        sync();
+        box.querySelector('.ex-next')?.addEventListener('click', () => { if (shown < steps.length) shown++; sync(); });
+        box.querySelector('.ex-all')?.addEventListener('click', () => { shown = steps.length; sync(); });
+        box.querySelector('.ex-reset')?.addEventListener('click', () => { shown = 0; sync(); });
+      });
+
+      window.addEventListener('resize', () => { drawWk(); drawGpe(); drawRc(); });
+/* 4. MISCONCEPTION BUSTERS & WORKED EXAMPLES PROGRESSIVE REVEAL */
+      function wireMyth(btnGroupId, revealId) {
+        const group = document.getElementById(btnGroupId);
+        const reveal = document.getElementById(revealId);
+        if (!group || !reveal) return;
+        group.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('button').forEach(b => b.classList.remove('picked-right', 'picked-trap'));
+            btn.classList.add(btn.dataset.ans === 'right' ? 'picked-right' : 'picked-trap');
+            reveal.classList.remove('hidden');
+          });
+        });
+      }
+      wireMyth('myth61Btns', 'myth61Reveal');
+      wireMyth('myth62Btns', 'myth62Reveal');
+
+      document.querySelectorAll('[data-example]').forEach(box => {
+        const steps = Array.from(box.querySelectorAll('.step-item'));
+        const hint = box.querySelector('.ex-hint');
+        let shown = 0;
+        function sync() {
+          steps.forEach((s, idx) => s.classList.toggle('step-hidden', idx >= shown));
+          if (hint) hint.classList.toggle('hidden', shown > 0);
+        }
+        sync();
+        box.querySelector('.ex-next')?.addEventListener('click', () => { if (shown < steps.length) shown++; sync(); });
+        box.querySelector('.ex-all')?.addEventListener('click', () => { shown = steps.length; sync(); });
+        box.querySelector('.ex-reset')?.addEventListener('click', () => { shown = 0; sync(); });
+      });
+
+      window.addEventListener('resize', () => { drawWk(); drawGpe(); drawRc(); });
+
+      /* 3b. VIRTUAL LAB 6.1: SMART CART ON INCLINE (UNIFIED 2-STAGE) */
+      (function () {
+        const panels = {
+          1: document.getElementById('vl61Stage1Panel'),
+          2: document.getElementById('vl61Stage2Panel'),
+          3: document.getElementById('vl61Stage3Panel'),
+          4: document.getElementById('vl61Stage4Panel')
+        };
+        const tabBtns = Array.from(document.querySelectorAll('#vl61TabBar button[data-vltab]'));
+        const goS2Btn = document.getElementById('vl61GoStage2Btn');
+        const badge = document.getElementById('vl61Badge');
+        const liveAnalysis = document.getElementById('vl61LiveAnalysis');
+        const canvas = document.getElementById('vl61Canvas');
+        const angSlider = document.getElementById('vl61Ang');
+        const sSlider = document.getElementById('vl61S');
+        const angVal = document.getElementById('vl61AngVal');
+        const sVal = document.getElementById('vl61SVal');
+        const tbody = document.getElementById('vl61TableBody');
+        const stageLabels = {
+          1: '1. Setup & Procedure',
+          2: '2. Collect Data & Plot Graph',
+          3: '3. Data Analysis',
+          4: '4. Error Analysis'
+        };
+        let rows = [], cartProg = 0, running = false, rafId = null;
+
+        function showStage(stage) {
+          Object.entries(panels).forEach(([k, el]) => el.classList.toggle('hidden', Number(k) !== stage));
+          tabBtns.forEach(b => b.classList.toggle('accent-active', Number(b.dataset.vltab) === stage));
+          badge.textContent = stageLabels[stage];
+          if (stage === 2) drawLab();
+        }
+        tabBtns.forEach(b => b.addEventListener('click', () => showStage(Number(b.dataset.vltab))));
+        goS2Btn.addEventListener('click', () => showStage(2));
+
+        function renderTable() {
+          if (!rows.length) {
+            tbody.innerHTML = '<tr><td colspan="7" class="py-2.5 px-3 text-slate-400 text-center">Adjust θ and s, then click "Release &amp; Log Data" to record sensor readings and plot v² vs. h.</td></tr>';
+            return;
+          }
+          tbody.innerHTML = rows.map(r => `<tr>
+            <td class="py-1.5 px-3">${r.ang}°</td>
+            <td class="py-1.5 px-3">${r.s.toFixed(2)}</td>
+            <td class="py-1.5 px-3 text-teal-700 font-semibold">${r.h.toFixed(3)}</td>
+            <td class="py-1.5 px-3">${r.v.toFixed(2)}</td>
+            <td class="py-1.5 px-3 text-blue-700 font-semibold">${r.v2.toFixed(2)}</td>
+            <td class="py-1.5 px-3 text-teal-700">${r.pe.toFixed(3)}</td>
+            <td class="py-1.5 px-3 text-amber-700">${r.ke.toFixed(3)}</td>
+          </tr>`).join('');
+        }
+
+        function drawLab() {
+          const ang = Number(angSlider.value);
+          const sDist = Number(sSlider.value);
+          const rad = ang * Math.PI / 180;
+          const hDrop = sDist * Math.sin(rad);
+          angVal.textContent = `${ang}°`;
+          sVal.textContent = `${sDist.toFixed(2)} m`;
+
+          const { ctx, w, h } = fitCanvas(canvas);
+          ctx.clearRect(0, 0, w, h);
+
+          const split = w * 0.45;
+          ctx.strokeStyle = '#E6DFD3'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(split, 14); ctx.lineTo(split, h - 14); ctx.stroke();
+
+          // LEFT: Live Tilting Runway + Wireless Smart Cart
+          ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(`Smart Cart Rig (m = 0.250 kg, θ = ${ang}°)`, split / 2, 20);
+
+          const baseY = h - 34;
+          const bx2 = split - 24;
+          const trackPx = Math.min(split - 56, 240);
+          const bx1 = bx2 - trackPx * Math.cos(rad);
+          const by1 = baseY - trackPx * Math.sin(rad);
+
+          // Bench & wooden support
+          ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(16, baseY); ctx.lineTo(split - 14, baseY); ctx.stroke();
+          ctx.fillStyle = '#D5C2A8'; ctx.strokeStyle = '#996A36'; ctx.lineWidth = 1.2;
+          ctx.fillRect(bx1 - 9, by1 + 4, 18, baseY - by1 - 4);
+          ctx.strokeRect(bx1 - 9, by1 + 4, 18, baseY - by1 - 4);
+
+          // Runway beam
+          ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(bx1, by1); ctx.lineTo(bx2, baseY); ctx.stroke();
+
+          // Active travel segment s
+          const fracS = sDist / 1.25;
+          const curFrac = cartProg * fracS;
+          const ux = (bx2 - bx1) / trackPx, uy = (baseY - by1) / trackPx;
+          const endX = bx1 + trackPx * fracS * ux, endY = by1 + trackPx * fracS * uy;
+          const cx = bx1 + trackPx * curFrac * ux, cy = by1 + trackPx * curFrac * uy;
+
+          ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(endX, endY - 9); ctx.lineTo(endX, endY + 9); ctx.stroke();
+
+          // Smart Cart
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(rad);
+          ctx.fillStyle = '#EFF4EE'; ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 1.8;
+          ctx.fillRect(-17, -20, 34, 13); ctx.strokeRect(-17, -20, 34, 13);
+          ctx.fillStyle = '#3A3530';
+          ctx.beginPath(); ctx.arc(-9, -4, 3.6, 0, Math.PI * 2); ctx.arc(9, -4, 3.6, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+
+          ctx.fillStyle = '#5A7357'; ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
+          ctx.fillText(`h = s sin θ = ${hDrop.toFixed(3)} m`, 20, h - 10);
+
+          // RIGHT: Live v^2 vs h Graph
+          const gx0 = split + 52, gy0 = h - 38, gw = w - split - 72, gh = h - 76;
+          ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Sensor Graph: v² vs. h (Slope ≈ 2g)', gx0 + gw / 2, 20);
+
+          ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0 + gw + 6, gy0); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy0 - gh - 6); ctx.stroke();
+          ctx.fillStyle = '#6B635A'; ctx.font = '10px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
+          ctx.fillText('h (m)', gx0 + gw + 6, gy0 + 18); ctx.fillText('v²', gx0 - 6, gy0 - gh);
+
+          const maxH = 0.65, maxV2 = 13.0;
+          const mx = v => gx0 + (v / maxH) * gw;
+          const my = v => gy0 - (v / maxV2) * gh;
+
+          // Theoretical ideal line v^2 = 2gh
+          ctx.strokeStyle = '#CDDACC'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.moveTo(mx(0), my(0)); ctx.lineTo(mx(0.62), my(2 * 9.81 * 0.62)); ctx.stroke();
+          ctx.setLineDash([]);
+
+          if (rows.length >= 2) {
+            const sumHV2 = rows.reduce((a, r) => a + r.h * r.v2, 0);
+            const sumH2 = rows.reduce((a, r) => a + r.h * r.h, 0);
+            const slope = sumHV2 / sumH2;
+            const maxLoggedH = Math.max(...rows.map(r => r.h));
+            ctx.strokeStyle = '#476885'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(mx(0), my(0)); ctx.lineTo(mx(maxLoggedH), my(slope * maxLoggedH)); ctx.stroke();
+            ctx.fillStyle = '#476885'; ctx.textAlign = 'left';
+            ctx.fillText(`Slope = ${slope.toFixed(1)} m/s² (2g = 19.6)`, gx0 + 10, gy0 - gh + 16);
+            const pctDiff = ((19.62 - slope) / 19.62) * 100;
+            liveAnalysis.textContent = `Your logged data (${rows.length} runs): experimental slope = ${slope.toFixed(2)} m s⁻² vs. theoretical 2g = 19.62 m s⁻² (${pctDiff.toFixed(1)}% lower due to friction & wheel rotation).`;
+          }
+
+          rows.forEach(r => {
+            ctx.fillStyle = '#B85642';
+            ctx.beginPath(); ctx.arc(mx(r.h), my(r.v2), 4.5, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+
+        document.getElementById('vl61DropBtn').addEventListener('click', () => {
+          if (running) return;
+          running = true; cartProg = 0;
+          const ang = Number(angSlider.value);
+          const sDist = Number(sSlider.value);
+          const hDrop = sDist * Math.sin(ang * Math.PI / 180);
+
+          let tProg = 0;
+          function tick() {
+            tProg += 0.032;
+            cartProg = Math.min(1, tProg * tProg);
+            drawLab();
+            if (cartProg < 1) {
+              rafId = requestAnimationFrame(tick);
+            } else {
+              running = false;
+              const m = 0.250, gEff = 9.48;
+              const v = Math.sqrt(2 * gEff * hDrop);
+              const v2 = v * v;
+              const pe = m * 9.81 * hDrop;
+              const ke = 0.5 * m * v2;
+              document.getElementById('vl61OutH').textContent = `${hDrop.toFixed(3)} m`;
+              document.getElementById('vl61OutV').textContent = `${v.toFixed(2)} m/s`;
+              document.getElementById('vl61OutPE').textContent = `${pe.toFixed(3)} J`;
+              document.getElementById('vl61OutKE').textContent = `${ke.toFixed(3)} J`;
+              if (!rows.some(r => r.ang === ang && Math.abs(r.s - sDist) < 0.01)) {
+                rows.push({ ang, s: sDist, h: hDrop, v, v2, pe, ke });
+                rows.sort((a, b) => a.h - b.h);
+                renderTable();
+                drawLab();
+              }
+            }
+          }
+          rafId = requestAnimationFrame(tick);
+        });
+
+        document.getElementById('vl61ClearBtn').addEventListener('click', () => {
+          if (rafId) cancelAnimationFrame(rafId);
+          running = false; cartProg = 0; rows = [];
+          ['vl61OutH', 'vl61OutV', 'vl61OutPE', 'vl61OutKE'].forEach(id => document.getElementById(id).textContent = '—');
+          liveAnalysis.textContent = 'Log at least 2 runs in Tab 2 to compare your experimental slope against theoretical 2g = 19.62 m s⁻².';
+          renderTable(); drawLab();
+        });
+        [angSlider, sSlider].forEach(el => el.addEventListener('input', () => { if (!running) { cartProg = 0; drawLab(); } }));
+        window.addEventListener('resize', () => { if (!panels[2].classList.contains('hidden')) drawLab(); });
+      })();
+
+    })();
+  </script>
+</body>
+</html>

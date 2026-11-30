@@ -246,7 +246,7 @@
       padding-top: 3.75rem !important;
       padding-bottom: 3.75rem !important;
     }
-    article .max-w-3xl { max-width: 66ch; }
+    
 
     .hairline-t { border-top: 1px solid var(--hairline) !important; }
     .hairline-b { border-bottom: 1px solid var(--hairline) !important; }
@@ -319,6 +319,165 @@
       background-color: #FDFBF7 !important;
     }
 
+  
+    /* Full-width responsive layout (classroom projector & wide-screen friendly) */
+    header > div, main {
+      max-width: 1440px !important;
+      width: 100% !important;
+      padding-left: clamp(1.25rem, 3vw, 3.25rem) !important;
+      padding-right: clamp(1.25rem, 3vw, 3.25rem) !important;
+    }
+    article .max-w-3xl,
+    main .max-w-3xl,
+    main .max-w-2xl {
+      max-width: 100% !important;
+    }
+    figure svg, div > svg:not(.sqrt-svg) {
+      max-height: 460px !important;
+      width: 100% !important;
+      height: auto !important;
+    }
+
+  
+    /* Interactive Misconception Buster (Terracotta-Washi accent) */
+    .zone-myth {
+      background-color: #FBF4F0;
+      border: 1px solid #EBD7CE;
+      border-left: 3.5px solid #B85642;
+      border-radius: 0 14px 14px 0;
+      padding: 1.45rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-myth { padding: 1.7rem 2.05rem; } }
+    .myth-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #DFC8BE;
+      border-radius: 8px;
+      background: #FFFDF9;
+      color: #3A3530;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .myth-btn:hover { border-color: #B85642; background: #F7ECE6; }
+    .myth-btn.picked-right { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .myth-btn.picked-trap { border-color: #B85642; background: #F8E5DF; color: #8B3B2B; }
+
+  
+    .sec-bridge {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      background: #F4EFE6;
+      border-left: 2.5px solid #5A7357;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #4E4740;
+    }
+  
+    /* === UNIFIED IPAD & SMARTPHONE RESPONSIVE ERGONOMICS === */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, .ctrl-btn, .myth-btn, .nav-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+    header nav, .overflow-x-auto, .math-display, .math-display-key {
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Safe-area support for iPhone/iPad landscape notches & home bar */
+    header > div, main {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    main {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    /* Touch-friendly range sliders & buttons on iPad & phones */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 6px;
+        margin: 0.35rem 0;
+        touch-action: pan-y;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.9rem;
+      }
+      .myth-btn {
+        min-height: 44px;
+        padding: 0.7rem 0.95rem;
+      }
+      .nav-pill {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+    }
+    /* iPad portrait: keep stacked Worked Example diagrams compact so steps stay in view */
+    @media (max-width: 1023px) {
+      .zone-example svg {
+        max-height: 260px;
+      }
+    }
+    /* Smartphone (<= 640px): clean breathing room, scrollable wide math without left clipping */
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+        line-height: 1.78;
+      }
+      .zone-lab, .zone-example, .zone-quiz, .zone-myth {
+        padding: 1rem 0.95rem;
+        border-radius: 10px;
+      }
+      .math-display, .math-display-key {
+        padding: 0.85rem 0.9rem;
+        align-items: flex-start;
+      }
+      .math-display .math-eq, .math-display-key .math-eq {
+        font-size: 1.02rem;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+      .math-align {
+        font-size: 1.0rem;
+        column-gap: 0.4rem;
+        row-gap: 0.58rem;
+        margin: 0 auto;
+      }
+      .sec-bridge {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.86rem;
+      }
+      header .h-14 {
+        height: auto;
+        min-height: 3.25rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+    }
+  
+    /* === UNIFIED DIAGRAM FONT & WORKED-EXAMPLE SCALE === */
+    svg text {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    .zone-example svg {
+      max-height: 195px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
   </style>
 </head>
 <body>
@@ -363,13 +522,6 @@
       <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
         Whenever there is a temperature difference, heat flows from a hotter region to a colder region. Using the molecular model from Chapter 2, we now explore the three mechanisms of heat transfer: <strong>conduction</strong> through vibrating lattices and free electrons, <strong>convection</strong> through moving fluids, and <strong>radiation</strong> through electromagnetic waves.
       </p>
-      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
-        <span>3 Interactive Molecular Simulations</span>
-        <span>·</span>
-        <span>Step-by-Step Worked Examples</span>
-        <span>·</span>
-        <span>Instant Concept Checks</span>
-      </div>
           <div data-bridge="from" class="mt-6 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700 max-w-2xl">
         <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Connecting from Chapter 2</span>
         In <a href="heat-ch2-internal-energy.html" class="font-medium text-teal-700 hover:underline">Chapter 2</a>, we established that heat flows spontaneously from higher to lower temperature to change internal energy. Here we examine <em>how</em> that energy travels through solids, fluids, and even empty space.
@@ -581,12 +733,31 @@
         </div>
         <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
       </div>
+    
+      <!-- INTERACTIVE MISCONCEPTION BUSTER -->
+      <div class="mt-8 zone-myth" data-myth="m-ch3-1">
+        <span class="text-xs font-semibold uppercase tracking-widest text-red-600">Misconception Buster 3.1 · Test Your Intuition</span>
+        <p class="text-slate-900 font-medium text-[15.5px] mt-1.5 mb-3.5">
+          Touch a metal doorknob and a wooden door in the same room. Is the metal doorknob actually at a lower temperature?
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" class="myth-btn" data-guess="true">Sounds True to Me</button>
+          <button type="button" class="myth-btn" data-guess="myth">Wait — That's a Myth!</button>
+        </div>
+        <div class="myth-reveal hidden mt-4 pt-3.5 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <span class="myth-verdict"></span>Both are in thermal equilibrium with the room at the exact same temperature! Metal feels colder simply because it is a far better thermal conductor, conducting heat rapidly away from your warm 37 °C hand.
+        </div>
+      </div>
     </article>
 
     <!-- ========================================================= -->
     <!-- SECTION 3.2: CONVECTION (Points 6–8) -->
     <!-- ========================================================= -->
     <article id="sec-3-2" class="py-12 hairline-b scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 3.1 to 3.2:</strong> Conduction transfers energy through fixed collisions between neighbours, which is very slow in fluids. How do liquids and gases transfer heat rapidly across a room or pot of water? Through bulk fluid movement—<strong>convection</strong>.
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 3.2</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -603,38 +774,25 @@
         <p class="pl-4 border-l-2 border-teal-700 text-slate-800">
           <strong>Molecular explanation of a convection current:</strong> When fluid near a heat source is warmed, its molecules gain kinetic energy and move faster, pushing slightly farther apart. The heated fluid therefore <strong>expands</strong> and becomes <strong>less dense</strong> than the cooler surrounding fluid. The less dense warm fluid <strong>rises</strong>, while cooler, denser fluid <strong>sinks</strong> to take its place—creating a continuous circulating flow called a <strong>convection current</strong><span class="zh-term">（對流）</span>.
         </p>
-        <figure data-visual-aid="ch3-sea-breeze" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
-          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Real-World Convection: Daytime Sea Breeze</div>
-          <svg viewBox="0 0 680 198" class="w-full h-auto max-h-[215px]" role="img" aria-label="Daytime sea breeze convection loop between cool sea and warm land">
-      <!-- Sun -->
-      <circle cx="585" cy="36" r="16" fill="rgba(166,118,62,0.25)" stroke="#A6763E" stroke-width="1.6"/>
-      <text x="585" y="66" text-anchor="middle" font-size="10" font-weight="600" fill="#A6763E">Daytime Sun</text>
-      <!-- Sea & Land Base -->
-      <rect x="26" y="146" width="310" height="36" fill="rgba(71,104,133,0.20)" stroke="#476885" stroke-width="1.4"/>
-      <text x="180" y="169" text-anchor="middle" font-size="11.5" font-weight="600" fill="#476885">Cooler Sea (high specific heat capacity)</text>
-      <rect x="336" y="146" width="318" height="36" fill="rgba(166,118,62,0.20)" stroke="#A6763E" stroke-width="1.4"/>
-      <text x="495" y="169" text-anchor="middle" font-size="11.5" font-weight="600" fill="#996A36">Warmer Land (heats up rapidly)</text>
-      <!-- Convection Loop Arrows -->
-      <!-- Warm air rises over land -->
-      <path d="M 480 134 L 480 56" fill="none" stroke="#B85642" stroke-width="2.4"/>
-      <polygon points="480,48 474,59 486,59" fill="#B85642"/>
-      <text x="492" y="92" font-size="10.5" font-weight="600" fill="#B85642">Warm air expands,</text>
-      <text x="492" y="106" font-size="10" fill="#6B635A">lower density → rises</text>
-      <!-- Upper air drifts toward sea -->
-      <path d="M 464 46 L 196 46" fill="none" stroke="#857C73" stroke-width="2" stroke-dasharray="5 3"/>
-      <polygon points="188,46 199,40 199,52" fill="#857C73"/>
-      <text x="330" y="36" text-anchor="middle" font-size="10" fill="#6B635A">Upper air cools &amp; moves seaward</text>
-      <!-- Cool air sinks over sea -->
-      <path d="M 180 58 L 180 128" fill="none" stroke="#476885" stroke-width="2.4"/>
-      <polygon points="180,136 174,125 186,125" fill="#476885"/>
-      <text x="166" y="92" text-anchor="end" font-size="10.5" font-weight="600" fill="#476885">Cool air contracts,</text>
-      <text x="166" y="106" text-anchor="end" font-size="10" fill="#6B635A">higher density → sinks</text>
-      <!-- Sea Breeze along surface -->
-      <path d="M 206 130 L 456 130" fill="none" stroke="#5A7357" stroke-width="2.8"/>
-      <polygon points="464,130 453,124 453,136" fill="#5A7357"/>
-      <text x="335" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#5A7357">Cool Sea Breeze blows inland</text>
-    </svg>
-        </figure>
+        <div class="my-6 zone-lab">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Dynamic Animation</span>
+              <h3 class="text-base sm:text-lg font-semibold text-slate-900">Real-World Convection: Sea Breeze (Day) vs. Land Breeze (Night)</h3>
+            </div>
+            <span id="breezeBadge" class="text-xs font-mono-num font-semibold text-teal-700">Daytime · Sea Breeze</span>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button type="button" id="breezeDayBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Daytime (Sea Breeze)</button>
+            <button type="button" id="breezeNightBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Nighttime (Land Breeze)</button>
+          </div>
+          <div class="w-full hairline-t hairline-b">
+            <canvas id="breezeCanvas" class="h-[225px] sm:h-[245px]"></canvas>
+          </div>
+          <p id="breezeNote" class="pt-2.5 text-xs sm:text-sm text-slate-600 text-center">
+            Land heats up faster than the sea (lower specific heat capacity) &rArr; warm air rises over land, drawing a cool <strong>sea breeze</strong> inland.
+          </p>
+        </div>
 
         <!-- 7. Factors Affecting Convection -->
         <h3 class="text-lg font-semibold text-slate-900 pt-3">Factors Affecting Convection</h3>
@@ -745,6 +903,10 @@
     <!-- SECTION 3.3: RADIATION (Points 9–12) -->
     <!-- ========================================================= -->
     <article id="sec-3-3" class="py-12 scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 3.2 to 3.3:</strong> Both conduction and convection require matter (particles) to carry energy. How does warmth from the Sun cross 150 million kilometres of empty vacuum to reach Earth? By electromagnetic waves—<strong>radiation</strong>.
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 3.3</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -768,7 +930,7 @@
           These four terms describe how an object or surface interacts with thermal radiation—do not mix them up:
         </p>
         <figure data-visual-aid="ch3-vacuum-flask" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
-          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Vacuum Flask: Stopping All Three Heat Transfer Modes</div>
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Vacuum Flask: Stopping All Three Heat Transfer Modes</div>
           <svg viewBox="0 0 680 210" class="w-full h-auto max-h-[230px]" role="img" aria-label="Cross-section of a vacuum flask showing stopper, vacuum gap, silvered walls, and insulated support">
       <!-- Outer Case -->
       <rect x="260" y="48" width="128" height="142" rx="14" fill="#F4EFE6" stroke="#6B635A" stroke-width="2"/>
@@ -961,6 +1123,21 @@
           <button type="button" class="quiz-opt" data-choice="C">C. Both cool at the exact same rate because radiation does not depend on surface colour.</button>
         </div>
         <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    
+      <!-- INTERACTIVE MISCONCEPTION BUSTER -->
+      <div class="mt-8 zone-myth" data-myth="m-ch3-2">
+        <span class="text-xs font-semibold uppercase tracking-widest text-red-600">Misconception Buster 3.2 · Test Your Intuition</span>
+        <p class="text-slate-900 font-medium text-[15.5px] mt-1.5 mb-3.5">
+          Suppose you wrap a snowman in a thick winter wool coat on a mild day. Will the coat make the snowman melt faster?
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" class="myth-btn" data-guess="true">Sounds True to Me</button>
+          <button type="button" class="myth-btn" data-guess="myth">Wait — That's a Myth!</button>
+        </div>
+        <div class="myth-reveal hidden mt-4 pt-3.5 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <span class="myth-verdict"></span>A wool coat does not generate heat—it traps air to act as an insulator. By slowing heat transfer from the warmer surroundings into the cold snowman, the coat actually makes the snowman melt <strong>slower</strong>!
+        </div>
       </div>
     </article>
 
@@ -1764,6 +1941,137 @@
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
+    
+      /* Interactive Misconception Buster Handler */
+      document.querySelectorAll('[data-myth]').forEach(card => {
+        const btns = Array.from(card.querySelectorAll('.myth-btn'));
+        const reveal = card.querySelector('.myth-reveal');
+        const verdict = card.querySelector('.myth-verdict');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('picked-right', 'picked-trap'));
+            const isMythBtn = btn.dataset.guess === 'myth';
+            btn.classList.add(isMythBtn ? 'picked-right' : 'picked-trap');
+            if (verdict) {
+              verdict.innerHTML = isMythBtn
+                ? '<strong style="color:#5A7357">Sharp instinct — it is a myth!</strong> '
+                : '<strong style="color:#B85642">Good guess — that is the exact trap most students fall into!</strong> ';
+            }
+            if (reveal) reveal.classList.remove('hidden');
+          });
+        });
+      });
+
+    
+      /* ANIMATED SEA BREEZE / LAND BREEZE CONVECTION LOOP */
+      (function () {
+        const canvas = document.getElementById('breezeCanvas');
+        const dayBtn = document.getElementById('breezeDayBtn');
+        const nightBtn = document.getElementById('breezeNightBtn');
+        const badge = document.getElementById('breezeBadge');
+        const note = document.getElementById('breezeNote');
+        if (!canvas) return;
+        let isDay = true, phase = 0;
+
+        dayBtn.addEventListener('click', () => {
+          isDay = true;
+          dayBtn.classList.add('accent-active'); nightBtn.classList.remove('accent-active');
+          badge.textContent = 'Daytime · Sea Breeze';
+          note.innerHTML = 'Land heats up faster than the sea (lower specific heat capacity) &rArr; warm air rises over land, drawing a cool <strong>sea breeze</strong> inland.';
+        });
+        nightBtn.addEventListener('click', () => {
+          isDay = false;
+          nightBtn.classList.add('accent-active'); dayBtn.classList.remove('accent-active');
+          badge.textContent = 'Nighttime · Land Breeze';
+          note.innerHTML = 'Land cools faster than the sea at night &rArr; warmer air now rises over the sea, drawing a cool <strong>land breeze</strong> out to sea.';
+        });
+
+        function render() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = canvas.clientWidth || 640, h = canvas.clientHeight || 235;
+          if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+            canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+          }
+          const ctx = canvas.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+
+          // Sky backdrop
+          ctx.fillStyle = isDay ? '#FBF9F4' : '#ECEFF3';
+          ctx.fillRect(0, 0, w, h);
+
+          // Sun or Moon
+          if (isDay) {
+            ctx.fillStyle = '#E8A849'; ctx.beginPath(); ctx.arc(w * 0.84, 34, 16, 0, Math.PI * 2); ctx.fill();
+          } else {
+            ctx.fillStyle = '#6B7C93'; ctx.beginPath(); ctx.arc(w * 0.84, 34, 13, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ECEFF3'; ctx.beginPath(); ctx.arc(w * 0.84 + 5, 31, 11, 0, Math.PI * 2); ctx.fill();
+          }
+
+          // Sea (left) & Land (right)
+          const groundY = h - 46;
+          ctx.fillStyle = isDay ? '#CBDCE8' : '#A9C2D6';
+          ctx.fillRect(0, groundY, w * 0.48, 46);
+          ctx.fillStyle = isDay ? '#DFCCB2' : '#B5AA9C';
+          ctx.beginPath();
+          ctx.moveTo(w * 0.46, groundY + 6);
+          ctx.lineTo(w * 0.54, groundY - 8);
+          ctx.lineTo(w, groundY - 8);
+          ctx.lineTo(w, h);
+          ctx.lineTo(w * 0.46, h);
+          ctx.closePath(); ctx.fill();
+
+          ctx.fillStyle = '#3A3530'; ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(isDay ? 'Cooler Sea' : 'Warmer Sea', w * 0.24, h - 18);
+          ctx.fillText(isDay ? 'Warmer Land' : 'Cooler Land', w * 0.74, h - 18);
+
+          // Convection loop ellipse
+          const cx = w * 0.50, cy = (groundY - 12) * 0.54;
+          const rx = w * 0.30, ry = (groundY - 56) * 0.44;
+          ctx.strokeStyle = '#C9C0B3'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Animated air parcels circulating around ellipse
+          // Day: CCW (bottom goes sea->land right, right rises over land, top goes land->sea left, left sinks over sea)
+          // Night: CW (reversed!)
+          phase += 0.012;
+          const dir = isDay ? -1 : 1;
+          const nParcels = 12;
+          for (let i = 0; i < nParcels; i++) {
+            const ang = (i / nParcels) * Math.PI * 2 + dir * phase;
+            const px = cx + rx * Math.cos(ang);
+            const py = cy + ry * Math.sin(ang);
+            // Warmth: on warm side (right for day, left for night) & top
+            const warmScore = isDay ? Math.cos(ang) * 0.5 + 0.5 : (-Math.cos(ang)) * 0.5 + 0.5;
+            const rCol = Math.round(71 + (184 - 71) * warmScore);
+            const gCol = Math.round(104 + (86 - 104) * warmScore);
+            const bCol = Math.round(133 + (66 - 133) * warmScore);
+            // Tangent arrow
+            const tx = -rx * Math.sin(ang) * dir, ty = ry * Math.cos(ang) * dir;
+            const ta = Math.atan2(ty, tx);
+            ctx.save();
+            ctx.translate(px, py);
+            ctx.rotate(ta);
+            ctx.fillStyle = `rgb(${rCol},${gCol},${bCol})`;
+            ctx.beginPath();
+            ctx.moveTo(8, 0); ctx.lineTo(-5, -4.5); ctx.lineTo(-2.5, 0); ctx.lineTo(-5, 4.5);
+            ctx.closePath(); ctx.fill();
+            ctx.restore();
+          }
+
+          // Labels
+          ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillStyle = isDay ? '#5A7357' : '#476885';
+          ctx.fillText(isDay ? 'Cool Sea Breeze blows inland →' : '← Cool Land Breeze blows out to sea', cx, cy + ry + 18);
+          ctx.fillStyle = '#B85642';
+          ctx.fillText(isDay ? 'Warm air rises ↑' : '↑ Warm air rises', isDay ? cx + rx + 4 : cx - rx - 4, cy - ry - 8);
+
+          requestAnimationFrame(render);
+        }
+        render();
+      })();
+
     })();
   </script>
 </body>

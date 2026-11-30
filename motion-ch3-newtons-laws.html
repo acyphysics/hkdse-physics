@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Force &amp; Motion · Chapter 3: Force and Newton's Laws of Motion — Live Physics Textbook</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --paper: #FFFDF9;
+      --ink: #3A3530;
+      --body: #4E4740;
+      --muted: #857C73;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+      --accent-soft: #EFF4EE;
+      --hinoki: #A6763E;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--body);
+      font-family: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif;
+      font-size: 16px;
+      line-height: 1.92;
+      letter-spacing: 0.012em;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Shippori Mincho', 'Newsreader', Georgia, serif;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    h1 { font-weight: 600 !important; line-height: 1.3 !important; }
+    h2 { font-weight: 600 !important; line-height: 1.38 !important; }
+    h3 { font-weight: 500 !important; line-height: 1.45 !important; }
+
+    .text-slate-900 { color: #3A3530 !important; }
+    .text-slate-800 { color: #4A433C !important; }
+    .text-slate-700 { color: #544D46 !important; }
+    .text-slate-600 { color: #6E665E !important; }
+    .text-slate-500 { color: #857C73 !important; }
+    .text-slate-400 { color: #9E958C !important; }
+    .text-slate-300 { color: #D4CCC0 !important; }
+    .bg-white, .bg-white\/95 { background-color: rgba(255, 253, 249, 0.94) !important; }
+    .bg-slate-50, .bg-slate-50\/70 { background-color: #F4EFE6 !important; }
+    .bg-slate-100 { background-color: #EAE3D7 !important; }
+    .border-slate-200 { border-color: #E6DFD3 !important; }
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #E8E1D5 !important; }
+    .border-slate-900 { border-color: #5A524A !important; }
+
+    .text-teal-700, .text-teal-800 { color: #526B4F !important; }
+    .bg-teal-700 { background-color: #5A7357 !important; }
+    .bg-teal-50\/60 { background-color: #EFF4EE !important; }
+    .border-teal-700, .border-l-teal-700 { border-color: #5A7357 !important; }
+    .border-teal-200 { border-color: #D1DDD0 !important; }
+
+    .text-amber-700 { color: #996A36 !important; }
+    .border-amber-300 { border-color: #D8C5A8 !important; }
+    .text-indigo-700 { color: #4A6580 !important; }
+    .text-blue-600 { color: #476885 !important; }
+    .text-red-600 { color: #B85642 !important; }
+
+    header.sticky {
+      background-color: rgba(250, 247, 242, 0.92) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    header > div, main {
+      max-width: 1440px !important;
+      width: 100% !important;
+      padding-left: clamp(1.25rem, 3vw, 3.25rem) !important;
+      padding-right: clamp(1.25rem, 3vw, 3.25rem) !important;
+    }
+    article { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    figure svg, div > svg:not(.sqrt-svg) { max-height: 460px !important; width: 100% !important; height: auto !important; }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.93em;
+    }
+
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+
+    .math-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+    .math-var { font-family: 'Newsreader', Georgia, serif; font-style: italic; }
+
+    sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    sub { bottom: -0.24em; }
+    sup { top: -0.45em; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.22rem;
+      line-height: 1.2;
+    }
+    .frac-num { padding: 0 0.38rem 0.16rem; border-bottom: 1.2px solid var(--ink); text-align: center; }
+    .frac-den { padding: 0.16rem 0.38rem 0; text-align: center; }
+
+    .math-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.15rem 0;
+      padding: 1.15rem 1.5rem;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .zone-example .math-display { background: #FFFDF9; border-color: #E7DEC8; }
+    .math-display-key {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.25rem 0;
+      padding: 1.25rem 1.6rem;
+      background: var(--accent-soft);
+      border: 1px solid #CDDACC;
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .math-display .math-eq, .math-display-key .math-eq { font-size: 1.28rem; gap: 0.42rem; }
+    .math-align {
+      display: grid;
+      grid-template-columns: auto auto;
+      column-gap: 0.55rem;
+      row-gap: 0.78rem;
+      align-items: center;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .math-lhs { text-align: right; white-space: nowrap; }
+    .math-rhs { text-align: left; display: flex; align-items: center; flex-wrap: wrap; gap: 0.36rem; }
+    .math-note {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-left: 0.65rem;
+      font-style: normal;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: #D9D0C3;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2.5px solid var(--paper);
+      box-shadow: 0 1px 4px rgba(58, 53, 48, 0.22);
+      cursor: pointer;
+    }
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: var(--hot); }
+    input[type="range"].slider-cold::-webkit-slider-thumb { background: var(--cold); }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: var(--accent); }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 0.48rem 1.05rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      border: 1px solid #D9D1C3;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .ctrl-btn:hover { border-color: #9E9489; background: #F3EEE5; }
+    .ctrl-btn.active { background: var(--ink); border-color: var(--ink); color: #FAF7F2; }
+    .ctrl-btn.accent-active { background: var(--accent); border-color: var(--accent); color: #FAF7F2; }
+
+    .nav-pill {
+      white-space: nowrap;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+    .nav-pill:hover { color: var(--ink); }
+    .nav-pill.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+    .step-item { transition: opacity 0.25s ease; }
+    .step-hidden { display: none; }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 1.05rem;
+      border: 1px solid #DFD8CC;
+      border-radius: 8px;
+      background: var(--paper);
+      font-size: 0.93rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+      touch-action: manipulation;
+    }
+    .quiz-opt:hover { border-color: #A89E92; background: #F6F1E9; }
+    .quiz-opt.correct { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .quiz-opt.wrong { border-color: #B85642; background: #FBF1EE; color: #8B3B2B; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .zh-term { display: none; color: var(--muted); font-weight: 400; font-size: 0.86em; margin-left: 0.3rem; }
+    body.show-zh .zh-term { display: inline; }
+
+    canvas { display: block; width: 100%; }
+
+    .zone-lab {
+      background-color: #F2F5F0;
+      border: 1px solid #DCE4D8;
+      border-radius: 14px;
+      padding: 1.65rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-lab { padding: 2.1rem 2.25rem; } }
+    .zone-lab canvas { background-color: var(--paper); border-radius: 10px; border: 1px solid #E2E8DF; }
+
+    .zone-example {
+      background-color: #F5F0E6;
+      border: 1px solid #E5DBC9;
+      border-left: 3px solid var(--hinoki);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-example { padding: 1.85rem 2.15rem; } }
+
+    .zone-quiz {
+      background-color: #F1F4F7;
+      border: 1px solid #DCE2EA;
+      border-left: 3px solid var(--cold);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-quiz { padding: 1.85rem 2.15rem; } }
+
+    .zone-myth {
+      background-color: #FBF4F0;
+      border: 1px solid #EBD7CE;
+      border-left: 3.5px solid #B85642;
+      border-radius: 0 14px 14px 0;
+      padding: 1.45rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-myth { padding: 1.7rem 2.05rem; } }
+    .myth-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #DFC8BE;
+      border-radius: 8px;
+      background: #FFFDF9;
+      color: #3A3530;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .myth-btn:hover { border-color: #B85642; background: #F7ECE6; }
+    .myth-btn.picked-right { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .myth-btn.picked-trap { border-color: #B85642; background: #F8E5DF; color: #8B3B2B; }
+
+    .sec-bridge {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      background: #F4EFE6;
+      border-left: 2.5px solid #5A7357;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #4E4740;
+    }
+  
+    /* === UNIFIED IPAD & SMARTPHONE RESPONSIVE ERGONOMICS === */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, .ctrl-btn, .myth-btn, .nav-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+    header nav, .overflow-x-auto, .math-display, .math-display-key {
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Safe-area support for iPhone/iPad landscape notches & home bar */
+    header > div, main {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    main {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    /* Touch-friendly range sliders & buttons on iPad & phones */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 6px;
+        margin: 0.35rem 0;
+        touch-action: pan-y;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.9rem;
+      }
+      .myth-btn {
+        min-height: 44px;
+        padding: 0.7rem 0.95rem;
+      }
+      .nav-pill {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+    }
+    /* iPad portrait: keep stacked Worked Example diagrams compact so steps stay in view */
+    @media (max-width: 1023px) {
+      .zone-example svg {
+        max-height: 260px;
+      }
+    }
+    /* Smartphone (<= 640px): clean breathing room, scrollable wide math without left clipping */
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+        line-height: 1.78;
+      }
+      .zone-lab, .zone-example, .zone-quiz, .zone-myth {
+        padding: 1rem 0.95rem;
+        border-radius: 10px;
+      }
+      .math-display, .math-display-key {
+        padding: 0.85rem 0.9rem;
+        align-items: flex-start;
+      }
+      .math-display .math-eq, .math-display-key .math-eq {
+        font-size: 1.02rem;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+      .math-align {
+        font-size: 1.0rem;
+        column-gap: 0.4rem;
+        row-gap: 0.58rem;
+        margin: 0 auto;
+      }
+      .sec-bridge {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.86rem;
+      }
+      header .h-14 {
+        height: auto;
+        min-height: 3.25rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+    }
+  
+    /* === UNIFIED DIAGRAM FONT & WORKED-EXAMPLE SCALE === */
+    svg text {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    .zone-example svg {
+      max-height: 195px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Japanese Minimalist Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur hairline-b">
+    <div class="mx-auto">
+      <div class="flex items-center justify-between h-14 gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="index.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-teal-700 hover:border-slate-900 hover:text-slate-900 transition shrink-0 whitespace-nowrap">Contents</a>
+          <span class="text-slate-300 hidden sm:inline">/</span>
+          <span class="text-sm font-medium text-slate-900 truncate">Book 2 · Ch. 3 Force &amp; Newton's Laws</span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="motion-ch2-kinematics.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 2 Position, Movement &amp; Motion Graphs">&larr; Prev</a>
+          <a href="motion-ch4-more-forces.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 4 More Forces">Next &rarr;</a>
+          <button id="zhToggleBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Toggle Chinese key terms">
+            EN / 繁中
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Chapter sections" class="flex items-center gap-1 sm:gap-3 overflow-x-auto no-scrollbar -mb-px">
+        <a href="#sec-3-1" class="nav-pill active" data-section="sec-3-1">3.1 Four Forces</a>
+        <a href="#sec-3-2" class="nav-pill" data-section="sec-3-2">3.2 Free-Body Diagrams</a>
+        <a href="#sec-3-3" class="nav-pill" data-section="sec-3-3">3.3 Net Force &amp; Vectors</a>
+        <a href="#sec-3-4" class="nav-pill" data-section="sec-3-4">3.4 First Law &amp; Galileo</a>
+        <a href="#sec-3-5" class="nav-pill" data-section="sec-3-5">3.5 Second Law &amp; Lab</a>
+        <a href="#sec-3-6" class="nav-pill" data-section="sec-3-6">3.6 Third Law</a>
+        <a href="#sec-3-7" class="nav-pill" data-section="sec-3-7">3.7 Multi-Body Systems</a>
+      </nav>
+    </div>
+    <div class="h-[2px] w-full bg-slate-100">
+      <div id="readProgress" class="h-full bg-teal-700 transition-all duration-150" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="mx-auto pt-10 pb-24">
+
+    <!-- Chapter Title Block -->
+    <section class="pb-10 hairline-b">
+      <p class="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-2">HKDSE Physics · Book 2: Force &amp; Motion · Chapter 3</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight mb-4">
+        Force and Newton's Laws of Motion
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        In Chapter 2, we learned how to describe acceleration. Now we uncover what <em>causes</em> it—building carefully from the four fundamental forces of physics, accurate Free-Body Diagrams, and resultant force vectors, through Galileo's frictionless track and Newton's Three Laws, to solving every classic HKDSE multi-body system.
+      </p>
+      <div data-bridge="from" class="mt-6 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Connecting from Chapter 2</span>
+        In <a href="motion-ch2-kinematics.html" class="font-medium text-teal-700 hover:underline">Chapter 2</a>, we treated acceleration <span class="math-var">a</span> as a given quantity. Here we ask: what physical interaction produces acceleration, and how do we calculate <span class="math-var">a</span> from the forces acting on an object?
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3.1: THE FOUR FUNDAMENTAL FORCES -->
+    <!-- ========================================================= -->
+    <article id="sec-3-1" class="hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 3.1</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Introduction to Forces: The Four Fundamental Forces of Physics
+          <span class="zh-term">物理學的四種基本力</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          In junior science, forces are often divided into "contact" and "non-contact" forces. In modern physics, however, <strong>every</strong> push or pull in the universe originates from just <strong class="text-slate-900 font-semibold">four fundamental forces</strong><span class="zh-term">（四種基本力）</span>—even everyday "contact" forces like normal reaction, tension, and friction are actually microscopic <strong class="text-slate-900 font-semibold">electromagnetic forces</strong> between the outer electrons of neighbouring atoms!
+        </p>
+
+        <figure class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-3">The Four Fundamental Forces of Nature</div>
+          <svg viewBox="0 0 740 195" class="w-full h-auto" role="img" aria-label="Four fundamental forces of physics: gravitational, electromagnetic, strong nuclear, and weak nuclear">
+            <rect x="10" y="12" width="170" height="170" rx="10" fill="#FAF7F2" stroke="#476885" stroke-width="1.6"/>
+            <text x="95" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#476885">1. Gravitational</text>
+            <circle cx="72" cy="70" r="14" fill="rgba(71,104,133,0.18)" stroke="#476885" stroke-width="1.5"/>
+            <circle cx="122" cy="70" r="8" fill="#476885"/>
+            <line x1="88" y1="70" x2="112" y2="70" stroke="#476885" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="95" y="108" text-anchor="middle" font-size="10" font-weight="600" fill="#3A3530">Range: Infinite</text>
+            <text x="95" y="125" text-anchor="middle" font-size="9.5" fill="#544D46">Weakest force; always</text>
+            <text x="95" y="139" text-anchor="middle" font-size="9.5" fill="#544D46">attractive between masses</text>
+            <text x="95" y="164" text-anchor="middle" font-size="9" font-weight="600" fill="#476885">Weight, orbits, tides</text>
+
+            <rect x="193" y="12" width="170" height="170" rx="10" fill="#EFF4EE" stroke="#5A7357" stroke-width="1.8"/>
+            <text x="278" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5A7357">2. Electromagnetic</text>
+            <circle cx="252" cy="70" r="11" fill="rgba(184,86,66,0.18)" stroke="#B85642" stroke-width="1.5"/>
+            <text x="252" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#B85642">+</text>
+            <circle cx="304" cy="70" r="11" fill="rgba(71,104,133,0.18)" stroke="#476885" stroke-width="1.5"/>
+            <text x="304" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#476885">−</text>
+            <text x="278" y="108" text-anchor="middle" font-size="10" font-weight="600" fill="#3A3530">Range: Infinite</text>
+            <text x="278" y="125" text-anchor="middle" font-size="9.5" fill="#544D46">Between electric charges;</text>
+            <text x="278" y="139" text-anchor="middle" font-size="9.5" fill="#544D46">binds atoms &amp; molecules</text>
+            <text x="278" y="164" text-anchor="middle" font-size="9" font-weight="600" fill="#5A7357">Normal, friction, tension!</text>
+
+            <rect x="376" y="12" width="170" height="170" rx="10" fill="#FAF7F2" stroke="#B85642" stroke-width="1.6"/>
+            <text x="461" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B85642">3. Strong Nuclear</text>
+            <circle cx="452" cy="66" r="7" fill="#B85642"/><circle cx="468" cy="66" r="7" fill="#857C73"/>
+            <circle cx="460" cy="78" r="7" fill="#B85642"/>
+            <text x="461" y="108" text-anchor="middle" font-size="10" font-weight="600" fill="#3A3530">Range: ~10⁻¹⁵ m</text>
+            <text x="461" y="125" text-anchor="middle" font-size="9.5" fill="#544D46">Strongest force in nature;</text>
+            <text x="461" y="139" text-anchor="middle" font-size="9.5" fill="#544D46">overcomes proton repulsion</text>
+            <text x="461" y="164" text-anchor="middle" font-size="9" font-weight="600" fill="#B85642">Holds atomic nuclei intact</text>
+
+            <rect x="559" y="12" width="170" height="170" rx="10" fill="#FAF7F2" stroke="#A6763E" stroke-width="1.6"/>
+            <text x="644" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#996A36">4. Weak Nuclear</text>
+            <circle cx="628" cy="70" r="8" fill="#857C73"/>
+            <line x1="638" y1="70" x2="660" y2="62" stroke="#996A36" stroke-width="1.6"/>
+            <line x1="638" y1="70" x2="660" y2="78" stroke="#996A36" stroke-width="1.6"/>
+            <text x="644" y="108" text-anchor="middle" font-size="10" font-weight="600" fill="#3A3530">Range: ~10⁻¹⁸ m</text>
+            <text x="644" y="125" text-anchor="middle" font-size="9.5" fill="#544D46">Changes quark flavours</text>
+            <text x="644" y="139" text-anchor="middle" font-size="9.5" fill="#544D46">inside subatomic particles</text>
+            <text x="644" y="164" text-anchor="middle" font-size="9" font-weight="600" fill="#996A36">Beta decay &amp; solar fusion</text>
+          </svg>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3.2: FREE-BODY DIAGRAMS (STRICT DRAWING RULES) -->
+    <!-- ========================================================= -->
+    <article id="sec-3-2" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 3.1 to 3.2:</strong> Knowing that everyday pushes and pulls come from gravity and electromagnetism, how do we represent all the forces acting on one specific object cleanly? We draw a <strong>Free-Body Diagram (FBD)</strong>.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 3.2</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Force as a Vector &amp; Drawing Accurate Free-Body Diagrams
+          <span class="zh-term">力矢量與隔離體圖繪畫規則</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          Because force is a <strong class="text-slate-900 font-semibold">vector</strong> (SI unit: newton, <span class="font-mono-num">N</span>), every arrow on a Free-Body Diagram must show the exact <strong>point of application</strong> and <strong>direction</strong>. Before drawing an FBD, understand the physical origin and behaviour of the four most common mechanical forces:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-blue-600">1. Weight (<span class="math-var">W</span> = <span class="math-var">mg</span>)<span class="zh-term">（重量）</span></div>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Why it acts at the CG:</strong> Earth actually pulls downward on <em>every tiny particle</em> inside an object. The <strong>centre of gravity (CG)</strong> is the single effective point where the combined gravitational pull of all those particles acts (for a uniform, symmetrical object, CG lies at its geometric centre).</p>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Drawing rule:</strong> Always start from a dot at the CG and point <strong>straight vertically downward</strong>—even on an inclined slope or in mid-air.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-teal-700">2. Normal Reaction (<span class="math-var">R</span>)<span class="zh-term">（法向反作用力）</span></div>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Every contact surface pushes:</strong> Whenever an object presses against a solid surface, microscopic electromagnetic repulsion pushes back. If an object touches two surfaces (e.g. a wall and a floor), <strong>each contacting surface</strong> exerts its own separate normal reaction.</p>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Drawing rule:</strong> Start directly <strong>from the contact surface</strong>, acting <strong>perpendicular (90°) to the surface</strong> and pushing into the object (directed towards the object's centre of mass for symmetric contacts). Its magnitude adjusts automatically and drops to zero the instant contact is lost.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-red-600">3. Friction (<span class="math-var">f</span>)<span class="zh-term">（摩擦力）</span></div>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Direction rule:</strong> Friction always acts <strong>parallel to the contact surface</strong> and <strong>opposes the relative sliding motion</strong> (kinetic friction) or the <strong>tendency to slide</strong> (static friction) between the two surfaces—not necessarily the object's overall travel direction (for example, static friction pushes your shoe forward when you walk).</p>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Drawing rule:</strong> Draw the arrow <strong>right along the interface between the two surfaces in contact</strong>.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-amber-700">4. Tension (<span class="math-var">T</span>)<span class="zh-term">（張力）</span></div>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Pull only &amp; uniform magnitude:</strong> A taut string, rope, or cable can only <strong>pull</strong>—never push. For a <strong>light (massless), inextensible string</strong>—even when passing over a <strong>smooth pulley</strong>—<strong>tension <span class="math-var">T</span> has the exact same magnitude everywhere along the string</strong>, pulling with equal force on both ends.</p>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Drawing rule:</strong> Start from the <strong>attachment point</strong> on the object and point <strong>away from the object along the string</strong>.</p>
+          </div>
+        </div>
+
+        <figure class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-3">Accurate Free-Body Diagram Examples (Notice Every Arrow's Exact Starting Point!)</div>
+          <svg viewBox="0 0 760 230" class="w-full h-auto" role="img" aria-label="Four accurate free-body diagrams with weight from centre of gravity, normal reaction from contact surface, friction between surfaces, and tension from attachment point">
+            <!-- FBD 1: Book on Flat Table -->
+            <text x="95" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">1. Book on Flat Table</text>
+            <line x1="28" y1="128" x2="162" y2="128" stroke="#857C73" stroke-width="1.8"/>
+            <rect x="62" y="92" width="66" height="36" rx="4" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+            <!-- CG dot & Weight W from CG (95,110) -->
+            <circle cx="95" cy="110" r="3" fill="#476885"/>
+            <line x1="95" y1="110" x2="95" y2="178" stroke="#476885" stroke-width="2.4"/><polygon points="95,184 90,175 100,175" fill="#476885"/>
+            <text x="106" y="168" font-size="10.5" font-weight="600" fill="#476885">W</text>
+            <!-- Normal R starting right from bottom surface (95,128) pointing up -->
+            <line x1="84" y1="128" x2="84" y2="48" stroke="#5A7357" stroke-width="2.4"/><polygon points="84,42 79,51 89,51" fill="#5A7357"/>
+            <text x="96" y="60" font-size="10.5" font-weight="600" fill="#5A7357">R</text>
+            <text x="95" y="210" text-anchor="middle" font-size="9.5" fill="#6B635A">No horizontal push → f = 0</text>
+
+            <line x1="190" y1="16" x2="190" y2="216" stroke="#E6DFD3" stroke-width="1.2"/>
+
+            <!-- FBD 2: Hanging Lamp -->
+            <text x="285" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">2. Lamp on String</text>
+            <circle cx="285" cy="112" r="20" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+            <!-- Tension from top attachment (285, 92) -->
+            <line x1="285" y1="92" x2="285" y2="42" stroke="#A6763E" stroke-width="2.4"/><polygon points="285,36 280,45 290,45" fill="#A6763E"/>
+            <text x="298" y="60" font-size="10.5" font-weight="600" fill="#996A36">T</text>
+            <!-- Weight from CG (285, 112) -->
+            <circle cx="285" cy="112" r="3" fill="#476885"/>
+            <line x1="285" y1="112" x2="285" y2="178" stroke="#476885" stroke-width="2.4"/><polygon points="285,184 280,175 290,175" fill="#476885"/>
+            <text x="298" y="168" font-size="10.5" font-weight="600" fill="#476885">W</text>
+            <text x="285" y="210" text-anchor="middle" font-size="9.5" fill="#6B635A">Not touching floor → no R</text>
+
+            <line x1="380" y1="16" x2="380" y2="216" stroke="#E6DFD3" stroke-width="1.2"/>
+
+            <!-- FBD 3: Pulled on Rough Floor -->
+            <text x="475" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">3. Pulled on Rough Floor</text>
+            <line x1="396" y1="128" x2="558" y2="128" stroke="#857C73" stroke-width="1.8"/>
+            <rect x="444" y="92" width="62" height="36" rx="4" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+            <!-- Normal R from bottom surface (464, 128) -->
+            <line x1="464" y1="128" x2="464" y2="48" stroke="#5A7357" stroke-width="2.4"/><polygon points="464,42 459,51 469,51" fill="#5A7357"/>
+            <text x="476" y="60" font-size="10.5" font-weight="600" fill="#5A7357">R</text>
+            <!-- Weight W from CG (475, 110) -->
+            <circle cx="475" cy="110" r="3" fill="#476885"/>
+            <line x1="475" y1="110" x2="475" y2="178" stroke="#476885" stroke-width="2.4"/><polygon points="475,184 470,175 480,175" fill="#476885"/>
+            <text x="486" y="168" font-size="10.5" font-weight="600" fill="#476885">W</text>
+            <!-- Tension from right face attachment -->
+            <line x1="506" y1="110" x2="554" y2="110" stroke="#A6763E" stroke-width="2.4"/><polygon points="560,110 551,105 551,115" fill="#A6763E"/>
+            <text x="536" y="99" text-anchor="middle" font-size="10.5" font-weight="600" fill="#996A36">T</text>
+            <!-- Friction RIGHT ALONG the contact interface (y = 128) -->
+            <line x1="468" y1="128" x2="404" y2="128" stroke="#B85642" stroke-width="2.8"/><polygon points="398,128 407,123 407,133" fill="#B85642"/>
+            <text x="424" y="146" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">f</text>
+            <text x="475" y="210" text-anchor="middle" font-size="9.5" fill="#6B635A">f drawn along contact interface</text>
+
+            <line x1="570" y1="16" x2="570" y2="216" stroke="#E6DFD3" stroke-width="1.2"/>
+
+            <!-- FBD 4: Sliding Down Rough Slope -->
+            <text x="665" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">4. Sliding Down Slope</text>
+            <line x1="592" y1="84" x2="738" y2="152" stroke="#857C73" stroke-width="1.8"/>
+            <g transform="translate(665, 106) rotate(25)">
+              <rect x="-24" y="-14" width="48" height="28" rx="3" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+              <!-- Normal R originating FROM bottom contact surface (y = +14) pointing perpendicular upward -->
+              <line x1="0" y1="14" x2="0" y2="-56" stroke="#5A7357" stroke-width="2.4"/><polygon points="0,-62 -5,-53 5,-53" fill="#5A7357"/>
+              <!-- Friction f RIGHT ALONG contact surface (y = +14) pointing up-slope -->
+              <line x1="0" y1="14" x2="-60" y2="14" stroke="#B85642" stroke-width="2.8"/><polygon points="-66,14 -57,9 -57,19" fill="#B85642"/>
+            </g>
+            <!-- Weight W strictly vertically downward from CG (665, 106) -->
+            <circle cx="665" cy="106" r="3" fill="#476885"/>
+            <line x1="665" y1="106" x2="665" y2="178" stroke="#476885" stroke-width="2.4"/><polygon points="665,184 660,175 670,175" fill="#476885"/>
+            <text x="698" y="64" font-size="10.5" font-weight="600" fill="#5A7357">R</text>
+            <text x="606" y="76" font-size="10.5" font-weight="600" fill="#B85642">f</text>
+            <text x="676" y="176" font-size="10.5" font-weight="600" fill="#476885">W</text>
+            <text x="665" y="210" text-anchor="middle" font-size="9.5" fill="#6B635A">Never draw v or ma as a force!</text>
+          </svg>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3.3: RESULTANT FORCE & VECTOR ADDITION (3 METHODS) -->
+    <!-- ========================================================= -->
+    <article id="sec-3-3" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 3.2 to 3.3:</strong> Once every force is drawn accurately on an FBD, how do we combine them to see their overall effect? We introduce the <strong>resultant (net) force</strong>—first in 1D, then in 2D using three visual vector methods.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 3.3</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Resultant (Net) Force &amp; Vector Addition
+          <span class="zh-term">合力與力矢量的合成</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          The <strong class="text-slate-900 font-semibold">resultant force (net force, <span class="math-var">F</span><sub>net</sub>)</strong><span class="zh-term">（合力）</span> is the <strong>single equivalent force</strong> that produces the exact same physical effect as all individual forces acting together. Along one straight line (1D), we simply assign a positive direction and add algebraically:
+        </p>
+
+        <figure class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-3">Resultant (Net) Force in 1D (Taking Right as Positive +)</div>
+          <svg viewBox="0 0 740 155" class="w-full h-auto" role="img" aria-label="Three 1D resultant force cases: same direction forces add, opposite forces subtract, and equal opposite forces cancel to zero">
+            <text x="120" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">Same Direction → Add</text>
+            <rect x="64" y="42" width="46" height="32" rx="4" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.5"/>
+            <line x1="110" y1="52" x2="178" y2="52" stroke="#476885" stroke-width="2.4"/><polygon points="184,52 175,47 175,57" fill="#476885"/>
+            <text x="148" y="45" text-anchor="middle" font-size="10" font-weight="600" fill="#476885">10 N</text>
+            <line x1="110" y1="66" x2="152" y2="66" stroke="#B85642" stroke-width="2.4"/><polygon points="158,66 149,61 149,71" fill="#B85642"/>
+            <text x="136" y="82" text-anchor="middle" font-size="10" font-weight="600" fill="#B85642">6 N</text>
+            <text x="120" y="114" text-anchor="middle" font-size="11" font-weight="600" fill="#5A7357">F<tspan dy="2" font-size="8">net</tspan><tspan dy="-2"> = 10 + 6 = +16 N</tspan></text>
+            <text x="120" y="134" text-anchor="middle" font-size="9.5" fill="#6B635A">(16 N to the right)</text>
+
+            <line x1="246" y1="16" x2="246" y2="142" stroke="#E6DFD3" stroke-width="1.2"/>
+
+            <text x="370" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">Opposite Directions → Subtract</text>
+            <rect x="347" y="42" width="46" height="32" rx="4" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.5"/>
+            <line x1="393" y1="58" x2="458" y2="58" stroke="#476885" stroke-width="2.4"/><polygon points="464,58 455,53 455,63" fill="#476885"/>
+            <text x="428" y="49" text-anchor="middle" font-size="10" font-weight="600" fill="#476885">10 N</text>
+            <line x1="347" y1="58" x2="305" y2="58" stroke="#B85642" stroke-width="2.4"/><polygon points="299,58 308,53 308,63" fill="#B85642"/>
+            <text x="322" y="49" text-anchor="middle" font-size="10" font-weight="600" fill="#B85642">6 N</text>
+            <text x="370" y="114" text-anchor="middle" font-size="11" font-weight="600" fill="#5A7357">F<tspan dy="2" font-size="8">net</tspan><tspan dy="-2"> = 10 − 6 = +4 N</tspan></text>
+            <text x="370" y="134" text-anchor="middle" font-size="9.5" fill="#6B635A">(4 N to the right)</text>
+
+            <line x1="494" y1="16" x2="494" y2="142" stroke="#E6DFD3" stroke-width="1.2"/>
+
+            <text x="618" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">Equal &amp; Opposite → Zero</text>
+            <rect x="595" y="42" width="46" height="32" rx="4" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.5"/>
+            <line x1="641" y1="58" x2="696" y2="58" stroke="#476885" stroke-width="2.4"/><polygon points="702,58 693,53 693,63" fill="#476885"/>
+            <text x="672" y="49" text-anchor="middle" font-size="10" font-weight="600" fill="#476885">10 N</text>
+            <line x1="595" y1="58" x2="540" y2="58" stroke="#B85642" stroke-width="2.4"/><polygon points="534,58 543,53 543,63" fill="#B85642"/>
+            <text x="564" y="49" text-anchor="middle" font-size="10" font-weight="600" fill="#B85642">10 N</text>
+            <text x="618" y="114" text-anchor="middle" font-size="11" font-weight="600" fill="#5A7357">F<tspan dy="2" font-size="8">net</tspan><tspan dy="-2"> = 10 − 10 = 0 N</tspan></text>
+            <text x="618" y="134" text-anchor="middle" font-size="9.5" fill="#6B635A">(Balanced · equilibrium)</text>
+          </svg>
+        </figure>
+
+        <p>
+          When forces act in <strong>two dimensions (2D)</strong> at an angle, all three standard methods—<strong>Parallelogram Rule</strong>, <strong>Tip-to-Tail Rule</strong>, and <strong>Resolving into Perpendicular <span class="math-var">x</span> &amp; <span class="math-var">y</span> Components</strong>—always produce the exact same resultant vector! Compare all three side-by-side below:
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 3.1: SIDE-BY-SIDE 3-METHOD VECTOR LAB -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 3.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Three Ways to Combine Force Vectors (Side-by-Side)</h3>
+          </div>
+          <span id="vecBadge" class="text-xs font-mono-num font-semibold text-teal-700">Resultant: R = F₁ + F₂</span>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="vecCanvas" class="h-[270px] sm:h-[290px]"></canvas>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="f1Mag">F<sub>1</sub> Magnitude</label><span id="f1MagVal" class="font-mono-num text-slate-900">30 N</span></div>
+            <input id="f1Mag" type="range" min="10" max="50" value="30" class="slider-cold" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="f1Ang">F<sub>1</sub> Angle</label><span id="f1AngVal" class="font-mono-num text-slate-900">15°</span></div>
+            <input id="f1Ang" type="range" min="-180" max="180" value="15" class="slider-cold" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="f2Mag">F<sub>2</sub> Magnitude</label><span id="f2MagVal" class="font-mono-num text-slate-900">26 N</span></div>
+            <input id="f2Mag" type="range" min="10" max="50" value="26" class="slider-hot" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="f2Ang">F<sub>2</sub> Angle</label><span id="f2AngVal" class="font-mono-num text-slate-900">105°</span></div>
+            <input id="f2Ang" type="range" min="-180" max="180" value="105" class="slider-hot" />
+          </div>
+        </div>
+        <div id="vecSummary" class="pt-3 text-xs sm:text-sm font-mono-num text-teal-700 font-semibold text-center"></div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3.4: NEWTON'S FIRST LAW & AUTHENTIC GALILEO LAB -->
+    <!-- ========================================================= -->
+    <article id="sec-3-4" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 3.3 to 3.4:</strong> Now that we can find the resultant force <span class="math-var">F</span><sub>net</sub> on any object, we ask the first fundamental question of dynamics: <em>what happens to an object's motion when <span class="math-var">F</span><sub>net</sub> = 0?</em>
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 3.4</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Newton's First Law, Inertia &amp; Galileo's Thought Experiment
+          <span class="zh-term">牛頓第一定律、慣性與伽利略思想實驗</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          <strong class="text-slate-900 font-semibold">Inertia</strong><span class="zh-term">（慣性）</span> is the natural property of matter that resists any change in its state of rest or uniform velocity. <strong class="text-slate-900 font-semibold">Mass (<span class="math-var">m</span>)</strong> is the direct measure of inertia—more mass means greater resistance to any change in motion.
+        </p>
+        <p>
+          Step through Galileo's frictionless track animation below—watch the ball's live speed <span class="math-var">v</span> rise smoothly down the ramp, glide seamlessly across the bottom with <em>no sudden speed jump</em>, and either climb back to height <span class="math-var">h</span> or roll on forever!
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 3.2: AUTHENTIC PHYSICS GALILEO ANIMATION -->
+      <div class="mt-6 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 3.2 · Step-by-Step Animation</span>
+            <h3 class="text-lg font-semibold text-slate-900">Galileo's Frictionless Track Thought Experiment</h3>
+          </div>
+          <span id="galBadge" class="text-xs font-mono-num font-semibold text-teal-700">Step 1 of 3 · Symmetric Ramps</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-4" id="galBtnGroup">
+          <button type="button" class="ctrl-btn accent-active text-xs" data-gal="1">Step 1 · Symmetric Ramps</button>
+          <button type="button" class="ctrl-btn text-xs" data-gal="2">Step 2 · Gentler Slope</button>
+          <button type="button" class="ctrl-btn text-xs" data-gal="3">Step 3 · Perfectly Flat (Frictionless)</button>
+          <button type="button" id="galReplayBtn" class="ctrl-btn text-xs ml-auto">Replay Ball</button>
+        </div>
+
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="galCanvas" class="h-[235px] sm:h-[255px]"></canvas>
+        </div>
+        <p id="galCaption" class="text-sm text-slate-700 pt-3.5 leading-relaxed">
+          <strong>Step 1:</strong> Released from height <span class="math-var">h</span>, the ball accelerates smoothly down the smooth ramp, glides across the bottom at constant speed <span class="math-var">v</span><sub>max</sub>, and slows smoothly to rest at the <strong>exact same height <span class="math-var">h</span></strong>.
+        </p>
+      </div>
+
+      <div class="space-y-4 text-slate-700 mt-6">
+        <div class="math-display-key">
+          <div class="text-xs font-semibold uppercase tracking-widest text-teal-800 mb-1">Newton's First Law of Motion (Law of Inertia)</div>
+          <p class="text-sm sm:text-base text-slate-900 text-center">
+            An object remains at <strong>rest</strong> or moves at <strong>constant velocity in a straight line</strong> unless acted upon by a non-zero net external force (<span class="math-var">F</span><sub>net</sub> = 0 &hArr; <span class="math-var">a</span> = 0).
+          </p>
+        </div>
+        <p>
+          <strong>Why the First Law is vital:</strong> It establishes that <em>zero net force does not mean zero velocity</em>—an object gliding at steady velocity has <span class="math-var">F</span><sub>net</sub> = 0 just like a stationary object. It also defines <strong class="text-slate-900 font-semibold">inertial frames of reference</strong><span class="zh-term">（慣性參考系）</span>:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="bg-white rounded-lg border border-slate-200 p-4">
+            <div class="font-semibold text-teal-700 mb-1">Inertial Frame (a = 0)</div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">An observer at rest or moving at <strong>constant velocity</strong> (e.g. a classroom floor or a train cruising smoothly at steady speed). Here Newton's laws hold directly: a cup on a tray stays at rest because <span class="math-var">F</span><sub>net</sub> = 0.</p>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 p-4">
+            <div class="font-semibold text-red-600 mb-1">Non-Inertial Frame (a &ne; 0)</div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">An <strong>accelerating, braking, or turning</strong> observer (e.g. a bus slamming on its brakes). Inside the bus, a loose water bottle suddenly rolls forward even though <em>no horizontal force pushed it</em>—Newton's First Law does not hold in an accelerating frame.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 1 -->
+      <div class="mt-8 zone-myth" data-myth="m-b2c3-1">
+        <span class="text-xs font-semibold uppercase tracking-widest text-red-600">Misconception Buster 3.1 · Test Your Intuition</span>
+        <p class="text-slate-900 font-medium text-[15.5px] mt-1.5 mb-3.5">
+          A spacecraft turns off its engines in deep space far from any stars or planets. Will it gradually slow down and stop because there is no forward force pushing it?
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" class="myth-btn" data-guess="true">Sounds True to Me</button>
+          <button type="button" class="myth-btn" data-guess="myth">Wait — That's a Myth!</button>
+        </div>
+        <div class="myth-reveal hidden mt-4 pt-3.5 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <span class="myth-verdict"></span>On Earth, sliding objects stop only because of friction and air resistance. In deep space with zero net force, Newton's First Law guarantees the spacecraft continues gliding at <strong>constant velocity forever</strong>!
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3.5: NEWTON'S SECOND LAW + VIRTUAL LAB + EXAMPLES -->
+    <!-- ========================================================= -->
+    <article id="sec-3-5" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 3.4 to 3.5:</strong> Newton's First Law covers balanced forces (<span class="math-var">F</span><sub>net</sub> = 0). What happens when the resultant force is <em>non-zero</em>? Newton's Second Law gives the exact quantitative equation linking net force, mass, and acceleration.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 3.5</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Newton's Second Law (<span class="math-var">F</span><sub>net</sub> = <span class="math-var">ma</span>) &amp; Virtual Lab
+          <span class="zh-term">牛頓第二定律與實驗探究</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          When an unbalanced net external force <span class="math-var">F</span><sub>net</sub> acts on an object of constant mass <span class="math-var">m</span>, its velocity changes at a rate proportional to <span class="math-var">F</span><sub>net</sub> and inversely proportional to <span class="math-var">m</span>:
+        </p>
+        <div class="math-display-key">
+          <div class="math-align">
+            <div class="math-lhs"><span class="math-var">F</span><sub>net</sub></div>
+            <div class="math-rhs">= <span class="frac"><span class="frac-num"><span class="math-var">mv</span> &minus; <span class="math-var">mu</span></span><span class="frac-den"><span class="math-var">t</span></span></span></div>
+            <div class="math-lhs"></div>
+            <div class="math-rhs">= <span class="math-var">m</span> &times; <span class="frac"><span class="frac-num"><span class="math-var">v</span> &minus; <span class="math-var">u</span></span><span class="frac-den"><span class="math-var">t</span></span></span> = <strong class="text-teal-700"><span class="math-var">ma</span></strong></div>
+          </div>
+        </div>
+        <p class="pl-4 border-l-2 border-teal-700 text-slate-800">
+          <strong>Two ways to find <span class="math-var">F</span><sub>net</sub>:</strong> (1) <strong>Sum all forces on the FBD</strong> along your chosen positive direction (&sum;<span class="math-var">F</span>), or (2) <strong>Multiply mass by acceleration</strong> (<span class="math-var">ma</span>). Equating them (<strong>&sum;<span class="math-var">F</span> = <span class="math-var">ma</span></strong>) solves any dynamics problem!
+        </p>
+      </div>
+
+      <!-- VIRTUAL LAB 3.1 (CONSISTENT WITH BOOK 1 NAMING + LIVE RESPONSIVE APPARATUS) -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Virtual Lab 3.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Verifying Newton's Second Law (<span class="math-var">F</span> = <span class="math-var">ma</span>)</h3>
+          </div>
+          <span id="fmaBadge" class="text-xs font-mono-num font-semibold text-teal-700">Part A: Vary Force F (Constant M = 2.0 kg)</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-3">
+          <button type="button" id="fmaPartABtn" class="ctrl-btn active text-xs">Part A · Vary Force F (M constant)</button>
+          <button type="button" id="fmaPartBBtn" class="ctrl-btn text-xs">Part B · Vary Mass M (F constant)</button>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pb-4 mb-4 hairline-b">
+          <button type="button" id="fmaStage1Btn" class="ctrl-btn accent-active text-xs !min-h-[36px] !py-1.5 !px-3.5">Stage 1 · Setup &amp; Procedure</button>
+          <button type="button" id="fmaStage2Btn" class="ctrl-btn text-xs !min-h-[36px] !py-1.5 !px-3.5">Stage 2 · Collect Data &amp; Plot Graph</button>
+        </div>
+
+        <!-- Stage 1: Full-Width Setup Diagram + Procedure -->
+        <div id="fmaStage1Panel" class="space-y-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700 mb-2">Experimental Setup · Friction-Compensated Runway &amp; Motion Sensor</div>
+            <svg viewBox="0 0 740 245" class="w-full h-auto" role="img" aria-label="Friction-compensated runway setup with motion sensor, trolley, extra masses, pulley, and hanging weights">
+              <polygon points="78,124 558,148 558,162 78,138" fill="#EFEAE1" stroke="#6B635A" stroke-width="1.8"/>
+              <rect x="86" y="138" width="44" height="24" fill="#D5C2A8" stroke="#996A36" stroke-width="1.4"/>
+              <line x1="40" y1="162" x2="578" y2="162" stroke="#857C73" stroke-width="2"/>
+              <rect x="88" y="96" width="38" height="28" rx="4" fill="#EFF4EE" stroke="#5A7357" stroke-width="1.6"/>
+              <path d="M 134 104 Q 142 110 134 116 M 142 100 Q 152 110 142 120" fill="none" stroke="#5A7357" stroke-width="1.4"/>
+              <g transform="translate(290, 118) rotate(2.8)">
+                <rect x="-46" y="-22" width="92" height="28" rx="4" fill="rgba(71,104,133,0.18)" stroke="#476885" stroke-width="1.8"/>
+                <rect x="-24" y="-36" width="48" height="14" rx="2" fill="#D5C2A8" stroke="#996A36" stroke-width="1.3"/>
+                <circle cx="-26" cy="11" r="7" fill="#FFFDF9" stroke="#3A3530" stroke-width="1.8"/>
+                <circle cx="26" cy="11" r="7" fill="#FFFDF9" stroke="#3A3530" stroke-width="1.8"/>
+              </g>
+              <circle cx="566" cy="148" r="13" fill="#FFFDF9" stroke="#3A3530" stroke-width="1.8"/>
+              <line x1="336" y1="120" x2="566" y2="135" stroke="#3A3530" stroke-width="1.6"/>
+              <line x1="579" y1="148" x2="579" y2="200" stroke="#3A3530" stroke-width="1.6"/>
+              <rect x="563" y="200" width="32" height="26" rx="3" fill="rgba(184,86,66,0.18)" stroke="#B85642" stroke-width="1.6"/>
+              <text x="579" y="217" text-anchor="middle" font-size="10" font-weight="600" fill="#B85642">F</text>
+              <text x="108" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5A7357">Motion Sensor</text>
+              <text x="108" y="49" text-anchor="middle" font-size="10" fill="#6B635A">(measures acceleration a)</text>
+              <line x1="108" y1="56" x2="108" y2="93" stroke="#AEA59B" stroke-width="1.2"/>
+              <text x="292" y="34" text-anchor="middle" font-size="11.5" font-weight="600" fill="#476885">Trolley + Spare Masses</text>
+              <text x="292" y="49" text-anchor="middle" font-size="10" fill="#6B635A">(transfer masses to hanger so total M stays constant)</text>
+              <line x1="292" y1="56" x2="292" y2="82" stroke="#AEA59B" stroke-width="1.2"/>
+              <text x="646" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">Smooth Pulley</text>
+              <line x1="582" y1="142" x2="606" y2="138" stroke="#AEA59B" stroke-width="1.2"/>
+              <text x="656" y="206" text-anchor="middle" font-size="11" font-weight="600" fill="#B85642">Hanging Weights</text>
+              <text x="656" y="221" text-anchor="middle" font-size="10" fill="#6B635A">(pulling force F = mg)</text>
+              <line x1="598" y1="212" x2="612" y2="212" stroke="#AEA59B" stroke-width="1.2"/>
+              <text x="215" y="196" text-anchor="middle" font-size="10.5" font-weight="600" fill="#996A36">Friction-Compensated Runway</text>
+              <text x="215" y="211" text-anchor="middle" font-size="9.5" fill="#6B635A">(tilt slightly so trolley rolls at constant speed when gently pushed)</text>
+            </svg>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 text-sm text-slate-700">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700 mb-2">Step-by-Step Procedure</div>
+            <ol class="list-decimal pl-5 space-y-1.5 leading-relaxed">
+              <li><strong>Friction-compensate the runway:</strong> Tilt the runway slightly until the trolley (with no string attached) rolls at steady velocity when gently pushed.</li>
+              <li><strong>Part A (Vary <span class="math-var">F</span>, constant total mass <span class="math-var">M</span>):</strong> Transfer slotted masses <em>from the trolley onto the hanging weight hanger</em> so <span class="math-var">F</span> increases while total accelerating mass <span class="math-var">M</span> remains unchanged.</li>
+              <li><strong>Part B (Vary <span class="math-var">M</span>, constant force <span class="math-var">F</span>):</strong> Keep the hanging weights fixed and stack additional masses onto the trolley, plotting <span class="math-var">a</span> against <span class="math-var">1/M</span>.</li>
+            </ol>
+            <div class="pt-4">
+              <button type="button" id="fmaGoStage2Btn" class="ctrl-btn accent-active text-xs !min-h-[36px] !py-1.5 !px-4">Proceed to Stage 2: Collect Data &amp; Plot Graph &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 2: Live Responsive Apparatus + Data Logger + Graph -->
+        <div id="fmaStage2Panel" class="hidden space-y-4">
+          <div class="w-full hairline-t hairline-b">
+            <canvas id="fmaCanvas" class="h-[275px] sm:h-[295px]"></canvas>
+          </div>
+          <div class="space-y-3">
+            <div class="flex justify-between text-xs font-medium text-slate-600">
+              <label id="fmaSliderLbl" for="fmaSlider">Adjust Pulling Force F (Total Mass M = 2.0 kg constant)</label>
+              <span id="fmaSliderVal" class="font-mono-num text-slate-900 font-semibold">F = 2.0 N · a = 1.00 m s⁻²</span>
+            </div>
+            <input id="fmaSlider" type="range" min="1" max="5" step="1" value="2" class="slider-accent" />
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" id="fmaRecordBtn" class="ctrl-btn accent-active text-xs !min-h-[34px] !py-1 !px-3">Record Reading (+)</button>
+              <button type="button" id="fmaAutoBtn" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-3">Auto-Collect 5 Points</button>
+              <button type="button" id="fmaClearBtn" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-3">Clear Table</button>
+              <button type="button" id="fmaBackStage1Btn" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-3 ml-auto">&larr; Review Setup</button>
+            </div>
+            <div class="overflow-x-auto pt-1">
+              <table class="w-full text-left border-collapse text-xs font-mono-num bg-white rounded">
+                <thead id="fmaTableHead"></thead>
+                <tbody id="fmaTableBody" class="divide-y divide-slate-200 text-slate-700"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 3.1: 1D HORIZONTAL FORCES WITH ACCURATE FBD -->
+      <div class="mt-8 zone-example" data-example="ex31a">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 3.1 · 1D Horizontal Forces (Car Accelerating Against Drag)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-3">
+          A car of mass <span class="font-mono-num">1200 kg</span> experiences a forward driving force of <span class="font-mono-num">3600 N</span> from the road and a total resistive force of <span class="font-mono-num">1200 N</span>. Find its acceleration.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class=" bg-white rounded-lg border border-slate-200 p-3">
+          <svg viewBox="0 0 680 140" class="w-full h-auto" role="img" aria-label="Accurate free-body diagram of car with weight from CG, normal reaction from road surface, driving force forward, and drag backward">
+            <line x1="150" y1="88" x2="540" y2="88" stroke="#857C73" stroke-width="1.6"/>
+            <rect x="275" y="48" width="130" height="40" rx="6" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+            <text x="340" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">Car (1200 kg)</text>
+            <!-- Weight from CG -->
+            <circle cx="340" cy="68" r="2.8" fill="#476885"/>
+            <line x1="340" y1="68" x2="340" y2="122" stroke="#476885" stroke-width="2"/><polygon points="340,128 335,119 345,119" fill="#476885"/>
+            <text x="352" y="122" font-size="10" font-weight="600" fill="#476885">W</text>
+            <!-- Normal R from road surface (320, 88) -->
+            <line x1="320" y1="88" x2="320" y2="18" stroke="#5A7357" stroke-width="2"/><polygon points="320,12 315,21 325,21" fill="#5A7357"/>
+            <text x="330" y="24" font-size="10" font-weight="600" fill="#5A7357">R</text>
+            <!-- Forward driving force along road interface -->
+            <line x1="375" y1="88" x2="515" y2="88" stroke="#5A7357" stroke-width="2.6"/><polygon points="522,88 512,83 512,93" fill="#5A7357"/>
+            <text x="462" y="78" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5A7357">F<tspan dy="2" font-size="8">drive</tspan><tspan dy="-2"> = 3600 N</tspan></text>
+            <!-- Backward drag -->
+            <line x1="275" y1="68" x2="185" y2="68" stroke="#B85642" stroke-width="2.6"/><polygon points="178,68 188,63 188,73" fill="#B85642"/>
+            <text x="225" y="58" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">f = 1200 N</text>
+          </svg>
+        </div>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Take forward as positive (+) and equate &sum;F = ma</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="math-var">F</span><sub>drive</sub> &minus; <span class="math-var">f</span></div>
+                <div class="math-rhs">= <span class="math-var">ma</span></div>
+                <div class="math-lhs">3600 &minus; 1200</div>
+                <div class="math-rhs">= 1200<span class="math-var">a</span></div>
+                <div class="math-lhs"><span class="math-var">a</span></div>
+                <div class="math-rhs">= <span class="frac"><span class="frac-num">2400</span><span class="frac-den">1200</span></span> = <strong class="text-teal-700">+2.0 m s<sup>&minus;2</sup></strong> <span class="math-note">(forward)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-500 mt-3">Click <strong>Next Step</strong> to reveal the solution.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 3.2: 1D VERTICAL FORCES (LIFT) -->
+      <div class="mt-8 zone-example" data-example="ex31b">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 3.2 · 1D Vertical Forces (Apparent Weight in a Lift)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-3">
+          A student of mass <span class="font-mono-num">50 kg</span> stands on a weighing scale inside a lift (<span class="font-mono-num">g = 9.81 m s<sup>&minus;2</sup></span>). Find the normal reaction <span class="math-var">R</span> (the scale reading) when the lift accelerates <strong>upward</strong> at <span class="font-mono-num">2.0 m s<sup>&minus;2</sup></span>.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class=" bg-white rounded-lg border border-slate-200 p-3">
+          <svg viewBox="0 0 680 140" class="w-full h-auto" role="img" aria-label="Accurate vertical FBD of student on lift scale with R starting from floor surface and W starting from centre of gravity">
+            <line x1="250" y1="88" x2="430" y2="88" stroke="#857C73" stroke-width="1.8"/>
+            <rect x="290" y="48" width="100" height="40" rx="6" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+            <text x="340" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">Student (50 kg)</text>
+            <!-- Normal R originating FROM lift floor surface (326, 88) -->
+            <line x1="326" y1="88" x2="326" y2="14" stroke="#5A7357" stroke-width="2.6"/><polygon points="326,8 321,17 331,17" fill="#5A7357"/>
+            <text x="342" y="24" font-size="11" font-weight="600" fill="#5A7357">R</text>
+            <!-- Weight W originating FROM CG (340, 68) -->
+            <circle cx="340" cy="68" r="3" fill="#476885"/>
+            <line x1="340" y1="68" x2="340" y2="124" stroke="#476885" stroke-width="2.6"/><polygon points="340,130 335,121 345,121" fill="#476885"/>
+            <text x="355" y="122" font-size="11" font-weight="600" fill="#476885">W = mg</text>
+            <line x1="220" y1="90" x2="220" y2="42" stroke="#B85642" stroke-width="2.2" stroke-dasharray="4 3"/><polygon points="220,36 215,45 225,45" fill="#B85642"/>
+            <text x="208" y="68" text-anchor="end" font-size="10.5" font-weight="600" fill="#B85642">a = +2.0 m s⁻²</text>
+          </svg>
+        </div>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Take upward as positive (+) and apply R &minus; mg = ma</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="math-var">R</span> &minus; <span class="math-var">mg</span></div>
+                <div class="math-rhs">= <span class="math-var">ma</span></div>
+                <div class="math-lhs"><span class="math-var">R</span></div>
+                <div class="math-rhs">= <span class="math-var">m</span>(<span class="math-var">g</span> + <span class="math-var">a</span>) = 50(9.81 + 2.0) = <strong class="text-teal-700">591 N</strong> <span class="math-note">(feels heavier!)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-500 mt-3">Click <strong>Next Step</strong> to reveal the solution.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 3.3: FORCES AT AN ANGLE WITH ACCURATE FBD -->
+      <div class="mt-8 zone-example" data-example="ex31">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 3.3 · Forces at an Angle (Angled Pull + Friction)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-3">
+          A <span class="font-mono-num">4.0 kg</span> crate on a rough horizontal floor is pulled by a rope with tension <span class="font-mono-num">T = 30 N</span> inclined at <span class="font-mono-num">37°</span> above the horizontal. A constant friction force of <span class="font-mono-num">8.0 N</span> opposes its motion. Find (a) the crate's horizontal acceleration and (b) the normal reaction <span class="math-var">R</span> (<span class="font-mono-num">g = 9.81 m s<sup>&minus;2</sup></span>).
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class=" bg-white rounded-lg border border-slate-200 p-3">
+          <svg viewBox="0 0 680 165" class="w-full h-auto" role="img" aria-label="Accurate FBD of crate pulled at 37 degrees with W from CG, R from floor surface, and friction along floor interface">
+            <line x1="140" y1="114" x2="560" y2="114" stroke="#857C73" stroke-width="1.8"/>
+            <rect x="285" y="72" width="90" height="42" rx="5" fill="#F5F0E6" stroke="#6B635A" stroke-width="1.6"/>
+            <text x="330" y="97" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">4.0 kg</text>
+            <!-- Angled T from right face attachment -->
+            <line x1="375" y1="88" x2="495" y2="28" stroke="#A6763E" stroke-width="2.6"/><polygon points="501,25 490,25 495,34" fill="#A6763E"/>
+            <text x="454" y="34" font-size="11" font-weight="600" fill="#996A36">T = 30 N</text>
+            <line x1="375" y1="88" x2="495" y2="88" stroke="#5A7357" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="445" y="104" text-anchor="middle" font-size="10" font-weight="600" fill="#5A7357">T<tspan dy="2" font-size="8">x</tspan><tspan dy="-2"> = 30 cos 37°</tspan></text>
+            <line x1="495" y1="88" x2="495" y2="28" stroke="#5A7357" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="546" y="62" text-anchor="middle" font-size="10" font-weight="600" fill="#5A7357">T<tspan dy="2" font-size="8">y</tspan><tspan dy="-2"> = 30 sin 37°</tspan></text>
+            <text x="412" y="82" font-size="10" fill="#6B635A">37°</text>
+            <!-- Friction RIGHT ALONG floor contact interface (y = 114) -->
+            <line x1="305" y1="114" x2="210" y2="114" stroke="#B85642" stroke-width="2.8"/><polygon points="203,114 212,109 212,119" fill="#B85642"/>
+            <text x="242" y="132" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">f = 8.0 N</text>
+            <!-- Normal R FROM floor surface (316, 114) -->
+            <line x1="316" y1="114" x2="316" y2="26" stroke="#5A7357" stroke-width="2.4"/><polygon points="316,20 311,29 321,29" fill="#5A7357"/>
+            <text x="304" y="38" text-anchor="end" font-size="10.5" font-weight="600" fill="#5A7357">R</text>
+            <!-- Weight W FROM CG (330, 93) -->
+            <circle cx="330" cy="93" r="3" fill="#476885"/>
+            <line x1="330" y1="93" x2="330" y2="152" stroke="#476885" stroke-width="2.4"/><polygon points="330,158 325,149 335,149" fill="#476885"/>
+            <text x="344" y="150" font-size="10.5" font-weight="600" fill="#476885">W = mg</text>
+          </svg>
+        </div>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Resolve the angled tension T into horizontal and vertical components</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="math-var">T</span><sub>x</sub></div>
+                <div class="math-rhs">= 30 cos 37° = 24.0 N <span class="math-note">(forward)</span></div>
+                <div class="math-lhs"><span class="math-var">T</span><sub>y</sub></div>
+                <div class="math-rhs">= 30 sin 37° = 18.1 N <span class="math-note">(upward)</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · Part (a): Apply F<sub>net,x</sub> = ma horizontally (forward = +)</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="math-var">T</span><sub>x</sub> &minus; <span class="math-var">f</span></div>
+                <div class="math-rhs">= <span class="math-var">ma</span></div>
+                <div class="math-lhs">24.0 &minus; 8.0</div>
+                <div class="math-rhs">= 4.0<span class="math-var">a</span> &rArr; <span class="math-var">a</span> = <strong class="text-teal-700">4.0 m s<sup>&minus;2</sup></strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="step-item step-hidden" data-step="3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 3 · Part (b): Vertical equilibrium (F<sub>net,y</sub> = 0)</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="math-var">R</span> + <span class="math-var">T</span><sub>y</sub></div>
+                <div class="math-rhs">= <span class="math-var">mg</span></div>
+                <div class="math-lhs"><span class="math-var">R</span></div>
+                <div class="math-rhs">= (4.0 &times; 9.81) &minus; 18.1 = <strong class="text-teal-700">21.2 N</strong> <span class="math-note">(less than mg!)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-500 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3.6: NEWTON'S THIRD LAW -->
+    <!-- ========================================================= -->
+    <article id="sec-3-6" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 3.5 to 3.6:</strong> Newton's Second Law looks at forces acting on <em>one</em> object. Yet every force is always a two-way mutual interaction between <em>two</em> objects—governed by Newton's Third Law.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 3.6</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Newton's Third Law (Action–Reaction Pairs)
+          <span class="zh-term">牛頓第三定律（作用力與反作用力）</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          Whenever object A exerts a force on object B, object B simultaneously exerts a force of <strong class="text-slate-900 font-semibold">equal magnitude</strong>, <strong class="text-slate-900 font-semibold">opposite direction</strong>, and the <strong class="text-slate-900 font-semibold">same physical nature</strong> back on object A. Because an action–reaction pair always acts on <strong class="text-slate-900 font-semibold">two different objects</strong>, they <em>never</em> cancel each other out on one FBD!
+        </p>
+
+        <figure class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-3">Balanced Forces on One Book vs. True Action–Reaction Pairs</div>
+          <svg viewBox="0 0 740 190" class="w-full h-auto" role="img" aria-label="Comparison showing why weight from CG and normal reaction from table on one book are NOT an action-reaction pair">
+            <text x="175" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B85642">NOT an Action–Reaction Pair!</text>
+            <line x1="100" y1="110" x2="250" y2="110" stroke="#857C73" stroke-width="1.6"/>
+            <rect x="125" y="74" width="100" height="36" rx="4" fill="#F5F0E6" stroke="#996A36" stroke-width="1.6"/>
+            <text x="175" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">Book</text>
+            <!-- R from bottom surface (160, 110) -->
+            <line x1="160" y1="110" x2="160" y2="38" stroke="#5A7357" stroke-width="2.4"/><polygon points="160,32 155,41 165,41" fill="#5A7357"/>
+            <text x="172" y="50" font-size="10.5" font-weight="600" fill="#5A7357">R (table on book)</text>
+            <!-- W from CG (175, 92) -->
+            <circle cx="175" cy="92" r="2.8" fill="#476885"/>
+            <line x1="175" y1="92" x2="175" y2="148" stroke="#476885" stroke-width="2.4"/><polygon points="175,154 170,145 180,145" fill="#476885"/>
+            <text x="188" y="144" font-size="10.5" font-weight="600" fill="#476885">W (Earth on book)</text>
+            <text x="175" y="176" text-anchor="middle" font-size="10" fill="#B85642">Both act on the SAME book &amp; have different natures</text>
+
+            <line x1="365" y1="16" x2="365" y2="180" stroke="#E6DFD3" stroke-width="1.4"/>
+
+            <text x="555" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5A7357">True Action–Reaction Pairs (2 Different Bodies)</text>
+            <rect x="445" y="44" width="84" height="30" rx="4" fill="#F5F0E6" stroke="#996A36" stroke-width="1.5"/>
+            <text x="487" y="63" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3A3530">Book</text>
+            <rect x="425" y="114" width="124" height="24" rx="3" fill="#EFEAE1" stroke="#6B635A" stroke-width="1.5"/>
+            <text x="487" y="130" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3A3530">Table</text>
+            <line x1="472" y1="74" x2="472" y2="108" stroke="#5A7357" stroke-width="2.2"/><polygon points="472,113 467,104 477,104" fill="#5A7357"/>
+            <line x1="502" y1="114" x2="502" y2="80" stroke="#5A7357" stroke-width="2.2"/><polygon points="502,75 497,84 507,84" fill="#5A7357"/>
+            <text x="562" y="76" font-size="10.5" font-weight="600" fill="#5A7357">Pair 1 (Electromagnetic):</text>
+            <text x="562" y="92" font-size="9.5" fill="#4E4740">Table pushes UP on book ↔</text>
+            <text x="562" y="106" font-size="9.5" fill="#4E4740">Book pushes DOWN on table</text>
+            <text x="562" y="134" font-size="10.5" font-weight="600" fill="#476885">Pair 2 (Gravitational):</text>
+            <text x="562" y="150" font-size="9.5" fill="#4E4740">Earth pulls DOWN on book ↔</text>
+            <text x="562" y="164" font-size="9.5" fill="#4E4740">Book pulls UP on Earth</text>
+          </svg>
+        </figure>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 3.1: THIRD LAW WITH DIAGRAM -->
+      <div class="mt-8 zone-quiz" data-quiz="q30">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Quick Concept Check 3.1 · Identifying Newton's Third Law Pairs</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          Four forces are labelled in the diagram below: <span class="font-mono-num">F<sub>1</sub></span> (table pushing up on book), <span class="font-mono-num">F<sub>2</sub></span> (Earth pulling down on book), <span class="font-mono-num">F<sub>3</sub></span> (book pushing down on table), and <span class="font-mono-num">F<sub>4</sub></span> (book pulling up on Earth). Which pair is a <strong>true action–reaction pair</strong>?
+        </p>
+        <div class="my-3 bg-white rounded-lg border border-slate-200 p-3">
+          <svg viewBox="0 0 680 210" class="w-full h-auto" role="img" aria-label="Hardcover book resting on a wooden table on Earth with four labelled forces F1, F2, F3, and F4">
+            <!-- Curved Earth Horizon -->
+            <path d="M 80 198 Q 340 156 600 198 L 600 208 L 80 208 Z" fill="rgba(90,115,87,0.14)" stroke="#5A7357" stroke-width="1.6"/>
+            <text x="340" y="199" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5A7357">Earth</text>
+
+            <!-- Wooden Study Table (Tabletop + Apron + Two Legs) -->
+            <rect x="216" y="114" width="248" height="14" rx="2" fill="#E3D3BE" stroke="#996A36" stroke-width="1.6"/>
+            <rect x="234" y="128" width="14" height="50" fill="#D5C2A8" stroke="#996A36" stroke-width="1.4"/>
+            <rect x="432" y="128" width="14" height="50" fill="#D5C2A8" stroke="#996A36" stroke-width="1.4"/>
+            <text x="340" y="124" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6B635A">Table</text>
+
+            <!-- Illustrated Hardcover Physics Book -->
+            <!-- Top cover + spine + white page block -->
+            <rect x="282" y="84" width="116" height="30" rx="3" fill="#476885" stroke="#3A3530" stroke-width="1.5"/>
+            <rect x="288" y="89" width="106" height="20" rx="1.5" fill="#FFFDF9" stroke="#AEA59B" stroke-width="1"/>
+            <line x1="292" y1="95" x2="390" y2="95" stroke="#E6DFD3" stroke-width="1"/>
+            <line x1="292" y1="101" x2="390" y2="101" stroke="#E6DFD3" stroke-width="1"/>
+            <text x="340" y="103" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3A3530">Book</text>
+
+            <!-- F1: Table pushing UP on Book (from bottom surface y=114) -->
+            <line x1="316" y1="114" x2="316" y2="30" stroke="#5A7357" stroke-width="2.6"/>
+            <polygon points="316,23 310,33 322,33" fill="#5A7357"/>
+            <text x="304" y="42" text-anchor="end" font-size="12" font-weight="700" fill="#5A7357">F<tspan dy="3" font-size="9">1</tspan></text>
+
+            <!-- F2: Earth pulling DOWN on Book (from CG at 364, 99) -->
+            <circle cx="364" cy="99" r="3" fill="#476885"/>
+            <line x1="364" y1="99" x2="364" y2="152" stroke="#476885" stroke-width="2.6"/>
+            <polygon points="364,159 358,149 370,149" fill="#476885"/>
+            <text x="378" y="152" font-size="12" font-weight="700" fill="#476885">F<tspan dy="3" font-size="9">2</tspan></text>
+
+            <!-- F3: Book pushing DOWN on Table (from top surface of table y=114) -->
+            <line x1="276" y1="114" x2="276" y2="156" stroke="#B85642" stroke-width="2.6"/>
+            <polygon points="276,163 270,153 282,153" fill="#B85642"/>
+            <text x="264" y="154" text-anchor="end" font-size="12" font-weight="700" fill="#B85642">F<tspan dy="3" font-size="9">3</tspan></text>
+
+            <!-- F4: Book pulling UP on Earth (from Earth surface y=180) -->
+            <line x1="406" y1="180" x2="406" y2="140" stroke="#A6763E" stroke-width="2.6"/>
+            <polygon points="406,133 400,143 412,143" fill="#A6763E"/>
+            <text x="420" y="148" font-size="12" font-weight="700" fill="#996A36">F<tspan dy="3" font-size="9">4</tspan></text>
+          </svg>
+        </div>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A">A. F₁ and F₂ (both act on the book and balance out).</button>
+          <button type="button" class="quiz-opt" data-choice="B" data-correct="true">B. F₁ and F₃ (table on book ↔ book on table), or F₂ and F₄ (Earth on book ↔ book on Earth).</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. F₂ and F₃ (both point downward).</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 2 -->
+      <div class="mt-8 zone-myth" data-myth="m-b2c3-2">
+        <span class="text-xs font-semibold uppercase tracking-widest text-red-600">Misconception Buster 3.2 · Test Your Intuition</span>
+        <p class="text-slate-900 font-medium text-[15.5px] mt-1.5 mb-3.5">
+          A heavy lorry collides head-on with a tiny mosquito on the motorway. Does the lorry exert a much larger force on the mosquito than the mosquito exerts on the lorry?
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" class="myth-btn" data-guess="true">Sounds True to Me</button>
+          <button type="button" class="myth-btn" data-guess="myth">Wait — That's a Myth!</button>
+        </div>
+        <div class="myth-reveal hidden mt-4 pt-3.5 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <span class="myth-verdict"></span>By Newton's Third Law, the two impact forces are <strong>strictly equal in magnitude</strong>! The mosquito suffers huge acceleration only because its tiny mass gives a huge <span class="math-var">a</span> = <span class="math-var">F</span>/<span class="math-var">m</span>.
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3.7: MULTI-BODY SYSTEMS (ALL 4 SCENARIOS WITH DIAGRAMS) -->
+    <!-- ========================================================= -->
+    <article id="sec-3-7" class="scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Sections 3.5 &amp; 3.6 to 3.7:</strong> Now we combine Newton's Second and Third Laws! When two objects push each other, stack on each other, or are tied by a string, their internal Third-Law pair cancels when viewed as one combined system—giving us an effortless two-step solution strategy.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 3.7</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Advanced Applications: Systems of Connected Objects
+          <span class="zh-term">多物體連接系統</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p class="pl-4 border-l-2 border-teal-700 text-slate-800 text-sm sm:text-[15px]">
+          <strong>Key string property:</strong> In HKDSE problems, strings are assumed <em>light</em> (negligible mass) and <em>inextensible</em>, and pulleys are <em>smooth and light</em>. Therefore, <strong>the tension <span class="math-var">T</span> has the exact same magnitude at every point along the string</strong>, and both connected objects share the same magnitude of acceleration <span class="math-var">a</span>.
+        </p>
+        <ol class="list-decimal pl-5 space-y-1.5 text-sm sm:text-[15px]">
+          <li><strong>Step 1 (Whole System):</strong> Treat both objects together as one combined mass (<span class="math-var">m</span><sub>1</sub> + <span class="math-var">m</span><sub>2</sub>). Internal Third-Law pairs (contact push <span class="math-var">N</span>, friction <span class="math-var">f</span>, or string tension <span class="math-var">T</span>) cancel out—giving <span class="math-var">a</span> immediately!</li>
+          <li><strong>Step 2 (Isolate One Object):</strong> Draw the accurate FBD of the simpler object alone and apply <span class="math-var">F</span><sub>net</sub> = <span class="math-var">ma</span> to solve for the internal force (<span class="math-var">N</span>, <span class="math-var">f</span>, or <span class="math-var">T</span>).</li>
+        </ol>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 3.3: 4 CLASSIC MULTI-BODY SYSTEMS LAB -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 3.3 · Multi-Body Explorer</span>
+            <h3 class="text-lg font-semibold text-slate-900">Four Classic HKDSE Connected-Object Systems</h3>
+          </div>
+          <span id="sysBadge" class="text-xs font-mono-num font-semibold text-teal-700">Two Blocks Pushed Together</span>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-4" id="sysBtnGroup">
+          <button type="button" class="ctrl-btn active text-xs" data-sys="push">1. Pushed Together</button>
+          <button type="button" class="ctrl-btn text-xs" data-sys="stack">2. One On Top of Another</button>
+          <button type="button" class="ctrl-btn text-xs" data-sys="string">3. String on Table</button>
+          <button type="button" class="ctrl-btn text-xs" data-sys="pulley">4. Hanging Over Table Edge</button>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="sysCanvas" class="h-[245px] sm:h-[265px]"></canvas>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="sysM1">Mass <span class="math-var">m</span><sub>1</sub> (Block A)</label><span id="sysM1Val" class="font-mono-num text-slate-900">4.0 kg</span></div>
+            <input id="sysM1" type="range" min="1" max="10" step="1" value="4" class="slider-cold" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="sysM2">Mass <span class="math-var">m</span><sub>2</sub> (Block B)</label><span id="sysM2Val" class="font-mono-num text-slate-900">2.0 kg</span></div>
+            <input id="sysM2" type="range" min="1" max="10" step="1" value="2" class="slider-accent" />
+          </div>
+          <div id="sysFWrap">
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="sysF">Applied Force <span class="math-var">F</span></label><span id="sysFVal" class="font-mono-num text-slate-900">18 N</span></div>
+            <input id="sysF" type="range" min="6" max="48" step="2" value="18" class="slider-hot" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 text-center font-mono-num text-sm">
+          <div class="bg-white rounded-lg p-3 border border-slate-200"><span class="text-[11px] font-sans uppercase text-slate-400 block">System Equation</span><span id="sysEqOut" class="font-semibold text-slate-900">F = (m₁ + m₂)a</span></div>
+          <div class="bg-white rounded-lg p-3 border border-slate-200"><span class="text-[11px] font-sans uppercase text-slate-400 block">Common Acceleration (a)</span><span id="sysAccOut" class="font-semibold text-teal-700">3.00 m s⁻²</span></div>
+          <div class="bg-white rounded-lg p-3 border border-slate-200"><span id="sysIntLbl" class="text-[11px] font-sans uppercase text-slate-400 block">Internal Force</span><span id="sysIntOut" class="font-semibold text-red-600">6.0 N</span></div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 3.4: TWO BLOCKS PUSHED TOGETHER (WITH FBD DIAGRAM) -->
+      <div class="mt-8 zone-example" data-example="ex34">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 3.4 · Scenario 1: Two Blocks Pushed Together</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-3">
+          Block A (<span class="font-mono-num">4.0 kg</span>) and Block B (<span class="font-mono-num">2.0 kg</span>) sit in contact on a smooth horizontal floor. A horizontal push <span class="font-mono-num">F = 18 N</span> pushes Block A from the left. Find (a) their acceleration and (b) the contact force <span class="math-var">N</span> exerted by A on B.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class=" bg-white rounded-lg border border-slate-200 p-3">
+          <svg viewBox="0 0 680 125" class="w-full h-auto" role="img" aria-label="System diagram and isolated FBD of Block B for two blocks pushed together">
+            <!-- Left: Whole System -->
+            <text x="175" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">Whole System (A + B = 6.0 kg)</text>
+            <line x1="40" y1="98" x2="310" y2="98" stroke="#857C73" stroke-width="1.6"/>
+            <rect x="130" y="54" width="76" height="44" rx="4" fill="rgba(71,104,133,0.14)" stroke="#476885" stroke-width="1.6"/>
+            <text x="168" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#476885">A (4 kg)</text>
+            <rect x="206" y="62" width="58" height="36" rx="4" fill="rgba(90,115,87,0.16)" stroke="#5A7357" stroke-width="1.6"/>
+            <text x="235" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5A7357">B (2 kg)</text>
+            <line x1="68" y1="76" x2="124" y2="76" stroke="#B85642" stroke-width="2.6"/><polygon points="130,76 121,71 121,81" fill="#B85642"/>
+            <text x="96" y="66" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">F = 18 N</text>
+
+            <line x1="340" y1="16" x2="340" y2="112" stroke="#E6DFD3" stroke-width="1.4"/>
+
+            <!-- Right: Isolated FBD of Block B -->
+            <text x="510" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#5A7357">Isolated FBD of Block B Alone</text>
+            <line x1="410" y1="98" x2="610" y2="98" stroke="#857C73" stroke-width="1.6"/>
+            <rect x="480" y="62" width="60" height="36" rx="4" fill="rgba(90,115,87,0.16)" stroke="#5A7357" stroke-width="1.6"/>
+            <text x="510" y="84" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5A7357">B (2 kg)</text>
+            <!-- Contact force N on left face -->
+            <line x1="430" y1="80" x2="474" y2="80" stroke="#B85642" stroke-width="2.6"/><polygon points="480,80 471,75 471,85" fill="#B85642"/>
+            <text x="450" y="70" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">N</text>
+            <!-- R from floor, W from CG -->
+            <line x1="498" y1="98" x2="498" y2="34" stroke="#5A7357" stroke-width="2"/><polygon points="498,28 493,37 503,37" fill="#5A7357"/>
+            <text x="488" y="42" text-anchor="end" font-size="10" font-weight="600" fill="#5A7357">R</text>
+            <circle cx="510" cy="80" r="2.6" fill="#476885"/>
+            <line x1="510" y1="80" x2="510" y2="118" stroke="#476885" stroke-width="2"/><polygon points="510,123 505,115 515,115" fill="#476885"/>
+            <text x="522" y="118" font-size="10" font-weight="600" fill="#476885">W</text>
+          </svg>
+        </div>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Combined system (A + B)</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="math-var">a</span></div>
+                <div class="math-rhs">= <span class="frac"><span class="frac-num"><span class="math-var">F</span></span><span class="frac-den"><span class="math-var">m</span><sub>1</sub> + <span class="math-var">m</span><sub>2</sub></span></span> = <span class="frac"><span class="frac-num">18</span><span class="frac-den">4.0 + 2.0</span></span> = <strong class="text-teal-700">3.0 m s<sup>&minus;2</sup></strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · Isolate Block B alone</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="math-var">N</span></div>
+                <div class="math-rhs">= <span class="math-var">m</span><sub>2</sub><span class="math-var">a</span> = 2.0 &times; 3.0 = <strong class="text-teal-700">6.0 N</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-500 mt-3">Click <strong>Next Step</strong> to reveal the solution.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 3.5: STACKED BLOCKS (ONE ON TOP OF ANOTHER) WITH FBD -->
+      <div class="mt-8 zone-example" data-example="ex35">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 3.5 · Scenario 2: One Block Stacked on Top of Another</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-3">
+          Block B (<span class="font-mono-num">2.0 kg</span>) rests on top of Block A (<span class="font-mono-num">4.0 kg</span>) on a smooth horizontal floor. A horizontal force <span class="font-mono-num">F = 18 N</span> pulls Block A rightward so both blocks accelerate together without slipping. Find (a) their acceleration and (b) the static friction <span class="math-var">f</span> acting on top Block B.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class=" bg-white rounded-lg border border-slate-200 p-3">
+          <svg viewBox="0 0 680 130" class="w-full h-auto" role="img" aria-label="Stacked blocks diagram and isolated FBD of Top Block B showing forward static friction right along the contact surface">
+            <!-- Left: Stacked Setup -->
+            <text x="175" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">Stacked System (A + B = 6.0 kg)</text>
+            <line x1="40" y1="108" x2="310" y2="108" stroke="#857C73" stroke-width="1.6"/>
+            <rect x="115" y="68" width="110" height="40" rx="4" fill="rgba(71,104,133,0.14)" stroke="#476885" stroke-width="1.6"/>
+            <text x="170" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#476885">Bottom A (4 kg)</text>
+            <rect x="136" y="34" width="68" height="34" rx="4" fill="rgba(90,115,87,0.16)" stroke="#5A7357" stroke-width="1.6"/>
+            <text x="170" y="55" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5A7357">Top B (2 kg)</text>
+            <line x1="225" y1="88" x2="288" y2="88" stroke="#B85642" stroke-width="2.6"/><polygon points="294,88 285,83 285,93" fill="#B85642"/>
+            <text x="262" y="78" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">F = 18 N</text>
+
+            <line x1="340" y1="16" x2="340" y2="118" stroke="#E6DFD3" stroke-width="1.4"/>
+
+            <!-- Right: FBD of Top Block B Alone -->
+            <text x="510" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#5A7357">Isolated FBD of Top Block B</text>
+            <line x1="430" y1="84" x2="590" y2="84" stroke="#AEA59B" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <rect x="476" y="48" width="68" height="36" rx="4" fill="rgba(90,115,87,0.16)" stroke="#5A7357" stroke-width="1.6"/>
+            <text x="510" y="70" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5A7357">B (2 kg)</text>
+            <!-- Forward static friction RIGHT ALONG the interface between A and B (y = 84) -->
+            <line x1="510" y1="84" x2="588" y2="84" stroke="#B85642" stroke-width="2.8"/><polygon points="594,84 585,79 585,89" fill="#B85642"/>
+            <text x="576" y="102" text-anchor="middle" font-size="10" font-weight="600" fill="#B85642">f</text>
+            <!-- R from A's surface, W from CG -->
+            <line x1="498" y1="84" x2="498" y2="28" stroke="#5A7357" stroke-width="2"/><polygon points="498,22 493,31 503,31" fill="#5A7357"/>
+            <text x="488" y="36" text-anchor="end" font-size="10" font-weight="600" fill="#5A7357">R</text>
+            <circle cx="510" cy="66" r="2.6" fill="#476885"/>
+            <line x1="510" y1="66" x2="510" y2="116" stroke="#476885" stroke-width="2"/><polygon points="510,122 505,113 515,113" fill="#476885"/>
+            <text x="498" y="118" text-anchor="end" font-size="10" font-weight="600" fill="#476885">W</text>
+          </svg>
+        </div>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Combined system (internal friction between A &amp; B cancels)</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="math-var">a</span></div>
+                <div class="math-rhs">= <span class="frac"><span class="frac-num">18</span><span class="frac-den">4.0 + 2.0</span></span> = <strong class="text-teal-700">3.0 m s<sup>&minus;2</sup></strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · Isolate Top Block B (forward static friction is the ONLY horizontal force!)</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="math-var">f</span></div>
+                <div class="math-rhs">= <span class="math-var">m</span><sub>2</sub><span class="math-var">a</span> = 2.0 &times; 3.0 = <strong class="text-teal-700">6.0 N</strong> <span class="math-note">(forward—friction can accelerate an object!)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-500 mt-3">Click <strong>Next Step</strong> to reveal the solution.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 3.6: CONNECTED BY STRING ON HORIZONTAL TABLE (WITH FBD) -->
+      <div class="mt-8 zone-example" data-example="ex36">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 3.6 · Scenario 3: Two Blocks Linked by a String on a Horizontal Table</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-3">
+          Block A (<span class="font-mono-num">3.0 kg</span>) and Block B (<span class="font-mono-num">5.0 kg</span>) on a smooth horizontal table are joined by a light inextensible string. A horizontal force <span class="font-mono-num">F = 24 N</span> pulls Block B rightward. Find (a) the acceleration and (b) the string tension <span class="math-var">T</span>.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class=" bg-white rounded-lg border border-slate-200 p-3">
+          <svg viewBox="0 0 680 120" class="w-full h-auto" role="img" aria-label="Two blocks connected by string on horizontal table with isolated FBD of Block A">
+            <text x="180" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">String-Connected System (8.0 kg)</text>
+            <line x1="36" y1="96" x2="326" y2="96" stroke="#857C73" stroke-width="1.6"/>
+            <rect x="64" y="56" width="64" height="40" rx="4" fill="rgba(71,104,133,0.14)" stroke="#476885" stroke-width="1.6"/>
+            <text x="96" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#476885">A (3 kg)</text>
+            <line x1="128" y1="76" x2="188" y2="76" stroke="#3A3530" stroke-width="2"/>
+            <text x="158" y="68" text-anchor="middle" font-size="10" font-weight="600" fill="#996A36">T</text>
+            <rect x="188" y="56" width="64" height="40" rx="4" fill="rgba(90,115,87,0.16)" stroke="#5A7357" stroke-width="1.6"/>
+            <text x="220" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5A7357">B (5 kg)</text>
+            <line x1="252" y1="76" x2="314" y2="76" stroke="#B85642" stroke-width="2.6"/><polygon points="320,76 311,71 311,81" fill="#B85642"/>
+            <text x="288" y="66" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">F = 24 N</text>
+
+            <line x1="350" y1="16" x2="350" y2="108" stroke="#E6DFD3" stroke-width="1.4"/>
+
+            <text x="515" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#476885">Isolated FBD of Block A Alone</text>
+            <line x1="420" y1="96" x2="610" y2="96" stroke="#857C73" stroke-width="1.6"/>
+            <rect x="470" y="56" width="66" height="40" rx="4" fill="rgba(71,104,133,0.14)" stroke="#476885" stroke-width="1.6"/>
+            <text x="503" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#476885">A (3 kg)</text>
+            <!-- Tension from right attachment -->
+            <line x1="536" y1="76" x2="594" y2="76" stroke="#A6763E" stroke-width="2.6"/><polygon points="600,76 591,71 591,81" fill="#A6763E"/>
+            <text x="568" y="66" text-anchor="middle" font-size="10.5" font-weight="600" fill="#996A36">T</text>
+            <!-- R from table, W from CG -->
+            <line x1="490" y1="96" x2="490" y2="30" stroke="#5A7357" stroke-width="2"/><polygon points="490,24 485,33 495,33" fill="#5A7357"/>
+            <text x="480" y="38" text-anchor="end" font-size="10" font-weight="600" fill="#5A7357">R</text>
+            <circle cx="503" cy="76" r="2.6" fill="#476885"/>
+            <line x1="503" y1="76" x2="503" y2="112" stroke="#476885" stroke-width="2"/><polygon points="503,117 498,109 508,109" fill="#476885"/>
+            <text x="515" y="114" font-size="10" font-weight="600" fill="#476885">W</text>
+          </svg>
+        </div>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Combined system (A + B)</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="math-var">a</span></div>
+                <div class="math-rhs">= <span class="frac"><span class="frac-num">24</span><span class="frac-den">3.0 + 5.0</span></span> = <strong class="text-teal-700">3.0 m s<sup>&minus;2</sup></strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · Isolate Block A alone (only tension T pulls A rightward)</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="math-var">T</span></div>
+                <div class="math-rhs">= <span class="math-var">m</span><sub>1</sub><span class="math-var">a</span> = 3.0 &times; 3.0 = <strong class="text-teal-700">9.0 N</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-500 mt-3">Click <strong>Next Step</strong> to reveal the solution.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 3.7: HANGING MASS OVER TABLE EDGE (WITH FBD) -->
+      <div class="mt-8 zone-example" data-example="ex37">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 3.7 · Scenario 4: Connected by String Hanging Over a Table Edge</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-3">
+          Block A (<span class="font-mono-num">m<sub>1</sub> = 3.0 kg</span>) on a smooth horizontal table is tied over a smooth pulley at the edge to a hanging Block B (<span class="font-mono-num">m<sub>2</sub> = 2.0 kg</span>). Released from rest, find (a) the acceleration and (b) the string tension <span class="math-var">T</span> (<span class="font-mono-num">g = 9.81 m s<sup>&minus;2</sup></span>).
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class=" bg-white rounded-lg border border-slate-200 p-3">
+          <svg viewBox="0 0 680 155" class="w-full h-auto" role="img" aria-label="Pulley setup over table edge with separate FBDs for Block A and Hanging Block B">
+            <!-- Left: Pulley Setup -->
+            <rect x="44" y="66" width="184" height="74" fill="#EFEAE1" stroke="#857C73" stroke-width="1.6"/>
+            <circle cx="236" cy="66" r="10" fill="#FFFDF9" stroke="#3A3530" stroke-width="1.8"/>
+            <rect x="94" y="34" width="60" height="32" rx="4" fill="rgba(71,104,133,0.16)" stroke="#476885" stroke-width="1.6"/>
+            <text x="124" y="54" text-anchor="middle" font-size="10.5" font-weight="600" fill="#476885">A (3 kg)</text>
+            <line x1="154" y1="56" x2="236" y2="56" stroke="#3A3530" stroke-width="1.8"/>
+            <line x1="246" y1="66" x2="246" y2="104" stroke="#3A3530" stroke-width="1.8"/>
+            <rect x="224" y="104" width="44" height="32" rx="4" fill="rgba(90,115,87,0.18)" stroke="#5A7357" stroke-width="1.6"/>
+            <text x="246" y="124" text-anchor="middle" font-size="10" font-weight="600" fill="#5A7357">B (2 kg)</text>
+            <text x="148" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">Pulley System Over Table Edge</text>
+
+            <line x1="312" y1="14" x2="312" y2="144" stroke="#E6DFD3" stroke-width="1.4"/>
+
+            <!-- Middle: FBD of Block A -->
+            <text x="415" y="18" text-anchor="middle" font-size="10.5" font-weight="600" fill="#476885">FBD of A (right = +)</text>
+            <line x1="346" y1="92" x2="480" y2="92" stroke="#857C73" stroke-width="1.5"/>
+            <rect x="376" y="58" width="56" height="34" rx="4" fill="rgba(71,104,133,0.16)" stroke="#476885" stroke-width="1.5"/>
+            <text x="404" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="#476885">A</text>
+            <line x1="432" y1="75" x2="478" y2="75" stroke="#A6763E" stroke-width="2.4"/><polygon points="484,75 475,70 475,80" fill="#A6763E"/>
+            <text x="460" y="66" text-anchor="middle" font-size="10" font-weight="600" fill="#996A36">T</text>
+            <line x1="394" y1="92" x2="394" y2="34" stroke="#5A7357" stroke-width="1.8"/><polygon points="394,28 389,37 399,37" fill="#5A7357"/>
+            <text x="384" y="42" text-anchor="end" font-size="10" font-weight="600" fill="#5A7357">R</text>
+            <circle cx="404" cy="75" r="2.5" fill="#476885"/>
+            <line x1="404" y1="75" x2="404" y2="128" stroke="#476885" stroke-width="1.8"/><polygon points="404,134 399,125 409,125" fill="#476885"/>
+            <text x="415" y="130" font-size="10" font-weight="600" fill="#476885">W<tspan dy="2" font-size="7.5">1</tspan></text>
+
+            <!-- Right: FBD of Block B -->
+            <text x="590" y="18" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5A7357">FBD of B (down = +)</text>
+            <rect x="564" y="64" width="52" height="34" rx="4" fill="rgba(90,115,87,0.18)" stroke="#5A7357" stroke-width="1.5"/>
+            <text x="590" y="85" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5A7357">B</text>
+            <!-- Tension from top attachment -->
+            <line x1="590" y1="64" x2="590" y2="32" stroke="#A6763E" stroke-width="2.4"/><polygon points="590,26 585,35 595,35" fill="#A6763E"/>
+            <text x="602" y="44" font-size="10" font-weight="600" fill="#996A36">T</text>
+            <!-- Weight W2 from CG -->
+            <circle cx="590" cy="81" r="2.6" fill="#476885"/>
+            <line x1="590" y1="81" x2="590" y2="136" stroke="#476885" stroke-width="2.4"/><polygon points="590,142 585,133 595,133" fill="#476885"/>
+            <text x="602" y="134" font-size="10" font-weight="600" fill="#476885">m<tspan dy="2" font-size="7.5">2</tspan><tspan dy="-2">g</tspan></text>
+          </svg>
+        </div>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Write F<sub>net</sub> = ma for each block along the direction of motion</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs">Block A (right = +): &nbsp;<span class="math-var">T</span></div>
+                <div class="math-rhs">= <span class="math-var">m</span><sub>1</sub><span class="math-var">a</span></div>
+                <div class="math-lhs">Block B (down = +): &nbsp;<span class="math-var">m</span><sub>2</sub><span class="math-var">g</span> &minus; <span class="math-var">T</span></div>
+                <div class="math-rhs">= <span class="math-var">m</span><sub>2</sub><span class="math-var">a</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · Add both equations (T cancels!) to find a</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="math-var">a</span></div>
+                <div class="math-rhs">= <span class="frac"><span class="frac-num"><span class="math-var">m</span><sub>2</sub><span class="math-var">g</span></span><span class="frac-den"><span class="math-var">m</span><sub>1</sub> + <span class="math-var">m</span><sub>2</sub></span></span> = <span class="frac"><span class="frac-num">2.0 &times; 9.81</span><span class="frac-den">3.0 + 2.0</span></span> = <strong class="text-teal-700">3.92 m s<sup>&minus;2</sup></strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="step-item step-hidden" data-step="3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 3 · Substitute a into Block A's equation for tension T</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="math-var">T</span></div>
+                <div class="math-rhs">= <span class="math-var">m</span><sub>1</sub><span class="math-var">a</span> = 3.0 &times; 3.92 = <strong class="text-teal-700">11.8 N</strong> <span class="math-note">(less than m<sub>2</sub>g = 19.6 N!)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-500 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 3.2 -->
+      <div class="mt-8 zone-quiz" data-quiz="q31">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Quick Concept Check 3.2</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          In Worked Example 3.7 (hanging mass <span class="math-var">m</span><sub>2</sub> accelerating downward), how does the string tension <span class="math-var">T</span> compare with the hanging block's weight <span class="math-var">m</span><sub>2</sub><span class="math-var">g</span>?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A">A. T = m₂g because the string supports the hanging block.</button>
+          <button type="button" class="quiz-opt" data-choice="B" data-correct="true">B. T &lt; m₂g because there must be a downward net force (m₂g − T = m₂a) to accelerate Block B downward.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. T &gt; m₂g because Block A pulls backward on the string.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- Storyline Bridge to Chapter 4 -->
+    <section data-bridge="to" class="mt-8 mb-8 bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+      <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1.5">Looking Ahead · Chapter 4: Forces in 2D &amp; Moment of a Force</div>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        We have mastered how forces cause linear acceleration of single objects and coupled blocks. Next, we extend our vector skills to inclined planes, 2D static equilibrium, and the turning effect of a force (moments and torque) on rigid bodies.
+      </p>
+    </section>
+
+    <!-- Chapter Footer Navigation -->
+    <footer class="pt-8 hairline-t space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><a href="motion-ch2-kinematics.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">&larr; Ch. 2 Position &amp; Motion Graphs</a></div>
+        <div><a href="index.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">Table of Contents</a></div>
+        <div><a href="motion-ch4-more-forces.html" class="ctrl-btn accent-active inline-flex items-center justify-center text-xs sm:text-sm no-underline">Ch. 4 More Forces &rarr;</a></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2">
+        <span>HKDSE Physics Live Textbook · Book 2: Force and Motion · Chapter 3</span>
+        <a href="#sec-3-1" class="text-slate-500 hover:text-slate-900 font-medium">Back to top &uarr;</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 0. HEADER, BILINGUAL TOGGLE, PROGRESS & NAV SPY */
+      const zhToggleBtn = document.getElementById('zhToggleBtn');
+      zhToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('show-zh');
+        const on = document.body.classList.contains('show-zh');
+        zhToggleBtn.classList.toggle('bg-slate-900', on);
+        zhToggleBtn.classList.toggle('text-white', on);
+      });
+
+      const progressEl = document.getElementById('readProgress');
+      const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+      const sections = navPills.map(p => document.getElementById(p.dataset.section)).filter(Boolean);
+
+      function updateScrollUI() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressEl.style.width = pct.toFixed(1) + '%';
+        let currentId = sections[0]?.id || '';
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 150) currentId = sec.id;
+        }
+        navPills.forEach(p => p.classList.toggle('active', p.dataset.section === currentId));
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      function fitCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(300, Math.floor(rect.width));
+        const h = Math.max(180, Math.floor(rect.height));
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.4, dashed = false) {
+        if (Math.hypot(x2 - x1, y2 - y1) < 2) return;
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        ctx.save();
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
+        if (dashed) ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - 9 * Math.cos(ang - 0.35), y2 - 9 * Math.sin(ang - 0.35));
+        ctx.lineTo(x2 - 9 * Math.cos(ang + 0.35), y2 - 9 * Math.sin(ang + 0.35));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      /* 1. INTERACTIVE FIGURE 3.1: SIDE-BY-SIDE 3-METHOD VECTOR ADDITION LAB */
+      const vecCanvas = document.getElementById('vecCanvas');
+      const vecBadge = document.getElementById('vecBadge');
+      const vecSummary = document.getElementById('vecSummary');
+      const f1Mag = document.getElementById('f1Mag'), f1Ang = document.getElementById('f1Ang');
+      const f2Mag = document.getElementById('f2Mag'), f2Ang = document.getElementById('f2Ang');
+
+      function drawVecLab() {
+        const m1 = Number(f1Mag.value), a1 = Number(f1Ang.value);
+        const m2 = Number(f2Mag.value), a2 = Number(f2Ang.value);
+        document.getElementById('f1MagVal').textContent = `${m1} N`;
+        document.getElementById('f1AngVal').textContent = `${a1}°`;
+        document.getElementById('f2MagVal').textContent = `${m2} N`;
+        document.getElementById('f2AngVal').textContent = `${a2}°`;
+
+        const r1 = a1 * Math.PI / 180, r2 = a2 * Math.PI / 180;
+        const f1x = m1 * Math.cos(r1), f1y = m1 * Math.sin(r1);
+        const f2x = m2 * Math.cos(r2), f2y = m2 * Math.sin(r2);
+        const rx = f1x + f2x, ry = f1y + f2y;
+        const rMag = Math.hypot(rx, ry);
+        const rDeg = Math.atan2(ry, rx) * 180 / Math.PI;
+
+        vecBadge.textContent = 'Resultant: R = F₁ + F₂';
+        vecSummary.textContent = `Resultant R = ${rMag.toFixed(1)} N at ${rDeg.toFixed(1)}°   ·   Components: Rx = ${rx.toFixed(1)} N, Ry = ${ry.toFixed(1)} N`;
+
+        const { ctx, w, h } = fitCanvas(vecCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const panelW = w / 4;
+        const scale = Math.min(panelW * 0.34, h * 0.30) / 55;
+        const titles = ['Scenario (Top View)', '1. Parallelogram', '2. Tip-to-Tail', '3. x & y Components'];
+
+        for (let i = 0; i < 4; i++) {
+          const px0 = i * panelW;
+          const cx = px0 + panelW / 2, cy = h * 0.56;
+          if (i > 0) {
+            ctx.strokeStyle = '#E6DFD3'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(px0, 14); ctx.lineTo(px0, h - 14); ctx.stroke();
+          }
+          ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(titles[i], cx, 22);
+
+          const x1 = cx + f1x * scale, y1 = cy - f1y * scale;
+          const x2 = cx + f2x * scale, y2 = cy - f2y * scale;
+          const xR = cx + rx * scale, yR = cy - ry * scale;
+
+          ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'left';
+
+          if (i === 0) {
+            // Physical Scenario: Top-view wooden crate pulled by two ropes F1 & F2
+            ctx.fillStyle = '#F5F0E6'; ctx.strokeStyle = '#996A36'; ctx.lineWidth = 1.6;
+            ctx.fillRect(cx - 18, cy - 15, 36, 30); ctx.strokeRect(cx - 18, cy - 15, 36, 30);
+            ctx.fillStyle = '#6B635A'; ctx.font = '600 9px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('Crate', cx, cy + 3);
+            ctx.textAlign = 'left'; ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif';
+            drawArrow(ctx, cx, cy, x1, y1, '#476885', 2.4);
+            drawArrow(ctx, cx, cy, x2, y2, '#B85642', 2.4);
+            drawArrow(ctx, cx, cy, xR, yR, '#5A7357', 2.2, true);
+            ctx.fillStyle = '#5A7357'; ctx.fillText('Moves along R', px0 + 12, h - 14);
+            ctx.fillStyle = '#476885'; ctx.fillText('F₁', x1 + 5, y1 - 4);
+            ctx.fillStyle = '#B85642'; ctx.fillText('F₂', x2 + 5, y2 - 4);
+            continue;
+          }
+
+          // Faint coordinate axes for vector diagrams
+          ctx.strokeStyle = '#EFEAE1'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(px0 + 12, cy); ctx.lineTo(px0 + panelW - 12, cy); ctx.moveTo(cx, 36); ctx.lineTo(cx, h - 16); ctx.stroke();
+
+          if (i === 1) {
+            ctx.strokeStyle = '#AEA59B'; ctx.lineWidth = 1.1; ctx.setLineDash([4, 3]);
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(xR, yR); ctx.moveTo(x2, y2); ctx.lineTo(xR, yR); ctx.stroke();
+            ctx.setLineDash([]);
+            drawArrow(ctx, cx, cy, x1, y1, '#476885', 2.2);
+            drawArrow(ctx, cx, cy, x2, y2, '#B85642', 2.2);
+            drawArrow(ctx, cx, cy, xR, yR, '#5A7357', 2.8);
+            ctx.fillStyle = '#476885'; ctx.fillText('F₁', x1 + 5, y1 - 4);
+            ctx.fillStyle = '#B85642'; ctx.fillText('F₂', x2 + 5, y2 - 4);
+            ctx.fillStyle = '#5A7357'; ctx.fillText('R', xR + 6, yR - 4);
+          } else if (i === 2) {
+            drawArrow(ctx, cx, cy, x1, y1, '#476885', 2.2);
+            drawArrow(ctx, x1, y1, xR, yR, '#B85642', 2.2);
+            drawArrow(ctx, cx, cy, xR, yR, '#5A7357', 2.8);
+            ctx.fillStyle = '#476885'; ctx.fillText('F₁', (cx + x1) / 2 + 4, (cy + y1) / 2 - 4);
+            ctx.fillStyle = '#B85642'; ctx.fillText('F₂', (x1 + xR) / 2 + 4, (y1 + yR) / 2 - 4);
+            ctx.fillStyle = '#5A7357'; ctx.fillText('R', xR + 6, yR - 4);
+          } else {
+            drawArrow(ctx, cx, cy, xR, cy, '#476885', 2.2);
+            drawArrow(ctx, xR, cy, xR, yR, '#A6763E', 2.2);
+            drawArrow(ctx, cx, cy, xR, yR, '#5A7357', 2.8);
+            ctx.fillStyle = '#476885'; ctx.fillText(`Rx=${rx.toFixed(0)}`, (cx + xR) / 2 - 12, cy + 14);
+            ctx.fillStyle = '#996A36'; ctx.fillText(`Ry=${ry.toFixed(0)}`, xR + 5, (cy + yR) / 2);
+            ctx.fillStyle = '#5A7357'; ctx.fillText('R', (cx + xR) / 2 - 14, (cy + yR) / 2 - 6);
+          }
+        }
+      }
+      [f1Mag, f1Ang, f2Mag, f2Ang].forEach(el => el.addEventListener('input', drawVecLab));
+      drawVecLab();
+
+      /* 2. INTERACTIVE FIGURE 3.2: AUTHENTIC PHYSICS GALILEO ANIMATION (CONTINUOUS VELOCITY) */
+      const galCanvas = document.getElementById('galCanvas');
+      const galBtns = Array.from(document.querySelectorAll('#galBtnGroup button[data-gal]'));
+      const galBadge = document.getElementById('galBadge');
+      const galCaption = document.getElementById('galCaption');
+
+      // Authentic physics state: arc-length s along the track, continuous speed v = sqrt(2 g (y - yTop))
+      const gal = { step: 1, s: 0, v: 0, dir: 1, pauseT: 0 };
+      const galText = {
+        1: ['Step 1 of 3 · Symmetric Ramps', '<strong>Step 1:</strong> Released from height <span class="math-var">h</span>, the ball speeds up smoothly down the ramp, glides seamlessly across the bottom at constant <span class="math-var">v</span><sub>max</sub>, and slows smoothly to rest at the <strong>exact same height <span class="math-var">h</span></strong>.'],
+        2: ['Step 2 of 3 · Gentler Opposite Slope', '<strong>Step 2:</strong> With a gentler opposite slope, deceleration is smaller—so the ball travels <strong>much further horizontally</strong> before reaching zero speed at the exact same height <span class="math-var">h</span>.'],
+        3: ['Step 3 of 3 · Flat Frictionless Track', '<strong>Step 3:</strong> Flattening the opposite track completely means zero deceleration—the ball maintains the exact same bottom speed <span class="math-var">v</span><sub>max</sub> <strong>forever</strong> with <strong>zero horizontal push</strong>!']
+      };
+
+      function resetGal(s) {
+        if (s !== undefined) gal.step = s;
+        gal.s = 0; gal.v = 0; gal.dir = 1; gal.pauseT = 0;
+        galBtns.forEach(b => b.classList.toggle('accent-active', Number(b.dataset.gal) === gal.step));
+        galBadge.textContent = galText[gal.step][0];
+        galCaption.innerHTML = galText[gal.step][1];
+      }
+      galBtns.forEach(b => b.addEventListener('click', () => resetGal(Number(b.dataset.gal))));
+      document.getElementById('galReplayBtn').addEventListener('click', () => resetGal());
+
+      function buildGalTrack(w, h, step) {
+        const yTop = 58, yBot = h - 48, drop = yBot - yTop;
+        const x0 = w * 0.08, x1 = w * 0.30, x2 = w * 0.38;
+        const x3 = step === 1 ? w * 0.60 : step === 2 ? w * 0.88 : w * 0.94;
+        const pts = [];
+        const N = 220;
+        for (let i = 0; i <= N; i++) {
+          const x = x0 + (i / N) * (x3 - x0);
+          let y = yBot;
+          if (x < x1) {
+            const u = (x - x0) / (x1 - x0);
+            y = yTop + drop * 0.5 * (1 - Math.cos(Math.PI * u));
+          } else if (x <= x2 || step === 3) {
+            y = yBot;
+          } else {
+            const u = (x - x2) / (x3 - x2);
+            y = yBot - drop * 0.5 * (1 - Math.cos(Math.PI * u));
+          }
+          pts.push({ x, y, s: 0 });
+        }
+        for (let i = 1; i < pts.length; i++) {
+          pts[i].s = pts[i - 1].s + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+        }
+        return { pts, yTop, yBot, x0, x1, x2, x3, totalS: pts[pts.length - 1].s };
+      }
+
+      function sampleTrack(pts, sTarget) {
+        let lo = 0, hi = pts.length - 1;
+        while (lo < hi - 1) {
+          const mid = (lo + hi) >> 1;
+          if (pts[mid].s <= sTarget) lo = mid; else hi = mid;
+        }
+        const a = pts[lo], b = pts[hi];
+        const seg = Math.max(1e-6, b.s - a.s);
+        const f = Math.max(0, Math.min(1, (sTarget - a.s) / seg));
+        return {
+          x: a.x + (b.x - a.x) * f,
+          y: a.y + (b.y - a.y) * f,
+          sinTheta: (b.y - a.y) / seg
+        };
+      }
+
+      function drawGalileo(dt) {
+        const { ctx, w, h } = fitCanvas(galCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const tr = buildGalTrack(w, h, gal.step);
+        const gPx = 320;
+
+        if (gal.pauseT > 0) {
+          gal.pauseT -= dt;
+          if (gal.pauseT <= 0) { gal.s = 2; gal.v = 0; }
+        } else {
+          if (gal.s < 2) gal.s = 2; // tiny nudge off horizontal tangent at top
+          const cur = sampleTrack(tr.pts, gal.s);
+          const aTang = gPx * cur.sinTheta;
+          gal.v += aTang * dt;
+          if (gal.s < tr.pts[20].s && gal.v < 28) gal.v = 28;
+          gal.s += gal.v * dt;
+
+          if (gal.step !== 3 && gal.s > tr.totalS * 0.45 && (gal.v <= 0 || gal.s >= tr.totalS - 1)) {
+            gal.s = Math.min(gal.s, tr.totalS);
+            gal.v = 0;
+            gal.pauseT = 0.9;
+          } else if (gal.step === 3 && gal.s >= tr.totalS) {
+            gal.s = tr.totalS;
+            gal.pauseT = 0.6;
+          }
+        }
+
+        const pos = sampleTrack(tr.pts, Math.min(tr.totalS, gal.s));
+
+        // Release height dashed line
+        ctx.strokeStyle = '#AEA59B'; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(tr.x0 - 12, tr.yTop); ctx.lineTo(w - 24, tr.yTop); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#857C73'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('Release height h', tr.x0, tr.yTop - 10);
+
+        const vMaxPx = Math.sqrt(2 * gPx * (tr.yBot - tr.yTop));
+        const vDisp = Math.min(4.0, (Math.max(0, gal.v) / vMaxPx) * 4.0);
+        ctx.textAlign = 'right'; ctx.fillStyle = '#5A7357'; ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.fillText(`Speed v = ${vDisp.toFixed(2)} m s⁻¹`, w - 24, tr.yTop - 10);
+
+        // Smooth Curved Rail
+        ctx.strokeStyle = gal.step === 3 ? '#5A7357' : '#6B635A'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+        ctx.beginPath();
+        tr.pts.forEach((p, idx) => { if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+        ctx.stroke();
+
+        // Ball resting smoothly on curved rail
+        ctx.fillStyle = gal.step === 3 ? '#5A7357' : '#476885';
+        ctx.beginPath(); ctx.arc(pos.x, pos.y - 8.5, 8.5, 0, Math.PI * 2); ctx.fill();
+        if (gal.step === 3 && pos.x > tr.x1) {
+          drawArrow(ctx, pos.x + 12, pos.y - 8.5, pos.x + 54, pos.y - 8.5, '#5A7357', 2.2);
+        }
+
+        const phaseTxt = pos.x < tr.x1
+          ? 'Speeding up smoothly along curved rail'
+          : (gal.step === 3 ? 'Flat frictionless rail · Constant velocity forever (Fnet = 0)' : 'Slowing smoothly back to rest at height h');
+        ctx.fillStyle = '#4E4740'; ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(phaseTxt, w / 2, h - 14);
+      }
+
+      /* 3. VIRTUAL LAB 3.1: F = ma (WITH LIVE VISUAL WEIGHTS & MASSES) */
+      const fmaCanvas = document.getElementById('fmaCanvas');
+      const fmaPartABtn = document.getElementById('fmaPartABtn');
+      const fmaPartBBtn = document.getElementById('fmaPartBBtn');
+      const fmaStage1Btn = document.getElementById('fmaStage1Btn');
+      const fmaStage2Btn = document.getElementById('fmaStage2Btn');
+      const fmaStage1Panel = document.getElementById('fmaStage1Panel');
+      const fmaStage2Panel = document.getElementById('fmaStage2Panel');
+      const fmaSlider = document.getElementById('fmaSlider');
+      const fmaSliderLbl = document.getElementById('fmaSliderLbl');
+      const fmaSliderVal = document.getElementById('fmaSliderVal');
+      const fmaBadge = document.getElementById('fmaBadge');
+      const fmaTableHead = document.getElementById('fmaTableHead');
+      const fmaTableBody = document.getElementById('fmaTableBody');
+      const fma = { part: 'A', val: 2, records: [], phase: 0 };
+
+      function setFmaStage(st) {
+        const s1 = st === 1;
+        fmaStage1Panel.classList.toggle('hidden', !s1);
+        fmaStage2Panel.classList.toggle('hidden', s1);
+        fmaStage1Btn.classList.toggle('accent-active', s1);
+        fmaStage2Btn.classList.toggle('accent-active', !s1);
+        if (!s1) drawFma(0);
+      }
+      function renderFmaTable() {
+        fmaTableHead.innerHTML = fma.part === 'A'
+          ? '<tr class="hairline-b text-slate-500 font-sans uppercase"><th class="py-1.5 px-3">Force F (N)</th><th class="py-1.5 px-3">Total Mass M (kg)</th><th class="py-1.5 px-3">Accel. a (m s⁻²)</th><th class="py-1.5 px-3">Ratio F / a</th></tr>'
+          : '<tr class="hairline-b text-slate-500 font-sans uppercase"><th class="py-1.5 px-3">Total Mass M (kg)</th><th class="py-1.5 px-3">1 / M (kg⁻¹)</th><th class="py-1.5 px-3">Accel. a (m s⁻²)</th><th class="py-1.5 px-3">Product M·a</th></tr>';
+        if (fma.records.length === 0) {
+          fmaTableBody.innerHTML = '<tr><td colspan="4" class="py-2.5 px-3 text-center font-sans text-slate-400">Move the slider and tap "Record Reading" (or Auto-Collect) to plot points.</td></tr>';
+          return;
+        }
+        fmaTableBody.innerHTML = fma.records.map(r => fma.part === 'A'
+          ? `<tr><td class="py-1.5 px-3">${r.F.toFixed(1)}</td><td class="py-1.5 px-3">${r.M.toFixed(1)}</td><td class="py-1.5 px-3">${r.a.toFixed(2)}</td><td class="py-1.5 px-3 text-teal-700 font-semibold">${(r.F / r.a).toFixed(2)} kg</td></tr>`
+          : `<tr><td class="py-1.5 px-3">${r.M.toFixed(1)}</td><td class="py-1.5 px-3">${(1 / r.M).toFixed(2)}</td><td class="py-1.5 px-3">${r.a.toFixed(2)}</td><td class="py-1.5 px-3 text-teal-700 font-semibold">${(r.M * r.a).toFixed(1)} N</td></tr>`
+        ).join('');
+      }
+      function setFmaPart(p) {
+        fma.part = p; fma.records = [];
+        fmaPartABtn.classList.toggle('active', p === 'A');
+        fmaPartBBtn.classList.toggle('active', p === 'B');
+        fmaSlider.min = 1; fmaSlider.max = 5; fmaSlider.step = 1; fmaSlider.value = 2; fma.val = 2;
+        fmaBadge.textContent = p === 'A' ? 'Part A: Vary Force F (Constant M = 2.0 kg)' : 'Part B: Vary Total Mass M (Constant F = 4.0 N)';
+        fmaSliderLbl.textContent = p === 'A' ? 'Transfer Slotted Weights to Hanger (F = 1..5 N, Total M = 2.0 kg constant)' : 'Stack Extra Masses on Trolley (M = 1..5 kg, Force F = 4.0 N constant)';
+        updateFmaText(); renderFmaTable();
+      }
+      function updateFmaText() {
+        const F = fma.part === 'A' ? fma.val : 4.0;
+        const M = fma.part === 'A' ? 2.0 : fma.val;
+        const a = F / M;
+        fmaSliderVal.textContent = fma.part === 'A'
+          ? `F = ${F.toFixed(1)} N (${F} hanging weights) · a = ${a.toFixed(2)} m s⁻²`
+          : `M = ${M.toFixed(1)} kg (${M} trolley blocks) · a = ${a.toFixed(2)} m s⁻²`;
+      }
+      function recordFma(overrideVal) {
+        const v = overrideVal !== undefined ? overrideVal : fma.val;
+        const F = fma.part === 'A' ? v : 4.0, M = fma.part === 'A' ? 2.0 : v, a = F / M;
+        if (!fma.records.some(r => Math.abs(r.F - F) < 0.05 && Math.abs(r.M - M) < 0.05)) fma.records.push({ F, M, a });
+        renderFmaTable();
+      }
+      function drawFma(dt) {
+        if (fmaStage2Panel.classList.contains('hidden')) return;
+        const F = fma.part === 'A' ? fma.val : 4.0;
+        const M = fma.part === 'A' ? 2.0 : fma.val;
+        const a = F / M;
+        fma.phase = (fma.phase + dt * (0.22 + a * 0.22)) % 1;
+
+        const { ctx, w, h } = fitCanvas(fmaCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const splitX = w * 0.48;
+        const trackY = h * 0.56, edgeX = splitX - 54;
+        // Runway + pulley
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(22, trackY); ctx.lineTo(edgeX, trackY); ctx.stroke();
+        ctx.fillStyle = '#FFFDF9'; ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(edgeX + 9, trackY, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Animated Trolley (position = 1/2 a t^2)
+        const travel = (fma.phase * fma.phase) * Math.max(40, edgeX - 130);
+        const tx = 30 + travel;
+        ctx.fillStyle = 'rgba(71,104,133,0.16)'; ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.8;
+        ctx.fillRect(tx, trackY - 32, 66, 24); ctx.strokeRect(tx, trackY - 32, 66, 24);
+        ctx.fillStyle = '#3A3530';
+        ctx.beginPath(); ctx.arc(tx + 14, trackY - 4, 4.5, 0, Math.PI * 2); ctx.arc(tx + 52, trackY - 4, 4.5, 0, Math.PI * 2); ctx.fill();
+
+        // Dynamic Masses stacked ON trolley!
+        const trolleyBlocks = fma.part === 'A' ? (5 - fma.val) : fma.val;
+        for (let b = 0; b < trolleyBlocks; b++) {
+          ctx.fillStyle = '#D5C2A8'; ctx.strokeStyle = '#996A36'; ctx.lineWidth = 1.2;
+          ctx.fillRect(tx + 14, trackY - 32 - (b + 1) * 9, 38, 8);
+          ctx.strokeRect(tx + 14, trackY - 32 - (b + 1) * 9, 38, 8);
+        }
+
+        // String to Pulley & Hanging Slotted Weights (visually responsive!)
+        const hangY = trackY + 26 + travel * 0.45;
+        ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(tx + 66, trackY - 10); ctx.lineTo(edgeX + 9, trackY - 10); ctx.moveTo(edgeX + 19, trackY); ctx.lineTo(edgeX + 19, hangY); ctx.stroke();
+
+        const hangBlocks = fma.part === 'A' ? fma.val : 4;
+        for (let b = 0; b < hangBlocks; b++) {
+          ctx.fillStyle = 'rgba(184,86,66,0.22)'; ctx.strokeStyle = '#B85642'; ctx.lineWidth = 1.3;
+          ctx.fillRect(edgeX + 5, hangY + b * 10, 28, 9);
+          ctx.strokeRect(edgeX + 5, hangY + b * 10, 28, 9);
+        }
+
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`Trolley (${trolleyBlocks} blocks) · Hanger (${hangBlocks} weights) · a = ${a.toFixed(2)} m s⁻²`, splitX / 2, 22);
+
+        // Right: Synchronised Graph
+        const gx = splitX + 46, gw = w - gx - 24, gy = 36, gh = h - 78;
+        ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+
+        const xMax = fma.part === 'A' ? 5.5 : 1.1, yMax = fma.part === 'A' ? 3.0 : 4.5;
+        const xToPx = (xv) => gx + (xv / xMax) * gw, yToPy = (yv) => gy + gh - (yv / yMax) * gh;
+
+        ctx.fillStyle = '#5A7357'; ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(fma.part === 'A' ? 'a vs. F (Straight Line → a ∝ F)' : 'a vs. 1/M (Straight Line → a ∝ 1/M)', gx, 20);
+        ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(xToPx(0), yToPy(0)); ctx.lineTo(xToPx(fma.part === 'A' ? 5.2 : 1.05), yToPy(fma.part === 'A' ? 2.6 : 4.2)); ctx.stroke();
+
+        fma.records.forEach(r => {
+          const px = xToPx(fma.part === 'A' ? r.F : 1 / r.M), py = yToPy(r.a);
+          ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(px - 4, py - 4); ctx.lineTo(px + 4, py + 4); ctx.moveTo(px + 4, py - 4); ctx.lineTo(px - 4, py + 4); ctx.stroke();
+        });
+        ctx.fillStyle = '#B85642';
+        ctx.beginPath(); ctx.arc(xToPx(fma.part === 'A' ? F : 1 / M), yToPy(a), 5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#6B635A'; ctx.font = '10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(fma.part === 'A' ? 'Pulling Force F (N)' : '1 / Total Mass (kg⁻¹)', gx + gw / 2, h - 12);
+        ctx.save(); ctx.translate(gx - 28, gy + gh / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('Acceleration a (m s⁻²)', 0, 0); ctx.restore();
+      }
+
+      fmaPartABtn.addEventListener('click', () => setFmaPart('A'));
+      fmaPartBBtn.addEventListener('click', () => setFmaPart('B'));
+      fmaStage1Btn.addEventListener('click', () => setFmaStage(1));
+      fmaStage2Btn.addEventListener('click', () => setFmaStage(2));
+      document.getElementById('fmaGoStage2Btn').addEventListener('click', () => setFmaStage(2));
+      document.getElementById('fmaBackStage1Btn').addEventListener('click', () => setFmaStage(1));
+      fmaSlider.addEventListener('input', () => { fma.val = Number(fmaSlider.value); updateFmaText(); });
+      document.getElementById('fmaRecordBtn').addEventListener('click', () => recordFma());
+      document.getElementById('fmaAutoBtn').addEventListener('click', () => { fma.records = []; [1, 2, 3, 4, 5].forEach(v => recordFma(v)); });
+      document.getElementById('fmaClearBtn').addEventListener('click', () => { fma.records = []; renderFmaTable(); });
+      setFmaPart('A'); setFmaStage(1);
+
+      /* 4. INTERACTIVE FIGURE 3.3: 4 MULTI-BODY SYSTEMS LAB */
+      const sysCanvas = document.getElementById('sysCanvas');
+      const sysBtns = Array.from(document.querySelectorAll('#sysBtnGroup button'));
+      const sysBadge = document.getElementById('sysBadge');
+      const sysM1 = document.getElementById('sysM1'), sysM2 = document.getElementById('sysM2'), sysF = document.getElementById('sysF');
+      const sysFWrap = document.getElementById('sysFWrap');
+      const sysEqOut = document.getElementById('sysEqOut'), sysAccOut = document.getElementById('sysAccOut');
+      const sysIntLbl = document.getElementById('sysIntLbl'), sysIntOut = document.getElementById('sysIntOut');
+      const sys = { mode: 'push', phase: 0 };
+
+      function drawSys(dt) {
+        const m1 = Number(sysM1.value), m2 = Number(sysM2.value), F = Number(sysF.value);
+        document.getElementById('sysM1Val').textContent = `${m1.toFixed(1)} kg`;
+        document.getElementById('sysM2Val').textContent = `${m2.toFixed(1)} kg`;
+        document.getElementById('sysFVal').textContent = `${F} N`;
+        sysFWrap.classList.toggle('opacity-40', sys.mode === 'pulley');
+
+        let a = 0, fInt = 0;
+        if (sys.mode === 'pulley') {
+          a = (m2 * 9.81) / (m1 + m2); fInt = m1 * a;
+          sysBadge.textContent = 'Hanging Over Table Edge (Pulley)';
+          sysEqOut.textContent = 'm₂g = (m₁ + m₂)a'; sysIntLbl.textContent = 'String Tension (T = m₁a)';
+        } else if (sys.mode === 'push') {
+          a = F / (m1 + m2); fInt = m2 * a;
+          sysBadge.textContent = 'Two Blocks Pushed Together';
+          sysEqOut.textContent = 'F = (m₁ + m₂)a'; sysIntLbl.textContent = 'Contact Force (N = m₂a)';
+        } else if (sys.mode === 'stack') {
+          a = F / (m1 + m2); fInt = m2 * a;
+          sysBadge.textContent = 'Stacked Blocks (Moving Together)';
+          sysEqOut.textContent = 'F = (m₁ + m₂)a'; sysIntLbl.textContent = 'Static Friction on Top (f = m₂a)';
+        } else {
+          a = F / (m1 + m2); fInt = m1 * a;
+          sysBadge.textContent = 'String on Horizontal Table';
+          sysEqOut.textContent = 'F = (m₁ + m₂)a'; sysIntLbl.textContent = 'String Tension (T = m₁a)';
+        }
+        sysAccOut.textContent = `${a.toFixed(2)} m s⁻²`;
+        sysIntOut.textContent = `${fInt.toFixed(1)} N`;
+
+        sys.phase = (sys.phase + dt * Math.min(2.0, 0.32 + a * 0.14)) % 1;
+        const shift = (sys.phase * sys.phase) * 80;
+        const { ctx, w, h } = fitCanvas(sysCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const floorY = h - 46;
+        ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+
+        if (sys.mode === 'push') {
+          ctx.strokeStyle = '#857C73'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(30, floorY); ctx.lineTo(w - 30, floorY); ctx.stroke();
+          const x1 = w * 0.28 + shift, w1 = 76, h1 = 54, w2 = 58, h2 = 44;
+          ctx.fillStyle = 'rgba(71,104,133,0.16)'; ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.8;
+          ctx.fillRect(x1, floorY - h1, w1, h1); ctx.strokeRect(x1, floorY - h1, w1, h1);
+          ctx.fillStyle = '#476885'; ctx.fillText(`A (${m1}kg)`, x1 + w1 / 2, floorY - h1 / 2 + 4);
+          const x2 = x1 + w1;
+          ctx.fillStyle = 'rgba(90,115,87,0.18)'; ctx.strokeStyle = '#5A7357';
+          ctx.fillRect(x2, floorY - h2, w2, h2); ctx.strokeRect(x2, floorY - h2, w2, h2);
+          ctx.fillStyle = '#5A7357'; ctx.fillText(`B (${m2}kg)`, x2 + w2 / 2, floorY - h2 / 2 + 4);
+          drawArrow(ctx, x1 - 58, floorY - h1 / 2, x1 - 4, floorY - h1 / 2, '#B85642', 2.8);
+          ctx.fillStyle = '#B85642'; ctx.fillText(`F = ${F} N`, x1 - 34, floorY - h1 / 2 - 10);
+          ctx.fillStyle = '#996A36'; ctx.fillText(`Contact push N = ${fInt.toFixed(1)} N between A & B`, w / 2, 26);
+        } else if (sys.mode === 'stack') {
+          ctx.strokeStyle = '#857C73'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(30, floorY); ctx.lineTo(w - 30, floorY); ctx.stroke();
+          const x1 = w * 0.30 + shift, w1 = 110, h1 = 48, w2 = 66, h2 = 38;
+          ctx.fillStyle = 'rgba(71,104,133,0.16)'; ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.8;
+          ctx.fillRect(x1, floorY - h1, w1, h1); ctx.strokeRect(x1, floorY - h1, w1, h1);
+          ctx.fillStyle = '#476885'; ctx.fillText(`Bottom A (${m1}kg)`, x1 + w1 / 2, floorY - h1 / 2 + 4);
+          const x2 = x1 + (w1 - w2) / 2;
+          ctx.fillStyle = 'rgba(90,115,87,0.18)'; ctx.strokeStyle = '#5A7357';
+          ctx.fillRect(x2, floorY - h1 - h2, w2, h2); ctx.strokeRect(x2, floorY - h1 - h2, w2, h2);
+          ctx.fillStyle = '#5A7357'; ctx.fillText(`Top B (${m2}kg)`, x2 + w2 / 2, floorY - h1 - h2 / 2 + 4);
+          drawArrow(ctx, x1 + w1 + 4, floorY - h1 / 2, x1 + w1 + 60, floorY - h1 / 2, '#B85642', 2.8);
+          ctx.fillStyle = '#B85642'; ctx.fillText(`F = ${F} N`, x1 + w1 + 36, floorY - h1 / 2 - 10);
+          ctx.fillStyle = '#996A36'; ctx.fillText(`Forward static friction f = ${fInt.toFixed(1)} N accelerates Top B`, w / 2, 26);
+        } else if (sys.mode === 'string') {
+          ctx.strokeStyle = '#857C73'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(30, floorY); ctx.lineTo(w - 30, floorY); ctx.stroke();
+          const x1 = w * 0.22 + shift, w1 = 68, h1 = 46, gap = 64, w2 = 68, h2 = 46;
+          ctx.fillStyle = 'rgba(71,104,133,0.16)'; ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.8;
+          ctx.fillRect(x1, floorY - h1, w1, h1); ctx.strokeRect(x1, floorY - h1, w1, h1);
+          ctx.fillStyle = '#476885'; ctx.fillText(`A (${m1}kg)`, x1 + w1 / 2, floorY - h1 / 2 + 4);
+          const x2 = x1 + w1 + gap;
+          ctx.fillStyle = 'rgba(90,115,87,0.18)'; ctx.strokeStyle = '#5A7357';
+          ctx.fillRect(x2, floorY - h2, w2, h2); ctx.strokeRect(x2, floorY - h2, w2, h2);
+          ctx.fillStyle = '#5A7357'; ctx.fillText(`B (${m2}kg)`, x2 + w2 / 2, floorY - h2 / 2 + 4);
+          ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(x1 + w1, floorY - h1 / 2); ctx.lineTo(x2, floorY - h2 / 2); ctx.stroke();
+          ctx.fillStyle = '#996A36'; ctx.fillText(`T = ${fInt.toFixed(1)} N`, x1 + w1 + gap / 2, floorY - h1 / 2 - 10);
+          drawArrow(ctx, x2 + w2 + 4, floorY - h2 / 2, x2 + w2 + 60, floorY - h2 / 2, '#B85642', 2.8);
+          ctx.fillStyle = '#B85642'; ctx.fillText(`F = ${F} N`, x2 + w2 + 34, floorY - h2 / 2 - 10);
+        } else {
+          const tableY = h * 0.44, edgeX = w * 0.64;
+          ctx.fillStyle = '#EFEAE1'; ctx.strokeStyle = '#857C73'; ctx.lineWidth = 2;
+          ctx.fillRect(36, tableY, edgeX - 36, h - tableY - 12); ctx.strokeRect(36, tableY, edgeX - 36, h - tableY - 12);
+          ctx.fillStyle = '#FFFDF9'; ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(edgeX + 10, tableY, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          const x1 = edgeX - 190 + shift * 0.85, w1 = 68, h1 = 44;
+          ctx.fillStyle = 'rgba(71,104,133,0.16)'; ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.8;
+          ctx.fillRect(x1, tableY - h1, w1, h1); ctx.strokeRect(x1, tableY - h1, w1, h1);
+          ctx.fillStyle = '#476885'; ctx.fillText(`A (${m1}kg)`, x1 + w1 / 2, tableY - h1 / 2 + 4);
+          const y2 = tableY + 34 + shift * 0.85, w2 = 52, h2 = 40;
+          ctx.fillStyle = 'rgba(90,115,87,0.18)'; ctx.strokeStyle = '#5A7357';
+          ctx.fillRect(edgeX + 22 - w2 / 2, y2, w2, h2); ctx.strokeRect(edgeX + 22 - w2 / 2, y2, w2, h2);
+          ctx.fillStyle = '#5A7357'; ctx.fillText(`B (${m2}kg)`, edgeX + 22, y2 + h2 / 2 + 4);
+          ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(x1 + w1, tableY - 12); ctx.lineTo(edgeX + 10, tableY - 12); ctx.moveTo(edgeX + 22, tableY); ctx.lineTo(edgeX + 22, y2); ctx.stroke();
+          ctx.fillStyle = '#996A36'; ctx.fillText(`Tension T = ${fInt.toFixed(1)} N  ·  Weight m₂g = ${(m2 * 9.81).toFixed(1)} N`, w / 2, 24);
+        }
+      }
+      sysBtns.forEach(b => b.addEventListener('click', () => { sys.mode = b.dataset.sys; sys.phase = 0; sysBtns.forEach(x => x.classList.toggle('active', x === b)); }));
+
+      let lastTs = 0;
+      function loop(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        drawGalileo(dt);
+        drawFma(dt);
+        drawSys(dt);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+      window.addEventListener('resize', drawVecLab);
+
+      /* 5. WORKED EXAMPLES, QUIZZES & MISCONCEPTION BUSTERS */
+      document.querySelectorAll('[data-example]').forEach(box => {
+        const steps = Array.from(box.querySelectorAll('.step-item'));
+        const hint = box.querySelector('.ex-hint');
+        let shown = 0;
+        function sync() {
+          steps.forEach((s, idx) => s.classList.toggle('step-hidden', idx >= shown));
+          if (hint) hint.classList.toggle('hidden', shown >= steps.length);
+        }
+        box.querySelector('.ex-next')?.addEventListener('click', () => { if (shown < steps.length) shown++; sync(); });
+        box.querySelector('.ex-all')?.addEventListener('click', () => { shown = steps.length; sync(); });
+        box.querySelector('.ex-reset')?.addEventListener('click', () => { shown = 0; sync(); });
+      });
+
+      const quizNotes = {
+        q30: 'Correct! Action–reaction pairs always swap the two objects ("A on B" ↔ "B on A") and share the same physical nature: F₁ & F₃ (normal contact pair) or F₂ & F₄ (gravitational pair).',
+        q31: 'Exactly right! Since Block B accelerates downward, m₂g must exceed T so that m₂g − T = m₂a > 0.'
+      };
+      document.querySelectorAll('[data-quiz]').forEach(q => {
+        const key = q.dataset.quiz;
+        const opts = Array.from(q.querySelectorAll('.quiz-opt'));
+        const fb = q.querySelector('.quiz-feedback');
+        opts.forEach(btn => {
+          btn.addEventListener('click', () => {
+            opts.forEach(o => o.classList.remove('correct', 'wrong'));
+            const ok = btn.dataset.correct === 'true';
+            btn.classList.add(ok ? 'correct' : 'wrong');
+            fb.classList.remove('hidden');
+            fb.innerHTML = ok
+              ? `<span class="text-teal-700 font-semibold">Correct.</span> ${quizNotes[key]}`
+              : `<span class="text-red-600 font-semibold">Not quite.</span> Check which two objects are interacting in each force.`;
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-myth]').forEach(card => {
+        const btns = Array.from(card.querySelectorAll('.myth-btn'));
+        const reveal = card.querySelector('.myth-reveal');
+        const verdict = card.querySelector('.myth-verdict');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('picked-right', 'picked-trap'));
+            const isMythBtn = btn.dataset.guess === 'myth';
+            btn.classList.add(isMythBtn ? 'picked-right' : 'picked-trap');
+            if (verdict) {
+              verdict.innerHTML = isMythBtn
+                ? '<strong style="color:#5A7357">Sharp instinct — it is a myth!</strong> '
+                : '<strong style="color:#B85642">Good guess — that is the exact trap most students fall into!</strong> ';
+            }
+            if (reveal) reveal.classList.remove('hidden');
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

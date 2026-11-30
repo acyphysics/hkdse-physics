@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE Physics · Book 2 Ch. 7: Linear Momentum &amp; Collisions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --paper: #FFFDF9;
+      --ink: #3A3530;
+      --body: #4E4740;
+      --muted: #857C73;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+      --accent-soft: #EFF4EE;
+      --hinoki: #A6763E;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--body);
+      font-family: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif;
+      font-size: 16px;
+      line-height: 1.92;
+      letter-spacing: 0.012em;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Shippori Mincho', 'Newsreader', Georgia, serif;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    h1 { font-weight: 600 !important; line-height: 1.3 !important; }
+    h2 { font-weight: 600 !important; line-height: 1.38 !important; }
+    h3 { font-weight: 500 !important; line-height: 1.45 !important; }
+
+    .text-slate-900 { color: #3A3530 !important; }
+    .text-slate-800 { color: #4A433C !important; }
+    .text-slate-700 { color: #544D46 !important; }
+    .text-slate-600 { color: #6E665E !important; }
+    .text-slate-500 { color: #857C73 !important; }
+    .text-slate-400 { color: #9E958C !important; }
+    .text-slate-300 { color: #D4CCC0 !important; }
+    .bg-white, .bg-white\/95 { background-color: rgba(255, 253, 249, 0.94) !important; }
+    .bg-slate-50, .bg-slate-50\/70 { background-color: #F4EFE6 !important; }
+    .bg-slate-100 { background-color: #EAE3D7 !important; }
+    .border-slate-200 { border-color: #E6DFD3 !important; }
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #E8E1D5 !important; }
+    .border-slate-900 { border-color: #5A524A !important; }
+
+    .text-teal-700, .text-teal-800 { color: #526B4F !important; }
+    .bg-teal-700 { background-color: #5A7357 !important; }
+    .bg-teal-50\/60 { background-color: #EFF4EE !important; }
+    .border-teal-700, .border-l-teal-700 { border-color: #5A7357 !important; }
+    .border-teal-200 { border-color: #D1DDD0 !important; }
+
+    .text-amber-700 { color: #996A36 !important; }
+    .border-amber-300 { border-color: #D8C5A8 !important; }
+    .text-indigo-700 { color: #4A6580 !important; }
+    .text-blue-600 { color: #476885 !important; }
+    .text-red-600 { color: #B85642 !important; }
+
+    header.sticky {
+      background-color: rgba(250, 247, 242, 0.92) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    header > div, main {
+      max-width: 1440px !important;
+      width: 100% !important;
+      padding-left: clamp(1.25rem, 3vw, 3.25rem) !important;
+      padding-right: clamp(1.25rem, 3vw, 3.25rem) !important;
+    }
+    article { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    figure svg, div > svg:not(.sqrt-svg) { max-height: 460px !important; width: 100% !important; height: auto !important; }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.93em;
+    }
+
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+
+    .math-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+    .math-var { font-family: 'Newsreader', Georgia, serif; font-style: italic; }
+
+    sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    sub { bottom: -0.24em; }
+    sup { top: -0.45em; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.22rem;
+      line-height: 1.2;
+    }
+    .frac-num { padding: 0 0.42rem 0.18rem; border-bottom: 1.6px solid var(--ink); text-align: center; width: 100%; }
+    .frac-den { padding: 0.16rem 0.38rem 0; text-align: center; }
+
+    .math-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.15rem 0;
+      padding: 1.15rem 1.5rem;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .zone-example .math-display { background: #FFFDF9; border-color: #E7DEC8; }
+    .math-display-key {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.25rem 0;
+      padding: 1.25rem 1.6rem;
+      background: var(--accent-soft);
+      border: 1px solid #CDDACC;
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .math-display .math-eq, .math-display-key .math-eq { font-size: 1.28rem; gap: 0.42rem; }
+    .math-align {
+      display: grid;
+      grid-template-columns: auto auto;
+      column-gap: 0.55rem;
+      row-gap: 0.78rem;
+      align-items: center;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .math-lhs { text-align: right; white-space: nowrap; }
+    .math-rhs { text-align: left; display: flex; align-items: center; flex-wrap: wrap; gap: 0.36rem; }
+    .math-note {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-left: 0.65rem;
+      font-style: normal;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: #D9D0C3;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2.5px solid var(--paper);
+      box-shadow: 0 1px 4px rgba(58, 53, 48, 0.22);
+      cursor: pointer;
+    }
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: var(--hot); }
+    input[type="range"].slider-cold::-webkit-slider-thumb { background: var(--cold); }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: var(--accent); }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 0.48rem 1.05rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      border: 1px solid #D9D1C3;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .ctrl-btn:hover { border-color: #9E9489; background: #F3EEE5; }
+    .ctrl-btn.active { background: var(--ink); border-color: var(--ink); color: #FAF7F2; }
+    .ctrl-btn.accent-active { background: var(--accent); border-color: var(--accent); color: #FAF7F2; }
+
+    .nav-pill {
+      white-space: nowrap;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+    .nav-pill:hover { color: var(--ink); }
+    .nav-pill.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+    .step-item { transition: opacity 0.25s ease; }
+    .step-hidden { display: none; }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 1.05rem;
+      border: 1px solid #DFD8CC;
+      border-radius: 8px;
+      background: var(--paper);
+      font-size: 0.93rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+      touch-action: manipulation;
+    }
+    .quiz-opt:hover { border-color: #A89E92; background: #F6F1E9; }
+    .quiz-opt.correct { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .quiz-opt.wrong { border-color: #B85642; background: #FBF1EE; color: #8B3B2B; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .zh-term { display: none; color: var(--muted); font-weight: 400; font-size: 0.86em; margin-left: 0.3rem; }
+    body.show-zh .zh-term { display: inline; }
+
+    canvas { display: block; width: 100%; }
+
+    .zone-lab {
+      background-color: #F2F5F0;
+      border: 1px solid #DCE4D8;
+      border-radius: 14px;
+      padding: 1.65rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-lab { padding: 2.1rem 2.25rem; } }
+    .zone-lab canvas { background-color: var(--paper); border-radius: 10px; border: 1px solid #E2E8DF; }
+
+    .zone-example {
+      background-color: #F5F0E6;
+      border: 1px solid #E5DBC9;
+      border-left: 3px solid var(--hinoki);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-example { padding: 1.85rem 2.15rem; } }
+
+    .zone-quiz {
+      background-color: #F1F4F7;
+      border: 1px solid #DCE2EA;
+      border-left: 3px solid var(--cold);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-quiz { padding: 1.85rem 2.15rem; } }
+
+    .zone-myth {
+      background-color: #FBF4F0;
+      border: 1px solid #EBD7CE;
+      border-left: 3.5px solid #B85642;
+      border-radius: 0 14px 14px 0;
+      padding: 1.45rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-myth { padding: 1.7rem 2.05rem; } }
+    .myth-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #DFC8BE;
+      border-radius: 8px;
+      background: #FFFDF9;
+      color: #3A3530;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .myth-btn:hover { border-color: #B85642; background: #F7ECE6; }
+    .myth-btn.picked-right { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .myth-btn.picked-trap { border-color: #B85642; background: #F8E5DF; color: #8B3B2B; }
+
+    .sec-bridge {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      background: #F4EFE6;
+      border-left: 2.5px solid #5A7357;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #4E4740;
+    }
+  
+    /* === UNIFIED IPAD & SMARTPHONE RESPONSIVE ERGONOMICS === */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, .ctrl-btn, .myth-btn, .nav-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+    header nav, .overflow-x-auto, .math-display, .math-display-key {
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Safe-area support for iPhone/iPad landscape notches & home bar */
+    header > div, main {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    main {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    /* Touch-friendly range sliders & buttons on iPad & phones */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 6px;
+        margin: 0.35rem 0;
+        touch-action: pan-y;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.9rem;
+      }
+      .myth-btn {
+        min-height: 44px;
+        padding: 0.7rem 0.95rem;
+      }
+      .nav-pill {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+    }
+    /* iPad portrait: keep stacked Worked Example diagrams compact so steps stay in view */
+    @media (max-width: 1023px) {
+      .zone-example svg {
+        max-height: 260px;
+      }
+    }
+    /* Smartphone (<= 640px): clean breathing room, scrollable wide math without left clipping */
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+        line-height: 1.78;
+      }
+      .zone-lab, .zone-example, .zone-quiz, .zone-myth {
+        padding: 1rem 0.95rem;
+        border-radius: 10px;
+      }
+      .math-display, .math-display-key {
+        padding: 0.85rem 0.9rem;
+        align-items: flex-start;
+      }
+      .math-display .math-eq, .math-display-key .math-eq {
+        font-size: 1.02rem;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+      .math-align {
+        font-size: 1.0rem;
+        column-gap: 0.4rem;
+        row-gap: 0.58rem;
+        margin: 0 auto;
+      }
+      .sec-bridge {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.86rem;
+      }
+      header .h-14 {
+        height: auto;
+        min-height: 3.25rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+    }
+  
+    /* === UNIFIED DIAGRAM FONT & WORKED-EXAMPLE SCALE === */
+    svg text {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    .zone-example svg {
+      max-height: 195px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Japanese Minimalist Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur hairline-b">
+    <div class="mx-auto">
+      <div class="flex items-center justify-between h-14 gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="index.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-teal-700 hover:border-slate-900 hover:text-slate-900 transition shrink-0 whitespace-nowrap">Contents</a>
+          <span class="text-slate-300 hidden sm:inline">/</span>
+          <span class="text-sm font-medium text-slate-900 truncate">Book 2 · Ch. 7 Linear Momentum &amp; Collisions</span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="motion-ch6-work-energy.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 6 Work, Energy &amp; Power">&larr; Prev</a>
+          <a href="motion-ch8-projectile.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 8 Projectile Motion">Next &rarr;</a>
+          <button id="zhToggleBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Toggle Chinese key terms">
+            EN / 繁中
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Chapter sections" class="flex items-center gap-1 sm:gap-3 overflow-x-auto no-scrollbar -mb-px">
+        <a href="#sec-7-1" class="nav-pill active" data-section="sec-7-1">7.1 Momentum</a>
+        <a href="#sec-7-2" class="nav-pill" data-section="sec-7-2">7.2 2nd Law &amp; F–t Graph</a>
+        <a href="#sec-7-3" class="nav-pill" data-section="sec-7-3">7.3 3rd Law</a>
+        <a href="#sec-7-4" class="nav-pill" data-section="sec-7-4">7.4 Conservation of Momentum</a>
+        <a href="#sec-7-5" class="nav-pill" data-section="sec-7-5">7.5 Collisions &amp; Lab</a>
+        <a href="#sec-7-6" class="nav-pill" data-section="sec-7-6">7.6 Classical Examples</a>
+      </nav>
+    </div>
+    <div class="h-[2px] w-full bg-slate-100">
+      <div id="readProgress" class="h-full bg-teal-700 transition-all duration-150" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="mx-auto pt-10 pb-24">
+
+    <!-- Chapter Title Block -->
+    <section class="pb-10 hairline-b">
+      <p class="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-2">HKDSE Physics · Book 2: Force &amp; Motion · Chapter 7</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight mb-4">
+        Linear Momentum &amp; Collisions
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        When two cars collide or a rocket fires its thrusters, mechanical energy is lost to heat, sound, and deformation—yet one remarkable vector quantity stays <strong>strictly conserved</strong>. Here we connect <strong>linear momentum</strong> to Newton's Second and Third Laws, master <strong>Force–Time graphs</strong>, and analyse every type of collision.
+      </p>
+      <div data-bridge="from" class="mt-6 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Connecting from Chapter 6</span>
+        In Chapter 6, Conservation of Mechanical Energy solved curved-path problems effortlessly when friction was negligible. During violent collisions or explosions, however, kinetic energy is <em>not</em> conserved—so we turn to a deeper law that holds even when energy turns into heat: <strong>Conservation of Linear Momentum</strong>.
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7.1: DEFINITION & FORMULA OF MOMENTUM             -->
+    <!-- ========================================================= -->
+    <article id="sec-7-1" class="hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 7.1</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Linear Momentum: Definition &amp; Formula
+          <span class="zh-term">線動量的定義與公式</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          Why is a slow-rolling 10-tonne truck just as difficult to stop as a fast-moving 10 g bullet? Because stopping a moving object depends on <em>both</em> its <strong>mass (<span class="math-var">m</span>)</strong> and its <strong>velocity (<span class="math-var">v</span>)</strong>. We combine them into a single vector quantity called <strong class="text-slate-900 font-semibold">linear momentum (<span class="math-var">p</span>)</strong><span class="zh-term">（線動量）</span>:
+        </p>
+
+        <div class="math-display-key">
+          <div class="math-eq"><span><span class="math-var">p</span></span><span>=</span><span><span class="math-var">mv</span></span><span class="math-note">(SI unit: kg m s<sup>&minus;1</sup> or N s · vector in direction of <span class="math-var">v</span>)</span></div>
+        </div>
+
+        <div class="bg-slate-50/80 border border-slate-200 border-l-[3px] border-l-teal-700 rounded-r-xl p-4 text-sm text-slate-700 space-y-2">
+          <p class="font-semibold text-slate-900">Wait — What <em>Actually</em> Is <span class="math-var">mv</span>? Why Did Physicists Invent This Quantity?</p>
+          <p class="leading-relaxed">
+            In physics, you are completely free to combine measurements in any way you like—you could invent <span class="font-mono-num"><span class="math-var">m</span> + <span class="math-var">v</span></span>, <span class="font-mono-num"><span class="math-var">m</span><sup>2</sup><span class="math-var">v</span></span>, or <span class="font-mono-num"><span class="math-var">m</span> / <span class="math-var">v</span></span> tomorrow! A mathematical combination only earns a special name when it turns out to have <strong>deep physical significance</strong>—meaning it obeys a simple, universal law of nature.
+          </p>
+          <p class="leading-relaxed">
+            Out of all possible combinations of mass and velocity, the exact product <strong><span class="math-var">mv</span></strong> turned out to be special for two remarkable reasons: (1) a net force changes <span class="math-var">mv</span> directly over time (<span class="math-var">F</span><sub>net</sub> = &Delta;(<span class="math-var">mv</span>)/<span class="math-var">t</span>), and (2) during any isolated collision or explosion, the total <span class="math-var">mv</span> of the system stays <strong>strictly constant</strong>—even when energy turns into heat and sound. Just as &frac12;<span class="math-var">mv</span><sup>2</sup> earned the name <em>kinetic energy</em> because it tracks work done, <span class="math-var">mv</span> earned the name <strong>momentum</strong> because nature conserves it!
+          </p>
+        </div>
+
+        <p>
+          Because momentum is a <strong>vector</strong>, you must always <strong>declare a positive direction (+)</strong> in 1D problems! When an object's velocity changes from <span class="math-var">u</span> to <span class="math-var">v</span>, its <strong class="text-slate-900 font-semibold">change in momentum (&Delta;<span class="math-var">p</span>)</strong> is:
+        </p>
+
+        <div class="math-display">
+          <div class="math-eq"><span>&Delta;<span class="math-var">p</span></span><span>=</span><span><span class="math-var">mv</span> &minus; <span class="math-var">mu</span></span></div>
+        </div>
+
+        <div class="pl-4 border-l-2 border-amber-600 bg-amber-50/60 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+          <strong>Crucial Rebound Rule:</strong> When a ball bounces back off a wall, its velocity <em>reverses sign</em>! A rebounding collision produces a <strong>much larger</strong> change in momentum than sticking to the wall, because subtracting a negative velocity <em>adds</em> their magnitudes.
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 7.1: REBOUNDING BALL -->
+      <div class="mt-8 zone-example" data-example="ex71">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 7.1 · Change in Momentum on Rebound</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Tennis Ball Bouncing Off a Vertical Wall</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A <span class="font-mono-num">0.20 kg</span> tennis ball travels horizontally to the right at <span class="font-mono-num">15 m s<sup>&minus;1</sup></span>, strikes a vertical wall, and rebounds horizontally to the left at <span class="font-mono-num">12 m s<sup>&minus;1</sup></span>. Find the change in momentum of the ball.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class="bg-white rounded-lg border border-slate-200 p-2.5">
+              <div class="flex justify-end gap-1.5 mb-1.5">
+                <button type="button" id="ex71PlayBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Pause</button>
+                <button type="button" id="ex71ReplayBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Replay</button>
+              </div>
+              <canvas id="ex71Canvas" class="h-[165px]"></canvas>
+            </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal the calculation.</p>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="step-item step-hidden">
+                <p><strong>Step 1 — Assign signs (taking right as positive +):</strong> <span class="math-var">u</span> = +15 m s<sup>&minus;1</sup>, <span class="math-var">v</span> = &minus;12 m s<sup>&minus;1</sup>.</p>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>Step 2 — Compute &Delta;<span class="math-var">p</span> = <span class="math-var">mv</span> &minus; <span class="math-var">mu</span>:</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs">&Delta;<span class="math-var">p</span></div><div class="math-rhs"><span>=</span><span>0.20(&minus;12) &minus; 0.20(+15)</span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span>&minus;2.4 &minus; 3.0</span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>&minus;5.4 kg m s<sup>&minus;1</sup></strong><span class="math-note">(5.4 kg m s<sup>&minus;1</sup> to the left)</span></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7.2: MOMENTUM, 2ND LAW & FORCE-TIME GRAPHS        -->
+    <!-- ========================================================= -->
+    <article id="sec-7-2" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 7.1 to 7.2:</strong> What <em>causes</em> an object's momentum to change? In fact, Newton originally wrote his Second Law in terms of <strong>momentum</strong>—revealing how impact force depends on contact time!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 7.2</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Momentum, Newton's Second Law &amp; Force–Time Graphs
+          <span class="zh-term">動量、牛頓第二定律與力－時間關係線圖</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          Substituting <span class="math-var">a</span> = (<span class="math-var">v</span> &minus; <span class="math-var">u</span>) / <span class="math-var">t</span> into Newton's Second Law (<span class="math-var">F</span><sub>net</sub> = <span class="math-var">ma</span>) gives its most general form: <strong>net force equals the rate of change of momentum</strong>:
+        </p>
+
+        <div class="math-display-key">
+          <div class="math-eq"><span><span class="math-var">F</span><sub>avg</sub></span><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">mv</span> &minus; <span class="math-var">mu</span></span><span class="frac-den"><span class="math-var">t</span></span></span><span>=</span><span class="frac"><span class="frac-num">&Delta;<span class="math-var">p</span></span><span class="frac-den"><span class="math-var">t</span></span></span><span class="math-note">(calculates the <strong>average</strong> net impact force over contact time <span class="math-var">t</span>)</span></div>
+        </div>
+
+        <div class="bg-teal-50/50 border border-teal-200/80 border-l-[3px] border-l-teal-700 rounded-r-xl p-4 text-sm text-slate-700">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <div class="lg:col-span-7 space-y-2">
+              <p class="font-semibold text-teal-800">Important — Why <span class="math-var">F</span> = &Delta;<span class="math-var">p</span> / <span class="math-var">t</span> Gives the <em>Average</em> Impact Force (<span class="math-var">F</span><sub>avg</sub>)</p>
+              <p class="leading-relaxed">
+                During a real collision (like a bat hitting a ball or a car hitting a barrier), the impact force is <em>never</em> constant: it starts at zero on first contact, surges to a sharp <strong>peak force (<span class="math-var">F</span><sub>max</sub>)</strong> at maximum compression, and falls smoothly back to zero.
+              </p>
+              <p class="leading-relaxed">
+                Look at the graph on the right: the <strong>shaded area under the real curve</strong> equals the total impulse &Delta;<span class="math-var">p</span>. When we divide &Delta;<span class="math-var">p</span> by the total contact time <span class="math-var">t</span>, we flatten that pulse into a dashed rectangle of the <strong>exact same area and base <span class="math-var">t</span></strong>—its height is the <strong>average impact force (<span class="math-var">F</span><sub>avg</sub>)</strong>. Notice that the peak above <span class="math-var">F</span><sub>avg</sub> exactly fills the two shaded corners below <span class="math-var">F</span><sub>avg</sub>, and <span class="math-var">F</span><sub>max</sub> is always much larger than <span class="math-var">F</span><sub>avg</sub>!
+              </p>
+            </div>
+            <div class="lg:col-span-5">
+              <figure class="bg-white rounded-lg border border-slate-200 p-2.5">
+                <svg viewBox="0 0 560 220" class="w-full h-auto" role="img" aria-label="Comparison graph showing real curved impact force pulse with peak Fmax and equal-area dashed rectangle of height Favg">
+                  <!-- Axes -->
+                  <line x1="68" y1="184" x2="520" y2="184" stroke="#3A3530" stroke-width="1.8"/><polygon points="528,184 518,179 518,189" fill="#3A3530"/>
+                  <line x1="68" y1="184" x2="68" y2="24" stroke="#3A3530" stroke-width="1.8"/><polygon points="68,16 63,26 73,26" fill="#3A3530"/>
+                  <text x="524" y="204" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A3530">Time t</text>
+                  <text x="60" y="28" text-anchor="end" font-size="11.5" font-weight="600" fill="#3A3530">F</text>
+                  <!-- Equal-area Favg rectangle -->
+                  <rect x="112" y="106" width="350" height="78" fill="rgba(71,104,133,0.11)" stroke="#476885" stroke-width="1.8" stroke-dasharray="6 4"/>
+                  <line x1="68" y1="106" x2="112" y2="106" stroke="#476885" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <text x="60" y="110" text-anchor="end" font-size="11.5" font-weight="700" fill="#476885">F<tspan dy="2.5" font-size="8.5">avg</tspan></text>
+                  <!-- Authentic smooth bell-like collision curve -->
+                  <path d="M 112,184 C 165,184 205,36 262,36 C 325,36 378,184 462,184 Z" fill="rgba(184,86,66,0.18)" stroke="#B85642" stroke-width="2.8"/>
+                  <!-- Peak callout -->
+                  <line x1="68" y1="36" x2="262" y2="36" stroke="#B85642" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <circle cx="262" cy="36" r="4.2" fill="#B85642"/>
+                  <text x="60" y="40" text-anchor="end" font-size="11.5" font-weight="700" fill="#B85642">F<tspan dy="2.5" font-size="8.5">max</tspan></text>
+                  <!-- Annotations -->
+                  <text x="262" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">Real pulse peak</text>
+                  <text x="287" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="#476885">Same Area = &Delta;p = F<tspan dy="2" font-size="8">avg</tspan><tspan dy="-2"> &times; t</tspan></text>
+                  <!-- Contact time brace -->
+                  <line x1="112" y1="196" x2="462" y2="196" stroke="#5A7357" stroke-width="1.6"/>
+                  <line x1="112" y1="190" x2="112" y2="202" stroke="#5A7357" stroke-width="1.6"/>
+                  <line x1="462" y1="190" x2="462" y2="202" stroke="#5A7357" stroke-width="1.6"/>
+                  <text x="287" y="212" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5A7357">Contact time t</text>
+                </svg>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <p>
+          Rearranging gives <strong class="text-slate-900 font-semibold">impulse (<span class="math-var">J</span>)</strong><span class="zh-term">（衝量）</span> = <span class="math-var">F</span><sub>avg</sub><span class="math-var">t</span> = &Delta;<span class="math-var">p</span>. For any realistic, curved collision pulse, the <strong class="text-slate-900 font-semibold">area under the Force–Time (<span class="math-var">F</span>–<span class="math-var">t</span>) curve</strong> always equals the total impulse &Delta;<span class="math-var">p</span>—and equals the area of the dashed rectangle <span class="math-var">F</span><sub>avg</sub> &times; <span class="math-var">t</span>.
+        </p>
+
+        <!-- Daily Examples Grid -->
+        <div class="pt-2">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-3">
+            Everyday Applications: Increasing Contact Time (<span class="math-var">t</span> &uarr;) to Reduce Average Impact Force (<span class="math-var">F</span><sub>avg</sub> &darr;)
+            <span class="zh-term">日常生活應用：延長撞擊時間以減小平均撞擊力</span>
+          </h3>
+          <p class="text-sm text-slate-600 mb-3">
+            In stopping or landing scenarios, the change in momentum &Delta;<span class="math-var">p</span> is fixed (from moving speed <span class="math-var">u</span> down to rest). Lengthening the impact time <span class="math-var">t</span> slashes <span class="math-var">F</span><sub>avg</sub> = &Delta;<span class="math-var">p</span> / <span class="math-var">t</span>:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+              <div class="font-semibold text-teal-700 mb-1">1. Car Airbags &amp; Crumple Zones</div>
+              <p class="text-slate-600 leading-relaxed">The car's front crumples and the airbag inflates so the driver decelerates over a longer time <span class="math-var">t</span> instead of stopping abruptly against the steering wheel, greatly reducing <span class="math-var">F</span><sub>avg</sub>.</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+              <div class="font-semibold text-teal-700 mb-1">2. Bending Knees &amp; Catching a Ball</div>
+              <p class="text-slate-600 leading-relaxed">Bending your knees when jumping down—or pulling your hands backward while catching a fast cricket/baseball—stretches <span class="math-var">t</span>, lowering the painful average force on your joints or palms.</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+              <div class="font-semibold text-teal-700 mb-1">3. Helmets, Boxing Gloves &amp; Bubble Wrap</div>
+              <p class="text-slate-600 leading-relaxed">Foam liners and air bubbles compress on impact, lengthening the stopping time <span class="math-var">t</span> so the average and peak forces stay below the fracture limit of a skull or fragile parcel.</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+              <div class="font-semibold text-teal-700 mb-1">4. High-Jump Mats &amp; Playground Rubber</div>
+              <p class="text-slate-600 leading-relaxed">Thick crash mats sink deeply beneath a falling athlete, turning a millisecond concrete impact into a gradual deceleration over tenths of a second.</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+              <div class="font-semibold text-teal-700 mb-1">5. Elastic Bungee Cord</div>
+              <p class="text-slate-600 leading-relaxed">An elastic cord stretches over several seconds to bring a jumper's downward momentum to zero gently, whereas a rigid rope would stop them in a split second with fatal <span class="math-var">F</span><sub>avg</sub>.</p>
+            </div>
+            <div class="bg-amber-50/50 rounded-xl border border-amber-200 p-3.5">
+              <div class="font-semibold text-amber-700 mb-1">6. Contrast: Follow-Through in Sports</div>
+              <p class="text-slate-600 leading-relaxed">In tennis, golf, or football, swinging <em>through</em> the ball increases contact time <span class="math-var">t</span> for a given swing force <span class="math-var">F</span><sub>avg</sub>, giving a <em>larger</em> impulse &Delta;<span class="math-var">p</span> = <span class="math-var">F</span><sub>avg</sub><span class="math-var">t</span> and higher launch speed!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 7.1: ANIMATED IMPACT & FORCE-TIME GRAPH -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 7.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Force–Time Graph &amp; Cushioning Safety Simulator</h3>
+          </div>
+          <span id="impBadge" class="text-xs font-mono-num font-semibold text-teal-700">Constant Impulse &Delta;p = 20 N s</span>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <button type="button" id="impHardBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Hard Concrete (t = 0.04 s)</button>
+          <button type="button" id="impSoftBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Foam Cushion / Airbag (t = 0.20 s)</button>
+          <button type="button" id="impPlayBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3.5">Drop &amp; Replay Impact</button>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="impCanvas" class="h-[245px] sm:h-[265px]"></canvas>
+        </div>
+        <div class="pt-4">
+          <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="impTime">Impact Contact Time (<span class="math-var">t</span>)</label><span id="impTimeVal" class="font-mono-num text-slate-900">0.20 s</span></div>
+          <input id="impTime" type="range" min="0.04" max="0.40" step="0.02" value="0.20" class="slider-cold" />
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4">
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Impulse (&Delta;<span class="math-var">p</span> = Area)</div>
+            <div class="text-sm sm:text-base font-mono-num font-semibold text-teal-700 mt-0.5">20.0 N s</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Contact Time (<span class="math-var">t</span>)</div>
+            <div id="impOutT" class="text-sm sm:text-base font-mono-num font-semibold text-slate-900 mt-0.5">0.20 s</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Average Force (<span class="math-var">F</span><sub>avg</sub>)</div>
+            <div id="impOutAvg" class="text-sm sm:text-base font-mono-num font-semibold text-blue-700 mt-0.5">100 N</div>
+          </div>
+          <div class="bg-red-50/70 rounded-lg border border-red-200 px-3 py-2 text-center">
+            <div class="text-[11px] font-medium text-red-700">Peak Force (<span class="math-var">F</span><sub>max</sub>)</div>
+            <div id="impOutPeak" class="text-sm sm:text-base font-mono-num font-bold text-red-700 mt-0.5">200 N</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 7.2: FORCE-TIME GRAPH -->
+      <div class="mt-8 zone-example" data-example="ex72">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 7.2 · Area Under a Force–Time Graph</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Kicking a Stationary Football</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A stationary <span class="font-mono-num">0.40 kg</span> football is kicked. Real impact curves are smooth bell-like pulses (as in Interactive Figure 7.1), but in exam questions we often model them as simple shapes so we can find the area without calculus. Here the force is modelled as a symmetric triangle reaching a peak of <span class="font-mono-num">240 N</span> over a total contact time of <span class="font-mono-num">0.050 s</span>. Find (a) the impulse delivered to the ball, (b) its launch speed, and (c) the <strong>average impact force</strong> exerted on the ball.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class="bg-white rounded-lg border border-slate-200 p-3">
+              <svg viewBox="0 0 560 185" class="w-full h-auto" role="img" aria-label="Triangular Force-Time graph rising from 0 to peak 240 N and returning to 0 at 0.050 s with shaded area representing impulse">
+                <line x1="90" y1="150" x2="490" y2="150" stroke="#3A3530" stroke-width="1.8"/><polygon points="498,150 488,145 488,155" fill="#3A3530"/>
+                <line x1="90" y1="150" x2="90" y2="24" stroke="#3A3530" stroke-width="1.8"/><polygon points="90,16 85,26 95,26" fill="#3A3530"/>
+                <text x="495" y="170" text-anchor="end" font-size="11" font-weight="600" fill="#3A3530">Time t (s)</text>
+                <text x="80" y="28" text-anchor="end" font-size="11" font-weight="600" fill="#3A3530">F (N)</text>
+                <!-- Shaded triangle -->
+                <polygon points="120,150 280,38 440,150" fill="#F2F5F0" stroke="#5A7357" stroke-width="2.6"/>
+                <line x1="90" y1="38" x2="280" y2="38" stroke="#857C73" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <text x="82" y="42" text-anchor="end" font-size="11" font-weight="600" fill="#5A7357">240</text>
+                <text x="120" y="168" text-anchor="middle" font-size="10.5" fill="#6B635A">0</text>
+                <text x="440" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3A3530">0.050</text>
+                <text x="280" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="#5A7357">Area = &Delta;p</text>
+              </svg>
+            </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal each part.</p>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="step-item step-hidden">
+                <p><strong>(a) Impulse equals the area of the <span class="math-var">F</span>–<span class="math-var">t</span> triangle:</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs">&Delta;<span class="math-var">p</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span>&times; base &times; height</span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span>&times; 0.050 &times; 240</span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>6.00 N s</strong></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(b) Launch speed from &Delta;<span class="math-var">p</span> = <span class="math-var">mv</span> &minus; 0:</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">v</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">&Delta;<span class="math-var">p</span></span><span class="frac-den"><span class="math-var">m</span></span></span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">6.00</span><span class="frac-den">0.40</span></span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>15.0 m s<sup>&minus;1</sup></strong></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(c) Average impact force <span class="math-var">F</span><sub>avg</sub> = &Delta;<span class="math-var">p</span> / <span class="math-var">t</span> (notice it is half the 240 N peak!):</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">F</span><sub>avg</sub></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">6.00</span><span class="frac-den">0.050</span></span><span>=</span><strong>120 N</strong><span class="math-note">(whereas <span class="math-var">F</span><sub>max</sub> = 240 N)</span></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 7.1 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 7.1 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          During a car crash from <span class="font-mono-num">60 km h<sup>&minus;1</sup></span> to rest, does an airbag reduce the driver's <em>change in momentum</em> (impulse)?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth71Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. Yes — the soft airbag absorbs momentum so the driver's &Delta;p is much smaller.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. No — &Delta;p is identical; the airbag increases <em>contact time t</em> to cut the <em>impact force F</em>.</button>
+        </div>
+        <div id="myth71Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — Impulse &Delta;p = 0 &minus; mu is strictly identical with or without an airbag!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">In both cases, the driver starts at the same speed <span class="math-var">u</span> and ends at <span class="math-var">v</span> = 0. What saves lives is spreading that exact same impulse over a much longer time <span class="math-var">t</span>, slashing the average force <span class="math-var">F</span> = &Delta;<span class="math-var">p</span> / <span class="math-var">t</span>.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7.3: MOMENTUM & NEWTON'S THIRD LAW                -->
+    <!-- ========================================================= -->
+    <article id="sec-7-3" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 7.2 to 7.3:</strong> We have linked an object's change in momentum to the force acting on it (Newton's Second Law). What happens when <em>two</em> objects collide and push on each other?
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 7.3</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Momentum &amp; Newton's Third Law
+          <span class="zh-term">動量與牛頓第三定律</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          During any collision between Body A (mass <span class="math-var">m</span><sub>1</sub>) and Body B (mass <span class="math-var">m</span><sub>2</sub>), the two bodies are in contact for the <strong>exact same duration <span class="math-var">t</span></strong>. By <strong>Newton's Third Law</strong>, the force B exerts on A is equal in magnitude and opposite in direction to the force A exerts on B at every instant:
+        </p>
+
+        <div class="math-display">
+          <div class="math-align">
+            <div class="math-lhs"><span class="math-var">F</span><sub>B on A</sub></div><div class="math-rhs"><span>=</span><span>&minus;<span class="math-var">F</span><sub>A on B</sub></span><span class="math-note">(Newton's Third Law: action &amp; reaction)</span></div>
+            <div class="math-lhs"><span class="math-var">F</span><sub>B on A</sub> &middot; <span class="math-var">t</span></div><div class="math-rhs"><span>=</span><span>&minus;<span class="math-var">F</span><sub>A on B</sub> &middot; <span class="math-var">t</span></span><span class="math-note">(same contact time <span class="math-var">t</span> &rArr; equal &amp; opposite impulses)</span></div>
+            <div class="math-lhs"><strong>&Delta;<span class="math-var">p</span><sub>A</sub></strong></div><div class="math-rhs"><span>=</span><strong>&minus;&Delta;<span class="math-var">p</span><sub>B</sub></strong><span class="math-note">(momentum lost by A = momentum gained by B!)</span></div>
+          </div>
+        </div>
+
+        <!-- Dynamic Animation: Equal & Opposite Action-Reaction Impulses -->
+        <div class="zone-lab mt-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 7.4</span>
+              <h3 class="text-base sm:text-lg font-semibold text-slate-900">Action–Reaction Pair: Equal &amp; Opposite Changes in Momentum</h3>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" id="n3PlayBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Pause</button>
+              <button type="button" id="n3ReplayBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3.5">Replay</button>
+            </div>
+          </div>
+          <div class="w-full hairline-t hairline-b">
+            <canvas id="sec73Canvas" class="h-[205px] sm:h-[220px]"></canvas>
+          </div>
+          <p class="text-xs text-slate-600 pt-2.5">
+            Watch the heavy truck (4 kg) strike the light car (1 kg): during contact, the force arrows are strictly equal and opposite, so |&Delta;<span class="math-var">p</span><sub>truck</sub>| = |&Delta;<span class="math-var">p</span><sub>car</sub>|—only the lighter car's <em>velocity</em> jumps 4&times; more!
+          </p>
+        </div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 7.2 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 7.2 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          A heavy <span class="font-mono-num">4000 kg</span> truck collides head-on with a small <span class="font-mono-num">1000 kg</span> car. Which vehicle experiences the larger <em>magnitude of change in momentum</em> |&Delta;<span class="math-var">p</span>|?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth72Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. The small car — because it gets thrown backward much faster.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. Both experience the <strong>exact same |&Delta;p|</strong> — the car only gets a 4&times; larger |&Delta;v|!</button>
+        </div>
+        <div id="myth72Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — Equal and opposite forces over the same time <span class="math-var">t</span> mean strictly equal |&Delta;p|!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">Because <span class="math-var">m</span><sub>car</sub> is 4 times smaller, that same |&Delta;<span class="math-var">p</span>| produces a 4&times; larger velocity change |&Delta;<span class="math-var">v</span>| = |&Delta;<span class="math-var">p</span>| / <span class="math-var">m</span>—which is why passengers in the lighter vehicle experience far greater deceleration!</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7.4: CONSERVATION OF LINEAR MOMENTUM              -->
+    <!-- ========================================================= -->
+    <article id="sec-7-5" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 7.5 to 7.6:</strong> Since every internal collision transfers momentum equally and oppositely (&Delta;<span class="math-var">p</span><sub>A</sub> + &Delta;<span class="math-var">p</span><sub>B</sub> = 0), what happens to the <em>total</em> momentum of the whole system?
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 7.6</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Conservation of Linear Momentum
+          <span class="zh-term">線動量守恆定律</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          Expanding &Delta;<span class="math-var">p</span><sub>A</sub> = &minus;&Delta;<span class="math-var">p</span><sub>B</sub> when <strong>no net external force</strong> acts on the two-body system gives one of the most powerful laws in all of physics:
+        </p>
+
+        <div class="math-display-key">
+          <div class="math-align">
+            <div class="math-lhs"><span class="math-var">m</span><sub>1</sub><span class="math-var">v</span><sub>1</sub> &minus; <span class="math-var">m</span><sub>1</sub><span class="math-var">u</span><sub>1</sub></div><div class="math-rhs"><span>=</span><span>&minus;(<span class="math-var">m</span><sub>2</sub><span class="math-var">v</span><sub>2</sub> &minus; <span class="math-var">m</span><sub>2</sub><span class="math-var">u</span><sub>2</sub>)</span></div>
+            <div class="math-lhs"><strong><span class="math-var">m</span><sub>1</sub><span class="math-var">u</span><sub>1</sub> + <span class="math-var">m</span><sub>2</sub><span class="math-var">u</span><sub>2</sub></strong></div><div class="math-rhs"><span>=</span><strong><span class="math-var">m</span><sub>1</sub><span class="math-var">v</span><sub>1</sub> + <span class="math-var">m</span><sub>2</sub><span class="math-var">v</span><sub>2</sub></strong><span class="math-note">(Total <span class="math-var">p</span> before = Total <span class="math-var">p</span> after)</span></div>
+          </div>
+        </div>
+
+        <div class="pl-4 border-l-2 border-teal-700 bg-teal-50/50 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+          <strong>Principle of Conservation of Linear Momentum:</strong> Provided <strong>no net external force</strong> acts on a system, the <strong>total linear momentum</strong> of the system remains constant—even during violent collisions or explosions where kinetic energy is lost or created!
+        </div>
+
+        <!-- Dedicated Subsection: System, Internal vs External Forces (DYNAMIC!) -->
+        <div class="pt-3 space-y-3">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-900">
+            Understanding "System", Internal Forces &amp; External Forces
+            <span class="zh-term">「系統」、內力與外力</span>
+          </h3>
+          <p>
+            Conservation of momentum is <strong>not</strong> automatic—it <strong>fails</strong> whenever a net external force acts on your chosen <strong class="text-slate-900 font-semibold">system</strong><span class="zh-term">（系統）</span> (the group of objects inside your dashed boundary):
+          </p>
+
+          <!-- Interactive Dynamic System Boundary Simulator -->
+          <div class="zone-lab">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 7.3</span>
+                <h4 class="text-base font-semibold text-slate-900">System Boundary Explorer: Isolated vs. External Friction</h4>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="sysIsoBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Isolated (No External Force)</button>
+                <button type="button" id="sysExtBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Add External Friction</button>
+                <button type="button" id="sysPlayBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Pause</button>
+                <button type="button" id="sysReplayBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Replay</button>
+              </div>
+            </div>
+            <div class="w-full hairline-t hairline-b">
+              <canvas id="sysCanvas" class="h-[215px] sm:h-[230px]"></canvas>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 text-xs sm:text-sm">
+              <div class="bg-white rounded-xl border border-slate-200 p-3">
+                <span class="font-semibold text-teal-700">Internal Forces</span><span class="zh-term">（內力）</span> — Forces exerted <em>between</em> objects inside the dashed boundary. By Newton's 3rd Law they always cancel in pairs, so they can <em>never</em> change total momentum.
+              </div>
+              <div class="bg-red-50/50 rounded-xl border border-red-200 p-3">
+                <span class="font-semibold text-red-700">External Forces</span><span class="zh-term">（外力）</span> — Forces crossing the boundary from <em>outside</em> (friction, gravity, air drag, a wall). If <span class="math-var">F</span><sub>ext</sub> &ne; 0, total momentum changes by &Delta;<span class="math-var">p</span><sub>total</sub> = <span class="math-var">F</span><sub>ext</sub><span class="math-var">t</span> (<strong>not conserved</strong>!).
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto pt-1">
+            <table class="w-full text-xs sm:text-sm border-collapse bg-white rounded-xl overflow-hidden border border-slate-200">
+              <thead>
+                <tr class="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500 hairline-b">
+                  <th class="py-2.5 px-3.5">Scenario &amp; Chosen System</th>
+                  <th class="py-2.5 px-3.5">Conserved?</th>
+                  <th class="py-2.5 px-3.5">Why?</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="py-2.5 px-3.5 font-medium">Falling apple (System = Apple only)</td>
+                  <td class="py-2.5 px-3.5 font-semibold text-red-600">No</td>
+                  <td class="py-2.5 px-3.5">Earth's gravity is a downward <em>external</em> force, so the apple's downward momentum keeps growing. (If System = Apple + Earth, total <span class="math-var">p</span> IS conserved—Earth pulls up imperceptibly!)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 font-medium">Ball bouncing off a fixed wall (System = Ball only)</td>
+                  <td class="py-2.5 px-3.5 font-semibold text-red-600">No</td>
+                  <td class="py-2.5 px-3.5">The wall exerts a huge <em>external</em> normal force on the ball, reversing its momentum.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 font-medium">Two cars skidding to a halt after a crash (long time)</td>
+                  <td class="py-2.5 px-3.5 font-semibold text-red-600">No</td>
+                  <td class="py-2.5 px-3.5">Road friction is an <em>external</em> force that removes all horizontal momentum over several seconds.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 font-medium">Two cars <em>during</em> the brief 0.05 s crash (System = Car A + Car B)</td>
+                  <td class="py-2.5 px-3.5 font-semibold text-teal-700">Yes (approx.)</td>
+                  <td class="py-2.5 px-3.5">During the tiny impact time, the huge <em>internal</em> crash force vastly outweighs road friction, so momentum right before &approx; momentum right after.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 font-medium">Horizontal explosion in mid-air (System = All fragments)</td>
+                  <td class="py-2.5 px-3.5 font-semibold text-teal-700">Horizontally: Yes</td>
+                  <td class="py-2.5 px-3.5">Gravity acts <em>vertically</em> only; there is zero net external force in the horizontal direction, so horizontal momentum stays conserved!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- MISCONCEPTION BUSTER 7.3 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 7.3 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          A rubber ball is dropped from rest, speeds up downward, and then bounces straight back up off a concrete floor. Since its momentum keeps changing, does this <em>violate</em> the Principle of Conservation of Linear Momentum?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth73Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. Yes — the ball's momentum grows downward and then reverses upward, so conservation of momentum is broken.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. No — for the <strong>ball alone</strong>, gravity and the floor are <em>external forces</em>; for the <strong>Ball + Earth</strong> system, total momentum IS strictly conserved!</button>
+        </div>
+        <div id="myth73Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — Conservation of momentum is NEVER violated; always check whether your chosen system is isolated!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">
+            <strong>1. System = Ball only:</strong> Earth's gravity (during the fall) and the floor's upward push (during the bounce) are <em>external forces</em> crossing the system boundary, so &Delta;<span class="math-var">p</span><sub>ball</sub> = <span class="math-var">F</span><sub>ext</sub><span class="math-var">t</span> &ne; 0. Conservation of momentum simply does not apply to a non-isolated system.<br/>
+            <strong>2. System = Ball + Earth:</strong> Now gravity and the floor push are <em>internal action–reaction pairs</em>. As the ball gains momentum in one direction, the Earth gains an equal and opposite momentum—we just cannot feel Earth's recoil (&sim;10<sup>&minus;24</sup> m s<sup>&minus;1</sup>) because Earth's mass (6 &times; 10<sup>24</sup> kg) is enormous!
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7.5: TYPES OF COLLISIONS & VIRTUAL LAB 7.1        -->
+    <!-- ========================================================= -->
+    <article id="sec-7-4" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 7.3 to 7.4:</strong> Momentum is conserved in <em>every</em> isolated collision—whether the objects bounce cleanly, deform and stick together, or blast apart. What distinguishes different types of collisions is what happens to <strong>kinetic energy</strong>!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 7.4</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Types of Collisions &amp; Virtual Lab
+          <span class="zh-term">碰撞的種類與動量守恆實驗</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <div class="overflow-x-auto my-4">
+          <table class="w-full text-sm border-collapse bg-white rounded-xl overflow-hidden border border-slate-200">
+            <thead>
+              <tr class="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500 hairline-b">
+                <th class="py-2.5 px-4">Type of Interaction</th>
+                <th class="py-2.5 px-4">Total Momentum (<span class="math-var">p</span>)</th>
+                <th class="py-2.5 px-4">Total Kinetic Energy (<span class="math-var">KE</span>)</th>
+                <th class="py-2.5 px-4">Key Feature / Example</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr><td class="py-2.5 px-4 font-semibold text-teal-700">Elastic Collision</td><td class="py-2.5 px-4">Conserved</td><td class="py-2.5 px-4 font-semibold text-teal-700">Conserved (<span class="math-var">KE</span><sub>f</sub> = <span class="math-var">KE</span><sub>i</sub>)</td><td class="py-2.5 px-4">Repelling magnets, billiard balls</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-amber-700">Inelastic Collision</td><td class="py-2.5 px-4">Conserved</td><td class="py-2.5 px-4 text-red-600">Decreases (<span class="math-var">KE</span><sub>f</sub> &lt; <span class="math-var">KE</span><sub>i</sub>)</td><td class="py-2.5 px-4">Objects bounce apart; heat &amp; sound produced</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-red-600">Completely Inelastic</td><td class="py-2.5 px-4">Conserved</td><td class="py-2.5 px-4 text-red-600">Decreases (maximum KE loss)</td><td class="py-2.5 px-4">Objects <strong>stick together</strong> (common <span class="math-var">v</span>)</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold text-blue-600">Explosion / Recoil</td><td class="py-2.5 px-4">Conserved (0 &rarr; 0)</td><td class="py-2.5 px-4 font-semibold text-blue-600">Increases (<span class="math-var">KE</span><sub>f</sub> &gt; <span class="math-var">KE</span><sub>i</sub>)</td><td class="py-2.5 px-4">Spring release, cannon recoil, skater push</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 7.2: ANIMATED 1D COLLISION & EXPLOSION LAB -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 7.2</span>
+            <h3 class="text-lg font-semibold text-slate-900">1D Collision &amp; Recoil Simulator</h3>
+          </div>
+          <span id="colBadge" class="text-xs font-mono-num font-semibold text-teal-700">Elastic Collision</span>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3" id="colTypeGroup">
+          <button type="button" data-ctype="elastic" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Elastic</button>
+          <button type="button" data-ctype="inelastic" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Completely Inelastic (Stick)</button>
+          <button type="button" data-ctype="explode" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Explosion / Recoil</button>
+          <span class="mx-1 text-slate-300">|</span>
+          <button type="button" id="colPlayBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3.5">Play</button>
+          <button type="button" id="colResetBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="colCanvas" class="h-[220px] sm:h-[240px]"></canvas>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="colM1">Mass 1 (<span class="math-var">m</span><sub>1</sub>)</label><span id="colM1Val" class="font-mono-num text-slate-900">2.0 kg</span></div>
+            <input id="colM1" type="range" min="1" max="5" step="0.5" value="2" class="slider-cold" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="colU1">Velocity 1 (<span class="math-var">u</span><sub>1</sub>)</label><span id="colU1Val" class="font-mono-num text-slate-900">+4.0 m/s</span></div>
+            <input id="colU1" type="range" min="1" max="6" step="0.5" value="4" class="slider-cold" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="colM2">Mass 2 (<span class="math-var">m</span><sub>2</sub>)</label><span id="colM2Val" class="font-mono-num text-slate-900">2.0 kg</span></div>
+            <input id="colM2" type="range" min="1" max="5" step="0.5" value="2" class="slider-hot" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="colU2">Velocity 2 (<span class="math-var">u</span><sub>2</sub>)</label><span id="colU2Val" class="font-mono-num text-slate-900">0.0 m/s</span></div>
+            <input id="colU2" type="range" min="-4" max="2" step="0.5" value="0" class="slider-hot" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4">
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Total <span class="math-var">p</span> Before</div>
+            <div id="colOutPi" class="text-sm font-mono-num font-semibold text-teal-700 mt-0.5">+8.0 kg m/s</div>
+          </div>
+          <div class="bg-teal-50/70 rounded-lg border border-teal-200 px-3 py-2 text-center">
+            <div class="text-[11px] font-medium text-teal-800">Total <span class="math-var">p</span> After</div>
+            <div id="colOutPf" class="text-sm font-mono-num font-bold text-teal-800 mt-0.5">+8.0 kg m/s</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Total <span class="math-var">KE</span> Before</div>
+            <div id="colOutKEi" class="text-sm font-mono-num font-semibold text-blue-700 mt-0.5">16.0 J</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Total <span class="math-var">KE</span> After</div>
+            <div id="colOutKEf" class="text-sm font-mono-num font-semibold text-amber-700 mt-0.5">16.0 J</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIRTUAL LAB 7.1: 4-TAB SMART CART MOMENTUM CONSERVATION LAB -->
+      <div class="mt-8 zone-lab" id="vl71">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Virtual Lab 7.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Verifying Conservation of Linear Momentum (Two Smart Carts)</h3>
+          </div>
+          <span id="vl71Badge" class="text-xs font-mono-num font-semibold text-teal-700">1. Setup &amp; Procedure</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pb-4 mb-4 hairline-b" id="vl71TabBar">
+          <button type="button" data-vltab="1" class="ctrl-btn accent-active text-xs !min-h-[36px] !py-1.5 !px-3.5">1. Setup &amp; Procedure</button>
+          <button type="button" data-vltab="2" class="ctrl-btn text-xs !min-h-[36px] !py-1.5 !px-3.5">2. Collect Data &amp; Compare</button>
+          <button type="button" data-vltab="3" class="ctrl-btn text-xs !min-h-[36px] !py-1.5 !px-3.5">3. Data Analysis</button>
+          <button type="button" data-vltab="4" class="ctrl-btn text-xs !min-h-[36px] !py-1.5 !px-3.5">4. Error Analysis</button>
+        </div>
+
+        <!-- Tab 1: Setup & Procedure -->
+        <div id="vl71Stage1Panel" class="space-y-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700 mb-2">Experimental Setup · Friction-Compensated Runway &amp; Two Wireless Smart Carts</div>
+            <svg viewBox="0 0 740 220" class="w-full h-auto" role="img" aria-label="Friction-compensated runway with Smart Cart A launching into stationary Smart Cart B, both streaming velocity to a wireless data-logger">
+              <line x1="36" y1="184" x2="704" y2="184" stroke="#857C73" stroke-width="2"/>
+              <rect x="64" y="168" width="42" height="16" rx="2" fill="#D5C2A8" stroke="#996A36" stroke-width="1.4"/>
+              <polygon points="58,154 680,170 680,184 58,168" fill="#EFEAE1" stroke="#6B635A" stroke-width="1.8"/>
+              <!-- Smart Cart A -->
+              <g transform="translate(190, 155) rotate(1.5)">
+                <rect x="-42" y="-30" width="84" height="22" rx="5" fill="#F1F4F7" stroke="#476885" stroke-width="1.8"/>
+                <circle cx="-24" cy="-5" r="6" fill="#3A3530"/><circle cx="24" cy="-5" r="6" fill="#3A3530"/>
+                <text x="0" y="-15" text-anchor="middle" font-size="9.5" font-weight="600" fill="#476885">Smart Cart A</text>
+              </g>
+              <line x1="238" y1="140" x2="310" y2="142" stroke="#476885" stroke-width="2.4"/><polygon points="318,142 308,137 308,147" fill="#476885"/>
+              <text x="278" y="130" text-anchor="middle" font-size="10.5" font-weight="600" fill="#476885">u<tspan dy="2" font-size="7.5">A</tspan></text>
+              <!-- Smart Cart B (stationary) -->
+              <g transform="translate(450, 162) rotate(1.5)">
+                <rect x="-42" y="-30" width="84" height="22" rx="5" fill="#FBF4F0" stroke="#B85642" stroke-width="1.8"/>
+                <circle cx="-24" cy="-5" r="6" fill="#3A3530"/><circle cx="24" cy="-5" r="6" fill="#3A3530"/>
+                <text x="0" y="-15" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B85642">Smart Cart B</text>
+              </g>
+              <text x="450" y="122" text-anchor="middle" font-size="10" fill="#6B635A">Initially at rest (u<tspan dy="2" font-size="7.5">B</tspan><tspan dy="-2"> = 0)</tspan></text>
+              <!-- Data-Logger -->
+              <rect x="292" y="20" width="156" height="54" rx="6" fill="#EFF4EE" stroke="#5A7357" stroke-width="1.8"/>
+              <text x="370" y="42" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3D523B">Wireless Data-Logger</text>
+              <text x="370" y="60" text-anchor="middle" font-size="9.5" fill="#6B635A">Records v<tspan dy="2" font-size="7">A</tspan><tspan dy="-2">(t) &amp; v</tspan><tspan dy="2" font-size="7">B</tspan><tspan dy="-2">(t)</tspan></text>
+              <line x1="200" y1="120" x2="320" y2="74" stroke="#5A7357" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <line x1="440" y1="120" x2="415" y2="74" stroke="#5A7357" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <text x="370" y="208" text-anchor="middle" font-size="10.5" fill="#6B635A">Flip carts to switch between repelling magnetic bumpers (elastic) and Velcro tabs (sticking inelastic)</text>
+            </svg>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Experimental Procedure</div>
+            <ol class="list-decimal pl-5 space-y-1.5 leading-relaxed">
+              <li>Tilt the runway slightly until a single Smart Cart glides at constant speed when nudged (<strong>friction-compensated</strong> so net external force &approx; 0).</li>
+              <li>Measure masses <span class="math-var">m</span><sub>A</sub> and <span class="math-var">m</span><sub>B</sub> (0.250 kg each, plus optional extra masses).</li>
+              <li>Place Cart B at rest in the middle of the runway and give Cart A a smooth push toward Cart B. Record <span class="math-var">u</span><sub>A</sub> just before collision and <span class="math-var">v</span><sub>A</sub>, <span class="math-var">v</span><sub>B</sub> right after collision.</li>
+              <li>Repeat for both <strong>magnetic (elastic)</strong> and <strong>Velcro (completely inelastic)</strong> bumpers and compare <span class="math-var">p</span><sub>before</sub> with <span class="math-var">p</span><sub>after</sub>.</li>
+            </ol>
+            <div class="pt-3">
+              <button type="button" id="vl71Go2Btn" class="ctrl-btn accent-active text-xs !min-h-[36px] !py-1.5 !px-4">Proceed to Tab 2: Collect Data &amp; Compare &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Collect Data -->
+        <div id="vl71Stage2Panel" class="hidden space-y-4">
+          <div class="flex flex-wrap gap-2 items-center">
+            <button type="button" data-bm="mag" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3 vl71-bm-btn">Magnetic Bumper (Elastic)</button>
+            <button type="button" data-bm="velcro" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3 vl71-bm-btn">Velcro Tabs (Stick / Inelastic)</button>
+            <button type="button" id="vl71RunBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-4">Launch &amp; Log Run</button>
+            <button type="button" id="vl71ClearBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Clear Data</button>
+          </div>
+          <div class="w-full hairline-t hairline-b">
+            <canvas id="vl71Canvas" class="h-[225px] sm:h-[245px]"></canvas>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="vl71Ma">Cart A Mass (<span class="math-var">m</span><sub>A</sub>)</label><span id="vl71MaVal" class="font-mono-num text-slate-900">0.250 kg</span></div>
+              <input id="vl71Ma" type="range" min="0.25" max="0.75" step="0.25" value="0.25" class="slider-cold" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="vl71Ua">Cart A Launch Speed (<span class="math-var">u</span><sub>A</sub>)</label><span id="vl71UaVal" class="font-mono-num text-slate-900">0.80 m/s</span></div>
+              <input id="vl71Ua" type="range" min="0.40" max="1.20" step="0.20" value="0.80" class="slider-hot" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+              <div class="text-[11px] text-slate-500">Live <span class="math-var">v</span><sub>A</sub></div>
+              <div id="vl71LiveVa" class="text-sm font-mono-num font-semibold text-blue-700 mt-0.5">0.00 m/s</div>
+            </div>
+            <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+              <div class="text-[11px] text-slate-500">Live <span class="math-var">v</span><sub>B</sub></div>
+              <div id="vl71LiveVb" class="text-sm font-mono-num font-semibold text-red-600 mt-0.5">0.00 m/s</div>
+            </div>
+            <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+              <div class="text-[11px] text-slate-500"><span class="math-var">p</span><sub>before</sub></div>
+              <div id="vl71LivePi" class="text-sm font-mono-num font-semibold text-teal-700 mt-0.5">—</div>
+            </div>
+            <div class="bg-teal-50/70 rounded-lg border border-teal-200 px-3 py-2 text-center">
+              <div class="text-[11px] font-medium text-teal-800"><span class="math-var">p</span><sub>after</sub></div>
+              <div id="vl71LivePf" class="text-sm font-mono-num font-bold text-teal-800 mt-0.5">—</div>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs font-mono-num border-collapse bg-white rounded-lg overflow-hidden border border-slate-200">
+              <thead>
+                <tr class="bg-slate-50 text-slate-500 hairline-b text-left">
+                  <th class="py-2 px-3">Mode</th>
+                  <th class="py-2 px-3">m<sub>A</sub> / m<sub>B</sub> (kg)</th>
+                  <th class="py-2 px-3">u<sub>A</sub> (m/s)</th>
+                  <th class="py-2 px-3">v<sub>A</sub> / v<sub>B</sub> (m/s)</th>
+                  <th class="py-2 px-3">p<sub>before</sub> (kg m/s)</th>
+                  <th class="py-2 px-3">p<sub>after</sub> (kg m/s)</th>
+                  <th class="py-2 px-3">KE<sub>before</sub> &rarr; KE<sub>after</sub> (J)</th>
+                </tr>
+              </thead>
+              <tbody id="vl71TableBody" class="divide-y divide-slate-100 text-slate-700">
+                <tr><td colspan="7" class="py-2.5 px-3 text-slate-400 text-center">Click "Launch &amp; Log Run" to record Smart Cart collision readings.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Data Analysis -->
+        <div id="vl71Stage3Panel" class="hidden space-y-4 text-xs sm:text-sm text-slate-700">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Comparing Momentum vs. Kinetic Energy</div>
+            <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+              <li>In <strong>both</strong> magnetic and Velcro collisions, <span class="math-var">p</span><sub>after</sub> matches <span class="math-var">p</span><sub>before</sub> within ~2%—verifying <strong>Conservation of Linear Momentum</strong>.</li>
+              <li>In <strong>magnetic</strong> collisions, <span class="math-var">KE</span><sub>after</sub> &approx; <span class="math-var">KE</span><sub>before</sub> (nearly elastic). In <strong>Velcro</strong> collisions, <span class="math-var">KE</span><sub>after</sub> drops dramatically (completely inelastic), proving momentum is conserved even when KE is not!</li>
+            </ul>
+            <div id="vl71LiveAnalysis" class="p-3 rounded-lg bg-teal-50/60 border border-teal-200/70 text-xs font-mono-num text-teal-800">
+              Log runs in Tab 2 to inspect your live momentum conservation check.
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Error Analysis -->
+        <div id="vl71Stage4Panel" class="hidden space-y-4 text-xs sm:text-sm text-slate-700">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-red-600">Sources of Error &amp; Precautions</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse bg-white rounded-lg overflow-hidden border border-slate-200">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-500 hairline-b text-left">
+                    <th class="py-2 px-3">Source of Error</th>
+                    <th class="py-2 px-3">Effect on Result</th>
+                    <th class="py-2 px-3">Precaution</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td class="py-2 px-3 font-medium">Uncompensated track friction</td>
+                    <td class="py-2 px-3">Acts as a backward external force &rArr; <span class="math-var">p</span><sub>after</sub> &lt; <span class="math-var">p</span><sub>before</sub>.</td>
+                    <td class="py-2 px-3">Tilt runway slightly until a nudged cart moves at constant speed.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-medium">Reading velocity too late after impact</td>
+                    <td class="py-2 px-3">Residual drag slows carts down before reading is taken.</td>
+                    <td class="py-2 px-3">Read <span class="math-var">u</span><sub>A</sub> immediately before and <span class="math-var">v</span><sub>A</sub>, <span class="math-var">v</span><sub>B</sub> immediately after the impact spike on the <span class="math-var">v</span>–<span class="math-var">t</span> graph.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7.6: CLASSICAL & MASTERY WORKED EXAMPLES          -->
+    <!-- ========================================================= -->
+    <article id="sec-7-6" class="scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 7.4 to 7.5:</strong> Let's put Conservation of Momentum—and its combination with Conservation of Energy—into action on three classic HKDSE exam scenarios.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 7.5</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Worked &amp; Classical Examples: Collisions, Cradle &amp; Stacked Ball Drop
+          <span class="zh-term">經典例題：碰撞、牛頓擺與雙球疊落</span>
+        </h2>
+      </div>
+
+      <!-- WORKED EXAMPLE 7.3: COMPLETELY INELASTIC COLLISION -->
+      <div class="mt-4 zone-example" data-example="ex73">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 7.3 · Completely Inelastic Collision</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Two Trolleys Colliding Head-On &amp; Sticking Together</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A <span class="font-mono-num">2.0 kg</span> trolley moving right at <span class="font-mono-num">4.0 m s<sup>&minus;1</sup></span> collides head-on with a <span class="font-mono-num">3.0 kg</span> trolley moving left at <span class="font-mono-num">1.0 m s<sup>&minus;1</sup></span> on a smooth track. They stick together upon impact. Find (a) their common velocity after collision, and (b) the kinetic energy lost.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal each part.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>(a) Taking right as positive (+), apply Conservation of Momentum:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">m</span><sub>1</sub><span class="math-var">u</span><sub>1</sub> + <span class="math-var">m</span><sub>2</sub><span class="math-var">u</span><sub>2</sub></div><div class="math-rhs"><span>=</span><span>(<span class="math-var">m</span><sub>1</sub> + <span class="math-var">m</span><sub>2</sub>)<span class="math-var">v</span></span></div>
+              <div class="math-lhs">2.0(+4.0) + 3.0(&minus;1.0)</div><div class="math-rhs"><span>=</span><span>(2.0 + 3.0)<span class="math-var">v</span></span></div>
+              <div class="math-lhs">5.0</div><div class="math-rhs"><span>=</span><span>5.0 <span class="math-var">v</span></span></div>
+              <div class="math-lhs"><span class="math-var">v</span></div><div class="math-rhs"><span>=</span><strong>+1.0 m s<sup>&minus;1</sup></strong><span class="math-note">(to the right)</span></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(b) Kinetic energy lost to heat &amp; sound:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">KE</span><sub>before</sub></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span>(2.0)(4.0)<sup>2</sup> +</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span>(3.0)(1.0)<sup>2</sup> = 17.5 J</span></div>
+              <div class="math-lhs"><span class="math-var">KE</span><sub>after</sub></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span>(5.0)(1.0)<sup>2</sup> = 2.5 J</span></div>
+              <div class="math-lhs"><span class="math-var">KE</span><sub>lost</sub></div><div class="math-rhs"><span>=</span><span>17.5 &minus; 2.5 =</span><strong>15.0 J</strong></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 7.4: RECOIL / EXPLOSION -->
+      <div class="mt-8 zone-example" data-example="ex74">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 7.4 · Recoil (Explosion)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Ice Skater Throwing a Heavy Medicine Ball</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A <span class="font-mono-num">50 kg</span> ice skater stands at rest on smooth ice holding a <span class="font-mono-num">5.0 kg</span> medicine ball. She throws the ball horizontally forward at <span class="font-mono-num">+6.0 m s<sup>&minus;1</sup></span>. Find the skater's recoil velocity.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal the solution.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>Total momentum before = 0. Taking forward as positive (+):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs">0</div><div class="math-rhs"><span>=</span><span>50 <span class="math-var">v</span><sub>skater</sub> + 5.0(+6.0)</span></div>
+              <div class="math-lhs">50 <span class="math-var">v</span><sub>skater</sub></div><div class="math-rhs"><span>=</span><span>&minus;30.0</span></div>
+              <div class="math-lhs"><span class="math-var">v</span><sub>skater</sub></div><div class="math-rhs"><span>=</span><strong>&minus;0.60 m s<sup>&minus;1</sup></strong><span class="math-note">(0.60 m s<sup>&minus;1</sup> backward)</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 7.5: BALLISTIC PENDULUM (COMBINING MOMENTUM + ENERGY) -->
+      <div class="mt-8 zone-example" data-example="ex75">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 7.5 · Classic Advanced: Ballistic Pendulum</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Combining Conservation of Momentum &amp; Conservation of Energy</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A <span class="font-mono-num">0.020 kg</span> bullet travelling horizontally at <span class="font-mono-num">250 m s<sup>&minus;1</sup></span> embeds itself into a stationary <span class="font-mono-num">0.980 kg</span> wooden block hanging from strings. Find (a) the speed of the block + bullet immediately after impact, and (b) the maximum vertical height <span class="math-var">h</span> to which they swing (<span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>).
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class="bg-white rounded-lg border border-slate-200 p-2.5">
+              <div class="flex justify-end mb-1.5">
+                <button type="button" id="ex75PlayBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Pause</button>
+                <button type="button" id="ex75ReplayBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Replay</button>
+              </div>
+              <canvas id="ex75Canvas" class="h-[178px]"></canvas>
+            </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to separate Stage 1 (Impact) and Stage 2 (Swing).</p>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="step-item step-hidden">
+                <p><strong>(a) Stage 1 — During impact (completely inelastic: use Momentum, NOT KE!):</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs">0.020(250) + 0</div><div class="math-rhs"><span>=</span><span>(0.020 + 0.980)<span class="math-var">v</span></span></div>
+                  <div class="math-lhs">5.00</div><div class="math-rhs"><span>=</span><span>1.00 <span class="math-var">v</span></span></div>
+                  <div class="math-lhs"><span class="math-var">v</span></div><div class="math-rhs"><span>=</span><strong>5.00 m s<sup>&minus;1</sup></strong></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(b) Stage 2 — Swinging upward after impact (now mechanical energy IS conserved!):</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">Mgh</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">Mv</span><sup>2</sup></span></div>
+                  <div class="math-lhs"><span class="math-var">h</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">v</span><sup>2</sup></span><span class="frac-den">2<span class="math-var">g</span></span></span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">5.00<sup>2</sup></span><span class="frac-den">2 &times; 9.81</span></span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><strong>1.27 m</strong></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 7.6: NEWTON'S CRADLE -->
+      <div class="mt-8 zone-example" data-example="ex76">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 7.6 · Classical Puzzle: Newton's Cradle</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Why Two Incoming Balls Always Knock Out Two Balls (Not One at Double Speed!)</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          In a Newton's cradle consisting of five identical steel spheres of mass <span class="math-var">m</span>, two spheres on the left are pulled back and released so that they strike the stationary spheres together at speed <span class="math-var">v</span>. Assuming the collisions are elastic, prove why <strong>two spheres</strong> swing out on the right at speed <span class="math-var">v</span>, rather than <strong>one sphere</strong> shooting out at speed <span class="font-mono-num">2<span class="math-var">v</span></span>.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class="bg-white rounded-lg border border-slate-200 p-2.5">
+              <div class="flex flex-wrap gap-1.5 justify-center mb-1.5">
+                <button type="button" id="ncRealBtn" class="ctrl-btn accent-active text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Real: 2 out at v</button>
+                <button type="button" id="ncMythBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Myth: 1 out at 2v</button>
+                <button type="button" id="ncPlayBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Pause</button>
+              </div>
+              <canvas id="ex76Canvas" class="h-[178px]"></canvas>
+            </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to test both outcomes against Momentum and KE.</p>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="step-item step-hidden">
+                <p><strong>Step 1 — Initial total momentum and kinetic energy (2 balls at speed <span class="math-var">v</span>):</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">p</span><sub>i</sub></div><div class="math-rhs"><span>=</span><span>2<span class="math-var">mv</span></span></div>
+                  <div class="math-lhs"><span class="math-var">KE</span><sub>i</sub></div><div class="math-rhs"><span>=</span><span>2 &times;</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">mv</span><sup>2</sup> = <span class="math-var">mv</span><sup>2</sup></span></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>Step 2 — Test the "1 ball at 2<span class="math-var">v</span>" hypothesis:</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">p</span><sub>f</sub></div><div class="math-rhs"><span>=</span><span><span class="math-var">m</span>(2<span class="math-var">v</span>) = 2<span class="math-var">mv</span></span><span class="math-note">(Momentum OK!)</span></div>
+                  <div class="math-lhs"><span class="math-var">KE</span><sub>f</sub></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">m</span>(2<span class="math-var">v</span>)<sup>2</sup> = <strong>2<span class="math-var">mv</span><sup>2</sup></strong></span><span class="math-note">(Double the initial KE — impossible!)</span></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>Step 3 — Conclusion:</strong> One ball leaving at <span class="font-mono-num">2<span class="math-var">v</span></span> would create energy out of nowhere! Only <strong>2 balls leaving at speed <span class="math-var">v</span></strong> satisfies <em>both</em> <span class="math-var">p</span><sub>f</sub> = 2<span class="math-var">mv</span> and <span class="math-var">KE</span><sub>f</sub> = <span class="math-var">mv</span><sup>2</sup> simultaneously.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 7.7: TENNIS BALL DROPPED ON TOP OF A BASKETBALL -->
+      <div class="mt-8 zone-example" data-example="ex77">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 7.7 · Classical Demo: Tennis Ball on a Basketball</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Why a Tennis Ball Rockets Sky-High When Dropped on Top of a Basketball</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A light tennis ball (<span class="math-var">m</span><sub>2</sub> = <span class="font-mono-num">0.050 kg</span>) rests directly on top of a heavy basketball (<span class="math-var">m</span><sub>1</sub> = <span class="font-mono-num">0.60 kg</span>). Both are dropped together from rest from a height of <span class="font-mono-num">1.0 m</span> (<span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>). Assuming elastic bounces, find (a) their speed <span class="math-var">u</span> just before hitting the floor, (b) the upward rebound speed of the tennis ball right after colliding with the rebounding basketball, and (c) the maximum height the tennis ball reaches!
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class="bg-white rounded-lg border border-slate-200 p-2.5">
+              <div class="flex justify-end mb-1.5">
+                <button type="button" id="ex77PlayBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Pause</button>
+                <button type="button" id="ex77ReplayBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Replay</button>
+              </div>
+              <canvas id="ex77Canvas" class="h-[185px]"></canvas>
+            </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to trace the two-stage elastic bounce.</p>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="step-item step-hidden">
+                <p><strong>(a) Speed <span class="math-var">u</span> right before floor impact (from <span class="math-var">mgh</span> = &frac12;<span class="math-var">mu</span><sup>2</sup>):</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">u</span></div><div class="math-rhs"><span>=</span><span>&radic;(2 &times; 9.81 &times; 1.0) =</span><strong>4.43 m s<sup>&minus;1</sup></strong></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(b) Elastic collision right after floor bounce (taking upward as positive +):</strong> The basketball rebounds first at <span class="math-var">u</span><sub>1</sub> = +<span class="math-var">u</span> while the tennis ball is still falling at <span class="math-var">u</span><sub>2</sub> = &minus;<span class="math-var">u</span>. Applying the 1D elastic collision formula:</p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">v</span><sub>2</sub></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">(<span class="math-var">m</span><sub>2</sub> &minus; <span class="math-var">m</span><sub>1</sub>)<span class="math-var">u</span><sub>2</sub> + 2<span class="math-var">m</span><sub>1</sub><span class="math-var">u</span><sub>1</sub></span><span class="frac-den"><span class="math-var">m</span><sub>1</sub> + <span class="math-var">m</span><sub>2</sub></span></span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">(3<span class="math-var">m</span><sub>1</sub> &minus; <span class="math-var">m</span><sub>2</sub>)</span><span class="frac-den"><span class="math-var">m</span><sub>1</sub> + <span class="math-var">m</span><sub>2</sub></span></span><span><span class="math-var">u</span> =</span><span class="frac"><span class="frac-num">3(0.60) &minus; 0.050</span><span class="frac-den">0.60 + 0.050</span></span><span>(4.43)</span></div>
+                  <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span>2.69 &times; 4.43 =</span><strong>+11.9 m s<sup>&minus;1</sup></strong><span class="math-note">(approaches 3<span class="math-var">u</span> when <span class="math-var">m</span><sub>1</sub> &gg; <span class="math-var">m</span><sub>2</sub>!)</span></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(c) Maximum height reached by the tennis ball:</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">h</span><sub>max</sub></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">v</span><sub>2</sub><sup>2</sup></span><span class="frac-den">2<span class="math-var">g</span></span></span><span>=</span><span class="frac"><span class="frac-num">11.9<sup>2</sup></span><span class="frac-den">2 &times; 9.81</span></span><span>=</span><strong>7.25 m</strong><span class="math-note">(over 7&times; the original 1.0 m drop height!)</span></div>
+                </div></div>
+                <p class="text-xs text-slate-600 mt-1">In the ideal limit <span class="math-var">m</span><sub>1</sub> &gg; <span class="math-var">m</span><sub>2</sub>, the top ball rebounds at <span class="font-mono-num">3<span class="math-var">u</span></span> and reaches <strong>9&times;</strong> the drop height—the exact same momentum-transfer principle used in spacecraft gravitational slingshots!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bridge to Next Chapter -->
+      <div data-bridge="to" class="mt-10 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Looking Ahead</span>
+        We have now completed all of 1D dynamics, forces, moments, energy, and momentum! Next we step into two-dimensional motion: <strong>Projectile Motion</strong> and <strong>Uniform Circular Motion</strong>.
+      </div>
+    </article>
+
+    <!-- Footer Navigation -->
+    <footer class="pt-8 hairline-t space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><a href="motion-ch6-work-energy.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">&larr; Ch. 6 Work, Energy &amp; Power</a></div>
+        <div><a href="index.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">Table of Contents</a></div>
+        <div><a href="motion-ch8-projectile.html" class="ctrl-btn accent-active inline-flex items-center justify-center text-xs sm:text-sm no-underline">Ch. 8 Projectile Motion &rarr;</a></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2">
+        <span>HKDSE Physics Live Textbook · Book 2: Force and Motion · Chapter 7</span>
+        <a href="#sec-7-1" class="text-slate-500 hover:text-slate-900 font-medium">Back to top &uarr;</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 0. HEADER, BILINGUAL TOGGLE, PROGRESS & NAV SPY */
+      const zhToggleBtn = document.getElementById('zhToggleBtn');
+      zhToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('show-zh');
+        zhToggleBtn.classList.toggle('bg-teal-700', document.body.classList.contains('show-zh'));
+        zhToggleBtn.classList.toggle('text-white', document.body.classList.contains('show-zh'));
+      });
+
+      const readProgress = document.getElementById('readProgress');
+      const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+      const sections = navPills.map(p => document.getElementById(p.dataset.section)).filter(Boolean);
+
+      function updateScrollUI() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        readProgress.style.width = `${docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0}%`;
+        let current = sections[0]?.id;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 160) current = sec.id;
+        }
+        navPills.forEach(p => p.classList.toggle('active', p.dataset.section === current));
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      function fitCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth || 640;
+        const h = canvas.clientHeight || 245;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.4) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 2) return;
+        const ang = Math.atan2(dy, dx);
+        const head = Math.min(9, len * 0.4);
+        ctx.save();
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(ang) * (head * 0.6), y2 - Math.sin(ang) * (head * 0.6)); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+        ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+
+      /* 1. INTERACTIVE FIGURE 7.1: FORCE-TIME GRAPH & CUSHIONING ANIMATOR */
+      const impCanvas = document.getElementById('impCanvas');
+      const impTime = document.getElementById('impTime');
+      const impHardBtn = document.getElementById('impHardBtn'), impSoftBtn = document.getElementById('impSoftBtn');
+      const impPlayBtn = document.getElementById('impPlayBtn');
+      let impAnimT = 1, impRaf = null;
+
+      // Authentic smooth skewed bell collision pulse g(u) on u in [0, 1]:
+      // rises faster during compression, relaxes slightly more gently on rebound
+      function impactShape(u) {
+        if (u <= 0 || u >= 1) return 0;
+        return Math.pow(Math.sin(Math.PI * u), 2) * Math.exp(-0.9 * (u - 0.35));
+      }
+      // Precompute exact integral & peak of impactShape(u) so Area = F_avg * tDur ALWAYS equals 20.0 N s
+      let shapeArea = 0, shapePeak = 0;
+      for (let i = 0; i <= 200; i++) {
+        const u = i / 200;
+        const v = impactShape(u);
+        if (v > shapePeak) shapePeak = v;
+        shapeArea += (i === 0 || i === 200 ? 0.5 : 1) * v / 200;
+      }
+
+      function drawImp() {
+        const tDur = Number(impTime.value);
+        const impulse = 20.0; // constant 20 N s
+        const fAvg = impulse / tDur;
+        const scale = fAvg / shapeArea; // guarantees integral F(t) dt = impulse
+        const fPeak = scale * shapePeak;
+
+        document.getElementById('impTimeVal').textContent = `${tDur.toFixed(2)} s`;
+        document.getElementById('impOutT').textContent = `${tDur.toFixed(2)} s`;
+        document.getElementById('impOutAvg').textContent = `${fAvg.toFixed(0)} N`;
+        document.getElementById('impOutPeak').textContent = `${fPeak.toFixed(0)} N`;
+
+        const { ctx, w, h } = fitCanvas(impCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const split = w * 0.36;
+        ctx.strokeStyle = '#E6DFD3'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(split, 14); ctx.lineTo(split, h - 14); ctx.stroke();
+
+        // LEFT: Animated Block Dropping onto Cushion/Concrete
+        const cx = split * 0.5, floorY = h - 30;
+        const padH = 8 + (tDur / 0.40) * 34;
+        const contactFrac = impAnimT > 0.45 ? Math.min(1, (impAnimT - 0.45) / 0.55) : 0;
+        const compress = contactFrac > 0 ? (impactShape(contactFrac) / shapePeak) * (padH * 0.58) : 0;
+        const curPadH = Math.max(5, padH - compress);
+
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(tDur <= 0.08 ? 'Hard Surface (Short t)' : 'Cushion / Airbag (Long t)', cx, 20);
+
+        // Cushion pad
+        ctx.fillStyle = tDur <= 0.08 ? '#C5C1B9' : '#D5E2D4';
+        ctx.strokeStyle = tDur <= 0.08 ? '#6B635A' : '#5A7357'; ctx.lineWidth = 1.6;
+        ctx.fillRect(cx - 46, floorY - curPadH, 92, curPadH);
+        ctx.strokeRect(cx - 46, floorY - curPadH, 92, curPadH);
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(18, floorY); ctx.lineTo(split - 18, floorY); ctx.stroke();
+
+        // Falling block
+        const dropFrac = Math.min(1, impAnimT / 0.45);
+        const blockY = 38 + dropFrac * (floorY - curPadH - 28 - 38);
+        ctx.fillStyle = '#F5F0E6'; ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.8;
+        ctx.fillRect(cx - 18, blockY, 36, 28); ctx.strokeRect(cx - 18, blockY, 36, 28);
+        ctx.fillStyle = '#476885'; ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillText('2 kg', cx, blockY + 17);
+
+        // RIGHT: Authentic Smooth Curved F-t Graph with Constant Area = 20 N s
+        const gx0 = split + 54, gy0 = h - 38, gw = w - split - 74, gh = h - 74;
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Authentic Force–Time Curve (Area = Δp = 20 N s)', gx0 + gw / 2, 20);
+
+        ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0 + gw + 6, gy0); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy0 - gh - 6); ctx.stroke();
+        ctx.fillStyle = '#6B635A'; ctx.font = '10px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
+        ctx.fillText('t (s)', gx0 + gw + 6, gy0 + 18); ctx.fillText('F (N)', gx0 - 6, gy0 - gh);
+
+        const maxT = 0.45, maxF = 1150;
+        const mx = tv => gx0 + (tv / maxT) * gw;
+        const my = fv => gy0 - (Math.min(maxF, fv) / maxF) * gh;
+
+        const tStart = 0.02, x0 = mx(tStart), x1 = mx(tStart + tDur);
+
+        // Equivalent Average Force Rectangle (same area = F_avg * t)
+        const yAvg = my(fAvg);
+        ctx.fillStyle = 'rgba(71, 104, 133, 0.09)';
+        ctx.fillRect(x0, yAvg, x1 - x0, gy0 - yAvg);
+        ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.3; ctx.setLineDash([4, 3]);
+        ctx.strokeRect(x0, yAvg, x1 - x0, gy0 - yAvg);
+        ctx.setLineDash([]);
+
+        // Smooth realistic collision pulse
+        ctx.fillStyle = fPeak > 480 ? 'rgba(184, 86, 66, 0.22)' : 'rgba(90, 115, 87, 0.24)';
+        ctx.strokeStyle = fPeak > 480 ? '#B85642' : '#5A7357';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(x0, gy0);
+        const N = 80;
+        for (let i = 1; i <= N; i++) {
+          const u = i / N;
+          ctx.lineTo(mx(tStart + u * tDur), my(scale * impactShape(u)));
+        }
+        ctx.lineTo(x1, gy0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Live animated trace dot during impact
+        if (contactFrac > 0 && contactFrac < 1) {
+          const curX = mx(tStart + contactFrac * tDur);
+          const curY = my(scale * impactShape(contactFrac));
+          ctx.fillStyle = '#3A3530';
+          ctx.beginPath(); ctx.arc(curX, curY, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Labels for F_avg and F_max
+        ctx.fillStyle = '#476885'; ctx.font = '600 9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
+        ctx.fillText(`Avg Force = ${fAvg.toFixed(0)} N`, Math.min(x1 + 6, gx0 + gw - 74), Math.max(gy0 - gh + 16, yAvg + 4));
+      }
+
+      impHardBtn.addEventListener('click', () => {
+        impTime.value = '0.04';
+        impHardBtn.classList.add('accent-active'); impSoftBtn.classList.remove('accent-active');
+        drawImp();
+      });
+      impSoftBtn.addEventListener('click', () => {
+        impTime.value = '0.20';
+        impSoftBtn.classList.add('accent-active'); impHardBtn.classList.remove('accent-active');
+        drawImp();
+      });
+      impPlayBtn.addEventListener('click', () => {
+        if (impRaf) cancelAnimationFrame(impRaf);
+        impAnimT = 0;
+        function tick() {
+          impAnimT = Math.min(1, impAnimT + 0.011);
+          drawImp();
+          if (impAnimT < 1) impRaf = requestAnimationFrame(tick);
+          else impRaf = null;
+        }
+        impRaf = requestAnimationFrame(tick);
+      });
+      impTime.addEventListener('input', () => {
+        impHardBtn.classList.remove('accent-active'); impSoftBtn.classList.remove('accent-active');
+        drawImp();
+      });
+      drawImp();
+
+      /* 2. INTERACTIVE FIGURE 7.2: 1D COLLISION & EXPLOSION SIMULATOR */
+      const colCanvas = document.getElementById('colCanvas');
+      const colBadge = document.getElementById('colBadge');
+      const colM1 = document.getElementById('colM1'), colU1 = document.getElementById('colU1');
+      const colM2 = document.getElementById('colM2'), colU2 = document.getElementById('colU2');
+      const colPlayBtn = document.getElementById('colPlayBtn'), colResetBtn = document.getElementById('colResetBtn');
+
+      let colType = 'elastic', colRunning = false, colRaf = null, colHit = false;
+      let x1 = 0.24, x2 = 0.62, v1Cur = 4, v2Cur = 0;
+
+      function calcPostVelocities() {
+        const m1 = Number(colM1.value), m2 = Number(colM2.value);
+        if (colType === 'explode') {
+          // Released from rest with internal spring energy E = 18 J
+          const E = 18.0;
+          const v1f = -Math.sqrt((2 * E * m2) / (m1 * (m1 + m2)));
+          const v2f = -(m1 / m2) * v1f;
+          return { u1: 0, u2: 0, v1f, v2f };
+        }
+        const u1 = Number(colU1.value), u2 = Number(colU2.value);
+        if (colType === 'inelastic') {
+          const vc = (m1 * u1 + m2 * u2) / (m1 + m2);
+          return { u1, u2, v1f: vc, v2f: vc };
+        }
+        // Elastic
+        const v1f = ((m1 - m2) * u1 + 2 * m2 * u2) / (m1 + m2);
+        const v2f = ((m2 - m1) * u2 + 2 * m1 * u1) / (m1 + m2);
+        return { u1, u2, v1f, v2f };
+      }
+
+      function resetCol() {
+        colRunning = false; colHit = false;
+        if (colRaf) { cancelAnimationFrame(colRaf); colRaf = null; }
+        const { u1, u2 } = calcPostVelocities();
+        const tf = getColTouchFrac();
+        x1 = colType === 'explode' ? 0.50 - tf * 0.5 : 0.22;
+        x2 = colType === 'explode' ? 0.50 + tf * 0.5 : 0.62;
+        v1Cur = u1; v2Cur = u2;
+        colPlayBtn.textContent = 'Play';
+        drawCol();
+      }
+
+      document.querySelectorAll('#colTypeGroup button[data-ctype]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          colType = btn.dataset.ctype;
+          document.querySelectorAll('#colTypeGroup button[data-ctype]').forEach(b => b.classList.toggle('accent-active', b === btn));
+          colBadge.textContent = colType === 'elastic' ? 'Elastic Collision' : (colType === 'inelastic' ? 'Completely Inelastic (Stick)' : 'Explosion / Recoil');
+          resetCol();
+        });
+      });
+
+      function getColTouchFrac() {
+        const m1 = Number(colM1.value), m2 = Number(colM2.value);
+        const cw1 = 46 + m1 * 6, cw2 = 46 + m2 * 6;
+        const w = colCanvas.clientWidth || 640;
+        return ((cw1 + cw2) * 0.5) / w;
+      }
+
+      function stepCol() {
+        const { v1f, v2f } = calcPostVelocities();
+        const touchFrac = getColTouchFrac();
+        if (colType === 'explode' && !colHit) {
+          colHit = true; v1Cur = v1f; v2Cur = v2f;
+        }
+        const dt = 0.0042;
+        x1 += v1Cur * dt;
+        x2 += v2Cur * dt;
+        if (!colHit && x2 - x1 <= touchFrac) {
+          colHit = true;
+          x1 = x2 - touchFrac;
+          v1Cur = v1f; v2Cur = v2f;
+        }
+        if (colHit && colType === 'inelastic') {
+          x2 = x1 + touchFrac; // keep stuck flush together visually
+        }
+        if (x1 < 0.06 || x1 > 0.94 || x2 < 0.06 || x2 > 0.94) {
+          colRunning = false; colPlayBtn.textContent = 'Replay';
+        }
+        drawCol();
+        if (colRunning) colRaf = requestAnimationFrame(stepCol);
+      }
+
+      colPlayBtn.addEventListener('click', () => {
+        if (!colRunning && (x1 < 0.08 || x2 > 0.92 || x1 > 0.92 || x2 < 0.08)) resetCol();
+        colRunning = !colRunning;
+        colPlayBtn.textContent = colRunning ? 'Pause' : 'Resume';
+        if (colRunning) stepCol();
+        else if (colRaf) cancelAnimationFrame(colRaf);
+      });
+      colResetBtn.addEventListener('click', resetCol);
+      [colM1, colU1, colM2, colU2].forEach(el => el.addEventListener('input', resetCol));
+
+      function drawCol() {
+        const m1 = Number(colM1.value), m2 = Number(colM2.value);
+        const { u1, u2, v1f, v2f } = calcPostVelocities();
+        document.getElementById('colM1Val').textContent = `${m1.toFixed(1)} kg`;
+        document.getElementById('colU1Val').textContent = `${u1 >= 0 ? '+' : ''}${u1.toFixed(1)} m/s`;
+        document.getElementById('colM2Val').textContent = `${m2.toFixed(1)} kg`;
+        document.getElementById('colU2Val').textContent = `${u2 >= 0 ? '+' : ''}${u2.toFixed(1)} m/s`;
+
+        const pi = m1 * u1 + m2 * u2, pf = m1 * v1f + m2 * v2f;
+        const kei = 0.5 * m1 * u1 * u1 + 0.5 * m2 * u2 * u2;
+        const kef = 0.5 * m1 * v1f * v1f + 0.5 * m2 * v2f * v2f;
+        document.getElementById('colOutPi').textContent = `${pi >= 0 ? '+' : ''}${pi.toFixed(1)} kg m/s`;
+        document.getElementById('colOutPf').textContent = `${pf >= 0 ? '+' : ''}${pf.toFixed(1)} kg m/s`;
+        document.getElementById('colOutKEi').textContent = `${kei.toFixed(1)} J`;
+        document.getElementById('colOutKEf').textContent = `${kef.toFixed(1)} J`;
+
+        const { ctx, w, h } = fitCanvas(colCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const trackY = h * 0.68;
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(20, trackY); ctx.lineTo(w - 20, trackY); ctx.stroke();
+
+        const drawCart = (cx, m, v, fill, stroke, lbl) => {
+          const cw = 46 + m * 6, ch = 30 + m * 3;
+          ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = 1.8;
+          ctx.fillRect(cx - cw / 2, trackY - ch - 6, cw, ch);
+          ctx.strokeRect(cx - cw / 2, trackY - ch - 6, cw, ch);
+          ctx.fillStyle = '#3A3530';
+          ctx.beginPath(); ctx.arc(cx - cw * 0.28, trackY - 4, 4.5, 0, Math.PI * 2); ctx.arc(cx + cw * 0.28, trackY - 4, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = stroke; ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(`${lbl} (${m.toFixed(1)}kg)`, cx, trackY - ch / 2 - 2);
+          if (Math.abs(v) > 0.08) {
+            const vLen = Math.min(72, Math.abs(v) * 14) * Math.sign(v);
+            drawArrow(ctx, cx, trackY - ch - 20, cx + vLen, trackY - ch - 20, stroke, 2.4);
+            ctx.fillText(`${v >= 0 ? '+' : ''}${v.toFixed(1)} m/s`, cx + vLen / 2, trackY - ch - 28);
+          }
+        };
+
+        drawCart(x1 * w, m1, v1Cur, '#F1F4F7', '#476885', 'A');
+        drawCart(x2 * w, m2, v2Cur, '#FBF4F0', '#B85642', 'B');
+        if (colHit && colType === 'inelastic') {
+          const cw1 = 46 + m1 * 6;
+          const sx = x1 * w + cw1 * 0.5;
+          ctx.fillStyle = '#996A36';
+          ctx.fillRect(sx - 3, trackY - 26, 6, 14);
+        }
+      }
+      resetCol();
+
+      /* 3. VIRTUAL LAB 7.1: 4-TAB SMART CART MOMENTUM LAB WITH LIVE ANIMATION */
+      let drawVl71Global = () => {};
+      (function () {
+        const panels = {
+          1: document.getElementById('vl71Stage1Panel'),
+          2: document.getElementById('vl71Stage2Panel'),
+          3: document.getElementById('vl71Stage3Panel'),
+          4: document.getElementById('vl71Stage4Panel')
+        };
+        const tabBtns = Array.from(document.querySelectorAll('#vl71TabBar button[data-vltab]'));
+        const badge = document.getElementById('vl71Badge');
+        const tbody = document.getElementById('vl71TableBody');
+        const liveAn = document.getElementById('vl71LiveAnalysis');
+        const maSl = document.getElementById('vl71Ma'), uaSl = document.getElementById('vl71Ua');
+        const vlCanvas = document.getElementById('vl71Canvas');
+        const runBtn = document.getElementById('vl71RunBtn');
+        const stageLabels = { 1: '1. Setup & Procedure', 2: '2. Collect Data & Compare', 3: '3. Data Analysis', 4: '4. Error Analysis' };
+
+        let bmMode = 'mag', runs = [];
+        let animRaf = null, animRunning = false;
+        let simT = 0, simHit = false, xA = 0.14, xB = 0.50, curVa = 0, curVb = 0;
+        let traceA = [], traceB = [], activeRun = null;
+
+        function computeRun() {
+          const mA = Number(maSl.value), mB = 0.25, uA = Number(uaSl.value);
+          const lossFactor = 0.985; // ~1.5% realistic residual friction
+          let vA, vB;
+          if (bmMode === 'mag') {
+            vA = (((mA - mB) * uA) / (mA + mB)) * lossFactor;
+            vB = ((2 * mA * uA) / (mA + mB)) * lossFactor;
+          } else {
+            const vc = ((mA * uA) / (mA + mB)) * lossFactor;
+            vA = vc; vB = vc;
+          }
+          const pI = mA * uA, pF = mA * vA + mB * vB;
+          const keI = 0.5 * mA * uA * uA, keF = 0.5 * mA * vA * vA + 0.5 * mB * vB * vB;
+          return { mode: bmMode === 'mag' ? 'Magnetic' : 'Velcro', mA, mB, uA, vA, vB, pI, pF, keI, keF };
+        }
+
+        function resetAnim() {
+          if (animRaf) { cancelAnimationFrame(animRaf); animRaf = null; }
+          animRunning = false;
+          simT = 0; simHit = false; xA = 0.14; xB = 0.50;
+          curVa = 0; curVb = 0; traceA = []; traceB = []; activeRun = null;
+          document.getElementById('vl71LiveVa').textContent = '0.00 m/s';
+          document.getElementById('vl71LiveVb').textContent = '0.00 m/s';
+          runBtn.textContent = 'Launch & Log Run';
+          drawVl71();
+        }
+
+        function drawVl71() {
+          if (panels[2].classList.contains('hidden')) return;
+          const { ctx, w, h } = fitCanvas(vlCanvas);
+          ctx.clearRect(0, 0, w, h);
+
+          const split = w * 0.56;
+          ctx.strokeStyle = '#E6DFD3'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(split, 12); ctx.lineTo(split, h - 12); ctx.stroke();
+
+          // LEFT: Live Smart Carts on Friction-Compensated Runway
+          const mA = Number(maSl.value);
+          ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(`Live Runway · ${bmMode === 'mag' ? 'Magnetic Bumpers (Elastic)' : 'Velcro Tabs (Stick / Inelastic)'}`, split / 2, 20);
+
+          const trackY1 = h - 42, trackY2 = h - 34;
+          const lx0 = 18, lx1 = split - 18;
+          ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.moveTo(lx0, trackY1); ctx.lineTo(lx1, trackY2); ctx.stroke();
+          ctx.fillStyle = '#D5C2A8'; ctx.fillRect(lx0 + 6, trackY1 + 2, 22, 10);
+
+          const drawSmartCart = (frac, label, stroke, fill, extraMassCount, bumperSide) => {
+            const cx = lx0 + 26 + frac * (lx1 - lx0 - 52);
+            const cy = trackY1 + frac * (trackY2 - trackY1);
+            const cw = 48, ch = 22;
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = 1.8;
+            ctx.fillRect(-cw / 2, -ch - 6, cw, ch);
+            ctx.strokeRect(-cw / 2, -ch - 6, cw, ch);
+            // Extra 0.25 kg mass bars stacked on Cart A
+            for (let k = 0; k < extraMassCount; k++) {
+              ctx.fillStyle = '#D9D0C3'; ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 1.2;
+              ctx.fillRect(-16, -ch - 13 - k * 7, 32, 6);
+              ctx.strokeRect(-16, -ch - 13 - k * 7, 32, 6);
+            }
+            // Bumper indicator (blue magnet or amber velcro)
+            const bx = bumperSide > 0 ? cw / 2 : -cw / 2 - 5;
+            ctx.fillStyle = bmMode === 'mag' ? '#476885' : '#996A36';
+            ctx.fillRect(bx, -ch, 5, 10);
+            // Wheels
+            ctx.fillStyle = '#3A3530';
+            ctx.beginPath(); ctx.arc(-14, -4, 4, 0, Math.PI * 2); ctx.arc(14, -4, 4, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = stroke; ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(label, 0, -ch / 2 - 2);
+            ctx.restore();
+          };
+
+          const extraBars = Math.round((mA - 0.25) / 0.25);
+          drawSmartCart(xA, `A (${mA.toFixed(2)}kg)`, '#476885', '#F1F4F7', extraBars, 1);
+          drawSmartCart(xB, 'B (0.25kg)', '#B85642', '#FBF4F0', 0, -1);
+          if (simHit && bmMode === 'velcro') {
+            const seamFrac = (xA + xB) / 2;
+            const sx = lx0 + 26 + seamFrac * (lx1 - lx0 - 52);
+            const sy = trackY1 + seamFrac * (trackY2 - trackY1);
+            ctx.fillStyle = '#996A36';
+            ctx.fillRect(sx - 4, sy - 22, 8, 12);
+          }
+
+          // RIGHT: Live Wireless Data-Logger v-t Graph
+          const gx0 = split + 42, gy0 = h - 34, gw = w - split - 58, gh = h - 68;
+          ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Live Smart Cart v–t Graph', gx0 + gw / 2, 20);
+          ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0 + gw + 4, gy0); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy0 - gh - 4); ctx.stroke();
+          ctx.fillStyle = '#6B635A'; ctx.font = '9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
+          ctx.fillText('t (s)', gx0 + gw + 4, gy0 + 16); ctx.fillText('v', gx0 - 6, gy0 - gh);
+
+          const maxT = 1.6, maxV = 1.8;
+          const mx = tv => gx0 + (Math.min(maxT, tv) / maxT) * gw;
+          const my = vv => gy0 - (Math.max(0, Math.min(maxV, vv)) / maxV) * gh;
+
+          const drawTrace = (pts, color) => {
+            if (pts.length < 2) return;
+            ctx.strokeStyle = color; ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(mx(p.t), my(p.v)) : ctx.lineTo(mx(p.t), my(p.v)));
+            ctx.stroke();
+          };
+          drawTrace(traceA, '#476885');
+          drawTrace(traceB, '#B85642');
+
+          // Legend
+          ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'left';
+          ctx.fillStyle = '#476885'; ctx.fillText('— Cart A', gx0 + 8, gy0 - gh + 10);
+          ctx.fillStyle = '#B85642'; ctx.fillText('— Cart B', gx0 + 52, gy0 - gh + 10);
+        }
+        drawVl71Global = drawVl71;
+
+        function showStage(n) {
+          Object.entries(panels).forEach(([k, el]) => el.classList.toggle('hidden', Number(k) !== n));
+          tabBtns.forEach(b => b.classList.toggle('accent-active', Number(b.dataset.vltab) === n));
+          badge.textContent = stageLabels[n];
+          if (n === 2) requestAnimationFrame(drawVl71);
+        }
+        tabBtns.forEach(b => b.addEventListener('click', () => showStage(Number(b.dataset.vltab))));
+        document.getElementById('vl71Go2Btn').addEventListener('click', () => showStage(2));
+
+        document.querySelectorAll('.vl71-bm-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            bmMode = btn.dataset.bm;
+            document.querySelectorAll('.vl71-bm-btn').forEach(b => b.classList.toggle('accent-active', b === btn));
+            resetAnim();
+          });
+        });
+        maSl.addEventListener('input', () => { document.getElementById('vl71MaVal').textContent = `${Number(maSl.value).toFixed(3)} kg`; resetAnim(); });
+        uaSl.addEventListener('input', () => { document.getElementById('vl71UaVal').textContent = `${Number(uaSl.value).toFixed(2)} m/s`; resetAnim(); });
+
+        function renderRuns() {
+          if (!runs.length) {
+            tbody.innerHTML = '<tr><td colspan="7" class="py-2.5 px-3 text-slate-400 text-center">Click "Launch &amp; Log Run" to record Smart Cart collision readings.</td></tr>';
+            liveAn.textContent = 'Log runs in Tab 2 to inspect your live momentum conservation check.';
+            return;
+          }
+          tbody.innerHTML = runs.map(r => `<tr>
+            <td class="py-1.5 px-3">${r.mode}</td>
+            <td class="py-1.5 px-3">${r.mA.toFixed(2)} / ${r.mB.toFixed(2)}</td>
+            <td class="py-1.5 px-3">${r.uA.toFixed(2)}</td>
+            <td class="py-1.5 px-3">${r.vA.toFixed(2)} / ${r.vB.toFixed(2)}</td>
+            <td class="py-1.5 px-3 text-teal-700 font-semibold">${r.pI.toFixed(3)}</td>
+            <td class="py-1.5 px-3 text-teal-700 font-semibold">${r.pF.toFixed(3)}</td>
+            <td class="py-1.5 px-3 text-amber-700">${r.keI.toFixed(3)} &rarr; ${r.keF.toFixed(3)}</td>
+          </tr>`).join('');
+          const avgDiff = runs.reduce((a, r) => a + Math.abs(r.pI - r.pF) / r.pI * 100, 0) / runs.length;
+          liveAn.textContent = `Logged ${runs.length} run(s): average momentum difference = ${avgDiff.toFixed(1)}% (conserved within experimental error in both elastic and Velcro inelastic runs!).`;
+        }
+
+        function getTouchFrac() {
+          const cw = vlCanvas.clientWidth || 640;
+          const trackSpan = Math.max(180, cw * 0.56 - 88);
+          // Cart width 48px + two 5px bumpers = 58px center-to-center when touching
+          return (bmMode === 'velcro' ? 56 : 64) / trackSpan;
+        }
+
+        function stepVl71() {
+          if (!animRunning || !activeRun) return;
+          const dt = 0.016;
+          simT += dt;
+          const speedScale = 0.52;
+          const touchFrac = getTouchFrac();
+          xA += curVa * dt * speedScale;
+          xB += curVb * dt * speedScale;
+
+          if (!simHit && xB - xA <= touchFrac) {
+            simHit = true;
+            xA = xB - touchFrac;
+            curVa = activeRun.vA;
+            curVb = activeRun.vB;
+            document.getElementById('vl71LivePf').textContent = `${activeRun.pF.toFixed(3)} kg m/s`;
+          }
+          if (simHit && bmMode === 'velcro') {
+            xB = xA + touchFrac; // keep Velcro tabs physically locked together
+          }
+          traceA.push({ t: simT, v: curVa });
+          traceB.push({ t: simT, v: curVb });
+          document.getElementById('vl71LiveVa').textContent = `${curVa.toFixed(2)} m/s`;
+          document.getElementById('vl71LiveVb').textContent = `${curVb.toFixed(2)} m/s`;
+
+          drawVl71();
+          if (simT >= 1.55 || xB >= 0.96 || xA >= 0.96) {
+            animRunning = false;
+            animRaf = null;
+            runs.push(activeRun);
+            renderRuns();
+            runBtn.textContent = 'Launch & Log Run';
+            return;
+          }
+          animRaf = requestAnimationFrame(stepVl71);
+        }
+
+        runBtn.addEventListener('click', () => {
+          if (animRaf) cancelAnimationFrame(animRaf);
+          activeRun = computeRun();
+          simT = 0; simHit = false; xA = 0.14; xB = 0.50;
+          curVa = activeRun.uA; curVb = 0;
+          traceA = [{ t: 0, v: curVa }]; traceB = [{ t: 0, v: 0 }];
+          document.getElementById('vl71LivePi').textContent = `${activeRun.pI.toFixed(3)} kg m/s`;
+          document.getElementById('vl71LivePf').textContent = 'Colliding...';
+          animRunning = true;
+          runBtn.textContent = 'Running...';
+          animRaf = requestAnimationFrame(stepVl71);
+        });
+        document.getElementById('vl71ClearBtn').addEventListener('click', () => {
+          runs = [];
+          renderRuns();
+          document.getElementById('vl71LivePi').textContent = '—';
+          document.getElementById('vl71LivePf').textContent = '—';
+          resetAnim();
+        });
+      })();
+
+      /* 4. MISCONCEPTION BUSTERS & PROGRESSIVE WORKED EXAMPLES */
+      function wireMyth(btnGroupId, revealId) {
+        const group = document.getElementById(btnGroupId);
+        const reveal = document.getElementById(revealId);
+        if (!group || !reveal) return;
+        group.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('button').forEach(b => b.classList.remove('picked-right', 'picked-trap'));
+            btn.classList.add(btn.dataset.ans === 'right' ? 'picked-right' : 'picked-trap');
+            reveal.classList.remove('hidden');
+          });
+        });
+      }
+      wireMyth('myth71Btns', 'myth71Reveal');
+      wireMyth('myth72Btns', 'myth72Reveal');
+      wireMyth('myth73Btns', 'myth73Reveal');
+
+      document.querySelectorAll('[data-example]').forEach(box => {
+        const steps = Array.from(box.querySelectorAll('.step-item'));
+        const hint = box.querySelector('.ex-hint');
+        let shown = 0;
+        function sync() {
+          steps.forEach((s, idx) => s.classList.toggle('step-hidden', idx >= shown));
+          if (hint) hint.classList.toggle('hidden', shown > 0);
+        }
+        sync();
+        box.querySelector('.ex-next')?.addEventListener('click', () => { if (shown < steps.length) shown++; sync(); });
+        box.querySelector('.ex-all')?.addEventListener('click', () => { shown = steps.length; sync(); });
+        box.querySelector('.ex-reset')?.addEventListener('click', () => { shown = 0; sync(); });
+      });
+
+
+      /* 5. DYNAMIC ANIMATED DIAGRAMS — CALM PACING, FIXED LABELS & PAUSE CONTROLS */
+      function wirePlayToggle(btnId, stateObj) {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          stateObj.paused = !stateObj.paused;
+          btn.textContent = stateObj.paused ? 'Play' : 'Pause';
+          btn.classList.toggle('accent-active', stateObj.paused);
+        });
+      }
+
+      // 5A. Ex 7.1: Calm Rebounding Tennis Ball (Fixed Labels, Slow Pacing + Impact Hold)
+      const ex71Canvas = document.getElementById('ex71Canvas');
+      const ex71St = { t: 0, paused: false };
+      wirePlayToggle('ex71PlayBtn', ex71St);
+      document.getElementById('ex71ReplayBtn').addEventListener('click', () => { ex71St.t = 0; ex71St.paused = false; document.getElementById('ex71PlayBtn').textContent = 'Pause'; document.getElementById('ex71PlayBtn').classList.remove('accent-active'); });
+
+      function drawEx71() {
+        const { ctx, w, h } = fitCanvas(ex71Canvas);
+        ctx.clearRect(0, 0, w, h);
+        const wallX = w - 32;
+        ctx.fillStyle = '#E6DFD3'; ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.6;
+        ctx.fillRect(wallX, 34, 16, h - 66); ctx.strokeRect(wallX, 34, 16, h - 66);
+
+        // Fixed, non-moving header labels (never jump or slide!)
+        ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillStyle = '#5A7357'; ctx.textAlign = 'left'; ctx.fillText('Right (+)', 12, 20);
+        ctx.fillStyle = '#476885'; ctx.textAlign = 'center'; ctx.fillText('Before: u = +15 m/s', w * 0.38, 20);
+        ctx.fillStyle = '#B85642'; ctx.textAlign = 'right'; ctx.fillText('After: v = −12 m/s', w - 12, 20);
+
+        const cy = h * 0.54;
+        const t = ex71St.t;
+        let bx, dir = 0, col = '#476885', squish = 1, footer = 'Approaching wall (u = +15 m/s)';
+        if (t < 0.08) {
+          bx = 34; dir = 1; col = '#476885'; footer = 'Before impact: u = +15 m/s (right)';
+        } else if (t < 0.42) {
+          const f = (t - 0.08) / 0.34;
+          bx = 34 + f * (wallX - 14 - 34);
+          dir = 1; col = '#476885'; footer = 'Before impact: u = +15 m/s (right)';
+        } else if (t < 0.58) {
+          bx = wallX - 12; squish = 0.74; dir = 0; col = '#996A36';
+          footer = 'Impact: wall pushes left (velocity reverses sign!)';
+        } else if (t < 0.90) {
+          const f = (t - 0.58) / 0.32;
+          bx = (wallX - 14) - f * (wallX - 14 - 58);
+          dir = -1; col = '#B85642'; footer = 'After rebound: v = −12 m/s (left)';
+        } else {
+          bx = 58; dir = -1; col = '#B85642'; footer = 'After rebound: v = −12 m/s (left)';
+        }
+
+        ctx.save();
+        ctx.translate(bx, cy);
+        ctx.scale(squish, 2 - squish);
+        ctx.fillStyle = dir >= 0 ? '#EFF4EE' : '#FBF4F0';
+        ctx.strokeStyle = col; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        if (dir !== 0) {
+          drawArrow(ctx, bx + dir * 16, cy, bx + dir * 16 + (dir > 0 ? 48 : -40), cy, col, 2.4);
+        } else {
+          drawArrow(ctx, wallX - 16, cy, wallX - 66, cy, '#B85642', 2.6);
+        }
+
+        // Fixed bottom caption
+        ctx.fillStyle = '#4E4740'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(footer, w / 2, h - 10);
+      }
+
+      // 5B. Sec 7.3: Calm Action-Reaction Collision with Clear Impact Freeze & Fixed Labels
+      const sec73Canvas = document.getElementById('sec73Canvas');
+      const n3St = { t: 0, paused: false };
+      wirePlayToggle('n3PlayBtn', n3St);
+      document.getElementById('n3ReplayBtn').addEventListener('click', () => { n3St.t = 0; n3St.paused = false; document.getElementById('n3PlayBtn').textContent = 'Pause'; document.getElementById('n3PlayBtn').classList.remove('accent-active'); });
+
+      function drawSec73() {
+        const { ctx, w, h } = fitCanvas(sec73Canvas);
+        ctx.clearRect(0, 0, w, h);
+        const split = w * 0.62;
+        ctx.strokeStyle = '#E6DFD3'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(split, 12); ctx.lineTo(split, h - 12); ctx.stroke();
+
+        const trackY = h - 42;
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(16, trackY); ctx.lineTo(split - 16, trackY); ctx.stroke();
+
+        const t = n3St.t;
+        const midX = split * 0.50;
+        let tx, cx, contact = false, fracImp = 0, status = '1. Approaching head-on';
+        if (t < 0.08) {
+          tx = 48; cx = split - 44;
+        } else if (t < 0.36) {
+          const f = (t - 0.08) / 0.28;
+          tx = 48 + f * (midX - 36 - 48);
+          cx = (split - 44) - f * ((split - 44) - (midX + 22));
+        } else if (t < 0.64) {
+          // Generous hold right at contact so students can read equal & opposite forces
+          contact = true;
+          fracImp = Math.min(1, (t - 0.36) / 0.20);
+          tx = midX - 36; cx = midX + 22;
+          status = '2. Contact: Equal & opposite forces on Truck and Car';
+        } else if (t < 0.90) {
+          fracImp = 1;
+          const f = (t - 0.64) / 0.26;
+          tx = (midX - 36) + f * 18;
+          cx = (midX + 22) + f * (split - 34 - (midX + 22));
+          status = '3. After impact: Light car rebounds 4× faster!';
+        } else {
+          fracImp = 1;
+          tx = midX - 18; cx = split - 34;
+          status = '3. Same |Δp| for both; lighter mass gets larger |Δv|';
+        }
+
+        // Fixed top legend (clean, stationary)
+        ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = contact ? '#B85642' : '#3A3530';
+        ctx.fillText(status, split / 2, 22);
+
+        // Truck & Car (clean short mass tags only)
+        ctx.fillStyle = '#F1F4F7'; ctx.strokeStyle = '#476885'; ctx.lineWidth = 2;
+        ctx.fillRect(tx - 32, trackY - 44, 64, 38); ctx.strokeRect(tx - 32, trackY - 44, 64, 38);
+        ctx.fillStyle = '#476885'; ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillText('4 kg', tx, trackY - 21);
+
+        ctx.fillStyle = '#FBF4F0'; ctx.strokeStyle = '#B85642'; ctx.lineWidth = 2;
+        ctx.fillRect(cx - 19, trackY - 26, 38, 20); ctx.strokeRect(cx - 19, trackY - 26, 38, 20);
+        ctx.fillStyle = '#B85642'; ctx.fillText('1 kg', cx, trackY - 12);
+
+        if (contact) {
+          drawArrow(ctx, tx + 32, trackY - 34, tx - 14, trackY - 34, '#B85642', 2.8);
+          drawArrow(ctx, cx - 19, trackY - 34, cx + 27, trackY - 34, '#476885', 2.8);
+        }
+
+        // Right panel: Fixed-position Δp bars
+        const rx = split + 18, rw = w - split - 34;
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Change in Momentum (Δp)', rx + rw / 2, 22);
+        const zeroX = rx + rw * 0.5;
+        ctx.strokeStyle = '#AEA59B'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(zeroX, 42); ctx.lineTo(zeroX, h - 34); ctx.stroke();
+
+        const barLen = fracImp * (rw * 0.42);
+        ctx.fillStyle = '#476885';
+        ctx.fillRect(zeroX - barLen, 64, barLen, 24);
+        ctx.font = '600 9.5px "JetBrains Mono", monospace';
+        ctx.fillText(`Truck: ${(-6.4 * fracImp).toFixed(1)} N s`, rx + rw / 2, 56);
+
+        ctx.fillStyle = '#B85642';
+        ctx.fillRect(zeroX, 120, barLen, 24);
+        ctx.fillText(`Car: +${(6.4 * fracImp).toFixed(1)} N s`, rx + rw / 2, 112);
+
+        ctx.fillStyle = '#5A7357'; ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillText('Strictly equal & opposite!', rx + rw / 2, h - 14);
+      }
+
+      // 5C. Sec 7.4: Calm System Boundary Explorer (Isolated vs External Friction)
+      const sysCanvas = document.getElementById('sysCanvas');
+      const sysIsoBtn = document.getElementById('sysIsoBtn'), sysExtBtn = document.getElementById('sysExtBtn');
+      const sysSt = { mode: 'iso', t: 0, paused: false };
+      wirePlayToggle('sysPlayBtn', sysSt);
+      sysIsoBtn.addEventListener('click', () => { sysSt.mode = 'iso'; sysSt.t = 0; sysIsoBtn.classList.add('accent-active'); sysExtBtn.classList.remove('accent-active'); });
+      sysExtBtn.addEventListener('click', () => { sysSt.mode = 'ext'; sysSt.t = 0; sysExtBtn.classList.add('accent-active'); sysIsoBtn.classList.remove('accent-active'); });
+      document.getElementById('sysReplayBtn').addEventListener('click', () => { sysSt.t = 0; sysSt.paused = false; document.getElementById('sysPlayBtn').textContent = 'Pause'; document.getElementById('sysPlayBtn').classList.remove('accent-active'); });
+
+      function drawSys() {
+        const { ctx, w, h } = fitCanvas(sysCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const split = w * 0.64;
+        ctx.strokeStyle = '#E6DFD3'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(split, 12); ctx.lineTo(split, h - 12); ctx.stroke();
+
+        // Dashed system boundary
+        ctx.save();
+        ctx.fillStyle = sysSt.mode === 'iso' ? 'rgba(90, 115, 87, 0.08)' : 'rgba(184, 86, 66, 0.06)';
+        ctx.strokeStyle = sysSt.mode === 'iso' ? '#5A7357' : '#B85642';
+        ctx.lineWidth = 1.8; ctx.setLineDash([6, 4]);
+        ctx.fillRect(24, 34, split - 48, h - 82);
+        ctx.strokeRect(24, 34, split - 48, h - 82);
+        ctx.restore();
+
+        // Fixed header
+        ctx.fillStyle = sysSt.mode === 'iso' ? '#3D523B' : '#B85642';
+        ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(sysSt.mode === 'iso' ? 'Isolated System (Cart A + Cart B)' : 'Non-Isolated System (External Friction ON)', split / 2, 22);
+
+        const trackY = h - 52;
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(16, trackY); ctx.lineTo(split - 16, trackY); ctx.stroke();
+
+        const t = sysSt.t;
+        const motionFrac = Math.min(1, Math.max(0, (t - 0.08) / 0.78));
+        const decay = sysSt.mode === 'ext' ? Math.max(0.20, 1 - motionFrac * 0.80) : 1;
+        let ax, bx;
+        if (motionFrac < 0.42) {
+          const f = motionFrac / 0.42;
+          ax = 54 + f * (split * 0.48 - 22 - 54);
+          bx = split * 0.48 + 22;
+        } else {
+          const f = (motionFrac - 0.42) / 0.58;
+          const dist = (sysSt.mode === 'ext' ? 0.52 : 1) * f * (split * 0.28);
+          ax = split * 0.48 - 22 + dist;
+          bx = split * 0.48 + 22 + dist;
+        }
+
+        // Carts (minimal stationary A / B markers)
+        ctx.fillStyle = '#F1F4F7'; ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.8;
+        ctx.fillRect(ax - 21, trackY - 28, 42, 22); ctx.strokeRect(ax - 21, trackY - 28, 42, 22);
+        ctx.fillStyle = '#476885'; ctx.fillText('A', ax, trackY - 13);
+
+        ctx.fillStyle = '#FBF4F0'; ctx.strokeStyle = '#B85642'; ctx.lineWidth = 1.8;
+        ctx.fillRect(bx - 21, trackY - 28, 42, 22); ctx.strokeRect(bx - 21, trackY - 28, 42, 22);
+        ctx.fillStyle = '#B85642'; ctx.fillText('B', bx, trackY - 13);
+
+        if (sysSt.mode === 'ext') {
+          drawArrow(ctx, ax - 18, trackY - 2, Math.max(12, ax - 60), trackY - 2, '#B85642', 2.5);
+        }
+
+        // Fixed bottom caption
+        ctx.fillStyle = sysSt.mode === 'iso' ? '#5A7357' : '#B85642';
+        ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillText(sysSt.mode === 'iso' ? 'Internal forces cancel → total p stays constant' : 'External friction crosses boundary → total p drops!', split / 2, h - 14);
+
+        // Right panel: Total Momentum Bar
+        const rx = split + 20, rw = w - split - 36;
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Total Momentum p', rx + rw / 2, 22);
+        const maxH = h - 88, curH = maxH * decay;
+        ctx.fillStyle = '#EAE3D7';
+        ctx.fillRect(rx + rw * 0.28, 40, rw * 0.44, maxH);
+        ctx.fillStyle = sysSt.mode === 'iso' ? '#5A7357' : '#B85642';
+        ctx.fillRect(rx + rw * 0.28, 40 + (maxH - curH), rw * 0.44, curH);
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.fillText(`${(8.0 * decay).toFixed(1)} kg m/s`, rx + rw / 2, h - 24);
+        ctx.fillText(sysSt.mode === 'iso' ? 'CONSERVED' : 'DROPPING', rx + rw / 2, h - 10);
+      }
+
+      // 5D. Ex 7.5: Calm Ballistic Pendulum with Peak Hold & Fixed Labels
+      const ex75Canvas = document.getElementById('ex75Canvas');
+      const ex75St = { t: 0, paused: false };
+      wirePlayToggle('ex75PlayBtn', ex75St);
+      document.getElementById('ex75ReplayBtn').addEventListener('click', () => { ex75St.t = 0; ex75St.paused = false; document.getElementById('ex75PlayBtn').textContent = 'Pause'; document.getElementById('ex75PlayBtn').classList.remove('accent-active'); });
+
+      function drawEx75() {
+        const { ctx, w, h } = fitCanvas(ex75Canvas);
+        ctx.clearRect(0, 0, w, h);
+        const pivX = w * 0.45, pivY = 16, L = 102;
+        ctx.fillStyle = '#857C73'; ctx.fillRect(pivX - 45, pivY - 5, 90, 6);
+
+        const t = ex75St.t;
+        let ang = 0, bulletX = 24, embedded = false, stageLbl = 'Stage 1: Bullet approaches at 250 m/s';
+        if (t < 0.08) {
+          bulletX = 24;
+        } else if (t < 0.30) {
+          const f = (t - 0.08) / 0.22;
+          bulletX = 24 + f * (pivX - 24 - 22);
+        } else if (t < 0.42) {
+          embedded = true; ang = 0;
+          stageLbl = 'Stage 1: Impact (Momentum conserved → v = 5.0 m/s)';
+        } else if (t < 0.76) {
+          embedded = true;
+          const f = (t - 0.42) / 0.34;
+          ang = Math.sin(f * Math.PI * 0.5) * 0.72;
+          stageLbl = 'Stage 2: Swinging upward (KE → GPE)';
+        } else {
+          embedded = true;
+          ang = 0.72; // calm hold at peak height so students can read h!
+          stageLbl = 'Peak reached: h = 1.27 m';
+        }
+
+        const bx = pivX + L * Math.sin(ang);
+        const by = pivY + L * Math.cos(ang);
+
+        ctx.strokeStyle = '#AEA59B'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(pivX - 28, pivY + L); ctx.lineTo(w - 22, pivY + L); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(pivX, pivY); ctx.lineTo(bx, by); ctx.stroke();
+        ctx.save();
+        ctx.translate(bx, by); ctx.rotate(-ang);
+        ctx.fillStyle = embedded ? '#EFF4EE' : '#F5F0E6';
+        ctx.strokeStyle = embedded ? '#5A7357' : '#6B635A'; ctx.lineWidth = 1.8;
+        ctx.fillRect(-21, -13, 42, 26); ctx.strokeRect(-21, -13, 42, 26);
+        if (embedded) { ctx.fillStyle = '#B85642'; ctx.fillRect(-15, -3, 12, 6); }
+        ctx.restore();
+
+        if (!embedded) {
+          ctx.fillStyle = '#B85642'; ctx.fillRect(bulletX - 7, pivY + L - 3, 14, 6);
+          drawArrow(ctx, bulletX + 10, pivY + L, bulletX + 32, pivY + L, '#B85642', 2);
+        } else if (ang > 0.15) {
+          const hx = w - 26;
+          ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(hx, pivY + L); ctx.lineTo(hx, by); ctx.stroke();
+          ctx.fillStyle = '#5A7357'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'right';
+          ctx.fillText('h', hx - 6, (pivY + L + by) / 2 + 4);
+        }
+
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(stageLbl, w / 2, h - 10);
+      }
+
+      // 5E. Ex 7.6: Calm Newton's Cradle (Slow Rhythmic Swing + Fixed Caption)
+      const ex76Canvas = document.getElementById('ex76Canvas');
+      const ncRealBtn = document.getElementById('ncRealBtn'), ncMythBtn = document.getElementById('ncMythBtn');
+      const ncSt = { mode: 'real', phase: 0, paused: false };
+      wirePlayToggle('ncPlayBtn', ncSt);
+      ncRealBtn.addEventListener('click', () => { ncSt.mode = 'real'; ncRealBtn.classList.add('accent-active'); ncMythBtn.classList.remove('accent-active'); });
+      ncMythBtn.addEventListener('click', () => { ncSt.mode = 'myth'; ncMythBtn.classList.add('accent-active'); ncRealBtn.classList.remove('accent-active'); });
+
+      function drawEx76() {
+        const { ctx, w, h } = fitCanvas(ex76Canvas);
+        ctx.clearRect(0, 0, w, h);
+        const topY = 18, L = 100, r = 13, startX = w / 2 - 2 * (2 * r);
+        ctx.fillStyle = '#6B635A'; ctx.fillRect(startX - 42, topY - 4, 8 * r + 84, 6);
+
+        const s = Math.sin(ncSt.phase);
+        const angs = [0, 0, 0, 0, 0];
+        if (s < 0) {
+          angs[0] = s * 0.60;
+          angs[1] = s * 0.60;
+        } else {
+          if (ncSt.mode === 'real') { angs[3] = s * 0.60; angs[4] = s * 0.60; }
+          else { angs[4] = s * 1.10; }
+        }
+
+        for (let i = 0; i < 5; i++) {
+          const px = startX + i * (2 * r);
+          const bx = px + L * Math.sin(angs[i]);
+          const by = topY + L * Math.cos(angs[i]);
+          ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(px, topY); ctx.lineTo(bx, by); ctx.stroke();
+          ctx.fillStyle = (i < 2) ? '#F1F4F7' : (i >= 3 ? (ncSt.mode === 'real' ? '#EFF4EE' : '#FBF4F0') : '#EFEAE1');
+          ctx.strokeStyle = (i < 2) ? '#476885' : (i >= 3 ? (ncSt.mode === 'real' ? '#5A7357' : '#B85642') : '#6B635A');
+          ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+
+        ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = ncSt.mode === 'real' ? '#5A7357' : '#B85642';
+        ctx.fillText(ncSt.mode === 'real' ? '2 in (v) → 2 out (v): Both p and KE conserved!' : 'IMPOSSIBLE! 1 out at 2v doubles KE (violates energy law)', w / 2, h - 10);
+      }
+
+      // 5F. Ex 7.7: Calm Stacked Ball Drop (Slow Fall + Bounce Freeze + Peak Hold, No Moving Labels!)
+      const ex77Canvas = document.getElementById('ex77Canvas');
+      const ex77St = { t: 0, paused: false };
+      wirePlayToggle('ex77PlayBtn', ex77St);
+      document.getElementById('ex77ReplayBtn').addEventListener('click', () => { ex77St.t = 0; ex77St.paused = false; document.getElementById('ex77PlayBtn').textContent = 'Pause'; document.getElementById('ex77PlayBtn').classList.remove('accent-active'); });
+
+      function drawEx77() {
+        const { ctx, w, h } = fitCanvas(ex77Canvas);
+        ctx.clearRect(0, 0, w, h);
+        const floorY = h - 28, cx = w * 0.54;
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(20, floorY); ctx.lineTo(w - 20, floorY); ctx.stroke();
+
+        const dropTop = 94, rB = 21, rT = 10;
+        ctx.strokeStyle = '#AEA59B'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(20, dropTop); ctx.lineTo(w - 20, dropTop); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#857C73'; ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('Drop height (1.0 m)', 22, dropTop - 5);
+
+        const t = ex77St.t;
+        let yB, yT, lbl = '1. Both balls fall together from 1.0 m';
+        if (t < 0.10) {
+          yB = dropTop; yT = yB - rB - rT - 1;
+        } else if (t < 0.36) {
+          const f = (t - 0.10) / 0.26;
+          yB = dropTop + (f * f) * (floorY - rB - dropTop);
+          yT = yB - rB - rT - 1;
+        } else if (t < 0.54) {
+          // Calm freeze at floor bounce so students see the head-on rebound
+          yB = floorY - rB; yT = yB - rB - rT - 1;
+          lbl = '2. Basketball rebounds (+u) into falling tennis ball (−u)';
+        } else if (t < 0.84) {
+          const f = (t - 0.54) / 0.30;
+          yB = (floorY - rB) - Math.sin(Math.min(1, f * 1.1) * Math.PI) * 20;
+          yT = (floorY - 2 * rB - rT) - Math.sin(f * Math.PI * 0.5) * (floorY - 2 * rB - 28);
+          lbl = '3. Tennis ball rockets upward at ~2.7u!';
+        } else {
+          // Hold at peak so students see the massive height gain
+          yB = floorY - rB;
+          yT = 22;
+          lbl = '3. Reaches 7.25 m (over 7× the drop height!)';
+        }
+
+        // Basketball & Tennis ball (no moving text labels!)
+        ctx.fillStyle = '#FBF4F0'; ctx.strokeStyle = '#B85642'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, yB, rB, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#EFF4EE'; ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, yT, rT, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Fixed legend on left
+        ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#5A7357'; ctx.fillText('● Tennis (0.05 kg)', 22, 22);
+        ctx.fillStyle = '#B85642'; ctx.fillText('● Basketball (0.60 kg)', 22, 38);
+
+        // Fixed bottom caption
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(lbl, w / 2, h - 9);
+      }
+
+      // Calm 60fps loop — ~2.5-3x slower with generous pauses & individual Pause buttons
+      function loopMiniAnims() {
+        if (!ex71St.paused) ex71St.t = (ex71St.t + 0.0028) % 1;
+        if (!n3St.paused)   n3St.t   = (n3St.t   + 0.0024) % 1;
+        if (!sysSt.paused)  sysSt.t  = (sysSt.t  + 0.0024) % 1;
+        if (!ex75St.paused) ex75St.t = (ex75St.t + 0.0024) % 1;
+        if (!ncSt.paused)   ncSt.phase += 0.022;
+        if (!ex77St.paused) ex77St.t = (ex77St.t + 0.0022) % 1;
+        drawEx71();
+        drawSec73();
+        drawSys();
+        drawEx75();
+        drawEx76();
+        drawEx77();
+        requestAnimationFrame(loopMiniAnims);
+      }
+      requestAnimationFrame(loopMiniAnims);
+
+      window.addEventListener('resize', () => { drawImp(); drawCol(); drawVl71Global(); });
+    })();
+  </script>
+</body>
+</html>

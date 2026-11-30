@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE Physics · Book 2 Ch. 9: Uniform Circular Motion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --paper: #FFFDF9;
+      --ink: #3A3530;
+      --body: #4E4740;
+      --muted: #857C73;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+      --accent-soft: #EFF4EE;
+      --hinoki: #A6763E;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--body);
+      font-family: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif;
+      font-size: 16px;
+      line-height: 1.92;
+      letter-spacing: 0.012em;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Shippori Mincho', 'Newsreader', Georgia, serif;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    h1 { font-weight: 600 !important; line-height: 1.3 !important; }
+    h2 { font-weight: 600 !important; line-height: 1.38 !important; }
+    h3 { font-weight: 500 !important; line-height: 1.45 !important; }
+
+    .text-slate-900 { color: #3A3530 !important; }
+    .text-slate-800 { color: #4A433C !important; }
+    .text-slate-700 { color: #544D46 !important; }
+    .text-slate-600 { color: #6E665E !important; }
+    .text-slate-500 { color: #857C73 !important; }
+    .text-slate-400 { color: #9E958C !important; }
+    .text-slate-300 { color: #D4CCC0 !important; }
+    .bg-white, .bg-white\/95 { background-color: rgba(255, 253, 249, 0.94) !important; }
+    .bg-slate-50, .bg-slate-50\/70 { background-color: #F4EFE6 !important; }
+    .bg-slate-100 { background-color: #EAE3D7 !important; }
+    .border-slate-200 { border-color: #E6DFD3 !important; }
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #E8E1D5 !important; }
+    .border-slate-900 { border-color: #5A524A !important; }
+
+    .text-teal-700, .text-teal-800 { color: #526B4F !important; }
+    .bg-teal-700 { background-color: #5A7357 !important; }
+    .bg-teal-50\/60 { background-color: #EFF4EE !important; }
+    .border-teal-700, .border-l-teal-700 { border-color: #5A7357 !important; }
+    .border-teal-200 { border-color: #D1DDD0 !important; }
+
+    .text-amber-700 { color: #996A36 !important; }
+    .border-amber-300 { border-color: #D8C5A8 !important; }
+    .text-indigo-700 { color: #4A6580 !important; }
+    .text-blue-600 { color: #476885 !important; }
+    .text-red-600 { color: #B85642 !important; }
+
+    header.sticky {
+      background-color: rgba(250, 247, 242, 0.92) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    header > div, main {
+      max-width: 1440px !important;
+      width: 100% !important;
+      padding-left: clamp(1.25rem, 3vw, 3.25rem) !important;
+      padding-right: clamp(1.25rem, 3vw, 3.25rem) !important;
+    }
+    article { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    figure svg, div > svg:not(.sqrt-svg) { max-height: 460px !important; width: 100% !important; height: auto !important; }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.93em;
+    }
+
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+
+    .math-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+    .math-var { font-family: 'Newsreader', Georgia, serif; font-style: italic; }
+
+    sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    sub { bottom: -0.24em; }
+    sup { top: -0.45em; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.22rem;
+      line-height: 1.2;
+    }
+    .frac-num { padding: 0 0.42rem 0.18rem; border-bottom: 1.6px solid var(--ink); text-align: center; width: 100%; }
+    .frac-den { padding: 0.16rem 0.38rem 0; text-align: center; }
+
+    .math-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.15rem 0;
+      padding: 1.15rem 1.5rem;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .zone-example .math-display { background: #FFFDF9; border-color: #E7DEC8; }
+    .math-display-key {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.25rem 0;
+      padding: 1.25rem 1.6rem;
+      background: var(--accent-soft);
+      border: 1px solid #CDDACC;
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .math-display .math-eq, .math-display-key .math-eq { font-size: 1.28rem; gap: 0.42rem; }
+    .math-align {
+      display: grid;
+      grid-template-columns: auto auto;
+      column-gap: 0.55rem;
+      row-gap: 0.78rem;
+      align-items: center;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .math-lhs { text-align: right; white-space: nowrap; }
+    .math-rhs { text-align: left; display: flex; align-items: center; flex-wrap: wrap; gap: 0.36rem; }
+    .math-note {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-left: 0.65rem;
+      font-style: normal;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: #D9D0C3;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2.5px solid var(--paper);
+      box-shadow: 0 1px 4px rgba(58, 53, 48, 0.22);
+      cursor: pointer;
+    }
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: var(--hot); }
+    input[type="range"].slider-cold::-webkit-slider-thumb { background: var(--cold); }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: var(--accent); }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 0.48rem 1.05rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      border: 1px solid #D9D1C3;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .ctrl-btn:hover { border-color: #9E9489; background: #F3EEE5; }
+    .ctrl-btn.active { background: var(--ink); border-color: var(--ink); color: #FAF7F2; }
+    .ctrl-btn.accent-active { background: var(--accent); border-color: var(--accent); color: #FAF7F2; }
+
+    .nav-pill {
+      white-space: nowrap;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+    .nav-pill:hover { color: var(--ink); }
+    .nav-pill.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+    .step-item { transition: opacity 0.25s ease; }
+    .step-hidden { display: none; }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 1.05rem;
+      border: 1px solid #DFD8CC;
+      border-radius: 8px;
+      background: var(--paper);
+      font-size: 0.93rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+      touch-action: manipulation;
+    }
+    .quiz-opt:hover { border-color: #A89E92; background: #F6F1E9; }
+    .quiz-opt.correct { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .quiz-opt.wrong { border-color: #B85642; background: #FBF1EE; color: #8B3B2B; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .zh-term { display: none; color: var(--muted); font-weight: 400; font-size: 0.86em; margin-left: 0.3rem; }
+    body.show-zh .zh-term { display: inline; }
+
+    canvas { display: block; width: 100%; }
+
+    .zone-lab {
+      background-color: #F2F5F0;
+      border: 1px solid #DCE4D8;
+      border-radius: 14px;
+      padding: 1.65rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-lab { padding: 2.1rem 2.25rem; } }
+    .zone-lab canvas { background-color: var(--paper); border-radius: 10px; border: 1px solid #E2E8DF; }
+
+    .zone-example {
+      background-color: #F5F0E6;
+      border: 1px solid #E5DBC9;
+      border-left: 3px solid var(--hinoki);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-example { padding: 1.85rem 2.15rem; } }
+
+    .zone-quiz {
+      background-color: #F1F4F7;
+      border: 1px solid #DCE2EA;
+      border-left: 3px solid var(--cold);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-quiz { padding: 1.85rem 2.15rem; } }
+
+    .zone-myth {
+      background-color: #FBF4F0;
+      border: 1px solid #EBD7CE;
+      border-left: 3.5px solid #B85642;
+      border-radius: 0 14px 14px 0;
+      padding: 1.45rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-myth { padding: 1.7rem 2.05rem; } }
+    .myth-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #DFC8BE;
+      border-radius: 8px;
+      background: #FFFDF9;
+      color: #3A3530;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .myth-btn:hover { border-color: #B85642; background: #F7ECE6; }
+    .myth-btn.picked-right { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .myth-btn.picked-trap { border-color: #B85642; background: #F8E5DF; color: #8B3B2B; }
+
+    .sec-bridge {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      background: #F4EFE6;
+      border-left: 2.5px solid #5A7357;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #4E4740;
+    }
+  
+    /* === UNIFIED IPAD & SMARTPHONE RESPONSIVE ERGONOMICS === */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, .ctrl-btn, .myth-btn, .nav-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+    header nav, .overflow-x-auto, .math-display, .math-display-key {
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Safe-area support for iPhone/iPad landscape notches & home bar */
+    header > div, main {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    main {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    /* Touch-friendly range sliders & buttons on iPad & phones */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 6px;
+        margin: 0.35rem 0;
+        touch-action: pan-y;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.9rem;
+      }
+      .myth-btn {
+        min-height: 44px;
+        padding: 0.7rem 0.95rem;
+      }
+      .nav-pill {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+    }
+    /* iPad portrait: keep stacked Worked Example diagrams compact so steps stay in view */
+    @media (max-width: 1023px) {
+      .zone-example svg {
+        max-height: 260px;
+      }
+    }
+    /* Smartphone (<= 640px): clean breathing room, scrollable wide math without left clipping */
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+        line-height: 1.78;
+      }
+      .zone-lab, .zone-example, .zone-quiz, .zone-myth {
+        padding: 1rem 0.95rem;
+        border-radius: 10px;
+      }
+      .math-display, .math-display-key {
+        padding: 0.85rem 0.9rem;
+        align-items: flex-start;
+      }
+      .math-display .math-eq, .math-display-key .math-eq {
+        font-size: 1.02rem;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+      .math-align {
+        font-size: 1.0rem;
+        column-gap: 0.4rem;
+        row-gap: 0.58rem;
+        margin: 0 auto;
+      }
+      .sec-bridge {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.86rem;
+      }
+      header .h-14 {
+        height: auto;
+        min-height: 3.25rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+    }
+  
+    /* === UNIFIED DIAGRAM FONT & WORKED-EXAMPLE SCALE === */
+    svg text {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    .zone-example svg {
+      max-height: 195px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* === 3D FORMULA DERIVATION FLIP CARDS === */
+    .flip-card {
+      perspective: 1100px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 215px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 215px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.15rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+    }
+    .flip-face-key {
+      background: var(--accent-soft);
+      border-color: #CDDACC;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: #FFFDF9;
+      border-color: #D1DDD0;
+      justify-content: space-between;
+      align-items: stretch;
+      padding: 0.95rem 1.05rem;
+    }
+    .flip-card:hover .flip-front {
+      border-color: #9E9489;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Japanese Minimalist Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur hairline-b">
+    <div class="mx-auto">
+      <div class="flex items-center justify-between h-14 gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="index.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-teal-700 hover:border-slate-900 hover:text-slate-900 transition shrink-0 whitespace-nowrap">Contents</a>
+          <span class="text-slate-300 hidden sm:inline">/</span>
+          <span class="text-sm font-medium text-slate-900 truncate">Book 2 · Ch. 9 Uniform Circular Motion</span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="motion-ch8-projectile.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 8 Projectile Motion">&larr; Prev</a>
+          <button id="zhToggleBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Toggle Chinese key terms">
+            EN / 繁中
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Chapter sections" class="flex items-center gap-1 sm:gap-3 overflow-x-auto no-scrollbar -mb-px">
+        <a href="#sec-9-1" class="nav-pill active" data-section="sec-9-1">9.1 Angular Quantities</a>
+        <a href="#sec-9-2" class="nav-pill" data-section="sec-9-2">9.2 Why Centre Force?</a>
+        <a href="#sec-9-3" class="nav-pill" data-section="sec-9-3">9.3 Formulas &amp; Role</a>
+        <a href="#sec-9-4" class="nav-pill" data-section="sec-9-4">9.4 Six Scenarios</a>
+        <a href="#sec-9-5" class="nav-pill" data-section="sec-9-5">9.5 Banked Road</a>
+        <a href="#sec-9-6" class="nav-pill" data-section="sec-9-6">9.6 Virtual Lab 9.1</a>
+        <a href="#sec-9-7" class="nav-pill" data-section="sec-9-7">9.7 Mastery Examples</a>
+      </nav>
+    </div>
+    <div class="h-[2px] w-full bg-slate-100">
+      <div id="readProgress" class="h-full bg-teal-700 transition-all duration-150" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="mx-auto pt-10 pb-24">
+
+    <!-- Chapter Title Block -->
+    <section class="pb-10 hairline-b">
+      <p class="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-2">HKDSE Physics · Book 2: Force &amp; Motion · Chapter 9</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight mb-4">
+        Uniform Circular Motion
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        Whether it is a car rounding a banked highway bend, an aeroplane tilting its wings to turn, a spinning rotor ride pinning riders to the wall, or a satellite orbiting Earth, curved motion obeys one elegant principle: a continuous <strong>centre-seeking (centripetal) force</strong> acting strictly perpendicular to velocity.
+      </p>
+      <div data-bridge="from" class="mt-6 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Connecting from Chapter 8</span>
+        In Chapter 8, a constant downward gravitational force bent a path into a parabola while changing both speed and direction. Now, what if a net force stays <strong>strictly perpendicular</strong> to an object's velocity at every instant? Its speed stays constant—and its path locks into a perfect circle!
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 9.1: ANGULAR QUANTITIES & RADIAN                  -->
+    <!-- ========================================================= -->
+    <article id="sec-9-1" class="hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 9.1</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Radian, Angular Displacement, Angular Velocity, Period &amp; Frequency
+          <span class="zh-term">弧度、角位移、角速度、週期與頻率</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          To describe rotation cleanly without cluttered conversion factors, physicists measure angles in <strong class="text-slate-900 font-semibold">radians (rad)</strong><span class="zh-term">（弧度）</span> rather than degrees. One radian is defined as the angle subtended at the centre of a circle when the <strong>arc length <span class="math-var">s</span> equals the radius <span class="math-var">r</span></strong>:
+        </p>
+
+        <div class="math-display-key">
+          <div class="math-eq"><span>&theta;</span><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">s</span></span><span class="frac-den"><span class="math-var">r</span></span></span><span class="math-note">(1 full circle: <span class="math-var">s</span> = 2&pi;<span class="math-var">r</span> &rArr; 360&deg; = 2&pi; rad &middot; 1 rad &approx; 57.3&deg;)</span></div>
+        </div>
+
+        <!-- Degree <-> Radian Conversion Table -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Degree &harr; Radian Conversion Table</span>
+            <span class="text-xs font-mono-num text-slate-500">deg &rarr; rad: &times; &pi;/180&deg; &nbsp;|&nbsp; rad &rarr; deg: &times; 180&deg;/&pi;</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-center font-mono-num border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 hairline-b">
+                  <th class="py-2 px-2.5 text-left font-sans text-xs uppercase">Degrees</th>
+                  <th class="py-2 px-2">0&deg;</th>
+                  <th class="py-2 px-2">30&deg;</th>
+                  <th class="py-2 px-2">45&deg;</th>
+                  <th class="py-2 px-2">60&deg;</th>
+                  <th class="py-2 px-2">90&deg;</th>
+                  <th class="py-2 px-2">180&deg;</th>
+                  <th class="py-2 px-2">270&deg;</th>
+                  <th class="py-2 px-2">360&deg;</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-2 px-2.5 text-left font-sans font-semibold text-teal-700 text-xs uppercase">Radians (exact)</td>
+                  <td class="py-2 px-2">0</td>
+                  <td class="py-2 px-2">&pi;/6</td>
+                  <td class="py-2 px-2">&pi;/4</td>
+                  <td class="py-2 px-2">&pi;/3</td>
+                  <td class="py-2 px-2 font-semibold text-teal-700">&pi;/2</td>
+                  <td class="py-2 px-2 font-semibold text-teal-700">&pi;</td>
+                  <td class="py-2 px-2">3&pi;/2</td>
+                  <td class="py-2 px-2 font-semibold text-teal-700">2&pi;</td>
+                </tr>
+                <tr class="text-slate-500">
+                  <td class="py-2 px-2.5 text-left font-sans text-xs uppercase">Radians (decimal)</td>
+                  <td class="py-2 px-2">0.00</td>
+                  <td class="py-2 px-2">0.52</td>
+                  <td class="py-2 px-2">0.79</td>
+                  <td class="py-2 px-2">1.05</td>
+                  <td class="py-2 px-2">1.57</td>
+                  <td class="py-2 px-2">3.14</td>
+                  <td class="py-2 px-2">4.71</td>
+                  <td class="py-2 px-2">6.28</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto my-4">
+          <table class="w-full text-xs sm:text-sm border-collapse bg-white rounded-xl overflow-hidden border border-slate-200">
+            <thead>
+              <tr class="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500 hairline-b">
+                <th class="py-2.5 px-3.5">Quantity</th>
+                <th class="py-2.5 px-3.5">Symbol &amp; Formula</th>
+                <th class="py-2.5 px-3.5">SI Unit</th>
+                <th class="py-2.5 px-3.5">Meaning</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr><td class="py-2.5 px-3.5 font-semibold">Angular Displacement</td><td class="py-2.5 px-3.5 font-mono-num">&theta; = s / r</td><td class="py-2.5 px-3.5 font-mono-num">rad</td><td class="py-2.5 px-3.5">Angle swept out by the radius arm.</td></tr>
+              <tr><td class="py-2.5 px-3.5 font-semibold">Angular Velocity</td><td class="py-2.5 px-3.5 font-mono-num">&omega; = &Delta;&theta; / t = 2&pi; / T = 2&pi;f</td><td class="py-2.5 px-3.5 font-mono-num">rad s<sup>&minus;1</sup></td><td class="py-2.5 px-3.5">Rate of change of angular displacement.</td></tr>
+              <tr><td class="py-2.5 px-3.5 font-semibold">Period</td><td class="py-2.5 px-3.5 font-mono-num">T = 2&pi; / &omega; = 1 / f</td><td class="py-2.5 px-3.5 font-mono-num">s</td><td class="py-2.5 px-3.5">Time taken for one complete revolution.</td></tr>
+              <tr><td class="py-2.5 px-3.5 font-semibold">Frequency</td><td class="py-2.5 px-3.5 font-mono-num">f = 1 / T = &omega; / (2&pi;)</td><td class="py-2.5 px-3.5 font-mono-num">Hz (s<sup>&minus;1</sup>)</td><td class="py-2.5 px-3.5">Number of complete revolutions per second.</td></tr>
+              <tr><td class="py-2.5 px-3.5 font-semibold text-teal-700">Linear (Tangential) Speed</td><td class="py-2.5 px-3.5 font-mono-num font-semibold text-teal-700">v = 2&pi;r / T = r&omega;</td><td class="py-2.5 px-3.5 font-mono-num">m s<sup>&minus;1</sup></td><td class="py-2.5 px-3.5">Speed along the tangent; proportional to radius <span class="math-var">r</span>!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 9.1: RADIAN & ANGULAR VELOCITY EXPLORER -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 9.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Radian &amp; Linear Speed (<span class="math-var">v</span> = <span class="math-var">r&omega;</span>) Explorer</h3>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" id="radPlayBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Pause</button>
+            <button type="button" id="radOneBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Snap to 1 rad (s = r)</button>
+          </div>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="radCanvas" class="h-[230px] sm:h-[250px]"></canvas>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="radW">Angular Velocity (&omega;)</label><span id="radWVal" class="font-mono-num text-slate-900">1.2 rad/s</span></div>
+            <input id="radW" type="range" min="0.4" max="3.0" step="0.2" value="1.2" class="slider-cold" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="radR">Radius (<span class="math-var">r</span>)</label><span id="radRVal" class="font-mono-num text-slate-900">2.0 m</span></div>
+            <input id="radR" type="range" min="1.0" max="3.0" step="0.5" value="2.0" class="slider-hot" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4">
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Angle (&theta;)</div>
+            <div id="radOutTh" class="text-sm font-mono-num font-semibold text-slate-900 mt-0.5">1.00 rad (57.3&deg;)</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Period (<span class="math-var">T</span>)</div>
+            <div id="radOutT" class="text-sm font-mono-num font-semibold text-blue-700 mt-0.5">5.24 s</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Frequency (<span class="math-var">f</span>)</div>
+            <div id="radOutF" class="text-sm font-mono-num font-semibold text-amber-700 mt-0.5">0.19 Hz</div>
+          </div>
+          <div class="bg-teal-50/70 rounded-lg border border-teal-200 px-3 py-2 text-center">
+            <div class="text-[11px] font-medium text-teal-800">Linear Speed (<span class="math-var">v</span> = <span class="math-var">r&omega;</span>)</div>
+            <div id="radOutV" class="text-sm font-mono-num font-bold text-teal-800 mt-0.5">2.40 m/s</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 9.1 -->
+      <div class="mt-8 zone-example" data-example="ex91">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 9.1 · Converting rpm to &omega;, T &amp; v</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Vinyl Turntable Spinning at 33.3 rpm</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A vinyl record of radius <span class="font-mono-num">0.15 m</span> rotates uniformly at <span class="font-mono-num">33.3</span> revolutions per minute (rpm). Find (a) its frequency <span class="math-var">f</span> and period <span class="math-var">T</span>, (b) its angular velocity &omega;, and (c) the linear speed of a dust speck on its outer rim.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal each calculation.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>(a) Frequency <span class="math-var">f</span> (rev per second) &amp; Period <span class="math-var">T</span>:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">f</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">33.3</span><span class="frac-den">60</span></span><span>=</span><strong>0.555 Hz</strong></div>
+              <div class="math-lhs"><span class="math-var">T</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">0.555</span></span><span>=</span><strong>1.80 s</strong></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(b) Angular velocity &omega; &amp; (c) Linear speed <span class="math-var">v</span>:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs">&omega;</div><div class="math-rhs"><span>=</span><span>2&pi;<span class="math-var">f</span> = 2&pi;(0.555) =</span><strong>3.49 rad s<sup>&minus;1</sup></strong></div>
+              <div class="math-lhs"><span class="math-var">v</span></div><div class="math-rhs"><span>=</span><span><span class="math-var">r&omega;</span> = 0.15 &times; 3.49 =</span><strong>0.523 m s<sup>&minus;1</sup></strong></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 9.2: FROM LINEAR MOTION TO CENTRIPETAL MOTION     -->
+    <!-- ========================================================= -->
+    <article id="sec-9-2" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 9.1 to 9.2:</strong> An object in uniform circular motion has a <em>constant speed</em>. Does that mean its acceleration and net force are zero? Let's trace what happens from Newton's First Law!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 9.2</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          From Linear Motion to Circular Motion: Why a Centre-Seeking Force Is Needed
+          <span class="zh-term">由直線運動到圓周運動：為何需要向心力？</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          By <strong>Newton's First Law</strong>, a moving object naturally travels in a <strong>straight line at constant speed</strong>. To continuously bend its path into a circle, its <em>velocity vector</em> is constantly changing direction—which means it <strong>is accelerating</strong> and MUST experience a non-zero net force!
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="font-semibold text-blue-700 mb-1">1. Why Strictly Perpendicular (90&deg;) to Velocity?</div>
+            <p class="text-slate-600 leading-relaxed">If the net force had <em>any</em> forward or backward component parallel to the velocity <span class="math-var">v</span>, the object would speed up or slow down. Because speed is <strong>constant</strong> in uniform circular motion, the net force has <strong>zero parallel component</strong>—it must point at <strong>exact 90&deg; to <span class="math-var">v</span></strong>, straight toward the centre of the circle!</p>
+          </div>
+          <div class="bg-teal-50/60 rounded-xl border border-teal-200 p-4">
+            <div class="font-semibold text-teal-800 mb-1">2. Does ZERO Work (<span class="math-var">W</span> = 0)!</div>
+            <p class="text-slate-700 leading-relaxed">Because the centre-seeking force is always perpendicular (&theta; = 90&deg;) to the instantaneous displacement along the tangent, <strong><span class="math-var">W</span> = <span class="math-var">Fs</span> cos 90&deg; = 0 J</strong>! It only changes the <em>direction</em> of velocity—never the speed—so <strong>kinetic energy stays strictly constant</strong>!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 9.2: TANGENT VS CENTRE-SEEKING FORCE & CUT STRING DEMO -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 9.2</span>
+            <h3 class="text-lg font-semibold text-slate-900">Why Velocity Stays Tangent &amp; Force Points to Centre ("Cut String" Demo)</h3>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" id="cutBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3.5">Cut String Now!</button>
+            <button type="button" id="cutPlayBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Pause</button>
+            <button type="button" id="cutResetBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="cutCanvas" class="h-[245px] sm:h-[265px]"></canvas>
+        </div>
+        <p class="text-xs text-slate-600 pt-2.5">
+          Watch the 90&deg; angle between <span class="math-var">v</span> (tangent, blue) and the inward string pull (red). Click <strong>Cut String Now!</strong> to remove the centre-seeking force—the puck immediately obeys Newton's First Law and flies off in a <strong>straight tangent line</strong> (never radially outward!).
+        </p>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 9.1 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 9.1 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          A ball whirled in a horizontal circle on a frictionless table suddenly breaks free when the string snaps. Which path does it follow?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth91Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. It shoots straight radially outward away from the centre.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. It moves in a <strong>straight line along the tangent</strong> at the exact point of release.</button>
+        </div>
+        <div id="myth91Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — Straight along the tangent!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">The moment the inward tension vanishes, the net horizontal force becomes zero. By Newton's First Law, the ball keeps its instantaneous velocity—which is tangent to the circle!</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 9.3: FORMULAS, ROLE NOT A FORCE & CENTRIFUGAL     -->
+    <!-- ========================================================= -->
+    <article id="sec-9-3" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 9.2 to 9.3:</strong> We know the acceleration and net force point straight toward the centre. Now let's derive their exact formulas—and clear up the two biggest traps in circular motion!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 9.3</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Centripetal Acceleration, Centripetal Force &amp; Centrifugal Force
+          <span class="zh-term">向心加速度、向心力的本質與離心力</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <!-- Clean Static Formula Cards (Visual Proof directly below) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="math-display !my-0">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-blue-700 mb-1.5">Centripetal Acceleration (<span class="math-var">a</span><sub>c</sub>)</div>
+            <div class="math-eq !text-[1.35rem]"><span><span class="math-var">a</span><sub>c</sub></span><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">v</span><sup>2</sup></span><span class="frac-den"><span class="math-var">r</span></span></span><span>=</span><span><span class="math-var">r&omega;</span><sup>2</sup></span></div>
+          </div>
+          <div class="math-display-key !my-0">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-teal-800 mb-1.5">Required Centripetal Force (<span class="math-var">F</span><sub>c</sub> = <span class="math-var">ma</span><sub>c</sub>)</div>
+            <div class="math-eq !text-[1.35rem]"><span><span class="math-var">F</span><sub>c</sub></span><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">mv</span><sup>2</sup></span><span class="frac-den"><span class="math-var">r</span></span></span><span>=</span><span><span class="math-var">mr&omega;</span><sup>2</sup></span></div>
+          </div>
+        </div>
+
+
+        <!-- Visual Diagram Explaining Derivation of Centripetal Acceleration -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+          <div class="text-xs font-semibold uppercase tracking-wider text-blue-700">Visual Proof · Why <span class="math-var">a</span><sub>c</sub> = <span class="math-var">v</span><sup>2</sup> / <span class="math-var">r</span> Points Toward the Centre</div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <div class="lg:col-span-7">
+              <svg viewBox="0 0 640 215" class="w-full h-auto" role="img" aria-label="Similar position triangle (r, r, delta s) and velocity vector triangle (v1, v2, delta v pointing to centre)">
+                <!-- LEFT: Position Triangle (O=(165,186), A=(108,80), B=(222,80); OA=(-57,-106), OB=(+57,-106)) -->
+                <text x="165" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">1. Position Triangle (Clockwise Arc AB)</text>
+                <path d="M 86,88 A 120,120 0 0,1 244,88" fill="none" stroke="#DFD8CC" stroke-width="2" stroke-dasharray="5 3"/>
+                <circle cx="165" cy="186" r="3.5" fill="#3A3530"/>
+                <text x="165" y="203" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3A3530">Centre O</text>
+                <!-- Radii OA, OB -->
+                <line x1="165" y1="186" x2="108" y2="80" stroke="#6B635A" stroke-width="1.8"/>
+                <line x1="165" y1="186" x2="222" y2="80" stroke="#6B635A" stroke-width="1.8"/>
+                <line x1="108" y1="80" x2="222" y2="80" stroke="#5A7357" stroke-width="2" stroke-dasharray="4 2"/>
+                <text x="122" y="142" font-size="11" font-weight="600" fill="#6B635A">r</text>
+                <text x="202" y="142" font-size="11" font-weight="600" fill="#6B635A">r</text>
+                <text x="165" y="150" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5A7357">&Delta;&theta;</text>
+                <text x="165" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#5A7357">&Delta;s &approx; v&Delta;t</text>
+                <!-- Exact 90-degree tangents: v1 perp to (-57,-106) is (+53,-28.5); v2 perp to (+57,-106) is (+53,+28.5) -->
+                <line x1="108" y1="80" x2="158" y2="53" stroke="#476885" stroke-width="2.4"/><polygon points="163,50 152,51 157,59" fill="#476885"/>
+                <text x="122" y="50" font-size="11" font-weight="600" fill="#476885">v<tspan dy="2" font-size="8">1</tspan></text>
+                <line x1="222" y1="80" x2="272" y2="107" stroke="#476885" stroke-width="2.4"/><polygon points="277,110 271,101 266,109" fill="#476885"/>
+                <text x="266" y="92" font-size="11" font-weight="600" fill="#476885">v<tspan dy="2" font-size="8">2</tspan></text>
+                <circle cx="108" cy="80" r="4.5" fill="#476885"/><circle cx="222" cy="80" r="4.5" fill="#476885"/>
+
+                <!-- Divider -->
+                <line x1="326" y1="22" x2="326" y2="198" stroke="#E6DFD3" stroke-width="1.4"/>
+
+                <!-- RIGHT: Velocity Triangle with EXACT SAME slopes (+120, -64.5) and (+120, +64.5) -->
+                <text x="485" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">2. Velocity Triangle (&Delta;v = v<tspan dy="2" font-size="8">2</tspan><tspan dy="-2"> &minus; v</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2">)</tspan></text>
+                <line x1="380" y1="112" x2="496" y2="50" stroke="#476885" stroke-width="2.4"/><polygon points="502,47 491,48 496,56" fill="#476885"/>
+                <text x="434" y="68" font-size="11" font-weight="600" fill="#476885">v<tspan dy="2" font-size="8">1</tspan><tspan dy="-2"> (speed v)</tspan></text>
+                <line x1="380" y1="112" x2="496" y2="174" stroke="#476885" stroke-width="2.4"/><polygon points="502,177 496,168 491,176" fill="#476885"/>
+                <text x="434" y="164" font-size="11" font-weight="600" fill="#476885">v<tspan dy="2" font-size="8">2</tspan><tspan dy="-2"> (speed v)</tspan></text>
+                <!-- Delta v = v2 - v1 pointing strictly straight down toward centre O! -->
+                <line x1="502" y1="47" x2="502" y2="169" stroke="#B85642" stroke-width="2.8"/><polygon points="502,177 497,167 507,167" fill="#B85642"/>
+                <text x="514" y="114" font-size="11.5" font-weight="700" fill="#B85642">&Delta;v</text>
+                <text x="514" y="130" font-size="9.5" fill="#B85642">(points straight</text>
+                <text x="514" y="142" font-size="9.5" fill="#B85642">to centre O!)</text>
+                <text x="418" y="116" font-size="10.5" font-weight="600" fill="#5A7357">&Delta;&theta;</text>
+              </svg>
+            </div>
+            <div class="lg:col-span-5 text-xs sm:text-sm space-y-2 text-slate-700">
+              <p>Because <span class="math-var">v</span><sub>1</sub> &perp; <span class="math-var">OA</span> and <span class="math-var">v</span><sub>2</sub> &perp; <span class="math-var">OB</span>, the two isosceles triangles share the <strong>exact same angle &Delta;&theta;</strong>—they are <strong>similar triangles</strong>:</p>
+              <div class="math-display !my-1"><div class="math-align !text-base">
+                <div class="math-lhs"><span class="frac"><span class="frac-num">|&Delta;<span class="math-var">v</span>|</span><span class="frac-den"><span class="math-var">v</span></span></span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">&Delta;<span class="math-var">s</span></span><span class="frac-den"><span class="math-var">r</span></span></span></div>
+                <div class="math-lhs"><span class="math-var">a</span><sub>c</sub> = <span class="frac"><span class="frac-num">|&Delta;<span class="math-var">v</span>|</span><span class="frac-den">&Delta;<span class="math-var">t</span></span></span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">v</span></span><span class="frac-den"><span class="math-var">r</span></span></span><span>&middot;</span><span class="frac"><span class="frac-num">&Delta;<span class="math-var">s</span></span><span class="frac-den">&Delta;<span class="math-var">t</span></span></span><span>=</span><strong><span class="frac"><span class="frac-num"><span class="math-var">v</span><sup>2</sup></span><span class="frac-den"><span class="math-var">r</span></span></span></strong></div>
+              </div></div>
+              <p class="text-xs text-slate-600">And as &Delta;&theta; &rarr; 0, &Delta;<span class="math-var">v</span> points strictly perpendicular to <span class="math-var">v</span>—straight toward the centre O!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CRITICAL CONCEPT 1: ROLE, NOT A FORCE -->
+        <div class="pl-4 border-l-[3px] border-amber-600 bg-amber-50/60 rounded-r-xl py-3.5 pr-4 text-sm text-slate-700 space-y-1.5">
+          <p class="font-semibold text-amber-800">Crucial Concept — Centripetal Force Is a ROLE, NOT a Separate Force!</p>
+          <p class="leading-relaxed">
+            "Centripetal force" is a <strong>job title</strong> (meaning "whatever real force or combination of forces pulls toward the centre"), NOT a new type of force in nature! <strong>Any real force can play the role of centripetal force</strong>:
+          </p>
+          <ul class="list-disc pl-5 text-xs sm:text-sm space-y-0.5">
+            <li><strong>Tension (<span class="math-var">T</span>)</strong> in a string whirling a stone;</li>
+            <li><strong>Friction (<span class="math-var">f</span>)</strong> between tyres and a flat road;</li>
+            <li><strong>Normal reaction (<span class="math-var">R</span>)</strong> component on a banked road, inverted cone, or rotor ride wall;</li>
+            <li><strong>Aerodynamic lift (<span class="math-var">L</span>)</strong> component on a banking aeroplane;</li>
+            <li><strong>Gravity (<span class="math-var">mg</span> / <span class="math-var">F</span><sub>G</sub>)</strong> keeping the Moon and satellites in orbit!</li>
+          </ul>
+        </div>
+
+        <!-- CRITICAL CONCEPT 2: CENTRIFUGAL FORCE WITH DIAGRAM -->
+        <div class="bg-red-50/50 border border-red-200/80 border-l-[3px] border-l-red-600 rounded-r-xl p-4 text-sm text-slate-700">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <div class="lg:col-span-7 space-y-2">
+              <p class="font-semibold text-red-700">What About "Centrifugal Force"? <span class="zh-term">離心力</span></p>
+              <p class="leading-relaxed">
+                When a car makes a sharp left turn, you feel pressed against the right door—as if an invisible outward "centrifugal force" is throwing you outward. <strong>In reality (ground observer's inertial frame), NO outward force acts on you!</strong>
+              </p>
+              <p class="leading-relaxed">
+                Look at the top-view diagram: your body simply obeys Newton's First Law (inertia) and tries to keep going <strong>straight ahead</strong> along the dashed tangent. Meanwhile, the car turns left into your path and the right door pushes you <strong>inward</strong> (a real centripetal normal force <span class="math-var">R</span>). "Centrifugal force" is only a <strong>fictitious (apparent) sensation</strong> felt inside the accelerating car—<strong>never draw it on an HKDSE Free-Body Diagram!</strong>
+              </p>
+            </div>
+            <div class="lg:col-span-5">
+              <figure class="bg-white rounded-lg border border-slate-200 p-2.5">
+                <svg viewBox="0 0 560 220" class="w-full h-auto" role="img" aria-label="Top view of car turning left: car aligned along curve, passenger tends straight along up-left tangent while outer right door pushes passenger inward toward centre">
+                  <text x="280" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">Top View: Car Turning Left (Inertial Ground Frame)</text>
+                  <!-- Exact circular road centred at (165, 192), R = 150 -->
+                  <path d="M 315,192 A 150,150 0 0,0 165,42" fill="none" stroke="#DFD8CC" stroke-width="50"/>
+                  <path d="M 315,192 A 150,150 0 0,0 165,42" fill="none" stroke="#857C73" stroke-width="1.5" stroke-dasharray="6 5"/>
+                  <!-- Centre of turn -->
+                  <circle cx="165" cy="192" r="4" fill="#5A7357"/>
+                  <text x="165" y="210" text-anchor="middle" font-size="10" font-weight="600" fill="#5A7357">Centre of turn O</text>
+                  <!-- Car at (271, 86), heading up-left at 45 deg (tangent to circle!) -->
+                  <g transform="translate(271, 86) rotate(45)">
+                    <!-- Car body (front is toward -x = up-left) -->
+                    <rect x="-32" y="-19" width="64" height="38" rx="8" fill="#F1F4F7" stroke="#476885" stroke-width="2"/>
+                    <!-- Windshield at front (-x) -->
+                    <rect x="-24" y="-14" width="9" height="28" rx="2" fill="#DCE5EE"/>
+                    <!-- Passenger pressed against outer RIGHT door (top edge y = -19 in rotated frame = upper-right!) -->
+                    <circle cx="2" cy="-10" r="7" fill="#FBF4F0" stroke="#B85642" stroke-width="2"/>
+                  </g>
+                  <!-- Exact tangent straight-line inertia arrow (up-left at 45 deg from passenger at (279, 80)) -->
+                  <line x1="279" y1="80" x2="225" y2="26" stroke="#476885" stroke-width="2.4" stroke-dasharray="5 3"/><polygon points="219,20 223,31 230,24" fill="#476885"/>
+                  <text x="208" y="34" text-anchor="end" font-size="10" font-weight="600" fill="#476885">Straight-line inertia</text>
+                  <text x="208" y="47" text-anchor="end" font-size="9.5" fill="#476885">(Newton's 1st Law)</text>
+                  <!-- Exact inward radial push R from outer right door toward centre O (down-left at 45 deg!) -->
+                  <line x1="279" y1="80" x2="219" y2="140" stroke="#5A7357" stroke-width="2.8"/><polygon points="213,146 224,142 217,135" fill="#5A7357"/>
+                  <text x="206" y="156" text-anchor="end" font-size="10.5" font-weight="700" fill="#5A7357">REAL inward push R</text>
+                  <text x="206" y="169" text-anchor="end" font-size="9.5" fill="#5A7357">from right door</text>
+                  <!-- Crossed-out mythical outward arrow (up-right at 45 deg) -->
+                  <line x1="286" y1="73" x2="336" y2="23" stroke="#B85642" stroke-width="1.6" stroke-dasharray="3 3"/>
+                  <text x="342" y="34" font-size="10" font-weight="600" fill="#B85642">&times; NO outward</text>
+                  <text x="342" y="47" font-size="10" font-weight="600" fill="#B85642">centrifugal force!</text>
+                </svg>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTERS 9.2 & 9.3 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 9.2 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          A car rounds a flat circular bend at constant speed. Horizontally, is the inward tyre friction balanced by an equal outward "centrifugal force"?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth92Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. Yes — since the car's speed is constant, inward friction and outward centrifugal force cancel out.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. No! There is <strong>NO outward force</strong>—inward friction is the <em>unbalanced</em> net force accelerating the car toward the centre!</button>
+        </div>
+        <div id="myth92Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — If horizontal forces cancelled out, the car would travel in a straight line!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">Turning requires a non-zero inward net force (<span class="math-var">f</span> = <span class="math-var">mv</span><sup>2</sup>/<span class="math-var">r</span>). Never draw an outward "centrifugal force" arrow on a Free-Body Diagram!</p>
+        </div>
+      </div>
+
+      <div class="mt-6 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 9.3 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          Earth pulls the Moon inward with a huge gravitational centripetal force every second. How much <em>work</em> does this force do on the Moon during one circular orbit?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth93Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. A huge positive amount of work — equal to F<sub>G</sub> &times; 2&pi;r.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. <strong>Zero joules (0 J)</strong> — the centripetal force is always at 90&deg; to the Moon's velocity!</button>
+        </div>
+        <div id="myth93Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — Zero work! (<span class="math-var">W</span> = <span class="math-var">Fs</span> cos 90&deg; = 0)</p>
+          <p class="text-xs sm:text-sm leading-relaxed">That is why planets and satellites orbit for billions of years without needing engines or losing kinetic energy!</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 9.4: ALL SIX CLASSIC CIRCULAR MOTION SCENARIOS    -->
+    <!-- ========================================================= -->
+    <article id="sec-9-4" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 9.3 to 9.4:</strong> Now let's see how <em>real forces</em> play the centripetal role across all six classic HKDSE scenarios—each with its own Free-Body Diagram and exact equations!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 9.4</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Six Classic Circular Motion Scenarios
+          <span class="zh-term">六大經典圓周運動情境</span>
+        </h2>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 9.3: 6-SCENARIO FBD & EQUATION EXPLORER -->
+      <div class="zone-lab mb-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 9.3</span>
+            <h3 class="text-lg font-semibold text-slate-900">Six-Scenario 3D Motion &amp; Free-Body Diagram Explorer</h3>
+          </div>
+          <span id="scenBadge" class="text-xs font-mono-num font-semibold text-teal-700">1. Flat Horizontal Road</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mb-3" id="scenBtnBar">
+          <button type="button" data-scen="flat" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-2.5">1. Flat Road</button>
+          <button type="button" data-scen="banked" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5">2. Banked Road</button>
+          <button type="button" data-scen="string" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5">3. Conical String</button>
+          <button type="button" data-scen="plane" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5">4. Banking Plane</button>
+          <button type="button" data-scen="cone" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5">5. Inverted Cone</button>
+          <button type="button" data-scen="rotor" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5">6. Rotor Ride</button>
+          <button type="button" id="scenPlayBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3 ml-auto">Pause</button>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="scenCanvas" class="h-[245px] sm:h-[265px]"></canvas>
+        </div>
+        <div id="scenEqBox" class="mt-3 bg-white rounded-xl border border-slate-200 p-3.5 text-xs sm:text-sm text-slate-700"></div>
+      </div>
+
+      <!-- SEPARATE EXPLANATION CARDS FOR ALL 6 SCENARIOS -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+          <div class="font-semibold text-teal-700">1. Car on a Flat Horizontal Road</div>
+          <p class="text-xs sm:text-sm leading-relaxed">Vertical: <span class="font-mono-num">R = mg</span>. Radial: sideways <strong>static friction <span class="math-var">f</span></strong> between tyres and road provides the centripetal force: <span class="font-mono-num">f = mv<sup>2</sup>/r &le; &mu;<sub>s</sub>mg</span> &rArr; max safe speed <span class="font-mono-num">v<sub>max</sub> = &radic;(&mu;<sub>s</sub>gr)</span>. On icy/wet roads, &mu;<sub>s</sub> drops and the car skids outward along a wider tangent!</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+          <div class="font-semibold text-teal-700">2. Car on a Banked Road (Tilt &theta;)</div>
+          <p class="text-xs sm:text-sm leading-relaxed">Tilting the road lets the <strong>horizontal component of normal reaction (<span class="math-var">R</span> sin&theta;)</strong> provide the centripetal force with <em>zero friction</em> needed! Vertical: <span class="font-mono-num">R cos&theta; = mg</span>; Radial: <span class="font-mono-num">R sin&theta; = mv<sup>2</sup>/r</span> &rArr; ideal design speed satisfies <span class="font-mono-num"><strong>tan&theta; = v<sup>2</sup>/(gr)</strong></span>.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+          <div class="font-semibold text-blue-700">3. Conical Pendulum (Ball on a String)</div>
+          <p class="text-xs sm:text-sm leading-relaxed">A bob whirled in a horizontal circle hangs at angle &theta; to the vertical. Vertical: <span class="font-mono-num">T cos&theta; = mg</span>; Radial: <span class="font-mono-num">T sin&theta; = mv<sup>2</sup>/r = mr&omega;<sup>2</sup></span> (where <span class="font-mono-num">r = L sin&theta;</span>) &rArr; <span class="font-mono-num"><strong>tan&theta; = v<sup>2</sup>/(gr)</strong></span>. Faster whirling lifts the bob higher (&theta; increases), but &theta; can <em>never</em> reach 90&deg;!</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+          <div class="font-semibold text-blue-700">4. Aeroplane Banking to Turn in Air</div>
+          <p class="text-xs sm:text-sm leading-relaxed">In level flight, wing lift <span class="math-var">L</span> points straight up. To turn, the pilot banks the wings by angle &theta;: vertical <span class="font-mono-num">L cos&theta; = mg</span> balances weight, while the <strong>horizontal lift component <span class="math-var">L</span> sin&theta; = mv<sup>2</sup>/r</strong> curves the flight path &rArr; <span class="font-mono-num"><strong>tan&theta; = v<sup>2</sup>/(gr)</strong></span>!</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+          <div class="font-semibold text-amber-700">5. Inverted Smooth Cone (Funnel)</div>
+          <p class="text-xs sm:text-sm leading-relaxed">A marble circles horizontally inside a smooth cone whose wall slopes at angle &theta; to the horizontal. Normal reaction <span class="math-var">R</span> acts perpendicular to the wall: vertical <span class="font-mono-num">R cos&theta; = mg</span> and inward radial <span class="font-mono-num">R sin&theta; = mv<sup>2</sup>/r</span> &rArr; <span class="font-mono-num"><strong>tan&theta; = v<sup>2</sup>/(gr)</strong></span>—identical geometry to a banked road!</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+          <div class="font-semibold text-red-600">6. Rotor Ride (Spinning Cylindrical Drum)</div>
+          <p class="text-xs sm:text-sm leading-relaxed">When the drum spins fast and the floor drops away, the rider stays pinned to the vertical wall! Radial: <strong>normal reaction <span class="math-var">R</span></strong> from the wall provides <span class="math-var">F</span><sub>c</sub> (<span class="font-mono-num">R = mv<sup>2</sup>/r = mr&omega;<sup>2</sup></span>). Vertical: <strong>upward static friction <span class="math-var">f</span></strong> balances weight (<span class="font-mono-num">f = mg &le; &mu;<sub>s</sub>R</span>) &rArr; minimum safe spin speed <span class="font-mono-num"><strong>v<sub>min</sub> = &radic;(gr/&mu;<sub>s</sub>)</strong></span> (independent of rider's mass!).</p>
+        </div>
+      </div>
+
+
+      <!-- MISCONCEPTION BUSTER 9.4 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 9.4 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          If you whirl a rubber bung on a string faster and faster, can the string ever become <em>perfectly horizontal</em> (&theta; = 90&deg;)?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth94Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. Yes — once the speed is high enough, the string pulls completely flat.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. <strong>Never!</strong> There must always be a small upward component <span class="math-var">T</span> cos&theta; = <span class="math-var">mg</span> to balance the bung's weight.</button>
+        </div>
+        <div id="myth94Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — If &theta; = 90&deg;, cos 90&deg; = 0, so T = mg / cos 90&deg; would require infinite tension!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">In any real conical pendulum, the string always droops slightly below horizontal so that <span class="math-var">T</span> cos&theta; balances downward weight <span class="math-var">mg</span>.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 9.5: DEEP DIVE — CAR ON A BANKED ROAD             -->
+    <!-- ========================================================= -->
+    <article id="sec-9-5" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 9.4 to 9.5:</strong> In Section 9.4 we saw that a banked road lets normal reaction <span class="math-var">R</span> sin&theta; turn a car with <em>zero</em> friction at one exact speed. What happens when a driver goes faster or slower than that design speed—or hits an icy patch?
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 9.5</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Deep Dive: Car on a Banked Road (Friction &amp; Speed Limits)
+          <span class="zh-term">深入剖析：傾側路面上的摩擦力與速度限制</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          On a flat road, turning relies entirely on sideways tyre friction—so if the road turns icy (&mu;<sub>s</sub> &approx; 0), the car cannot turn at all. Highway engineers solve this by tilting the road inward at a banking angle &theta; so the road's <strong>normal reaction <span class="math-var">R</span></strong> tilts toward the centre, supplying an inward component <span class="math-var">R</span> sin&theta; automatically.
+        </p>
+        <p>
+          Depending on how the car's actual speed <span class="math-var">v</span> compares with the <strong>ideal design speed <span class="math-var">v</span><sub>0</sub> = &radic;(<span class="math-var">gr</span> tan&theta;)</strong>, three completely different friction cases arise:
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-sm">
+          <!-- Case 1: Ideal Speed -->
+          <div class="bg-teal-50/60 rounded-xl border border-teal-200 p-4 space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-800">Case 1 · Ideal Design Speed (<span class="math-var">v</span> = <span class="math-var">v</span><sub>0</sub>)</div>
+            <p class="font-semibold text-slate-900">Zero Sideways Friction Needed (<span class="math-var">f</span> = 0)</p>
+            <p class="text-xs sm:text-sm leading-relaxed">
+              The horizontal component <span class="math-var">R</span> sin&theta; supplies the <em>exact</em> centripetal force <span class="math-var">mv</span><sub>0</sub><sup>2</sup>/<span class="math-var">r</span> needed to make the turn. The car neither tends to slide up nor down—it rounds the bend safely even on frictionless ice!
+            </p>
+            <div class="text-xs font-mono-num bg-white rounded-lg border border-teal-200/70 p-2.5 space-y-0.5 text-teal-900">
+              <div>Radial: R sin&theta; = mv<sub>0</sub><sup>2</sup>/r</div>
+              <div>Vertical: R cos&theta; = mg</div>
+            </div>
+          </div>
+
+          <!-- Case 2: Too Fast -->
+          <div class="bg-red-50/50 rounded-xl border border-red-200 p-4 space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-red-700">Case 2 · Too Fast (<span class="math-var">v</span> &gt; <span class="math-var">v</span><sub>0</sub>)</div>
+            <p class="font-semibold text-slate-900">Friction Acts DOWN the Slope</p>
+            <p class="text-xs sm:text-sm leading-relaxed">
+              The required centripetal force <span class="math-var">mv</span><sup>2</sup>/<span class="math-var">r</span> now <em>exceeds</em> <span class="math-var">R</span> sin&theta;. The car tends to skid <strong>up and outward</strong>, so static friction <span class="math-var">f</span> pulls <strong>down the slope</strong> to help supply extra inward force. If friction is too small (<span class="math-var">v</span> &gt; <span class="math-var">v</span><sub>max</sub>), the car skids up off the outer edge!
+            </p>
+            <div class="text-xs font-mono-num bg-white rounded-lg border border-red-200/70 p-2.5 space-y-0.5 text-red-900">
+              <div>Radial: R sin&theta; + f cos&theta; = mv<sup>2</sup>/r</div>
+              <div>Vertical: R cos&theta; &minus; f sin&theta; = mg</div>
+            </div>
+          </div>
+
+          <!-- Case 3: Too Slow -->
+          <div class="bg-blue-50/40 rounded-xl border border-blue-200 p-4 space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-blue-700">Case 3 · Too Slow (<span class="math-var">v</span> &lt; <span class="math-var">v</span><sub>0</sub>)</div>
+            <p class="font-semibold text-slate-900">Friction Acts UP the Slope</p>
+            <p class="text-xs sm:text-sm leading-relaxed">
+              The required centripetal force <span class="math-var">mv</span><sup>2</sup>/<span class="math-var">r</span> is now <em>smaller</em> than <span class="math-var">R</span> sin&theta;. Gravity's down-slope pull overcomes the turning demand, so the car tends to slide <strong>down and inward</strong>. Static friction <span class="math-var">f</span> acts <strong>up the slope</strong> to hold it up—unless friction is too small (e.g. ice), in which case it slides down inward!
+            </p>
+            <div class="text-xs font-mono-num bg-white rounded-lg border border-blue-200/70 p-2.5 space-y-0.5 text-blue-900">
+              <div>Radial: R sin&theta; &minus; f cos&theta; = mv<sup>2</sup>/r</div>
+              <div>Vertical: R cos&theta; + f sin&theta; = mg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 9.4: BANKED ROAD SPEED & FRICTION FBD SIMULATOR -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 9.4</span>
+            <h3 class="text-lg font-semibold text-slate-900">Banked Road Speed &amp; Friction Direction Simulator (&theta; = 20&deg;, r = 80 m)</h3>
+          </div>
+          <span id="bankBadge" class="text-xs font-mono-num font-semibold text-teal-700">Ideal Speed · f = 0 N</span>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <button type="button" id="bankSlowBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Slow (10 m/s)</button>
+          <button type="button" id="bankIdealBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Design Speed (16.9 m/s)</button>
+          <button type="button" id="bankFastBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Fast (26 m/s)</button>
+          <span class="mx-1 text-slate-300">|</span>
+          <button type="button" data-mu="0.60" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-2.5 bank-mu-btn">Dry (&mu;<sub>s</sub> = 0.60)</button>
+          <button type="button" data-mu="0.15" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5 bank-mu-btn">Icy (&mu;<sub>s</sub> = 0.15)</button>
+          <span class="mx-1 text-slate-300">|</span>
+          <button type="button" id="bankPlayBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Pause</button>
+          <button type="button" id="bankReplayBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Replay</button>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="bankCanvas" class="h-[235px] sm:h-[255px]"></canvas>
+        </div>
+        <div class="pt-4">
+          <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="bankV">Car Speed (<span class="math-var">v</span>) — Design Speed <span class="math-var">v</span><sub>0</sub> = 16.9 m/s</label><span id="bankVVal" class="font-mono-num text-slate-900">16.9 m/s</span></div>
+          <input id="bankV" type="range" min="4" max="32" step="0.5" value="17" class="slider-cold" />
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4">
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Design Speed (<span class="math-var">v</span><sub>0</sub>)</div>
+            <div class="text-sm font-mono-num font-semibold text-teal-700 mt-0.5">16.9 m/s</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Friction Needed (<span class="math-var">f</span>)</div>
+            <div id="bankOutF" class="text-sm font-mono-num font-semibold text-amber-700 mt-0.5">0 N</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Max Grip (&mu;<sub>s</sub><span class="math-var">R</span>)</div>
+            <div id="bankOutMax" class="text-sm font-mono-num font-semibold text-slate-900 mt-0.5">6260 N</div>
+          </div>
+          <div class="bg-teal-50/70 rounded-lg border border-teal-200 px-3 py-2 text-center">
+            <div class="text-[11px] font-medium text-teal-800">Road Status</div>
+            <div id="bankOutStat" class="text-sm font-mono-num font-bold text-teal-800 mt-0.5">Safe (f = 0)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 9.2: TURNING ON A WET ROAD -->
+      <div class="mt-8 zone-example" data-example="ex92wet">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 9.2 · Turning Safely on a Wet Road</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Why Cars Skid Outward When a Road Turns Wet</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A <span class="font-mono-num">1200 kg</span> car enters a flat circular bend of radius <span class="font-mono-num">50.0 m</span> at <span class="font-mono-num">18.0 m s<sup>&minus;1</sup></span> (<span class="font-mono-num">64.8 km h<sup>&minus;1</sup></span>). On dry asphalt, the maximum static friction between tyres and road is <span class="font-mono-num">8400 N</span>; during heavy rain, it drops to <span class="font-mono-num">4200 N</span>. Find (a) the centripetal force required to take the bend at <span class="font-mono-num">18.0 m s<sup>&minus;1</sup></span>, (b) whether the car turns safely on the dry road vs. the wet road, and (c) the maximum safe speed on the wet road.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to compare required centripetal force against available tyre friction.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>(a) Required centripetal force at <span class="math-var">v</span> = 18.0 m s<sup>&minus;1</sup>:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">F</span><sub>c</sub></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">mv</span><sup>2</sup></span><span class="frac-den"><span class="math-var">r</span></span></span><span>=</span><span class="frac"><span class="frac-num">1200 &times; 18.0<sup>2</sup></span><span class="frac-den">50.0</span></span><span>=</span><strong>7776 N</strong></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(b) Compare with maximum available static friction:</strong></p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Dry road:</strong> Required <span class="font-mono-num">7776 N &lt; 8400 N</span> &rArr; <strong>Safe!</strong> Static friction supplies exactly <span class="font-mono-num">7776 N</span> inward.</li>
+              <li><strong>Wet road:</strong> Required <span class="font-mono-num">7776 N &gt; 4200 N</span> &rArr; <strong>Unsafe!</strong> Maximum friction cannot provide enough centripetal force, so the car <strong>skids outward</strong> along a wider curve!</li>
+            </ul>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(c) Maximum safe speed on the wet road (<span class="math-var">F</span><sub>c</sub> = <span class="math-var">f</span><sub>max, wet</sub> = 4200 N):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="frac"><span class="frac-num">1200 <span class="math-var">v</span><sub>max</sub><sup>2</sup></span><span class="frac-den">50.0</span></span></div><div class="math-rhs"><span>=</span><span>4200</span></div>
+              <div class="math-lhs"><span class="math-var">v</span><sub>max</sub></div><div class="math-rhs"><span>=</span><span>&radic;(4200 &times; 50.0 / 1200) =</span><strong>13.2 m s<sup>&minus;1</sup></strong><span class="math-note">(&approx; 47.6 km h<sup>&minus;1</sup>)</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 9.6: VIRTUAL LAB 9.1 (WHIRLING BUNG EXPERIMENT)   -->
+    <!-- ========================================================= -->
+    <article id="sec-9-6" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 9.5 to 9.6:</strong> How do we verify <span class="math-var">F</span><sub>c</sub> = <span class="math-var">mv</span><sup>2</sup>/<span class="math-var">r</span> experimentally in a school physics laboratory? Let's run the classic <strong>whirling rubber bung &amp; hanging mass</strong> experiment!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 9.6</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Virtual Lab 9.1: Verifying Centripetal Force
+          <span class="zh-term">實驗：驗證向心力公式</span>
+        </h2>
+      </div>
+
+      <div class="zone-lab" id="vl91">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Virtual Lab 9.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Whirling Rubber Bung Connected to Hanging Slotted Masses</h3>
+          </div>
+          <span id="vl91Badge" class="text-xs font-mono-num font-semibold text-teal-700">1. Setup &amp; Procedure</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pb-4 mb-4 hairline-b" id="vl91TabBar">
+          <button type="button" data-vltab="1" class="ctrl-btn accent-active text-xs !min-h-[36px] !py-1.5 !px-3.5">1. Setup &amp; Procedure</button>
+          <button type="button" data-vltab="2" class="ctrl-btn text-xs !min-h-[36px] !py-1.5 !px-3.5">2. Collect Data &amp; Plot Graph</button>
+          <button type="button" data-vltab="3" class="ctrl-btn text-xs !min-h-[36px] !py-1.5 !px-3.5">3. Data Analysis</button>
+          <button type="button" data-vltab="4" class="ctrl-btn text-xs !min-h-[36px] !py-1.5 !px-3.5">4. Error Analysis</button>
+        </div>
+
+        <!-- Tab 1: Setup & Procedure -->
+        <div id="vl91Stage1Panel" class="space-y-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700 mb-2">Experimental Setup · Whirling Bung (m = 0.025 kg, r = 0.50 m) &amp; Hanging Mass M</div>
+            <svg viewBox="0 0 740 230" class="w-full h-auto" role="img" aria-label="Rubber bung whirled in horizontal circle on string passing through smooth glass tube to hanging slotted masses with paper clip marker">
+              <!-- Horizontal circular path ellipse -->
+              <ellipse cx="370" cy="54" rx="185" ry="24" fill="none" stroke="#476885" stroke-width="1.6" stroke-dasharray="5 4"/>
+              <!-- Glass tube (rim slightly above orbital plane -> realistic slight droop!) -->
+              <rect x="360" y="42" width="20" height="78" rx="4" fill="#EFF4EE" stroke="#5A7357" stroke-width="1.8"/>
+              <text x="394" y="92" font-size="10.5" font-weight="600" fill="#3D523B">Smooth glass tube (held by hand)</text>
+              <!-- String (slight downward droop from tube rim to bung) + vertical -->
+              <line x1="370" y1="42" x2="552" y2="54" stroke="#3A3530" stroke-width="2"/>
+              <line x1="370" y1="42" x2="370" y2="174" stroke="#3A3530" stroke-width="2"/>
+              <!-- Rubber bung -->
+              <circle cx="552" cy="54" r="13" fill="#F1F4F7" stroke="#476885" stroke-width="2"/>
+              <text x="552" y="32" text-anchor="middle" font-size="10.5" font-weight="600" fill="#476885">Rubber bung (m)</text>
+              <text x="462" y="46" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3A3530">Radius r = 0.50 m</text>
+              <!-- Paper clip marker -->
+              <rect x="364" y="138" width="12" height="7" rx="2" fill="#996A36"/>
+              <text x="390" y="145" font-size="10" font-weight="600" fill="#996A36">Paper clip marker (keep stationary just below tube!)</text>
+              <!-- Hanging slotted masses -->
+              <rect x="348" y="174" width="44" height="32" rx="4" fill="#FBF4F0" stroke="#B85642" stroke-width="2"/>
+              <text x="370" y="194" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B85642">M</text>
+              <text x="336" y="194" text-anchor="end" font-size="10.5" font-weight="600" fill="#B85642">Tension T = Mg</text>
+            </svg>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Experimental Procedure</div>
+            <ol class="list-decimal pl-5 space-y-1.5 leading-relaxed">
+              <li>Attach a rubber bung of mass <span class="math-var">m</span> = <span class="font-mono-num">0.025 kg</span> to one end of a light string, pass it through a smooth glass tube, and hang slotted masses <span class="math-var">M</span> (providing tension <span class="math-var">T</span> = <span class="math-var">Mg</span>) from the other end.</li>
+              <li>Clip a small paper clip marker onto the vertical string so that when it sits just below the tube, the horizontal whirling radius is fixed at <span class="math-var">r</span> = <span class="font-mono-num">0.50 m</span>.</li>
+              <li>Whirl the bung steadily in a horizontal circle until the paper clip hovers stationary (neither rising nor falling).</li>
+              <li>Measure the time <span class="math-var">t</span><sub>20</sub> for <strong>20 complete revolutions</strong> using a stopwatch to reduce reaction-time error, then compute <span class="math-var">T</span><sub>rev</sub> = <span class="math-var">t</span><sub>20</sub> / 20 and <span class="math-var">v</span> = 2&pi;<span class="math-var">r</span> / <span class="math-var">T</span><sub>rev</sub>.</li>
+              <li>Repeat for 5 different hanging masses <span class="math-var">M</span> and plot <strong>Tension <span class="math-var">T</span> against <span class="math-var">v</span><sup>2</sup></strong>.</li>
+            </ol>
+            <div class="pt-2">
+              <button type="button" id="vl91Go2Btn" class="ctrl-btn accent-active text-xs !min-h-[36px] !py-1.5 !px-4">Proceed to Tab 2: Collect Data &amp; Plot Graph &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Collect Data & Plot Graph -->
+        <div id="vl91Stage2Panel" class="hidden space-y-4">
+          <div class="flex flex-wrap gap-2 items-center">
+            <button type="button" id="vl91LogBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-4">Time 20 Revs &amp; Log Point</button>
+            <button type="button" id="vl91ClearBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Clear Data</button>
+          </div>
+          <div class="w-full hairline-t hairline-b">
+            <canvas id="vl91Canvas" class="h-[245px] sm:h-[265px]"></canvas>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="vl91M">Hanging Slotted Mass (<span class="math-var">M</span>) &rarr; Provides <span class="math-var">T</span> = <span class="math-var">Mg</span></label><span id="vl91MVal" class="font-mono-num text-slate-900">0.10 kg (T = 0.98 N)</span></div>
+            <input id="vl91M" type="range" min="0.05" max="0.25" step="0.05" value="0.10" class="slider-hot" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs font-mono-num border-collapse bg-white rounded-lg overflow-hidden border border-slate-200">
+              <thead>
+                <tr class="bg-slate-50 text-slate-500 hairline-b text-left">
+                  <th class="py-2 px-3">Hanging M (kg)</th>
+                  <th class="py-2 px-3">Tension T = Mg (N)</th>
+                  <th class="py-2 px-3">Time t<sub>20</sub> (s)</th>
+                  <th class="py-2 px-3">Period T<sub>rev</sub> (s)</th>
+                  <th class="py-2 px-3">Speed v (m/s)</th>
+                  <th class="py-2 px-3">v<sup>2</sup> (m<sup>2</sup>/s<sup>2</sup>)</th>
+                </tr>
+              </thead>
+              <tbody id="vl91TableBody" class="divide-y divide-slate-100 text-slate-700">
+                <tr><td colspan="6" class="py-2.5 px-3 text-slate-400 text-center">Adjust hanging mass M and click "Time 20 Revs &amp; Log Point" to collect data.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Data Analysis -->
+        <div id="vl91Stage3Panel" class="hidden space-y-4 text-xs sm:text-sm text-slate-700">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Linearising <span class="math-var">T</span> = (<span class="math-var">m</span> / <span class="math-var">r</span>)<span class="math-var">v</span><sup>2</sup></div>
+            <p class="leading-relaxed">
+              Since tension <span class="math-var">T</span> = <span class="math-var">Mg</span> provides the centripetal force <span class="math-var">mv</span><sup>2</sup>/<span class="math-var">r</span>, plotting <strong><span class="math-var">T</span> against <span class="math-var">v</span><sup>2</sup></strong> produces a <strong>straight line passing through the origin</strong> with theoretical slope <span class="font-mono-num"><span class="math-var">m</span> / <span class="math-var">r</span> = 0.025 / 0.50 = <strong>0.050 kg m<sup>&minus;1</sup></strong></span>!
+            </p>
+            <div id="vl91LiveAnalysis" class="p-3 rounded-lg bg-teal-50/60 border border-teal-200/70 text-xs font-mono-num text-teal-800">
+              Log at least 2 data points in Tab 2 to compute your experimental slope.
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Error Analysis -->
+        <div id="vl91Stage4Panel" class="hidden space-y-4 text-xs sm:text-sm text-slate-700">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-red-600">Sources of Error &amp; Precautions</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse bg-white rounded-lg overflow-hidden border border-slate-200">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-500 hairline-b text-left">
+                    <th class="py-2 px-3">Source of Error</th>
+                    <th class="py-2 px-3">Effect on Result</th>
+                    <th class="py-2 px-3">Precaution</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td class="py-2 px-3 font-medium">String droops slightly below horizontal</td>
+                    <td class="py-2 px-3">True circular radius is <span class="math-var">r</span> = <span class="math-var">L</span> sin&theta; &lt; <span class="math-var">L</span> and only <span class="math-var">T</span> sin&theta; acts radially.</td>
+                    <td class="py-2 px-3">Use a light rubber bung and sufficiently large hanging mass <span class="math-var">M</span> so the droop angle is very small.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-medium">Friction between string and glass tube rim</td>
+                    <td class="py-2 px-3">String tension differs slightly from <span class="math-var">Mg</span> (random scatter in <span class="math-var">T</span> vs. <span class="math-var">v</span><sup>2</sup>).</td>
+                    <td class="py-2 px-3">Use a fire-polished smooth glass tube and avoid pinching the string with your fingers.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 font-medium">Human reaction time in stopwatch</td>
+                    <td class="py-2 px-3">Large percentage error if timing only 1 revolution.</td>
+                    <td class="py-2 px-3">Always time <strong>20 complete revolutions</strong> and divide by 20; repeat and take the average.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 9.7: MASTERY WORKED EXAMPLES                      -->
+    <!-- ========================================================= -->
+    <article id="sec-9-7" class="scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 9.6 to 9.7:</strong> Let's consolidate every circular motion scenario with three classic HKDSE exam calculations: a banked highway curve, a conical pendulum, and a spinning rotor ride.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 9.7</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Mastery Worked Examples: Banked Road, Conical Pendulum &amp; Rotor Ride
+          <span class="zh-term">綜合例題：傾側路面、圓錐擺與離心轉筒（旋轉滾筒）</span>
+        </h2>
+      </div>
+
+      <!-- WORKED EXAMPLE 9.2: BANKED ROAD -->
+      <div class="mt-4 zone-example" data-example="ex92">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 9.3 · Banked Highway Curve</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Ideal Banking Angle for Zero Sideways Friction</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A highway bend of radius <span class="font-mono-num">120 m</span> is designed for cars travelling at <span class="font-mono-num">20.0 m s<sup>&minus;1</sup></span> (<span class="font-mono-num">72 km h<sup>&minus;1</sup></span>) so that no sideways tyre friction is required (<span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>). Find the required banking angle &theta;.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to resolve normal reaction <span class="math-var">R</span>.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>Step 1 — Write vertical &amp; radial equations (friction = 0):</strong> <span class="math-var">R</span> cos&theta; = <span class="math-var">mg</span> and <span class="math-var">R</span> sin&theta; = <span class="math-var">mv</span><sup>2</sup>/<span class="math-var">r</span>.</p>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>Step 2 — Divide radial by vertical to eliminate <span class="math-var">R</span> and <span class="math-var">m</span>:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs">tan&theta;</div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">v</span><sup>2</sup></span><span class="frac-den"><span class="math-var">gr</span></span></span><span>=</span><span class="frac"><span class="frac-num">20.0<sup>2</sup></span><span class="frac-den">9.81 &times; 120</span></span><span>= 0.340</span></div>
+              <div class="math-lhs">&theta;</div><div class="math-rhs"><span>=</span><span>tan<sup>&minus;1</sup>(0.340) =</span><strong>18.8&deg;</strong></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 9.3: CONICAL PENDULUM -->
+      <div class="mt-8 zone-example" data-example="ex93">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 9.4 · Conical Pendulum</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Tension &amp; Speed of a Whirling Pendulum Bob</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A <span class="font-mono-num">0.50 kg</span> bob hangs from a <span class="font-mono-num">1.00 m</span> string and moves in a horizontal circle with the string making an angle of <span class="font-mono-num">30&deg;</span> to the vertical (<span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>). Find (a) the tension <span class="math-var">T</span> in the string, and (b) the linear speed <span class="math-var">v</span> of the bob.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to find <span class="math-var">T</span> vertically, then <span class="math-var">v</span> radially.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>(a) Vertical equilibrium (<span class="math-var">T</span> cos 30&deg; = <span class="math-var">mg</span>):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">T</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">0.50 &times; 9.81</span><span class="frac-den">cos 30&deg;</span></span><span>=</span><strong>5.66 N</strong></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(b) Radial equation (notice radius <span class="math-var">r</span> = <span class="math-var">L</span> sin 30&deg; = 0.50 m!):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">T</span> sin 30&deg;</div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">mv</span><sup>2</sup></span><span class="frac-den"><span class="math-var">r</span></span></span></div>
+              <div class="math-lhs"><span class="math-var">v</span></div><div class="math-rhs"><span>=</span><span>&radic;(<span class="math-var">gr</span> tan 30&deg;) = &radic;(9.81 &times; 0.50 &times; 0.577) =</span><strong>1.68 m s<sup>&minus;1</sup></strong></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 9.4: ROTOR RIDE -->
+      <div class="mt-8 zone-example" data-example="ex94">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 9.5 · Amusement Park Rotor Ride</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Minimum Spin Speed to Keep a Rider Pinned Against the Wall</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          In a rotor ride of radius <span class="font-mono-num">3.0 m</span>, a <span class="font-mono-num">60 kg</span> rider stands against the rough inner vertical wall (coefficient of static friction &mu;<sub>s</sub> = <span class="font-mono-num">0.40</span>, <span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>). When the floor drops away, find (a) the minimum linear speed <span class="math-var">v</span><sub>min</sub> and angular velocity &omega;<sub>min</sub> so the rider does not slide down, and (b) the inward normal reaction <span class="math-var">R</span> exerted by the wall at that speed.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to balance vertical friction against weight, and link it to inward normal reaction.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>(a) At minimum speed, maximum upward static friction balances weight (<span class="math-var">f</span><sub>max</sub> = &mu;<sub>s</sub><span class="math-var">R</span> = <span class="math-var">mg</span>) while <span class="math-var">R</span> = <span class="math-var">mv</span><sup>2</sup>/<span class="math-var">r</span>:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs">&mu;<sub>s</sub><span class="frac"><span class="frac-num"><span class="math-var">mv</span><sub>min</sub><sup>2</sup></span><span class="frac-den"><span class="math-var">r</span></span></span></div><div class="math-rhs"><span>=</span><span><span class="math-var">mg</span></span><span class="math-note">(mass <span class="math-var">m</span> cancels out!)</span></div>
+              <div class="math-lhs"><span class="math-var">v</span><sub>min</sub></div><div class="math-rhs"><span>=</span><span>&radic;(<span class="math-var">gr</span> / &mu;<sub>s</sub>) = &radic;(9.81 &times; 3.0 / 0.40) =</span><strong>8.58 m s<sup>&minus;1</sup></strong></div>
+              <div class="math-lhs">&omega;<sub>min</sub></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">8.58</span><span class="frac-den">3.0</span></span><span>=</span><strong>2.86 rad s<sup>&minus;1</sup></strong><span class="math-note">(&approx; 27.3 rpm)</span></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(b) Inward normal reaction <span class="math-var">R</span> from the wall:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">R</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">mg</span></span><span class="frac-den">&mu;<sub>s</sub></span></span><span>=</span><span class="frac"><span class="frac-num">60 &times; 9.81</span><span class="frac-den">0.40</span></span><span>=</span><strong>1470 N</strong><span class="math-note">(2.5&times; normal body weight!)</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bridge to Next Chapter -->
+      <div data-bridge="to" class="mt-10 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Looking Ahead</span>
+        Now that we have mastered circular motion, we can apply <span class="math-var">F</span><sub>c</sub> = <span class="math-var">mv</span><sup>2</sup>/<span class="math-var">r</span> to the grandest scale of all: <strong>Newton's Law of Universal Gravitation</strong>, planetary orbits, and satellites!
+      </div>
+    </article>
+
+    <!-- Footer Navigation -->
+    <footer class="pt-8 hairline-t space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><a href="motion-ch8-projectile.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">&larr; Ch. 8 Projectile Motion</a></div>
+        <div><a href="index.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">Table of Contents</a></div>
+        <div><a href="index.html" class="ctrl-btn accent-active inline-flex items-center justify-center text-xs sm:text-sm no-underline">All Chapters &rarr;</a></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2">
+        <span>HKDSE Physics Live Textbook · Book 2: Force and Motion · Chapter 9</span>
+        <a href="#sec-9-1" class="text-slate-500 hover:text-slate-900 font-medium">Back to top &uarr;</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      const G = 9.81;
+
+      /* 0. HEADER, BILINGUAL TOGGLE, PROGRESS & NAV SPY */
+      const zhToggleBtn = document.getElementById('zhToggleBtn');
+      zhToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('show-zh');
+        zhToggleBtn.classList.toggle('bg-teal-700', document.body.classList.contains('show-zh'));
+        zhToggleBtn.classList.toggle('text-white', document.body.classList.contains('show-zh'));
+      });
+
+      const readProgress = document.getElementById('readProgress');
+      const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+      const sections = navPills.map(p => document.getElementById(p.dataset.section)).filter(Boolean);
+
+      function updateScrollUI() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        readProgress.style.width = `${docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0}%`;
+        let current = sections[0]?.id;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 160) current = sec.id;
+        }
+        navPills.forEach(p => p.classList.toggle('active', p.dataset.section === current));
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      function fitCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth || 640;
+        const h = canvas.clientHeight || 245;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.4) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 2) return;
+        const ang = Math.atan2(dy, dx);
+        const head = Math.min(9, len * 0.42);
+        ctx.save();
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(ang) * (head * 0.6), y2 - Math.sin(ang) * (head * 0.6)); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+        ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+
+      /* 1. INTERACTIVE FIGURE 9.1: RADIAN & LINEAR SPEED EXPLORER */
+      const radCanvas = document.getElementById('radCanvas');
+      const radW = document.getElementById('radW'), radR = document.getElementById('radR');
+      const radPlayBtn = document.getElementById('radPlayBtn');
+      const radSt = { theta: 1.0, paused: false };
+
+      radPlayBtn.addEventListener('click', () => {
+        radSt.paused = !radSt.paused;
+        radPlayBtn.textContent = radSt.paused ? 'Play' : 'Pause';
+        radPlayBtn.classList.toggle('accent-active', radSt.paused);
+      });
+      document.getElementById('radOneBtn').addEventListener('click', () => {
+        radSt.theta = 1.0; radSt.paused = true;
+        radPlayBtn.textContent = 'Play'; radPlayBtn.classList.add('accent-active');
+      });
+
+      function drawRad() {
+        const wVal = Number(radW.value), rVal = Number(radR.value);
+        document.getElementById('radWVal').textContent = `${wVal.toFixed(1)} rad/s`;
+        document.getElementById('radRVal').textContent = `${rVal.toFixed(1)} m`;
+        const T = (2 * Math.PI) / wVal, f = 1 / T, v = rVal * wVal;
+        const deg = (radSt.theta * 180 / Math.PI) % 360;
+        document.getElementById('radOutTh').textContent = `${(radSt.theta % (2 * Math.PI)).toFixed(2)} rad (${deg.toFixed(1)}°)`;
+        document.getElementById('radOutT').textContent = `${T.toFixed(2)} s`;
+        document.getElementById('radOutF').textContent = `${f.toFixed(2)} Hz`;
+        document.getElementById('radOutV').textContent = `${v.toFixed(2)} m/s`;
+
+        const { ctx, w, h } = fitCanvas(radCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.5, cy = h * 0.52;
+        const Rpx = 42 + (rVal - 1.0) * 20;
+
+        // Reference circle & horizontal axis
+        ctx.strokeStyle = '#DFD8CC'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(cx, cy, Rpx, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#AEA59B'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Rpx, cy); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Swept arc s = r * theta (counter-clockwise)
+        const thMod = radSt.theta % (2 * Math.PI);
+        ctx.fillStyle = 'rgba(90, 115, 87, 0.14)';
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, Rpx, 0, -thMod, true); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx, cy, Rpx, 0, -thMod, true); ctx.stroke();
+
+        // Radius arm & moving dot
+        const px = cx + Rpx * Math.cos(-thMod), py = cy + Rpx * Math.sin(-thMod);
+        ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.fillStyle = '#476885'; ctx.beginPath(); ctx.arc(px, py, 6.5, 0, Math.PI * 2); ctx.fill();
+
+        // Tangent velocity vector
+        const vxDir = Math.sin(thMod), vyDir = -Math.cos(thMod);
+        const vLen = 22 + v * 6;
+        drawArrow(ctx, px, py, px - vxDir * vLen, py + vyDir * vLen, '#476885', 2.2);
+
+        // Fixed header & footer captions (never move!)
+        ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#5A7357'; ctx.fillText(`Arc length s = rθ = ${(rVal * thMod).toFixed(2)} m`, 14, 20);
+        ctx.fillStyle = '#476885'; ctx.textAlign = 'right'; ctx.fillText('→ Tangent velocity v = rω', w - 14, 20);
+        ctx.fillStyle = '#6B635A'; ctx.textAlign = 'center';
+        ctx.fillText(Math.abs(thMod - 1.0) < 0.04 ? 'Exact 1 radian (57.3°): Arc length s equals radius r!' : 'Increase r to see linear speed v = rω grow for the same ω', w / 2, h - 8);
+      }
+
+      /* 2. INTERACTIVE FIGURE 9.2: TANGENT VS CENTRE-SEEKING FORCE ("CUT STRING" DEMO) */
+      const cutCanvas = document.getElementById('cutCanvas');
+      const cutBtn = document.getElementById('cutBtn'), cutPlayBtn = document.getElementById('cutPlayBtn');
+      const cutSt = { ang: 0.4, cut: false, px: 0, py: 0, vx: 0, vy: 0, trail: [], paused: false };
+
+      function resetCut() {
+        cutSt.ang = 0.4; cutSt.cut = false; cutSt.trail = []; cutSt.paused = false;
+        cutBtn.textContent = 'Cut String Now!'; cutBtn.classList.add('accent-active');
+        cutPlayBtn.textContent = 'Pause'; cutPlayBtn.classList.remove('accent-active');
+      }
+      cutBtn.addEventListener('click', () => {
+        if (cutSt.cut) { resetCut(); return; }
+        const { w, h } = fitCanvas(cutCanvas);
+        const cx = w * 0.46, cy = h * 0.52, Rpx = Math.min(w, h) * 0.31;
+        cutSt.px = cx + Rpx * Math.cos(cutSt.ang);
+        cutSt.py = cy + Rpx * Math.sin(cutSt.ang);
+        // Counter-clockwise tangent velocity
+        cutSt.vx = Math.sin(cutSt.ang) * 2.1;
+        cutSt.vy = -Math.cos(cutSt.ang) * 2.1;
+        cutSt.cut = true;
+        cutSt.trail = [{ x: cutSt.px, y: cutSt.py }];
+        cutBtn.textContent = 'Re-attach String'; cutBtn.classList.remove('accent-active');
+      });
+      cutPlayBtn.addEventListener('click', () => {
+        cutSt.paused = !cutSt.paused;
+        cutPlayBtn.textContent = cutSt.paused ? 'Play' : 'Pause';
+        cutPlayBtn.classList.toggle('accent-active', cutSt.paused);
+      });
+      document.getElementById('cutResetBtn').addEventListener('click', resetCut);
+
+      function drawCut() {
+        const { ctx, w, h } = fitCanvas(cutCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.46, cy = h * 0.52, Rpx = Math.min(w, h) * 0.31;
+
+        ctx.strokeStyle = '#DFD8CC'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.arc(cx, cy, Rpx, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#6B635A'; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+
+        if (!cutSt.cut) {
+          const px = cx + Rpx * Math.cos(cutSt.ang), py = cy + Rpx * Math.sin(cutSt.ang);
+          // String + inward force arrow
+          ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+          drawArrow(ctx, px, py, px + (cx - px) * 0.55, py + (cy - py) * 0.55, '#B85642', 2.6);
+          // Tangent velocity arrow (exact 90 deg to radius!) + right-angle square marker
+          const tx = Math.sin(cutSt.ang) * 54, ty = -Math.cos(cutSt.ang) * 54;
+          const rUx = (cx - px) / Rpx, rUy = (cy - py) / Rpx;
+          const tUx = Math.sin(cutSt.ang), tUy = -Math.cos(cutSt.ang);
+          const sq = 10;
+          ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(px + rUx * sq, py + rUy * sq);
+          ctx.lineTo(px + (rUx + tUx) * sq, py + (rUy + tUy) * sq);
+          ctx.lineTo(px + tUx * sq, py + tUy * sq);
+          ctx.stroke();
+          drawArrow(ctx, px, py, px + tx, py + ty, '#476885', 2.4);
+          ctx.fillStyle = '#3A3530'; ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+        } else {
+          // Straight tangent path after string cut!
+          if (cutSt.trail.length > 1) {
+            ctx.strokeStyle = '#476885'; ctx.lineWidth = 2; ctx.setLineDash([5, 3]);
+            ctx.beginPath();
+            cutSt.trail.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+            ctx.stroke(); ctx.setLineDash([]);
+          }
+          drawArrow(ctx, cutSt.px, cutSt.py, cutSt.px + cutSt.vx * 22, cutSt.py + cutSt.vy * 22, '#476885', 2.4);
+          ctx.fillStyle = '#3A3530'; ctx.beginPath(); ctx.arc(cutSt.px, cutSt.py, 7, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Fixed top legend & bottom caption
+        ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillStyle = '#476885'; ctx.textAlign = 'left'; ctx.fillText('→ Velocity v (tangent)', 14, 18);
+        ctx.fillStyle = '#B85642'; ctx.textAlign = 'right'; ctx.fillText('→ Centre-seeking force (90° to v · Work = 0)', w - 14, 18);
+        ctx.fillStyle = cutSt.cut ? '#5A7357' : '#6B635A'; ctx.textAlign = 'center';
+        ctx.fillText(cutSt.cut ? 'String cut! Net force = 0 → Puck flies straight along the tangent (Newton’s 1st Law)!' : 'Force is strictly perpendicular to velocity: bends path without changing speed', w / 2, h - 8);
+      }
+
+      /* 3. INTERACTIVE FIGURE 9.3: 6-SCENARIO 3D PERSPECTIVE MOTION + 2D FBD EXPLORER */
+      const scenCanvas = document.getElementById('scenCanvas');
+      const scenBadge = document.getElementById('scenBadge');
+      const scenEqBox = document.getElementById('scenEqBox');
+      const scenPlayBtn = document.getElementById('scenPlayBtn');
+      let curScen = 'flat', scenPhase = 0, scenPaused = false;
+
+      scenPlayBtn.addEventListener('click', () => {
+        scenPaused = !scenPaused;
+        scenPlayBtn.textContent = scenPaused ? 'Play' : 'Pause';
+        scenPlayBtn.classList.toggle('accent-active', scenPaused);
+      });
+
+      const SCEN_META = {
+        flat: {
+          title: '1. Flat Horizontal Road',
+          eq: '<strong>Centripetal Role:</strong> Sideways static friction <strong>f</strong> between tyres and road.<br/><span class="font-mono-num">Vertical: R = mg &nbsp;·&nbsp; Radial: f = mv<sup>2</sup>/r &le; &mu;<sub>s</sub>mg &rArr; v<sub>max</sub> = &radic;(&mu;<sub>s</sub>gr)</span>'
+        },
+        banked: {
+          title: '2. Banked Road (Zero Friction Design)',
+          eq: '<strong>Centripetal Role:</strong> Horizontal component of normal reaction <strong>R sin&theta;</strong>.<br/><span class="font-mono-num">Vertical: R cos&theta; = mg &nbsp;·&nbsp; Radial: R sin&theta; = mv<sup>2</sup>/r &rArr; tan&theta; = v<sup>2</sup>/(gr)</span>'
+        },
+        string: {
+          title: '3. Conical Pendulum (Ball on a String)',
+          eq: '<strong>Centripetal Role:</strong> Horizontal component of string tension <strong>T sin&theta;</strong>.<br/><span class="font-mono-num">Vertical: T cos&theta; = mg &nbsp;·&nbsp; Radial: T sin&theta; = mv<sup>2</sup>/r &rArr; tan&theta; = v<sup>2</sup>/(gr)</span>'
+        },
+        plane: {
+          title: '4. Aeroplane Banking to Turn in Air',
+          eq: '<strong>Centripetal Role:</strong> Horizontal component of wing lift <strong>L sin&theta;</strong>.<br/><span class="font-mono-num">Vertical: L cos&theta; = mg &nbsp;·&nbsp; Radial: L sin&theta; = mv<sup>2</sup>/r &rArr; tan&theta; = v<sup>2</sup>/(gr)</span>'
+        },
+        cone: {
+          title: '5. Marble Inside an Inverted Smooth Cone',
+          eq: '<strong>Centripetal Role:</strong> Horizontal component of wall normal reaction <strong>R sin&theta;</strong>.<br/><span class="font-mono-num">Vertical: R cos&theta; = mg &nbsp;·&nbsp; Radial: R sin&theta; = mv<sup>2</sup>/r &rArr; tan&theta; = v<sup>2</sup>/(gr)</span>'
+        },
+        rotor: {
+          title: '6. Rotor Ride (Spinning Drum Wall)',
+          eq: '<strong>Centripetal Role:</strong> Inward normal reaction <strong>R</strong> from vertical wall; upward friction <strong>f</strong> balances weight.<br/><span class="font-mono-num">Radial: R = mv<sup>2</sup>/r &nbsp;·&nbsp; Vertical: f = mg &le; &mu;<sub>s</sub>R &rArr; v<sub>min</sub> = &radic;(gr/&mu;<sub>s</sub>)</span>'
+        }
+      };
+
+      document.querySelectorAll('#scenBtnBar button[data-scen]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          curScen = btn.dataset.scen;
+          document.querySelectorAll('#scenBtnBar button[data-scen]').forEach(b => b.classList.toggle('accent-active', b === btn));
+          scenBadge.textContent = SCEN_META[curScen].title;
+          scenEqBox.innerHTML = SCEN_META[curScen].eq;
+        });
+      });
+      scenEqBox.innerHTML = SCEN_META.flat.eq;
+
+      function drawScen() {
+        const { ctx, w, h } = fitCanvas(scenCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const split = w * 0.56;
+        ctx.strokeStyle = '#E6DFD3'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(split, 12); ctx.lineTo(split, h - 12); ctx.stroke();
+
+        // === LEFT PANEL: LIVE 3D PERSPECTIVE MOTION DIAGRAM ===
+        const lx = split * 0.5, ly = h * 0.55;
+        const rx = Math.min(110, split * 0.36), ry = rx * 0.34; // 3D foreshortened ellipse
+        const objX = lx + rx * Math.cos(scenPhase);
+        const objY = ly + ry * Math.sin(scenPhase);
+        const depthScale = 0.84 + 0.24 * ((Math.sin(scenPhase) + 1) * 0.5); // closer in front = bigger!
+
+        ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#3A3530'; ctx.fillText('3D Circular Motion View', lx, 19);
+
+        if (curScen === 'flat') {
+          // 3D flat circular track ring
+          ctx.fillStyle = '#EFEAE1'; ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.ellipse(lx, ly, rx + 22, ry + 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#FFFDF9';
+          ctx.beginPath(); ctx.ellipse(lx, ly, rx - 22, Math.max(8, ry - 9), 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          // Dashed centre orbit + inward radius line
+          ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.ellipse(lx, ly, rx, ry, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+          drawArrow(ctx, objX, objY, objX + (lx - objX) * 0.42, objY + (ly - objY) * 0.42, '#996A36', 2.2);
+          // 3D Car box
+          const cw = 22 * depthScale, ch = 12 * depthScale;
+          ctx.fillStyle = '#476885'; ctx.fillRect(objX - cw / 2, objY - ch, cw, ch);
+        } else if (curScen === 'banked') {
+          // 3D tilted banked bowl frustum
+          ctx.fillStyle = '#EFEAE1'; ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.ellipse(lx, ly - 16, rx + 24, ry + 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#FFFDF9';
+          ctx.beginPath(); ctx.ellipse(lx, ly + 12, rx - 24, Math.max(10, ry - 8), 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          // Orbit line mid-bank
+          ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 1.3; ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.ellipse(lx, ly - 2, rx, ry, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+          const by = (ly - 2) + ry * Math.sin(scenPhase);
+          drawArrow(ctx, objX, by, objX + (lx - objX) * 0.40, by + (ly - 2 - by) * 0.40, '#5A7357', 2.2);
+          const cw = 22 * depthScale, ch = 12 * depthScale;
+          ctx.fillStyle = '#476885'; ctx.fillRect(objX - cw / 2, by - ch, cw, ch);
+        } else if (curScen === 'string') {
+          // 3D Conical Pendulum (apex above + 3D cone silhouette + horizontal orbit)
+          const topY = 34, orbY = ly + 22;
+          const bx = lx + rx * Math.cos(scenPhase), by = orbY + ry * Math.sin(scenPhase);
+          ctx.fillStyle = '#857C73'; ctx.fillRect(lx - 26, topY - 4, 52, 5);
+          // Cone outline
+          ctx.fillStyle = 'rgba(71, 104, 133, 0.06)';
+          ctx.beginPath(); ctx.moveTo(lx, topY); ctx.lineTo(lx - rx, orbY); ctx.ellipse(lx, orbY, rx, ry, 0, Math.PI, 0, true); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.ellipse(lx, orbY, rx, ry, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+          // Vertical axis + string
+          ctx.strokeStyle = '#AEA59B'; ctx.lineWidth = 1.1; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(lx, topY); ctx.lineTo(lx, orbY); ctx.stroke(); ctx.setLineDash([]);
+          ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(lx, topY); ctx.lineTo(bx, by); ctx.stroke();
+          drawArrow(ctx, bx, by, bx + (lx - bx) * 0.35, by + (orbY - by) * 0.35, '#5A7357', 2.2);
+          ctx.fillStyle = '#476885'; ctx.beginPath(); ctx.arc(bx, by, 8.5 * depthScale, 0, Math.PI * 2); ctx.fill();
+        } else if (curScen === 'plane') {
+          // True 3D-projected Banking Aeroplane: nose along tangent, inner wing dipped DOWN toward centre!
+          const proj = (x3, y3, z3) => [lx + x3, ly - y3 + 0.34 * z3];
+          ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.ellipse(lx, ly, rx, ry, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = '#857C73'; ctx.beginPath(); ctx.arc(lx, ly, 3, 0, Math.PI * 2); ctx.fill();
+
+          const phi = scenPhase;
+          const R3 = rx;
+          const px3 = R3 * Math.cos(phi), pz3 = R3 * Math.sin(phi);
+          // Unit forward tangent (clockwise as phi increases): (-sin phi, 0, cos phi)
+          const tx = -Math.sin(phi), tz = Math.cos(phi);
+          // Unit inward radial vector toward centre: (-cos phi, 0, -sin phi)
+          const ix = -Math.cos(phi), iz = -Math.sin(phi);
+          // Bank angle 34 deg inward: inward wing dips DOWN (-sinB in y), outward wing rises UP (+sinB in y)
+          const bank = 0.58, cb = Math.cos(bank), sb = Math.sin(bank);
+          const wingSpan = 28 * depthScale, fuseLen = 19 * depthScale, finH = 12 * depthScale;
+
+          const pCenter = proj(px3, 0, pz3);
+          const pNose   = proj(px3 + tx * fuseLen, 0, pz3 + tz * fuseLen);
+          const pTail   = proj(px3 - tx * fuseLen, 0, pz3 - tz * fuseLen);
+          const pWinIn  = proj(px3 + ix * wingSpan * cb, -wingSpan * sb, pz3 + iz * wingSpan * cb);
+          const pWinOut = proj(px3 - ix * wingSpan * cb,  wingSpan * sb, pz3 - iz * wingSpan * cb);
+          const pFinTop = proj(px3 - tx * fuseLen * 0.85 + ix * finH * sb, finH * cb, pz3 - tz * fuseLen * 0.85 + iz * finH * sb);
+          // Real aerodynamic Lift arrow (tilted UP & INWARD perpendicular to banked wings!)
+          const liftL = 42 * depthScale;
+          const pLiftTip = proj(px3 + ix * liftL * sb, liftL * cb, pz3 + iz * liftL * sb);
+
+          // Draw Wings
+          ctx.strokeStyle = '#476885'; ctx.lineWidth = 4.2 * depthScale; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(pWinIn[0], pWinIn[1]); ctx.lineTo(pWinOut[0], pWinOut[1]); ctx.stroke();
+          // Draw Fuselage (tail to nose)
+          ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 4.6 * depthScale;
+          ctx.beginPath(); ctx.moveTo(pTail[0], pTail[1]); ctx.lineTo(pNose[0], pNose[1]); ctx.stroke();
+          // Draw Tail Fin
+          ctx.strokeStyle = '#B85642'; ctx.lineWidth = 2.6 * depthScale;
+          ctx.beginPath(); ctx.moveTo(pTail[0], pTail[1]); ctx.lineTo(pFinTop[0], pFinTop[1]); ctx.stroke();
+          // Draw Nose dot & Lift Arrow
+          ctx.fillStyle = '#B85642'; ctx.beginPath(); ctx.arc(pNose[0], pNose[1], 3 * depthScale, 0, Math.PI * 2); ctx.fill();
+          drawArrow(ctx, pCenter[0], pCenter[1], pLiftTip[0], pLiftTip[1], '#5A7357', 2.2);
+          ctx.lineCap = 'butt';
+        } else if (curScen === 'cone') {
+          // True 3D Painter's-Algorithm Inverted Glass Funnel: Back Wall -> Marble INSIDE -> Translucent Front Wall
+          const botY = h - 22, topY = 44, topRx = rx + 12, topRy = ry + 4;
+          const orbFrac = 0.54; // 0 = bottom vertex, 1 = top rim
+          const orbY = botY - orbFrac * (botY - topY);
+          const wallRx = topRx * orbFrac;
+          const marbleR = 7.2 * depthScale;
+          // Marble sits strictly INSIDE the cone wall (inset by marbleR!)
+          const orbRx = wallRx - marbleR - 2, orbRy = (topRy * orbFrac) - 2;
+          const mx = lx + orbRx * Math.cos(scenPhase), my = orbY + orbRy * Math.sin(scenPhase);
+
+          // 1. Back interior of cone + back half of top rim
+          ctx.fillStyle = 'rgba(235, 229, 218, 0.55)';
+          ctx.beginPath(); ctx.moveTo(lx - topRx, topY); ctx.lineTo(lx, botY); ctx.lineTo(lx + topRx, topY); ctx.ellipse(lx, topY, topRx, topRy, 0, 0, Math.PI, true); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.ellipse(lx, topY, topRx, topRy, 0, Math.PI, Math.PI * 2, false); ctx.stroke();
+          // Back half of orbit path
+          ctx.strokeStyle = 'rgba(184, 86, 66, 0.35)'; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.ellipse(lx, orbY, orbRx, orbRy, 0, Math.PI, Math.PI * 2, false); ctx.stroke(); ctx.setLineDash([]);
+
+          // 2. Marble INSIDE cone + inward normal arrow
+          drawArrow(ctx, mx, my, mx + (lx - mx) * 0.45, my + (orbY - my) * 0.45, '#5A7357', 2.2);
+          ctx.fillStyle = '#B85642'; ctx.strokeStyle = '#7A2E1E'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(mx, my, marbleR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+          // 3. Translucent front glass wall + front orbit arc + crisp front rim & cone edges ON TOP
+          ctx.fillStyle = 'rgba(255, 253, 249, 0.30)';
+          ctx.beginPath(); ctx.moveTo(lx - topRx, topY); ctx.ellipse(lx, topY, topRx, topRy, 0, Math.PI, 0, true); ctx.lineTo(lx, botY); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = 'rgba(184, 86, 66, 0.55)'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.ellipse(lx, orbY, orbRx, orbRy, 0, 0, Math.PI, false); ctx.stroke(); ctx.setLineDash([]);
+          ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(lx - topRx, topY); ctx.lineTo(lx, botY); ctx.lineTo(lx + topRx, topY); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(lx, topY, topRx, topRy, 0, 0, Math.PI, false); ctx.stroke();
+        } else if (curScen === 'rotor') {
+          // True 3D Painter's-Algorithm Spinning Rotor Drum: Back Wall -> Rider INSIDE -> Translucent Front Wall
+          const topY = 54, botY = h - 42, drumRx = rx * 0.80, drumRy = ry * 0.82;
+          const midY = (topY + botY) * 0.52;
+          const riderW = 10 * depthScale, riderH = 22 * depthScale;
+          // Rider pressed strictly against the INNER wall (inset by riderW/2 + 2)
+          const innerRx = drumRx - riderW * 0.65 - 2, innerRy = drumRy - 3;
+          const px = lx + innerRx * Math.cos(scenPhase), py = midY + innerRy * Math.sin(scenPhase);
+
+          // 1. Back interior wall + back ribs + back rim arcs
+          ctx.fillStyle = 'rgba(228, 221, 209, 0.58)';
+          ctx.fillRect(lx - drumRx, topY, drumRx * 2, botY - topY);
+          ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.ellipse(lx, topY, drumRx, drumRy, 0, Math.PI, Math.PI * 2, false); ctx.stroke();
+          ctx.strokeStyle = 'rgba(133, 124, 115, 0.35)'; ctx.lineWidth = 1.1; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.ellipse(lx, botY, drumRx, drumRy, 0, Math.PI, Math.PI * 2, false); ctx.stroke(); ctx.setLineDash([]);
+          for (let k = 0; k < 6; k++) {
+            const a = scenPhase + k * (Math.PI / 3);
+            if (Math.sin(a) < 0) {
+              const rxLine = lx + drumRx * Math.cos(a);
+              ctx.strokeStyle = 'rgba(133, 124, 115, 0.35)'; ctx.lineWidth = 1.1;
+              ctx.beginPath(); ctx.moveTo(rxLine, topY + drumRy * Math.sin(a)); ctx.lineTo(rxLine, botY + drumRy * Math.sin(a)); ctx.stroke();
+            }
+          }
+
+          // 2. Rider strictly INSIDE the drum + inward normal reaction R toward central axis
+          drawArrow(ctx, px, py, px + (lx - px) * 0.45, py + (midY - py) * 0.45, '#5A7357', 2.2);
+          ctx.fillStyle = '#B85642'; ctx.strokeStyle = '#7A2E1E'; ctx.lineWidth = 1.2;
+          ctx.fillRect(px - riderW / 2, py - riderH / 2, riderW, riderH);
+          ctx.strokeRect(px - riderW / 2, py - riderH / 2, riderW, riderH);
+
+          // 3. Translucent front glass wall + front rotating ribs + crisp outer cylinder edges ON TOP
+          ctx.fillStyle = 'rgba(255, 253, 249, 0.30)';
+          ctx.fillRect(lx - drumRx, topY, drumRx * 2, botY - topY);
+          for (let k = 0; k < 6; k++) {
+            const a = scenPhase + k * (Math.PI / 3);
+            if (Math.sin(a) >= 0) {
+              const rxLine = lx + drumRx * Math.cos(a);
+              ctx.strokeStyle = 'rgba(107, 99, 90, 0.42)'; ctx.lineWidth = 1.2;
+              ctx.beginPath(); ctx.moveTo(rxLine, topY + drumRy * Math.sin(a)); ctx.lineTo(rxLine, botY + drumRy * Math.sin(a)); ctx.stroke();
+            }
+          }
+          ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 1.9;
+          ctx.beginPath(); ctx.moveTo(lx - drumRx, topY); ctx.lineTo(lx - drumRx, botY); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(lx + drumRx, topY); ctx.lineTo(lx + drumRx, botY); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(lx, topY, drumRx, drumRy, 0, 0, Math.PI, false); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(lx, botY, drumRx, drumRy, 0, 0, Math.PI, false); ctx.stroke();
+
+          ctx.fillStyle = '#857C73'; ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('Rider pinned INSIDE spinning drum (floor dropped!)', lx, h - 10);
+        }
+
+        // === RIGHT PANEL: CLEAN 2D SIDE-VIEW FBD (REAL FORCES ONLY!) ===
+        const rxC = split + (w - split) * 0.52, ryC = h * 0.54;
+        ctx.fillStyle = '#5A7357'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('2D Free-Body Diagram (Real Forces Only)', rxC, 19);
+        ctx.fillStyle = '#857C73'; ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('← Centre of circle', split + 12, h - 10);
+
+        if (curScen === 'flat') {
+          const fy = h - 54;
+          ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(split + 24, fy); ctx.lineTo(w - 20, fy); ctx.stroke();
+          ctx.fillStyle = '#F1F4F7'; ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.8;
+          ctx.fillRect(rxC - 24, fy - 28, 48, 24); ctx.strokeRect(rxC - 24, fy - 28, 48, 24);
+          drawArrow(ctx, rxC, fy - 16, rxC, fy + 26, '#B85642', 2.2);
+          drawArrow(ctx, rxC, fy, rxC, fy - 62, '#5A7357', 2.2);
+          drawArrow(ctx, rxC, fy, rxC - 62, fy, '#996A36', 2.6);
+          ctx.fillStyle = '#5A7357'; ctx.textAlign = 'left'; ctx.fillText('R', rxC + 7, fy - 54);
+          ctx.fillStyle = '#B85642'; ctx.fillText('mg', rxC + 7, fy + 24);
+          ctx.fillStyle = '#996A36'; ctx.textAlign = 'right'; ctx.fillText('f (inward)', rxC - 66, fy + 4);
+        } else if (curScen === 'banked' || curScen === 'cone') {
+          const ang = 0.38;
+          ctx.save(); ctx.translate(rxC, ryC + 14); ctx.rotate(-ang);
+          ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.moveTo(-76, 0); ctx.lineTo(76, 0); ctx.stroke();
+          ctx.fillStyle = curScen === 'banked' ? '#F1F4F7' : '#FBF4F0';
+          ctx.strokeStyle = curScen === 'banked' ? '#476885' : '#B85642'; ctx.lineWidth = 1.8;
+          if (curScen === 'banked') { ctx.fillRect(-20, -22, 40, 20); ctx.strokeRect(-20, -22, 40, 20); }
+          else { ctx.beginPath(); ctx.arc(0, -11, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+          drawArrow(ctx, 0, 0, 0, -72, '#5A7357', 2.4);
+          ctx.restore();
+          drawArrow(ctx, rxC, ryC, rxC, ryC + 54, '#B85642', 2.2);
+          const rtx = rxC - 72 * Math.sin(ang), rty = (ryC + 14) - 72 * Math.cos(ang);
+          ctx.fillStyle = '#5A7357'; ctx.textAlign = 'right'; ctx.fillText('R', rtx - 6, rty + 4);
+          ctx.fillStyle = '#B85642'; ctx.textAlign = 'left'; ctx.fillText('mg', rxC + 7, ryC + 52);
+        } else if (curScen === 'string') {
+          const px = rxC - 34, py = 40, bx = rxC + 24, by = ryC + 16;
+          ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(bx, by); ctx.stroke();
+          ctx.fillStyle = '#F1F4F7'; ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          drawArrow(ctx, bx, by, bx + (px - bx) * 0.65, by + (py - by) * 0.65, '#5A7357', 2.4);
+          drawArrow(ctx, bx, by, bx, by + 48, '#B85642', 2.2);
+          ctx.fillStyle = '#5A7357'; ctx.textAlign = 'left'; ctx.fillText('T', bx - 10, by - 44);
+          ctx.fillStyle = '#B85642'; ctx.fillText('mg', bx + 7, by + 46);
+        } else if (curScen === 'plane') {
+          const ang = 0.42;
+          ctx.save(); ctx.translate(rxC, ryC + 6); ctx.rotate(-ang);
+          ctx.strokeStyle = '#476885'; ctx.lineWidth = 4.5;
+          ctx.beginPath(); ctx.moveTo(-54, 0); ctx.lineTo(54, 0); ctx.stroke();
+          drawArrow(ctx, 0, 0, 0, -72, '#5A7357', 2.6);
+          ctx.restore();
+          drawArrow(ctx, rxC, ryC + 6, rxC, ryC + 58, '#B85642', 2.2);
+          ctx.fillStyle = '#5A7357'; ctx.textAlign = 'right'; ctx.fillText('Lift L', rxC - 34, ryC - 56);
+          ctx.fillStyle = '#B85642'; ctx.textAlign = 'left'; ctx.fillText('mg', rxC + 7, ryC + 54);
+        } else if (curScen === 'rotor') {
+          // Vertical drum wall on right + rider pressed against it
+          const wx = rxC + 36;
+          ctx.fillStyle = '#EFEAE1'; ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 2;
+          ctx.fillRect(wx, 44, 16, h - 88); ctx.strokeRect(wx, 44, 16, h - 88);
+          // Rider box touching wall
+          ctx.fillStyle = '#FBF4F0'; ctx.strokeStyle = '#B85642'; ctx.lineWidth = 1.8;
+          ctx.fillRect(wx - 24, ryC - 22, 24, 44); ctx.strokeRect(wx - 24, ryC - 22, 24, 44);
+          // Strict FBD: R inward (left) from wall, friction f upward along wall, mg downward from CG
+          drawArrow(ctx, wx, ryC, wx - 76, ryC, '#5A7357', 2.6);
+          drawArrow(ctx, wx, ryC, wx, ryC - 58, '#996A36', 2.4);
+          drawArrow(ctx, wx - 12, ryC, wx - 12, ryC + 56, '#B85642', 2.2);
+          ctx.fillStyle = '#5A7357'; ctx.textAlign = 'right'; ctx.fillText('R (provides Fc)', wx - 80, ryC + 4);
+          ctx.fillStyle = '#996A36'; ctx.textAlign = 'right'; ctx.fillText('Friction f', wx - 8, ryC - 50);
+          ctx.fillStyle = '#B85642'; ctx.textAlign = 'right'; ctx.fillText('mg', wx - 18, ryC + 54);
+        }
+      }
+
+
+      /* 3B. INTERACTIVE FIGURE 9.4: ANIMATED BANKED ROAD (TOP-VIEW ORBIT/SKID/SPIRAL + LIVE FBD) */
+      const bankCanvas = document.getElementById('bankCanvas');
+      const bankV = document.getElementById('bankV');
+      const bankBadge = document.getElementById('bankBadge');
+      const bankPlayBtn = document.getElementById('bankPlayBtn');
+      let bankMu = 0.60;
+      const BANK_M = 1000, BANK_R = 80, BANK_RAD = 20 * Math.PI / 180;
+      const bankSt = { ang: -Math.PI * 0.5, radRatio: 1.0, trail: [], paused: false };
+
+      function resetBankAnim() {
+        bankSt.ang = -Math.PI * 0.5;
+        bankSt.radRatio = 1.0;
+        bankSt.trail = [];
+        bankSt.paused = false;
+        bankPlayBtn.textContent = 'Pause';
+        bankPlayBtn.classList.remove('accent-active');
+      }
+
+      bankPlayBtn.addEventListener('click', () => {
+        bankSt.paused = !bankSt.paused;
+        bankPlayBtn.textContent = bankSt.paused ? 'Play' : 'Pause';
+        bankPlayBtn.classList.toggle('accent-active', bankSt.paused);
+      });
+      document.getElementById('bankReplayBtn').addEventListener('click', resetBankAnim);
+
+      function getBankPhysics() {
+        const v = Number(bankV.value);
+        const s = Math.sin(BANK_RAD), c = Math.cos(BANK_RAD);
+        const Fc = (BANK_M * v * v) / BANK_R;
+        const mg = BANK_M * G;
+        const R = Fc * s + mg * c;
+        const f = Fc * c - mg * s; // >0 down-slope (too fast), <0 up-slope (too slow)
+        const fMax = bankMu * R;
+        const skidding = Math.abs(f) > fMax;
+        return { v, s, c, R, f, fMax, skidding };
+      }
+
+      function stepBank() {
+        if (bankSt.paused) return;
+        const bp = getBankPhysics();
+        const omegaVis = 0.012 + (bp.v / 32) * 0.022;
+        bankSt.ang += omegaVis;
+
+        if (bp.skidding) {
+          if (bp.f > 0) {
+            // Too fast & insufficient friction -> skids OUTWARD off the outer edge!
+            bankSt.radRatio += 0.0085;
+            if (bankSt.radRatio > 1.48) { bankSt.radRatio = 1.0; bankSt.trail = []; }
+          } else {
+            // Too slow & insufficient friction -> spirals INWARD down the slope!
+            bankSt.radRatio -= 0.0075;
+            if (bankSt.radRatio < 0.42) { bankSt.radRatio = 1.0; bankSt.trail = []; }
+          }
+        } else {
+          // Smoothly recover onto circular lane r if user just switched from skid -> safe
+          bankSt.radRatio += (1.0 - bankSt.radRatio) * 0.12;
+        }
+      }
+
+      function drawBank() {
+        const bp = getBankPhysics();
+        const { v, s, c, R, f, fMax, skidding } = bp;
+
+        document.getElementById('bankVVal').textContent = `${v.toFixed(1)} m/s`;
+        document.getElementById('bankOutF').textContent = `${Math.abs(f).toFixed(0)} N ${Math.abs(f) < 60 ? '(≈0)' : (f > 0 ? '(down)' : '(up)')}`;
+        document.getElementById('bankOutMax').textContent = `${fMax.toFixed(0)} N`;
+        const statEl = document.getElementById('bankOutStat');
+        if (skidding) {
+          statEl.textContent = f > 0 ? 'SKIDS OUT!' : 'SPIRALS IN!';
+          statEl.className = 'text-sm font-mono-num font-bold text-red-600 mt-0.5';
+          bankBadge.textContent = f > 0 ? 'Too Fast & Low Grip — Skidding Outward!' : 'Too Slow on Ice — Spiralling Inward!';
+        } else if (Math.abs(f) < 80) {
+          statEl.textContent = 'Safe (f ≈ 0)';
+          statEl.className = 'text-sm font-mono-num font-bold text-teal-800 mt-0.5';
+          bankBadge.textContent = 'Ideal Design Speed · Zero Friction Needed!';
+        } else {
+          statEl.textContent = f > 0 ? 'Safe (f down)' : 'Safe (f up)';
+          statEl.className = 'text-sm font-mono-num font-bold text-blue-700 mt-0.5';
+          bankBadge.textContent = f > 0 ? 'Faster than v₀ · Friction pulls DOWN slope' : 'Slower than v₀ · Friction holds UP slope';
+        }
+
+        const { ctx, w, h } = fitCanvas(bankCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const split = w * 0.50;
+        ctx.strokeStyle = '#E6DFD3'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(split, 12); ctx.lineTo(split, h - 12); ctx.stroke();
+
+        // === LEFT PANEL: LIVE TOP-VIEW CIRCULAR TRACK (SAFE / SKID OUT / SPIRAL IN) ===
+        const lx = split * 0.5, ly = h * 0.54;
+        const Rpx = Math.min(split * 0.30, h * 0.32);
+
+        ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = skidding ? '#B85642' : '#3A3530';
+        ctx.fillText(skidding ? (f > 0 ? 'Top View: Skidding Outward!' : 'Top View: Spiralling Inward!') : 'Top View: Holding Circular Lane', lx, 18);
+
+        // Banked road ring
+        ctx.fillStyle = bankMu < 0.2 ? 'rgba(123, 163, 194, 0.16)' : '#EFEAE1';
+        ctx.strokeStyle = bankMu < 0.2 ? '#7BA3C2' : '#857C73'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(lx, ly, Rpx * 1.22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFFDF9';
+        ctx.beginPath(); ctx.arc(lx, ly, Rpx * 0.78, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Ideal circular centreline
+        ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.arc(lx, ly, Rpx, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#6B635A'; ctx.beginPath(); ctx.arc(lx, ly, 3, 0, Math.PI * 2); ctx.fill();
+
+        const curR = Rpx * bankSt.radRatio;
+        const carX = lx + curR * Math.cos(bankSt.ang);
+        const carY = ly + curR * Math.sin(bankSt.ang);
+        if (!bankSt.paused) {
+          bankSt.trail.push({ x: carX, y: carY });
+          if (bankSt.trail.length > 55) bankSt.trail.shift();
+        }
+        if (bankSt.trail.length > 1) {
+          ctx.strokeStyle = skidding ? '#B85642' : '#476885';
+          ctx.lineWidth = 2; ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          bankSt.trail.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+          ctx.stroke(); ctx.setLineDash([]);
+        }
+        // Car marker rotated along tangent
+        ctx.save(); ctx.translate(carX, carY); ctx.rotate(bankSt.ang + Math.PI / 2);
+        ctx.fillStyle = skidding ? '#B85642' : '#476885';
+        ctx.fillRect(-9, -5, 18, 10);
+        ctx.restore();
+
+        // === RIGHT PANEL: LIVE 2D SIDE-VIEW BANKED-ROAD FBD ===
+        const cx = split + (w - split) * 0.52, cy = h * 0.56;
+        ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillStyle = '#5A7357'; ctx.textAlign = 'center';
+        ctx.fillText('2D Side-View FBD (Real Forces Only)', cx, 18);
+        ctx.fillStyle = '#857C73'; ctx.textAlign = 'left';
+        ctx.fillText('← Centre of turn', split + 12, h - 10);
+
+        ctx.save();
+        ctx.translate(cx, cy + 12);
+        ctx.rotate(-BANK_RAD);
+
+        ctx.strokeStyle = bankMu < 0.2 ? '#7BA3C2' : '#6B635A'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(-105, 0); ctx.lineTo(105, 0); ctx.stroke();
+
+        ctx.fillStyle = skidding ? '#FBF4F0' : '#F1F4F7';
+        ctx.strokeStyle = skidding ? '#B85642' : '#476885'; ctx.lineWidth = 1.8;
+        ctx.fillRect(-24, -26, 48, 22); ctx.strokeRect(-24, -26, 48, 22);
+
+        const rLen = Math.min(82, Math.max(48, (R / 14000) * 76));
+        drawArrow(ctx, 0, 0, 0, -rLen, '#5A7357', 2.4);
+
+        if (Math.abs(f) >= 60) {
+          const fLen = Math.min(68, Math.max(20, (Math.min(Math.abs(f), fMax) / 6000) * 65));
+          const dir = f > 0 ? -1 : 1;
+          drawArrow(ctx, 0, 0, dir * fLen, 0, skidding ? '#B85642' : '#996A36', 2.6);
+          ctx.fillStyle = skidding ? '#B85642' : '#996A36';
+          ctx.textAlign = dir < 0 ? 'right' : 'left';
+          ctx.fillText(dir < 0 ? 'f (down)' : 'f (up)', dir * (fLen + 5), 14);
+        }
+        ctx.restore();
+
+        drawArrow(ctx, cx, cy - 2, cx, cy + 54, '#B85642', 2.2);
+        ctx.fillStyle = '#B85642'; ctx.textAlign = 'left'; ctx.fillText('mg', cx + 7, cy + 52);
+        const rLenC = Math.min(82, Math.max(48, (R / 14000) * 76));
+        ctx.fillStyle = '#5A7357'; ctx.textAlign = 'right'; ctx.fillText('R', cx - rLenC * s - 6, (cy + 12) - rLenC * c + 4);
+      }
+
+      document.getElementById('bankSlowBtn').addEventListener('click', () => { bankV.value = 10; resetBankAnim(); });
+      document.getElementById('bankIdealBtn').addEventListener('click', () => { bankV.value = 17; resetBankAnim(); });
+      document.getElementById('bankFastBtn').addEventListener('click', () => { bankV.value = 26; resetBankAnim(); });
+      document.querySelectorAll('.bank-mu-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bankMu = Number(btn.dataset.mu);
+          document.querySelectorAll('.bank-mu-btn').forEach(b => b.classList.toggle('accent-active', b === btn));
+          resetBankAnim();
+        });
+      });
+      bankV.addEventListener('input', resetBankAnim);
+
+      /* 4. VIRTUAL LAB 9.1: 4-TAB WHIRLING BUNG EXPERIMENT WITH LIVE ANIMATION & GRAPH */
+      let drawVl91Global = () => {};
+      (function () {
+        const panels = {
+          1: document.getElementById('vl91Stage1Panel'),
+          2: document.getElementById('vl91Stage2Panel'),
+          3: document.getElementById('vl91Stage3Panel'),
+          4: document.getElementById('vl91Stage4Panel')
+        };
+        const tabBtns = Array.from(document.querySelectorAll('#vl91TabBar button[data-vltab]'));
+        const badge = document.getElementById('vl91Badge');
+        const tbody = document.getElementById('vl91TableBody');
+        const liveAn = document.getElementById('vl91LiveAnalysis');
+        const mSl = document.getElementById('vl91M');
+        const vlCanvas = document.getElementById('vl91Canvas');
+        const labels = { 1: '1. Setup & Procedure', 2: '2. Collect Data & Plot Graph', 3: '3. Data Analysis', 4: '4. Error Analysis' };
+        const mBung = 0.025, rFixed = 0.50;
+        let runs = [], bungAng = 0;
+
+        function getCurPhysics() {
+          const M = Number(mSl.value);
+          const T = M * G;
+          const v = Math.sqrt((T * rFixed) / mBung);
+          const Trev = (2 * Math.PI * rFixed) / v;
+          return { M, T, v, v2: v * v, Trev, t20: Trev * 20 };
+        }
+
+        function drawVl91() {
+          if (panels[2].classList.contains('hidden')) return;
+          const ph = getCurPhysics();
+          document.getElementById('vl91MVal').textContent = `${ph.M.toFixed(2)} kg (T = ${ph.T.toFixed(2)} N)`;
+
+          const { ctx, w, h } = fitCanvas(vlCanvas);
+          ctx.clearRect(0, 0, w, h);
+          const split = w * 0.46;
+          ctx.strokeStyle = '#E6DFD3'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(split, 12); ctx.lineTo(split, h - 12); ctx.stroke();
+
+          // LEFT: Live Whirling Bung & Hanging Slotted Masses
+          const cx = split * 0.5, topY = 58, rx = Math.min(82, split * 0.36), ry = 18;
+          ctx.fillStyle = '#3A3530'; ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(`Live Whirling Bung (v = ${ph.v.toFixed(1)} m/s)`, cx, 18);
+
+          ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.ellipse(cx, topY, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Tube + vertical string + hanging masses (more plates for larger M)
+          ctx.fillStyle = '#EFF4EE'; ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 1.6;
+          ctx.fillRect(cx - 7, topY - 8, 14, 58); ctx.strokeRect(cx - 7, topY - 8, 14, 58);
+          ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx, h - 56); ctx.stroke();
+          const nPlates = Math.round(ph.M / 0.05);
+          for (let k = 0; k < nPlates; k++) {
+            ctx.fillStyle = '#FBF4F0'; ctx.strokeStyle = '#B85642'; ctx.lineWidth = 1.4;
+            ctx.fillRect(cx - 16, h - 56 + k * 7, 32, 6); ctx.strokeRect(cx - 16, h - 56 + k * 7, 32, 6);
+          }
+
+          // Whirling bung position on ellipse
+          const bx = cx + rx * Math.cos(bungAng), by = topY + ry * Math.sin(bungAng);
+          ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(cx, topY - 8); ctx.lineTo(bx, by); ctx.stroke();
+          ctx.fillStyle = '#476885'; ctx.beginPath(); ctx.arc(bx, by, 7.5, 0, Math.PI * 2); ctx.fill();
+
+          // RIGHT: Live T vs v^2 Scatter Graph
+          const gx0 = split + 48, gy0 = h - 34, gw = w - split - 66, gh = h - 68;
+          ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Graph of Tension T vs. v² (Slope = m / r)', gx0 + gw / 2, 18);
+          ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0 + gw + 4, gy0); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy0 - gh - 4); ctx.stroke();
+          ctx.fillStyle = '#6B635A'; ctx.font = '9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
+          ctx.fillText('v² (m²/s²)', gx0 + gw + 4, gy0 + 18); ctx.fillText('T (N)', gx0 - 6, gy0 - gh);
+
+          const maxV2 = 55, maxT = 2.8;
+          const mx = v2 => gx0 + (Math.min(maxV2, v2) / maxV2) * gw;
+          const my = tv => gy0 - (Math.min(maxT, tv) / maxT) * gh;
+
+          // Theoretical straight line T = 0.050 v^2
+          ctx.strokeStyle = 'rgba(90, 115, 87, 0.45)'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.moveTo(mx(0), my(0)); ctx.lineTo(mx(52), my(0.050 * 52)); ctx.stroke();
+          ctx.setLineDash([]);
+
+          runs.forEach(r => {
+            ctx.fillStyle = '#B85642';
+            ctx.beginPath(); ctx.arc(mx(r.v2), my(r.T), 4.5, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+        drawVl91Global = () => {
+          if (!panels[2].classList.contains('hidden')) {
+            const ph = getCurPhysics();
+            bungAng += ph.v * 0.015;
+            drawVl91();
+          }
+        };
+
+        function showStage(n) {
+          Object.entries(panels).forEach(([k, el]) => el.classList.toggle('hidden', Number(k) !== n));
+          tabBtns.forEach(b => b.classList.toggle('accent-active', Number(b.dataset.vltab) === n));
+          badge.textContent = labels[n];
+          if (n === 2) requestAnimationFrame(drawVl91);
+        }
+        tabBtns.forEach(b => b.addEventListener('click', () => showStage(Number(b.dataset.vltab))));
+        document.getElementById('vl91Go2Btn').addEventListener('click', () => showStage(2));
+        mSl.addEventListener('input', drawVl91);
+
+        function renderRuns() {
+          if (!runs.length) {
+            tbody.innerHTML = '<tr><td colspan="6" class="py-2.5 px-3 text-slate-400 text-center">Adjust hanging mass M and click "Time 20 Revs &amp; Log Point" to collect data.</td></tr>';
+            liveAn.textContent = 'Log at least 2 data points in Tab 2 to compute your experimental slope.';
+            return;
+          }
+          tbody.innerHTML = runs.map(r => `<tr>
+            <td class="py-1.5 px-3">${r.M.toFixed(2)}</td>
+            <td class="py-1.5 px-3 text-red-600 font-semibold">${r.T.toFixed(2)}</td>
+            <td class="py-1.5 px-3">${r.t20.toFixed(2)}</td>
+            <td class="py-1.5 px-3">${r.Trev.toFixed(3)}</td>
+            <td class="py-1.5 px-3 text-blue-700">${r.v.toFixed(2)}</td>
+            <td class="py-1.5 px-3 text-teal-700 font-semibold">${r.v2.toFixed(1)}</td>
+          </tr>`).join('');
+          if (runs.length >= 2) {
+            const sumXY = runs.reduce((a, r) => a + r.v2 * r.T, 0);
+            const sumXX = runs.reduce((a, r) => a + r.v2 * r.v2, 0);
+            const slope = sumXY / sumXX;
+            liveAn.textContent = `Logged ${runs.length} points: experimental slope = ${slope.toFixed(4)} kg m⁻¹ vs. theoretical m/r = 0.0500 kg m⁻¹ (agrees within ~2%!)`;
+          }
+        }
+
+        document.getElementById('vl91LogBtn').addEventListener('click', () => {
+          const ph = getCurPhysics();
+          const noise = 1 + (Math.random() - 0.5) * 0.03; // realistic ±1.5% timing jitter
+          const t20 = ph.t20 * noise;
+          const Trev = t20 / 20;
+          const v = (2 * Math.PI * rFixed) / Trev;
+          runs.push({ M: ph.M, T: ph.T, t20, Trev, v, v2: v * v });
+          renderRuns(); drawVl91();
+        });
+        document.getElementById('vl91ClearBtn').addEventListener('click', () => { runs = []; renderRuns(); drawVl91(); });
+      })();
+
+      /* 5. MAIN CALM 60FPS ANIMATION LOOP */
+      function loopAll() {
+        if (!radSt.paused) radSt.theta += Number(radW.value) * 0.012;
+        if (!cutSt.paused) {
+          if (!cutSt.cut) cutSt.ang -= 0.020;
+          else {
+            cutSt.px += cutSt.vx; cutSt.py += cutSt.vy;
+            cutSt.trail.push({ x: cutSt.px, y: cutSt.py });
+            if (cutSt.px < -20 || cutSt.px > 1200 || cutSt.py < -20 || cutSt.py > 400) resetCut();
+          }
+        }
+        if (!scenPaused) scenPhase += 0.020;
+        drawRad();
+        drawCut();
+        drawScen();
+        stepBank();
+        drawBank();
+        drawVl91Global();
+        requestAnimationFrame(loopAll);
+      }
+      requestAnimationFrame(loopAll);
+
+      /* 6. FLIP CARDS, MISCONCEPTION BUSTERS & PROGRESSIVE WORKED EXAMPLES */
+      document.querySelectorAll('.flip-card').forEach(card => {
+        card.addEventListener('click', () => card.classList.toggle('flipped'));
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('flipped'); }
+        });
+      });
+
+      function wireMyth(btnGroupId, revealId) {
+        const group = document.getElementById(btnGroupId);
+        const reveal = document.getElementById(revealId);
+        if (!group || !reveal) return;
+        group.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('button').forEach(b => b.classList.remove('picked-right', 'picked-trap'));
+            btn.classList.add(btn.dataset.ans === 'right' ? 'picked-right' : 'picked-trap');
+            reveal.classList.remove('hidden');
+          });
+        });
+      }
+      wireMyth('myth91Btns', 'myth91Reveal');
+      wireMyth('myth92Btns', 'myth92Reveal');
+      wireMyth('myth93Btns', 'myth93Reveal');
+      wireMyth('myth94Btns', 'myth94Reveal');
+
+      document.querySelectorAll('[data-example]').forEach(box => {
+        const steps = Array.from(box.querySelectorAll('.step-item'));
+        const hint = box.querySelector('.ex-hint');
+        let shown = 0;
+        function sync() {
+          steps.forEach((s, idx) => s.classList.toggle('step-hidden', idx >= shown));
+          if (hint) hint.classList.toggle('hidden', shown > 0);
+        }
+        sync();
+        box.querySelector('.ex-next')?.addEventListener('click', () => { if (shown < steps.length) shown++; sync(); });
+        box.querySelector('.ex-all')?.addEventListener('click', () => { shown = steps.length; sync(); });
+        box.querySelector('.ex-reset')?.addEventListener('click', () => { shown = 0; sync(); });
+      });
+    })();
+  </script>
+</body>
+</html>

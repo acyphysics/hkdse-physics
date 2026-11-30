@@ -85,9 +85,7 @@
       padding-top: 3.75rem !important;
       padding-bottom: 3.75rem !important;
     }
-    article .max-w-3xl {
-      max-width: 66ch;
-    }
+    
     article p {
       margin-bottom: 0.2rem;
     }
@@ -360,6 +358,165 @@
       padding: 1.55rem 1.35rem;
     }
     @media (min-width: 640px) { .zone-quiz { padding: 1.85rem 2.15rem; } }
+  
+    /* Full-width responsive layout (classroom projector & wide-screen friendly) */
+    header > div, main {
+      max-width: 1440px !important;
+      width: 100% !important;
+      padding-left: clamp(1.25rem, 3vw, 3.25rem) !important;
+      padding-right: clamp(1.25rem, 3vw, 3.25rem) !important;
+    }
+    article .max-w-3xl,
+    main .max-w-3xl,
+    main .max-w-2xl {
+      max-width: 100% !important;
+    }
+    figure svg, div > svg:not(.sqrt-svg) {
+      max-height: 460px !important;
+      width: 100% !important;
+      height: auto !important;
+    }
+
+  
+    /* Interactive Misconception Buster (Terracotta-Washi accent) */
+    .zone-myth {
+      background-color: #FBF4F0;
+      border: 1px solid #EBD7CE;
+      border-left: 3.5px solid #B85642;
+      border-radius: 0 14px 14px 0;
+      padding: 1.45rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-myth { padding: 1.7rem 2.05rem; } }
+    .myth-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #DFC8BE;
+      border-radius: 8px;
+      background: #FFFDF9;
+      color: #3A3530;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .myth-btn:hover { border-color: #B85642; background: #F7ECE6; }
+    .myth-btn.picked-right { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .myth-btn.picked-trap { border-color: #B85642; background: #F8E5DF; color: #8B3B2B; }
+
+  
+    .sec-bridge {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      background: #F4EFE6;
+      border-left: 2.5px solid #5A7357;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #4E4740;
+    }
+  
+    /* === UNIFIED IPAD & SMARTPHONE RESPONSIVE ERGONOMICS === */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, .ctrl-btn, .myth-btn, .nav-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+    header nav, .overflow-x-auto, .math-display, .math-display-key {
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Safe-area support for iPhone/iPad landscape notches & home bar */
+    header > div, main {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    main {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    /* Touch-friendly range sliders & buttons on iPad & phones */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 6px;
+        margin: 0.35rem 0;
+        touch-action: pan-y;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.9rem;
+      }
+      .myth-btn {
+        min-height: 44px;
+        padding: 0.7rem 0.95rem;
+      }
+      .nav-pill {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+    }
+    /* iPad portrait: keep stacked Worked Example diagrams compact so steps stay in view */
+    @media (max-width: 1023px) {
+      .zone-example svg {
+        max-height: 260px;
+      }
+    }
+    /* Smartphone (<= 640px): clean breathing room, scrollable wide math without left clipping */
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+        line-height: 1.78;
+      }
+      .zone-lab, .zone-example, .zone-quiz, .zone-myth {
+        padding: 1rem 0.95rem;
+        border-radius: 10px;
+      }
+      .math-display, .math-display-key {
+        padding: 0.85rem 0.9rem;
+        align-items: flex-start;
+      }
+      .math-display .math-eq, .math-display-key .math-eq {
+        font-size: 1.02rem;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+      .math-align {
+        font-size: 1.0rem;
+        column-gap: 0.4rem;
+        row-gap: 0.58rem;
+        margin: 0 auto;
+      }
+      .sec-bridge {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.86rem;
+      }
+      header .h-14 {
+        height: auto;
+        min-height: 3.25rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+    }
+  
+    /* === UNIFIED DIAGRAM FONT & WORKED-EXAMPLE SCALE === */
+    svg text {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    .zone-example svg {
+      max-height: 195px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
   </style>
 </head>
 <body>
@@ -406,13 +563,6 @@
       <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
         How do trillions of invisible, colliding gas molecules create macroscopic pressure? In this final chapter of Heat and Gases, we connect pressure, volume, and Kelvin temperature through the ideal gas law (<span class="math-var">pV</span> = <span class="math-var">nRT</span>), solve multi-tank gas mixing problems, and derive the microscopic kinetic theory equation linking temperature directly to molecular kinetic energy and r.m.s. speed.
       </p>
-      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
-        <span>3 Interactive Gas Simulations</span>
-        <span>·</span>
-        <span>5 Step-by-Step Worked Examples</span>
-        <span>·</span>
-        <span>Full Kinetic Theory Derivations</span>
-      </div>
           <div data-bridge="from" class="mt-6 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700 max-w-2xl">
         <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Connecting from Chapters 1–5</span>
         Bringing together <a href="heat-ch1-temperature.html" class="font-medium text-teal-700 hover:underline">Chapter 1</a>'s Kelvin scale, <a href="heat-ch2-internal-energy.html" class="font-medium text-teal-700 hover:underline">Chapter 2</a>'s Brownian motion and molecular kinetic energy, and <a href="heat-ch5-latent-heat.html" class="font-medium text-teal-700 hover:underline">Chapter 5</a>'s gaseous state, this capstone chapter unites macroscopic gas laws (pV = nRT) with microscopic molecular collisions.
@@ -455,7 +605,7 @@
           In the school laboratory, gas pressure is commonly measured directly using a <strong class="text-slate-900 font-semibold">Bourdon gauge</strong>. Inside the dial is a curved, flattened hollow metal tube (C-tube) connected to the gas supply. When gas pressure increases, the curved tube tries to straighten slightly; a delicate gear linkage amplifies this tiny motion and rotates a pointer across a calibrated dial (reading directly in <span class="font-mono-num">kPa</span> or <span class="font-mono-num">10<sup>5</sup> Pa</span>).
         </p>
         <figure data-visual-aid="ch6-piston-fbd" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
-          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Forces Balancing a Movable Piston (Worked Example 6.1)</div>
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Forces Balancing a Movable Piston (Worked Example 6.1)</div>
           <svg viewBox="0 0 680 185" class="w-full h-auto max-h-[205px]" role="img" aria-label="Free body diagram of a movable piston showing downward atmospheric force and weight balanced by upward gas pressure force">
       <!-- Cylinder Walls -->
       <path d="M 248 34 L 248 164 L 382 164 L 382 34" fill="none" stroke="#4E4740" stroke-width="2.2"/>
@@ -482,26 +632,22 @@
       <text x="340" y="179" text-anchor="middle" font-size="10.5" fill="#6B635A">At rest: Upward force = Downward forces ⇒ p<tspan dy="2" font-size="8">gas</tspan><tspan dy="-2">A = p</tspan><tspan dy="2" font-size="8">atm</tspan><tspan dy="-2">A + mg</tspan></text>
     </svg>
         </figure>
-        <div class="my-3 bg-slate-50/70 rounded-xl border border-slate-200 p-3">
-          <svg viewBox="0 0 600 132" class="w-full h-auto max-h-[136px]" role="img" aria-label="Diagram of a Bourdon pressure gauge showing curved hollow tube, gear linkage, and dial pointer">
-            <text x="12" y="18" font-size="11" font-weight="600" fill="#6B635A">How a Bourdon Gauge Works</text>
-            <!-- Outer Dial -->
-            <circle cx="115" cy="74" r="46" fill="#FFFFFF" stroke="#6B635A" stroke-width="1.8" />
-            <!-- Curved C-tube inside -->
-            <path d="M 115 112 L 115 98 A 30 30 0 1 1 143 66" fill="none" stroke="#5A7357" stroke-width="6" stroke-linecap="round" />
-            <!-- Pointer -->
-            <line x1="115" y1="74" x2="146" y2="54" stroke="#B85642" stroke-width="2" />
-            <circle cx="115" cy="74" r="4" fill="#3A3530" />
-            <!-- Gas inlet -->
-            <rect x="108" y="114" width="14" height="14" fill="#DDD5C8" stroke="#6B635A" stroke-width="1.2" />
-            <!-- Annotations -->
-            <line x1="143" y1="54" x2="210" y2="42" stroke="#AEA59B" stroke-width="1" />
-            <text x="216" y="45" font-size="11" fill="#3A3530"><tspan font-weight="600">1. Curved hollow tube:</tspan> straightens slightly as pressure rises</text>
-            <line x1="146" y1="68" x2="210" y2="74" stroke="#AEA59B" stroke-width="1" />
-            <text x="216" y="77" font-size="11" fill="#3A3530"><tspan font-weight="600">2. Pointer &amp; calibrated scale:</tspan> reads pressure directly (kPa)</text>
-            <line x1="124" y1="118" x2="210" y2="106" stroke="#AEA59B" stroke-width="1" />
-            <text x="216" y="109" font-size="11" fill="#3A3530"><tspan font-weight="600">3. Gas inlet:</tspan> connects via short rubber tubing to syringe or flask</text>
-          </svg>
+        <div class="my-4 zone-lab">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Mechanism</span>
+              <h4 class="text-base font-semibold text-slate-900">How a Bourdon Pressure Gauge Works</h4>
+            </div>
+            <span id="bourdonReadout" class="text-xs font-mono-num font-semibold text-teal-700">180 kPa</span>
+          </div>
+          <div class="w-full hairline-t hairline-b">
+            <canvas id="bourdonCanvas" class="h-[195px] sm:h-[210px]"></canvas>
+          </div>
+          <div class="pt-3 flex flex-col sm:flex-row items-center gap-3">
+            <label for="bourdonSlider" class="text-xs font-medium text-slate-600 shrink-0">Gas Pressure (<span class="math-var">p</span>):</label>
+            <input id="bourdonSlider" type="range" min="100" max="400" step="5" value="180" class="slider-hot w-full" />
+            <span class="text-xs text-slate-500 shrink-0">Higher <span class="math-var">p</span> straightens the hollow C-tube &rarr; turns pointer</span>
+          </div>
         </div>
       </div>
 
@@ -552,6 +698,10 @@
     <!-- SECTION 6.2: THE GAS LAWS, EXPERIMENTS & KELVIN SCALE -->
     <!-- ========================================================= -->
     <article id="sec-6-2" class="py-12 hairline-b scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 6.1 to 6.2:</strong> Now that we understand gas pressure as countless molecular collisions against container walls, how do pressure <span class="math-var">p</span>, volume <span class="math-var">V</span>, and temperature <span class="math-var">T</span> depend on one another? We test them one pair at a time via the <strong>Three Gas Laws</strong>.
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 6.2</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -720,12 +870,31 @@
         </div>
         <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
       </div>
+    
+      <!-- INTERACTIVE MISCONCEPTION BUSTER -->
+      <div class="mt-8 zone-myth" data-myth="m-ch6-1">
+        <span class="text-xs font-semibold uppercase tracking-widest text-red-600">Misconception Buster 6.1 · Test Your Intuition</span>
+        <p class="text-slate-900 font-medium text-[15.5px] mt-1.5 mb-3.5">
+          If you heat a sealed rigid gas cylinder from 20 °C to 40 °C, does the gas pressure double?
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" class="myth-btn" data-guess="true">Sounds True to Me</button>
+          <button type="button" class="myth-btn" data-guess="myth">Wait — That's a Myth!</button>
+        </div>
+        <div class="myth-reveal hidden mt-4 pt-3.5 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <span class="myth-verdict"></span>Gas pressure is proportional to <strong>Kelvin</strong> temperature, not Celsius! Heating from 293 K to 313 K raises the pressure by only 6.8%—nowhere near double.
+        </div>
+      </div>
     </article>
 
     <!-- ========================================================= -->
     <!-- SECTION 6.3: IDEAL GAS LAW, REAL GASES, STATE FUNCTION & MIXING -->
     <!-- ========================================================= -->
     <article id="sec-6-3" class="py-12 hairline-b scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 6.2 to 6.3:</strong> Holding one variable constant gave us three separate gas laws. Let's combine all three—and include the number of moles <span class="math-var">n</span>—into one unified equation: the <strong>Ideal Gas Law</strong> (<span class="math-var">pV</span> = <span class="math-var">nRT</span>).
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 6.3</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -743,7 +912,7 @@
           <strong>The honest truth about real gases:</strong> In practice, <em>no real gas is strictly ideal</em>—real molecules do have finite size and attract one another (which is why gases can liquefy when cooled or compressed!). However, most real gases (such as air, oxygen, and nitrogen) behave <strong>ideal enough</strong> at <strong>low pressure</strong> (molecules very far apart) and <strong>high temperature</strong> (molecules moving too fast for weak attractions to matter).
         </p>
         <figure data-visual-aid="ch6-ideal-vs-real" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
-          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · When Does a Real Gas Behave Like an Ideal Gas?</div>
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">When Does a Real Gas Behave Like an Ideal Gas?</div>
           <svg viewBox="0 0 680 185" class="w-full h-auto max-h-[205px]" role="img" aria-label="Comparison of real gas behaving ideally at low pressure and high temperature versus deviating at high pressure and low temperature">
       <!-- Left: Ideal Behaviour (Low p, High T) -->
       <text x="165" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5A7357">Nearly Ideal · Low Pressure &amp; High Temp</text>
@@ -989,6 +1158,10 @@
     <!-- SECTION 6.4: KINETIC THEORY & DERIVATION OF pV = 1/3 Nmc^2 -->
     <!-- ========================================================= -->
     <article id="sec-6-4" class="py-12 hairline-b scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 6.3 to 6.4:</strong> <span class="math-var">pV</span> = <span class="math-var">nRT</span> summarises macroscopic measurements brilliantly, but <em>why</em> does pressure behave this way? Next we derive the microscopic <strong>Kinetic Theory equation</strong> from Newton's laws.
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 6.4</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -1221,6 +1394,10 @@
     <!-- SECTION 6.5: MOLECULAR KE, ALL c_rms FORMULAS & SYNTHESIS -->
     <!-- ========================================================= -->
     <article id="sec-6-5" class="py-12 scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 6.4 to 6.5:</strong> Linking macroscopic <span class="math-var">pV</span> = <span class="math-var">nRT</span> with microscopic kinetic theory reveals a landmark result: temperature directly measures average molecular kinetic energy, letting us calculate molecular speeds (<span class="math-var">c</span><sub>rms</sub>).
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 6.5</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -1491,6 +1668,21 @@
           <button type="button" class="quiz-opt" data-choice="C">C. Oxygen has 16 times the average molecular KE of hydrogen because its molecules are 16 times heavier.</button>
         </div>
         <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    
+      <!-- INTERACTIVE MISCONCEPTION BUSTER -->
+      <div class="mt-8 zone-myth" data-myth="m-ch6-2">
+        <span class="text-xs font-semibold uppercase tracking-widest text-red-600">Misconception Buster 6.2 · Test Your Intuition</span>
+        <p class="text-slate-900 font-medium text-[15.5px] mt-1.5 mb-3.5">
+          In a room-temperature balloon containing helium and oxygen, do the heavier oxygen molecules have greater average kinetic energy?
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" class="myth-btn" data-guess="true">Sounds True to Me</button>
+          <button type="button" class="myth-btn" data-guess="myth">Wait — That's a Myth!</button>
+        </div>
+        <div class="myth-reveal hidden mt-4 pt-3.5 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <span class="myth-verdict"></span>Average molecular KE = (3/2)kT depends <strong>only on Kelvin temperature</strong>. Both gases share the exact same average molecular KE—the lighter helium molecules simply move much faster!
+        </div>
       </div>
     </article>
 
@@ -2450,6 +2642,105 @@
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
+    
+      /* Interactive Misconception Buster Handler */
+      document.querySelectorAll('[data-myth]').forEach(card => {
+        const btns = Array.from(card.querySelectorAll('.myth-btn'));
+        const reveal = card.querySelector('.myth-reveal');
+        const verdict = card.querySelector('.myth-verdict');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('picked-right', 'picked-trap'));
+            const isMythBtn = btn.dataset.guess === 'myth';
+            btn.classList.add(isMythBtn ? 'picked-right' : 'picked-trap');
+            if (verdict) {
+              verdict.innerHTML = isMythBtn
+                ? '<strong style="color:#5A7357">Sharp instinct — it is a myth!</strong> '
+                : '<strong style="color:#B85642">Good guess — that is the exact trap most students fall into!</strong> ';
+            }
+            if (reveal) reveal.classList.remove('hidden');
+          });
+        });
+      });
+
+    
+      /* INTERACTIVE BOURDON PRESSURE GAUGE */
+      (function () {
+        const canvas = document.getElementById('bourdonCanvas');
+        const slider = document.getElementById('bourdonSlider');
+        const readout = document.getElementById('bourdonReadout');
+        if (!canvas || !slider) return;
+
+        function drawBourdon() {
+          const p = Number(slider.value); // 100 to 400 kPa
+          const frac = (p - 100) / 300; // 0 to 1
+          readout.textContent = `${p} kPa (${(p / 101.3).toFixed(2)} atm)`;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = canvas.clientWidth || 600, h = canvas.clientHeight || 200;
+          if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+            canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+          }
+          const ctx = canvas.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+
+          const mid = w * 0.52;
+          // LEFT: Internal uncurling hollow C-tube
+          const cx = mid * 0.50, cy = h * 0.53;
+          ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Inside: Hollow Curved C-Tube', cx, 18);
+
+          // Inlet pipe at bottom
+          ctx.fillStyle = '#857C73'; ctx.fillRect(cx - 7, h - 26, 14, 24);
+          // C-tube expands outward as frac increases!
+          const rBase = Math.min(h * 0.30, 54);
+          const rTube = rBase + frac * 11;
+          const endAng = -0.35 - frac * 0.38; // straightens outward
+          ctx.strokeStyle = '#A6763E'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.arc(cx, cy, rTube, Math.PI * 0.52, endAng, false); ctx.stroke();
+          ctx.strokeStyle = `rgba(184, 86, 66, ${(0.22 + 0.55 * frac).toFixed(2)})`; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.arc(cx, cy, rTube, Math.PI * 0.52, endAng, false); ctx.stroke();
+
+          // Tip of C-tube + linkage arm to centre gear
+          const tipX = cx + rTube * Math.cos(endAng), tipY = cy + rTube * Math.sin(endAng);
+          ctx.strokeStyle = '#476885'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(cx + 12, cy + 8); ctx.stroke();
+          ctx.fillStyle = '#3A3530'; ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFDF9'; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
+
+          // RIGHT: Front Dial Face
+          const dx = mid + (w - mid) * 0.5, dy = h * 0.54, dr = Math.min(h * 0.36, 66);
+          ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Dial Reading (kPa)', dx, 18);
+          ctx.fillStyle = '#FFFDF9'; ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(dx, dy, dr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+          // Scale ticks 100 to 400 kPa
+          for (let val = 100; val <= 400; val += 50) {
+            const f = (val - 100) / 300;
+            const a = Math.PI * 0.75 + f * Math.PI * 1.5;
+            ctx.strokeStyle = '#6B635A'; ctx.lineWidth = val % 100 === 0 ? 2 : 1;
+            ctx.beginPath();
+            ctx.moveTo(dx + (dr - 9) * Math.cos(a), dy + (dr - 9) * Math.sin(a));
+            ctx.lineTo(dx + (dr - 2) * Math.cos(a), dy + (dr - 2) * Math.sin(a));
+            ctx.stroke();
+            if (val % 100 === 0) {
+              ctx.fillStyle = '#6B635A'; ctx.font = '600 9px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+              ctx.fillText(`${val}`, dx + (dr - 20) * Math.cos(a), dy + (dr - 20) * Math.sin(a) + 3);
+            }
+          }
+          // Rotating pointer needle
+          const ptrAng = Math.PI * 0.75 + frac * Math.PI * 1.5;
+          ctx.strokeStyle = '#B85642'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(dx, dy); ctx.lineTo(dx + (dr - 14) * Math.cos(ptrAng), dy + (dr - 14) * Math.sin(ptrAng)); ctx.stroke();
+          ctx.fillStyle = '#3A3530'; ctx.beginPath(); ctx.arc(dx, dy, 5, 0, Math.PI * 2); ctx.fill();
+        }
+        slider.addEventListener('input', drawBourdon);
+        window.addEventListener('resize', drawBourdon);
+        drawBourdon();
+      })();
+
     })();
   </script>
 </body>

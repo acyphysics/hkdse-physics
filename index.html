@@ -132,7 +132,7 @@
       padding-top: 3.75rem !important;
       padding-bottom: 3.75rem !important;
     }
-    article .max-w-3xl { max-width: 66ch; }
+    
 
     .hairline-t { border-top: 1px solid var(--hairline) !important; }
     .hairline-b { border-bottom: 1px solid var(--hairline) !important; }
@@ -205,6 +205,117 @@
       background-color: #FDFBF7 !important;
     }
 
+  
+    /* Full-width responsive layout (classroom projector & wide-screen friendly) */
+    header > div, main {
+      max-width: 1440px !important;
+      width: 100% !important;
+      padding-left: clamp(1.25rem, 3vw, 3.25rem) !important;
+      padding-right: clamp(1.25rem, 3vw, 3.25rem) !important;
+    }
+    article .max-w-3xl,
+    main .max-w-3xl,
+    main .max-w-2xl {
+      max-width: 100% !important;
+    }
+    figure svg, div > svg:not(.sqrt-svg) {
+      max-height: 460px !important;
+      width: 100% !important;
+      height: auto !important;
+    }
+
+  
+    /* === UNIFIED IPAD & SMARTPHONE RESPONSIVE ERGONOMICS === */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, .ctrl-btn, .myth-btn, .nav-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+    header nav, .overflow-x-auto, .math-display, .math-display-key {
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Safe-area support for iPhone/iPad landscape notches & home bar */
+    header > div, main {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    main {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    /* Touch-friendly range sliders & buttons on iPad & phones */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 6px;
+        margin: 0.35rem 0;
+        touch-action: pan-y;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.9rem;
+      }
+      .myth-btn {
+        min-height: 44px;
+        padding: 0.7rem 0.95rem;
+      }
+      .nav-pill {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+    }
+    /* iPad portrait: keep stacked Worked Example diagrams compact so steps stay in view */
+    @media (max-width: 1023px) {
+      .zone-example svg {
+        max-height: 260px;
+      }
+    }
+    /* Smartphone (<= 640px): clean breathing room, scrollable wide math without left clipping */
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+        line-height: 1.78;
+      }
+      .zone-lab, .zone-example, .zone-quiz, .zone-myth {
+        padding: 1rem 0.95rem;
+        border-radius: 10px;
+      }
+      .math-display, .math-display-key {
+        padding: 0.85rem 0.9rem;
+        align-items: flex-start;
+      }
+      .math-display .math-eq, .math-display-key .math-eq {
+        font-size: 1.02rem;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+      .math-align {
+        font-size: 1.0rem;
+        column-gap: 0.4rem;
+        row-gap: 0.58rem;
+        margin: 0 auto;
+      }
+      .sec-bridge {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.86rem;
+      }
+      header .h-14 {
+        height: auto;
+        min-height: 3.25rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -369,6 +480,106 @@
           <span>&rarr;</span>
         </div>
       </a>
+    </section>
+
+    
+    <!-- Book 2: Force and Motion -->
+    <section class="py-10 hairline-b">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Book 2 · Compulsory Part</span>
+          <h2 class="text-2xl font-semibold tracking-tight text-slate-900 mt-1">Force and Motion <span class="zh-term">力和運動</span></h2>
+        </div>
+        <span class="text-xs font-mono-num text-slate-500">Chapters 1–3 Live · In Progress</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href="motion-ch1-measurement.html" class="chapter-card block p-5 bg-white border border-slate-200 rounded-xl transition no-underline">
+          <div class="flex items-center justify-between text-xs font-mono-num text-teal-700 mb-1.5">
+            <span>CHAPTER 1</span>
+            <span>3 Labs · 3 Examples</span>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900 mb-1.5">Measurement, SI Units &amp; Error Analysis</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            SI base units, modern definitions of time, length &amp; mass, dimensional analysis, systematic vs. random errors, plain mistakes, and percentage error.
+          </p>
+        </a>
+        <a href="motion-ch2-kinematics.html" class="chapter-card block p-5 bg-white border border-slate-200 rounded-xl transition no-underline">
+          <div class="flex items-center justify-between text-xs font-mono-num text-teal-700 mb-1.5">
+            <span>CHAPTER 2</span>
+            <span>2 Labs · 3 Examples</span>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900 mb-1.5">Position, Movement &amp; Motion Graphs</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Scalars vs. vectors, distance vs. displacement, average vs. instantaneous velocity &amp; acceleration, s–t / v–t / a–t graphs, SUVAT derivations, and setting positive direction.
+          </p>
+        </a>
+        <a href="motion-ch3-newtons-laws.html" class="chapter-card block p-5 bg-white border border-slate-200 rounded-xl transition no-underline">
+          <div class="flex items-center justify-between text-xs font-mono-num text-teal-700 mb-1.5">
+            <span>CHAPTER 3</span>
+            <span>2 Labs · 3 Examples</span>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900 mb-1.5">Force and Newton's Laws of Motion</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Four fundamental forces, force vectors &amp; FBDs, inertia &amp; Galileo, Newton's three laws, and coupled multi-body systems (pushed, stacked, horizontal string, and pulley).
+          </p>
+        </a>
+        <a href="motion-ch4-more-forces.html" class="chapter-card block p-5 bg-white border border-slate-200 rounded-xl transition no-underline">
+          <div class="flex items-center justify-between text-xs font-mono-num text-teal-700 mb-1.5">
+            <span>CHAPTER 4</span>
+            <span>4 Labs · 4 Examples</span>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900 mb-1.5">More Forces: Friction, Fluid Drag &amp; Elasticity</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Resistive forces, static &amp; kinetic friction, fluid drag, terminal velocity, Hooke's Law &amp; spring balance, and apparent weight in a moving lift.
+          </p>
+        </a>
+        <a href="motion-ch5-moment.html" class="chapter-card block p-5 bg-white border border-slate-200 rounded-xl transition no-underline">
+          <div class="flex items-center justify-between text-xs font-mono-num text-teal-700 mb-1.5">
+            <span>CHAPTER 5</span>
+            <span>3 Labs · 5 Examples</span>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900 mb-1.5">Moment of a Force &amp; Equilibrium</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Turning effect of a force (torque), perpendicular distance, centre of gravity &amp; plumb-line lab, equilibrium conditions, toppling, and hinged-rod problems.
+          </p>
+        </a>
+        <a href="motion-ch6-work-energy.html" class="chapter-card block p-5 bg-white border border-slate-200 rounded-xl transition no-underline">
+          <div class="flex items-center justify-between text-xs font-mono-num text-teal-700 mb-1.5">
+            <span>CHAPTER 6</span>
+            <span>4 Labs · 7 Examples</span>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900 mb-1.5">Work, Energy and Power</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Work &amp; negative/net work, power (P = Fv), kinetic &amp; gravitational potential energy derivations, state function &amp; zero reference, and conservation of energy.
+          </p>
+        </a>
+        <a href="motion-ch7-momentum.html" class="chapter-card block p-5 bg-white border border-slate-200 rounded-xl transition no-underline">
+          <div class="flex items-center justify-between text-xs font-mono-num text-teal-700 mb-1.5">
+            <span>CHAPTER 7</span>
+            <span>3 Labs · 5 Examples</span>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900 mb-1.5">Linear Momentum &amp; Collisions</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Linear momentum (p = mv), Newton's 2nd Law &amp; Force–Time graphs (impulse), 3rd Law &amp; conservation of momentum, collision types, Smart Cart lab, and ballistic pendulum.
+          </p>
+        </a>
+        <a href="motion-ch8-projectile.html" class="chapter-card block rounded-xl p-5 no-underline">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Chapter 8</span>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Interactive</span>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900 mb-1.5">Projectile Motion</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Stroboscopic images, independence of horizontal &amp; vertical motions, angled &amp; asymmetric trajectories, energy conservation, and the Monkey &amp; Hunter demo.</p>
+        </a>
+        <a href="motion-ch9-circular.html" class="chapter-card block rounded-xl p-5 no-underline">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Chapter 9</span>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Interactive</span>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900 mb-1.5">Uniform Circular Motion</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Radians &amp; angular velocity, centripetal force as a role (zero work), centrifugal force myth, 6 classic scenarios, and Virtual Lab 9.1.</p>
+        </a>
+      </div>
     </section>
 
     <footer class="pt-10 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">

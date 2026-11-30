@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Force &amp; Motion · Chapter 1: Measurement, SI Units &amp; Error Analysis — Live Physics Textbook</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --paper: #FFFDF9;
+      --ink: #3A3530;
+      --body: #4E4740;
+      --muted: #857C73;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+      --accent-soft: #EFF4EE;
+      --hinoki: #A6763E;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--body);
+      font-family: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif;
+      font-size: 16px;
+      line-height: 1.92;
+      letter-spacing: 0.012em;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Shippori Mincho', 'Newsreader', Georgia, serif;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    h1 { font-weight: 600 !important; line-height: 1.3 !important; }
+    h2 { font-weight: 600 !important; line-height: 1.38 !important; }
+    h3 { font-weight: 500 !important; line-height: 1.45 !important; }
+
+    .text-slate-900 { color: #3A3530 !important; }
+    .text-slate-800 { color: #4A433C !important; }
+    .text-slate-700 { color: #544D46 !important; }
+    .text-slate-600 { color: #6E665E !important; }
+    .text-slate-500 { color: #857C73 !important; }
+    .text-slate-400 { color: #9E958C !important; }
+    .text-slate-300 { color: #D4CCC0 !important; }
+    .bg-white, .bg-white\/95 { background-color: rgba(255, 253, 249, 0.94) !important; }
+    .bg-slate-50, .bg-slate-50\/70 { background-color: #F4EFE6 !important; }
+    .bg-slate-100 { background-color: #EAE3D7 !important; }
+    .border-slate-200 { border-color: #E6DFD3 !important; }
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #E8E1D5 !important; }
+    .border-slate-900 { border-color: #5A524A !important; }
+
+    .text-teal-700, .text-teal-800 { color: #526B4F !important; }
+    .bg-teal-700 { background-color: #5A7357 !important; }
+    .bg-teal-50\/60 { background-color: #EFF4EE !important; }
+    .border-teal-700, .border-l-teal-700 { border-color: #5A7357 !important; }
+    .border-teal-200 { border-color: #D1DDD0 !important; }
+
+    .text-amber-700 { color: #996A36 !important; }
+    .border-amber-300 { border-color: #D8C5A8 !important; }
+    .text-indigo-700 { color: #4A6580 !important; }
+    .text-blue-600 { color: #476885 !important; }
+    .text-red-600 { color: #B85642 !important; }
+
+    header.sticky {
+      background-color: rgba(250, 247, 242, 0.92) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    article { padding-top: 3.75rem; padding-bottom: 3.75rem; }
+    
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.93em;
+    }
+
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+
+    .math-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+    .math-var { font-family: 'Newsreader', Georgia, serif; font-style: italic; }
+
+    sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    sub { bottom: -0.24em; }
+    sup { top: -0.45em; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.22rem;
+      line-height: 1.2;
+    }
+    .frac-num { padding: 0 0.38rem 0.16rem; border-bottom: 1.2px solid var(--ink); text-align: center; }
+    .frac-den { padding: 0.16rem 0.38rem 0; text-align: center; }
+
+    .math-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.15rem 0;
+      padding: 1.15rem 1.5rem;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .zone-example .math-display { background: #FFFDF9; border-color: #E7DEC8; }
+    .math-display-key {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.25rem 0;
+      padding: 1.25rem 1.6rem;
+      background: var(--accent-soft);
+      border: 1px solid #CDDACC;
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .math-display .math-eq, .math-display-key .math-eq { font-size: 1.28rem; gap: 0.42rem; }
+    .math-align {
+      display: grid;
+      grid-template-columns: auto auto;
+      column-gap: 0.55rem;
+      row-gap: 0.78rem;
+      align-items: center;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .math-lhs { text-align: right; white-space: nowrap; }
+    .math-rhs { text-align: left; display: flex; align-items: center; flex-wrap: wrap; gap: 0.36rem; }
+    .math-note {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-left: 0.65rem;
+      font-style: normal;
+    }
+    .math-unit {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.55rem;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: #D9D0C3;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2.5px solid var(--paper);
+      box-shadow: 0 1px 4px rgba(58, 53, 48, 0.22);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.14); }
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: var(--hot); }
+    input[type="range"].slider-cold::-webkit-slider-thumb { background: var(--cold); }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: var(--accent); }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 0.48rem 1.05rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      border: 1px solid #D9D1C3;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .ctrl-btn:hover { border-color: #9E9489; background: #F3EEE5; }
+    .ctrl-btn.active { background: var(--ink); border-color: var(--ink); color: #FAF7F2; }
+    .ctrl-btn.accent-active { background: var(--accent); border-color: var(--accent); color: #FAF7F2; }
+
+    .nav-pill {
+      white-space: nowrap;
+      padding: 0.42rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+    .nav-pill:hover { color: var(--ink); }
+    .nav-pill.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+    .step-item { transition: opacity 0.25s ease; }
+    .step-hidden { display: none; }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 1.05rem;
+      border: 1px solid #DFD8CC;
+      border-radius: 8px;
+      background: var(--paper);
+      font-size: 0.93rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+      touch-action: manipulation;
+    }
+    .quiz-opt:hover { border-color: #A89E92; background: #F6F1E9; }
+    .quiz-opt.correct { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .quiz-opt.wrong { border-color: #B85642; background: #FBF1EE; color: #8B3B2B; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .zh-term {
+      display: none;
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.86em;
+      margin-left: 0.3rem;
+    }
+    body.show-zh .zh-term { display: inline; }
+
+    canvas { display: block; width: 100%; }
+
+    .zone-lab {
+      background-color: #F2F5F0;
+      border: 1px solid #DCE4D8;
+      border-radius: 14px;
+      padding: 1.65rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-lab { padding: 2.1rem 2.25rem; } }
+    .zone-lab canvas { background-color: var(--paper); border-radius: 10px; border: 1px solid #E2E8DF; }
+
+    .zone-example {
+      background-color: #F5F0E6;
+      border: 1px solid #E5DBC9;
+      border-left: 3px solid var(--hinoki);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-example { padding: 1.85rem 2.15rem; } }
+
+    .zone-quiz {
+      background-color: #F1F4F7;
+      border: 1px solid #DCE2EA;
+      border-left: 3px solid var(--cold);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-quiz { padding: 1.85rem 2.15rem; } }
+  
+    /* Full-width responsive layout (classroom projector & wide-screen friendly) */
+    header > div, main {
+      max-width: 1440px !important;
+      width: 100% !important;
+      padding-left: clamp(1.25rem, 3vw, 3.25rem) !important;
+      padding-right: clamp(1.25rem, 3vw, 3.25rem) !important;
+    }
+    article .max-w-3xl,
+    main .max-w-3xl,
+    main .max-w-2xl {
+      max-width: 100% !important;
+    }
+    figure svg, div > svg:not(.sqrt-svg) {
+      max-height: 460px !important;
+      width: 100% !important;
+      height: auto !important;
+    }
+
+  
+    /* Interactive Misconception Buster (Terracotta-Washi accent) */
+    .zone-myth {
+      background-color: #FBF4F0;
+      border: 1px solid #EBD7CE;
+      border-left: 3.5px solid #B85642;
+      border-radius: 0 14px 14px 0;
+      padding: 1.45rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-myth { padding: 1.7rem 2.05rem; } }
+    .myth-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #DFC8BE;
+      border-radius: 8px;
+      background: #FFFDF9;
+      color: #3A3530;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .myth-btn:hover { border-color: #B85642; background: #F7ECE6; }
+    .myth-btn.picked-right { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .myth-btn.picked-trap { border-color: #B85642; background: #F8E5DF; color: #8B3B2B; }
+
+  
+    .sec-bridge {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      background: #F4EFE6;
+      border-left: 2.5px solid #5A7357;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #4E4740;
+    }
+  
+    /* === UNIFIED IPAD & SMARTPHONE RESPONSIVE ERGONOMICS === */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, .ctrl-btn, .myth-btn, .nav-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+    header nav, .overflow-x-auto, .math-display, .math-display-key {
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Safe-area support for iPhone/iPad landscape notches & home bar */
+    header > div, main {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    main {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    /* Touch-friendly range sliders & buttons on iPad & phones */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 6px;
+        margin: 0.35rem 0;
+        touch-action: pan-y;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.9rem;
+      }
+      .myth-btn {
+        min-height: 44px;
+        padding: 0.7rem 0.95rem;
+      }
+      .nav-pill {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+    }
+    /* iPad portrait: keep stacked Worked Example diagrams compact so steps stay in view */
+    @media (max-width: 1023px) {
+      .zone-example svg {
+        max-height: 260px;
+      }
+    }
+    /* Smartphone (<= 640px): clean breathing room, scrollable wide math without left clipping */
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+        line-height: 1.78;
+      }
+      .zone-lab, .zone-example, .zone-quiz, .zone-myth {
+        padding: 1rem 0.95rem;
+        border-radius: 10px;
+      }
+      .math-display, .math-display-key {
+        padding: 0.85rem 0.9rem;
+        align-items: flex-start;
+      }
+      .math-display .math-eq, .math-display-key .math-eq {
+        font-size: 1.02rem;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+      .math-align {
+        font-size: 1.0rem;
+        column-gap: 0.4rem;
+        row-gap: 0.58rem;
+        margin: 0 auto;
+      }
+      .sec-bridge {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.86rem;
+      }
+      header .h-14 {
+        height: auto;
+        min-height: 3.25rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+    }
+  
+    /* === UNIFIED DIAGRAM FONT & WORKED-EXAMPLE SCALE === */
+    svg text {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    .zone-example svg {
+      max-height: 195px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Japanese Minimalist Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur hairline-b">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8">
+      <div class="flex items-center justify-between h-14 gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="index.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-teal-700 hover:border-slate-900 hover:text-slate-900 transition shrink-0 whitespace-nowrap">Contents</a>
+          <span class="text-slate-300 hidden sm:inline">/</span>
+          <span class="text-sm font-medium text-slate-900 truncate">Book 2 · Ch. 1 Measurement, Units &amp; Errors</span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="motion-ch2-kinematics.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 2 Position, Movement &amp; Motion Graphs">Next &rarr;</a>
+          <button id="zhToggleBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Toggle Chinese key terms">
+            EN / 繁中
+          </button>
+        </div>
+      </div>
+      <!-- Section Jump Navigation -->
+      <nav aria-label="Chapter sections" class="flex items-center gap-1 sm:gap-4 overflow-x-auto no-scrollbar -mb-px">
+        <a href="#sec-1-1" class="nav-pill active" data-section="sec-1-1">1.1 SI Units &amp; Definitions</a>
+        <a href="#sec-1-2" class="nav-pill" data-section="sec-1-2">1.2 Dimensional Analysis</a>
+        <a href="#sec-1-3" class="nav-pill" data-section="sec-1-3">1.3 Types of Errors</a>
+        <a href="#sec-1-4" class="nav-pill" data-section="sec-1-4">1.4 Error Treatment &amp; % Error</a>
+      </nav>
+    </div>
+    <div class="h-[2px] w-full bg-slate-100">
+      <div id="readProgress" class="h-full bg-teal-700 transition-all duration-150" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-8 pt-10 pb-24">
+
+    <!-- Chapter Title Block -->
+    <section class="pb-10 hairline-b">
+      <p class="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-2">HKDSE Physics · Book 2: Force &amp; Motion · Chapter 1</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight mb-4">
+        Measurement, SI Units &amp; Error Analysis
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        Every law of mechanics rests on careful measurement. Before studying motion and forces, we establish the universal language of physics—SI base units, how time, length, and mass are defined, how dimensional analysis catches algebraic mistakes, and how to recognise, reduce, and quantify experimental errors.
+      </p>
+          <div data-bridge="from" class="mt-6 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Starting Book 2 · Force &amp; Motion</span>
+        In Book 1, we explored heat, internal energy, and gases—and noticed how carefully every measurement and graph slope mattered. Now we begin <strong>Book 2: Force and Motion</strong> by establishing the exact SI units, dimensional checks, and error-analysis tools needed across all of mechanics.
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.1: SI UNITS & DEFINITIONS OF TIME, LENGTH, MASS -->
+    <!-- ========================================================= -->
+    <article id="sec-1-1" class="hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.1</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Physical Quantities, SI Units &amp; Definitions of Time, Length and Mass
+          <span class="zh-term">物理量、國際單位制與基本定義</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 max-w-3xl">
+        <p>
+          A <strong class="text-slate-900 font-semibold">physical quantity</strong><span class="zh-term">（物理量）</span> is any property that can be measured and expressed as a <strong class="text-slate-900 font-semibold">numerical magnitude</strong> multiplied by a <strong class="text-slate-900 font-semibold">unit</strong> (for example, <span class="font-mono-num">12.5 m</span>). To ensure scientists worldwide share one consistent standard, physics uses the <strong class="text-slate-900 font-semibold">International System of Units (SI)</strong><span class="zh-term">（國際單位制）</span>, built on seven <strong class="text-slate-900 font-semibold">base units</strong>.
+        </p>
+
+        <div class="overflow-x-auto pt-1">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="hairline-b text-slate-500 text-xs uppercase tracking-wider">
+                <th class="py-2.5 pr-4 font-semibold">Base Quantity</th>
+                <th class="py-2.5 px-4 font-semibold">SI Base Unit</th>
+                <th class="py-2.5 px-4 font-semibold">Symbol</th>
+                <th class="py-2.5 pl-4 font-semibold">Used In</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="bg-teal-50/60">
+                <td class="py-2.5 pr-4 font-medium text-slate-900">Length <span class="zh-term">長度</span></td>
+                <td class="py-2.5 px-4">metre</td>
+                <td class="py-2.5 px-4 font-mono-num font-semibold text-teal-700">m</td>
+                <td class="py-2.5 pl-4">Core mechanics</td>
+              </tr>
+              <tr class="bg-teal-50/60">
+                <td class="py-2.5 pr-4 font-medium text-slate-900">Mass <span class="zh-term">質量</span></td>
+                <td class="py-2.5 px-4">kilogram</td>
+                <td class="py-2.5 px-4 font-mono-num font-semibold text-teal-700">kg</td>
+                <td class="py-2.5 pl-4">Core mechanics</td>
+              </tr>
+              <tr class="bg-teal-50/60">
+                <td class="py-2.5 pr-4 font-medium text-slate-900">Time <span class="zh-term">時間</span></td>
+                <td class="py-2.5 px-4">second</td>
+                <td class="py-2.5 px-4 font-mono-num font-semibold text-teal-700">s</td>
+                <td class="py-2.5 pl-4">Core mechanics</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-slate-900">Electric current</td>
+                <td class="py-2.5 px-4">ampere</td>
+                <td class="py-2.5 px-4 font-mono-num">A</td>
+                <td class="py-2.5 pl-4">Electricity &amp; Magnetism</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-slate-900">Thermodynamic temperature</td>
+                <td class="py-2.5 px-4">kelvin</td>
+                <td class="py-2.5 px-4 font-mono-num">K</td>
+                <td class="py-2.5 pl-4">Book 1: Heat &amp; Gases</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-slate-900">Amount of substance</td>
+                <td class="py-2.5 px-4">mole</td>
+                <td class="py-2.5 px-4 font-mono-num">mol</td>
+                <td class="py-2.5 pl-4">Book 1: Ideal Gases</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-medium text-slate-900">Luminous intensity</td>
+                <td class="py-2.5 px-4">candela</td>
+                <td class="py-2.5 px-4 font-mono-num">cd</td>
+                <td class="py-2.5 pl-4">Optics (photometry)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-lg font-semibold text-slate-900 pt-3">How Are Time, Length, and Mass Defined Today?</h3>
+        <p>
+          In the past, standard units relied on physical artefacts (such as a metal bar for the metre or a platinum–iridium cylinder for the kilogram), which could wear down or drift slightly over decades. Today, all three mechanical base units are anchored to <strong class="text-slate-900 font-semibold">unchanging fundamental constants of nature</strong>—meaning any advanced laboratory on Earth can reproduce them identically:
+        </p>
+
+        <!-- VISUAL AID SVG: MODERN DEFINITIONS OF SECOND, METRE, KILOGRAM -->
+        <figure class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-3">Modern Standards for Time, Length &amp; Mass</div>
+          <svg viewBox="0 0 680 215" class="w-full h-auto max-h-[235px]" role="img" aria-label="Modern SI definitions of the second, metre, and kilogram anchored to physical constants">
+            <!-- Card 1: Time (Second) -->
+            <rect x="14" y="12" width="204" height="190" rx="10" fill="#FAF7F2" stroke="#5A7357" stroke-width="1.6"/>
+            <text x="116" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="#5A7357">1. Time · Second (s)</text>
+            <!-- Caesium wave icon -->
+            <circle cx="116" cy="78" r="24" fill="#EFF4EE" stroke="#5A7357" stroke-width="1.4"/>
+            <path d="M 96 78 Q 104 62 112 78 T 128 78 T 136 78" fill="none" stroke="#5A7357" stroke-width="2"/>
+            <text x="116" y="122" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3A3530">Caesium-133 Atomic Clock</text>
+            <text x="116" y="140" text-anchor="middle" font-size="9.5" fill="#544D46">Duration of 9 192 631 770</text>
+            <text x="116" y="154" text-anchor="middle" font-size="9.5" fill="#544D46">microwave cycles emitted by</text>
+            <text x="116" y="168" text-anchor="middle" font-size="9.5" fill="#544D46">a caesium-133 atom</text>
+            <text x="116" y="190" text-anchor="middle" font-size="9" font-weight="600" fill="#5A7357">Constant: Δν(Cs-133)</text>
+
+            <!-- Card 2: Length (Metre) -->
+            <rect x="238" y="12" width="204" height="190" rx="10" fill="#FAF7F2" stroke="#476885" stroke-width="1.6"/>
+            <text x="340" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="#476885">2. Length · Metre (m)</text>
+            <!-- Light beam icon -->
+            <line x1="274" y1="78" x2="394" y2="78" stroke="#476885" stroke-width="2.6"/>
+            <polygon points="402,78 391,72 391,84" fill="#476885"/>
+            <line x1="274" y1="64" x2="274" y2="92" stroke="#857C73" stroke-width="1.4"/>
+            <line x1="402" y1="64" x2="402" y2="92" stroke="#857C73" stroke-width="1.4"/>
+            <text x="340" y="68" text-anchor="middle" font-size="9.5" font-weight="600" fill="#476885">Light in vacuum</text>
+            <text x="340" y="122" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3A3530">Speed of Light Standard</text>
+            <text x="340" y="140" text-anchor="middle" font-size="9.5" fill="#544D46">Distance travelled by light</text>
+            <text x="340" y="154" text-anchor="middle" font-size="9.5" fill="#544D46">in vacuum during</text>
+            <text x="340" y="168" text-anchor="middle" font-size="9.5" fill="#544D46">1 / 299 792 458 of a second</text>
+            <text x="340" y="190" text-anchor="middle" font-size="9" font-weight="600" fill="#476885">Constant: c = 299 792 458 m s⁻¹</text>
+
+            <!-- Card 3: Mass (Kilogram) -->
+            <rect x="462" y="12" width="204" height="190" rx="10" fill="#FAF7F2" stroke="#A6763E" stroke-width="1.6"/>
+            <text x="564" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="#996A36">3. Mass · Kilogram (kg)</text>
+            <!-- Balance beam icon -->
+            <line x1="518" y1="84" x2="610" y2="84" stroke="#996A36" stroke-width="2.2"/>
+            <polygon points="564,84 556,100 572,100" fill="#996A36"/>
+            <rect x="520" y="66" width="22" height="16" rx="2" fill="rgba(166,118,62,0.22)" stroke="#996A36" stroke-width="1.4"/>
+            <circle cx="598" cy="74" r="9" fill="none" stroke="#996A36" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="564" y="122" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3A3530">Planck Constant (since 2019)</text>
+            <text x="564" y="140" text-anchor="middle" font-size="9.5" fill="#544D46">Defined by fixing Planck's</text>
+            <text x="564" y="154" text-anchor="middle" font-size="9.5" fill="#544D46">constant h (realised via an</text>
+            <text x="564" y="168" text-anchor="middle" font-size="9.5" fill="#544D46">electromagnetic Kibble balance)</text>
+            <text x="564" y="190" text-anchor="middle" font-size="9" font-weight="600" fill="#996A36">Constant: h = 6.626 × 10⁻³⁴ J s</text>
+          </svg>
+        </figure>
+
+        <h3 class="text-lg font-semibold text-slate-900 pt-2">Metric Prefixes &amp; Derived Units</h3>
+        <p>
+          All other physical units—such as speed (<span class="font-mono-num">m s<sup>&minus;1</sup></span>), force (<span class="font-mono-num">1 N = 1 kg m s<sup>&minus;2</sup></span>), energy (<span class="font-mono-num">1 J = 1 kg m<sup>2</sup> s<sup>&minus;2</sup></span>), and pressure (<span class="font-mono-num">1 Pa = 1 kg m<sup>&minus;1</sup> s<sup>&minus;2</sup></span>)—are <strong class="text-slate-900 font-semibold">derived units</strong> formed by multiplying or dividing base units. Very large or small values use standard powers-of-ten prefixes:
+        </p>
+        <div class="overflow-x-auto pt-1">
+          <table class="w-full text-center border-collapse text-xs sm:text-sm font-mono-num">
+            <thead>
+              <tr class="hairline-b text-slate-500 font-sans text-xs uppercase">
+                <th class="py-2 px-2">giga (G)</th>
+                <th class="py-2 px-2">mega (M)</th>
+                <th class="py-2 px-2">kilo (k)</th>
+                <th class="py-2 px-2">centi (c)</th>
+                <th class="py-2 px-2">milli (m)</th>
+                <th class="py-2 px-2">micro (&mu;)</th>
+                <th class="py-2 px-2">nano (n)</th>
+              </tr>
+            </thead>
+            <tbody class="text-slate-800">
+              <tr>
+                <td class="py-2 px-2">10<sup>9</sup></td>
+                <td class="py-2 px-2">10<sup>6</sup></td>
+                <td class="py-2 px-2">10<sup>3</sup></td>
+                <td class="py-2 px-2">10<sup>&minus;2</sup></td>
+                <td class="py-2 px-2">10<sup>&minus;3</sup></td>
+                <td class="py-2 px-2">10<sup>&minus;6</sup></td>
+                <td class="py-2 px-2">10<sup>&minus;9</sup></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 1.1: UNIT CONVERSION -->
+      <div class="mt-8 zone-example" data-example="ex11">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 1.1 · Converting Compound Units to SI</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-4">
+          Convert the following measurements into SI units:
+          <br />(a) A car travelling at <span class="font-mono-num">72 km h<sup>&minus;1</sup></span>
+          <br />(b) A metal alloy of density <span class="font-mono-num">2.70 g cm<sup>&minus;3</sup></span>
+        </p>
+        <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Part (a): Replace 1 km = 1000 m and 1 h = 3600 s</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="math-var">v</span></div>
+                <div class="math-rhs">= 72 &times; <span class="frac"><span class="frac-num">1000 m</span><span class="frac-den">3600 s</span></span></div>
+                <div class="math-lhs"></div>
+                <div class="math-rhs">= <span class="frac"><span class="frac-num">72</span><span class="frac-den">3.6</span></span> m s<sup>&minus;1</sup></div>
+                <div class="math-lhs"></div>
+                <div class="math-rhs">= <strong class="text-teal-700">20 m s<sup>&minus;1</sup></strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · Part (b): Remember 1 cm<sup>3</sup> = (10<sup>&minus;2</sup> m)<sup>3</sup> = 10<sup>&minus;6</sup> m<sup>3</sup>!</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs">&rho;</div>
+                <div class="math-rhs">= 2.70 &times; <span class="frac"><span class="frac-num">10<sup>&minus;3</sup> kg</span><span class="frac-den">(10<sup>&minus;2</sup> m)<sup>3</sup></span></span></div>
+                <div class="math-lhs"></div>
+                <div class="math-rhs">= 2.70 &times; <span class="frac"><span class="frac-num">10<sup>&minus;3</sup></span><span class="frac-den">10<sup>&minus;6</sup></span></span> kg m<sup>&minus;3</sup></div>
+                <div class="math-lhs"></div>
+                <div class="math-rhs">= <strong class="text-teal-700">2700 kg m<sup>&minus;3</sup></strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-500 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.2: DIMENSIONAL ANALYSIS -->
+    <!-- ========================================================= -->
+    <article id="sec-1-2" class="hairline-b scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 1.1 to 1.2:</strong> With the seven SI base units clearly defined, how can we check whether a newly derived physics formula is even mathematically possible before plugging in numbers? By checking its <strong>dimensions (base units)</strong>.
+      </div>
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.2</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Dimensional Analysis
+          <span class="zh-term">因次分析</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 max-w-3xl">
+        <p>
+          In mechanics, every physical quantity can be written in terms of three fundamental <strong class="text-slate-900 font-semibold">dimensions</strong>: <strong class="font-mono-num text-slate-900">[M]</strong> for mass, <strong class="font-mono-num text-slate-900">[L]</strong> for length, and <strong class="font-mono-num text-slate-900">[T]</strong> for time.
+        </p>
+        <p class="pl-4 border-l-2 border-teal-700 text-slate-800">
+          <strong>Principle of Dimensional Homogeneity:</strong> In any physically valid equation, <em>every term that is added, subtracted, or equated must have the exact same dimensions</em>. You can never add a distance (<span class="font-mono-num">[L]</span>) to a speed (<span class="font-mono-num">[L T<sup>&minus;1</sup>]</span>)!
+        </p>
+
+        <!-- VISUAL AID SVG: DIMENSION TREE -->
+        <figure class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-3">How Mechanics Quantities Build from [M], [L], [T]</div>
+          <svg viewBox="0 0 680 185" class="w-full h-auto max-h-[205px]" role="img" aria-label="Hierarchy of mechanical dimensions from base M, L, T to speed, acceleration, force, and energy">
+            <!-- Base Row -->
+            <rect x="26" y="18" width="94" height="36" rx="8" fill="#EFF4EE" stroke="#5A7357" stroke-width="1.6"/>
+            <text x="73" y="40" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5A7357">Length [L]</text>
+            <rect x="140" y="18" width="94" height="36" rx="8" fill="#EFF4EE" stroke="#5A7357" stroke-width="1.6"/>
+            <text x="187" y="40" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5A7357">Time [T]</text>
+            <rect x="380" y="18" width="94" height="36" rx="8" fill="#F5F0E6" stroke="#A6763E" stroke-width="1.6"/>
+            <text x="427" y="40" text-anchor="middle" font-size="11.5" font-weight="600" fill="#996A36">Mass [M]</text>
+
+            <!-- Arrows down -->
+            <line x1="73" y1="54" x2="112" y2="86" stroke="#AEA59B" stroke-width="1.4"/>
+            <line x1="187" y1="54" x2="148" y2="86" stroke="#AEA59B" stroke-width="1.4"/>
+            <line x1="210" y1="108" x2="246" y2="108" stroke="#AEA59B" stroke-width="1.4"/>
+            <polygon points="252,108 243,104 243,112" fill="#857C73"/>
+            <line x1="427" y1="54" x2="427" y2="86" stroke="#AEA59B" stroke-width="1.4"/>
+            <line x1="378" y1="108" x2="404" y2="108" stroke="#AEA59B" stroke-width="1.4"/>
+            <polygon points="410,108 401,104 401,112" fill="#857C73"/>
+            <line x1="528" y1="108" x2="554" y2="108" stroke="#AEA59B" stroke-width="1.4"/>
+            <polygon points="560,108 551,104 551,112" fill="#857C73"/>
+
+            <!-- Derived Row -->
+            <rect x="46" y="88" width="164" height="44" rx="8" fill="#FAF7F2" stroke="#476885" stroke-width="1.5"/>
+            <text x="128" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#476885">Velocity (v = s/t)</text>
+            <text x="128" y="123" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="#3A3530">[L T⁻¹]</text>
+
+            <rect x="254" y="88" width="124" height="44" rx="8" fill="#FAF7F2" stroke="#476885" stroke-width="1.5"/>
+            <text x="316" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#476885">Accel. (a = v/t)</text>
+            <text x="316" y="123" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="#3A3530">[L T⁻²]</text>
+
+            <rect x="412" y="88" width="116" height="44" rx="8" fill="#FAF7F2" stroke="#B85642" stroke-width="1.5"/>
+            <text x="470" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#B85642">Force (F = ma)</text>
+            <text x="470" y="123" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="#3A3530">[M L T⁻²]</text>
+
+            <rect x="562" y="88" width="102" height="44" rx="8" fill="#FAF7F2" stroke="#B85642" stroke-width="1.5"/>
+            <text x="613" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#B85642">Work (Fs)</text>
+            <text x="613" y="123" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="#3A3530">[M L² T⁻²]</text>
+
+            <text x="340" y="164" text-anchor="middle" font-size="10.5" fill="#6B635A">Limitation: Dimensional analysis checks consistency, but cannot detect pure numbers like ½ or 2π!</text>
+          </svg>
+        </figure>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 1.1: DIMENSIONAL EQUATION CHECKER -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 1.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Dimensional Analysis Equation Checker</h3>
+          </div>
+          <span id="dimBadge" class="text-xs font-mono-num font-semibold text-teal-700">Dimensionally Valid</span>
+        </div>
+        <p class="text-sm text-slate-600 mb-4">
+          Select a physics formula below to compare the dimensions of the Left-Hand Side (LHS) and Right-Hand Side (RHS)—spot which formulas pass and which ones break dimensional homogeneity!
+        </p>
+
+        <div class="flex flex-wrap gap-2 mb-4" id="dimBtnGroup">
+          <button type="button" class="ctrl-btn active text-xs" data-dim="suvat1">s = ut + ½at²</button>
+          <button type="button" class="ctrl-btn text-xs" data-dim="trap1">v = u + ½at²</button>
+          <button type="button" class="ctrl-btn text-xs" data-dim="pendulum">T = 2π√(l/g)</button>
+          <button type="button" class="ctrl-btn text-xs" data-dim="ke">E = ½mv²</button>
+          <button type="button" class="ctrl-btn text-xs" data-dim="trap2">F = mv / t²</button>
+        </div>
+
+        <div id="dimResultBox" class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-3">
+          <div id="dimFormulaTitle" class="text-base font-semibold text-slate-900"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="bg-slate-50 rounded-lg p-3 border border-slate-200">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Left-Hand Side (LHS)</div>
+              <div id="dimLhsOut" class="font-mono-num text-slate-900 font-semibold"></div>
+            </div>
+            <div class="bg-slate-50 rounded-lg p-3 border border-slate-200">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Right-Hand Side (RHS)</div>
+              <div id="dimRhsOut" class="font-mono-num text-slate-900 font-semibold"></div>
+            </div>
+          </div>
+          <div id="dimVerdict" class="text-sm leading-relaxed pt-1"></div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 1.2: DIMENSIONAL ANALYSIS -->
+      <div class="mt-8 zone-example" data-example="ex12">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 1.2 · Finding Unknown Units via Dimensional Analysis</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-4">
+          Newton's law of universal gravitation states <span class="math-var">F</span> = <span class="frac text-sm"><span class="frac-num"><span class="math-var">GMm</span></span><span class="frac-den"><span class="math-var">r</span><sup>2</sup></span></span>, where <span class="math-var">F</span> is force, <span class="math-var">M</span> and <span class="math-var">m</span> are masses, and <span class="math-var">r</span> is distance. Find the dimensions and SI base unit of the gravitational constant <span class="math-var">G</span>.
+        </p>
+        <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Rearrange the equation to make G the subject</div>
+            <div class="math-display">
+              <div class="math-eq">
+                <span class="math-var">G</span> = <span class="frac"><span class="frac-num"><span class="math-var">F</span> <span class="math-var">r</span><sup>2</sup></span><span class="frac-den"><span class="math-var">M</span> <span class="math-var">m</span></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · Substitute dimensions [F] = [M L T<sup>&minus;2</sup>], [r] = [L], [M] = [m] = [M]</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs">[<span class="math-var">G</span>]</div>
+                <div class="math-rhs">= <span class="frac"><span class="frac-num">[M L T<sup>&minus;2</sup>] &times; [L<sup>2</sup>]</span><span class="frac-den">[M] &times; [M]</span></span></div>
+                <div class="math-lhs"></div>
+                <div class="math-rhs">= <span class="frac"><span class="frac-num">[M L<sup>3</sup> T<sup>&minus;2</sup>]</span><span class="frac-den">[M<sup>2</sup>]</span></span></div>
+                <div class="math-lhs"></div>
+                <div class="math-rhs">= <strong class="text-teal-700">[M<sup>&minus;1</sup> L<sup>3</sup> T<sup>&minus;2</sup>]</strong></div>
+              </div>
+              <div class="math-unit">SI base unit of G: kg<sup>&minus;1</sup> m<sup>3</sup> s<sup>&minus;2</sup> (equivalently N m<sup>2</sup> kg<sup>&minus;2</sup>)</div>
+            </div>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-500 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+      </div>
+    
+      <!-- INTERACTIVE MISCONCEPTION BUSTER -->
+      <div class="mt-8 zone-myth" data-myth="m-b2c1-1">
+        <span class="text-xs font-semibold uppercase tracking-widest text-red-600">Misconception Buster 1.1 · Test Your Intuition</span>
+        <p class="text-slate-900 font-medium text-[15.5px] mt-1.5 mb-3.5">
+          If a formula you wrote down (such as s = ut + at²) passes dimensional analysis, does that prove the equation is 100% correct?
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" class="myth-btn" data-guess="true">Sounds True to Me</button>
+          <button type="button" class="myth-btn" data-guess="myth">Wait — That's a Myth!</button>
+        </div>
+        <div class="myth-reveal hidden mt-4 pt-3.5 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <span class="myth-verdict"></span>Dimensional analysis only checks unit consistency—it cannot detect missing pure numbers like ½ or 2π. A dimensionally valid equation can still be missing a numerical factor!
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.3: TYPES OF ERRORS -->
+    <!-- ========================================================= -->
+    <article id="sec-1-3" class="hairline-b scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 1.2 to 1.3:</strong> Checking units ensures our equations are consistent, but real measurements in the physics lab are never 100% exact. Let's classify the three distinct types of <strong>experimental error</strong>.
+      </div>
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.3</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Types of Experimental Error: Systematic, Random &amp; Plain Mistake
+          <span class="zh-term">系統誤差、隨機誤差與人為錯誤</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 max-w-3xl">
+        <p>
+          No laboratory measurement is infinitely exact. In HKDSE Physics, you must distinguish clearly between <strong class="text-slate-900 font-semibold">systematic error</strong>, <strong class="text-slate-900 font-semibold">random error</strong>, and a <strong class="text-slate-900 font-semibold">plain mistake</strong>—because each requires a completely different fix:
+        </p>
+
+        <div class="overflow-x-auto pt-1">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="hairline-b text-slate-500 text-xs uppercase tracking-wider">
+                <th class="py-2.5 pr-3 font-semibold">Type</th>
+                <th class="py-2.5 px-3 font-semibold">Cause &amp; Examples</th>
+                <th class="py-2.5 px-3 font-semibold">Effect</th>
+                <th class="py-2.5 pl-3 font-semibold">How to Reduce / Fix</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="py-3 pr-3 font-medium text-red-600">Systematic Error <span class="zh-term">系統誤差</span></td>
+                <td class="py-3 px-3">Zero error on ruler/caliper, miscalibrated gauge, constant heat loss to surroundings</td>
+                <td class="py-3 px-3">Shifts all readings in the <strong>same direction</strong> (lowers <strong>accuracy</strong>)</td>
+                <td class="py-3 pl-3">Zero-correction, recalibrate instrument, improve setup (<strong>averaging does NOT help!</strong>)</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-3 font-medium text-blue-600">Random Error <span class="zh-term">隨機誤差</span></td>
+                <td class="py-3 px-3">Human reaction time on stopwatch, slight reading fluctuations, air drafts</td>
+                <td class="py-3 px-3">Unpredictable scatter above &amp; below true value (lowers <strong>precision</strong>)</td>
+                <td class="py-3 pl-3">Take <strong>repeated readings and average</strong>, or plot a best-fit line</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-3 font-medium text-amber-700">Plain Mistake <span class="zh-term">人為錯誤</span></td>
+                <td class="py-3 px-3">Misreading a scale (writing 21.4 instead of 12.4), wrong unit, arithmetic slip</td>
+                <td class="py-3 px-3">Creates an obvious <strong>outlier</strong> far from valid data</td>
+                <td class="py-3 pl-3"><strong>Discard and re-measure</strong>—never include mistakes in an average!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- VISUAL AID SVG: 4 BULLSEYE TARGETS -->
+        <figure class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-3">Accuracy, Precision, Systematic Error, Random Error &amp; Plain Mistake</div>
+          <svg viewBox="0 0 680 185" class="w-full h-auto max-h-[205px]" role="img" aria-label="Four dartboards illustrating accurate and precise, systematic error, random error, and plain mistake outlier">
+            <!-- Target 1: Accurate & Precise -->
+            <g transform="translate(85, 74)">
+              <circle r="48" fill="#FAF7F2" stroke="#DDD5C8" stroke-width="1.4"/>
+              <circle r="30" fill="none" stroke="#DDD5C8" stroke-width="1.2"/>
+              <circle r="12" fill="#EFF4EE" stroke="#5A7357" stroke-width="1.4"/>
+              <circle cx="-3" cy="2" r="3.5" fill="#5A7357"/><circle cx="4" cy="-3" r="3.5" fill="#5A7357"/>
+              <circle cx="2" cy="5" r="3.5" fill="#5A7357"/><circle cx="-4" cy="-4" r="3.5" fill="#5A7357"/>
+            </g>
+            <text x="85" y="144" text-anchor="middle" font-size="11" font-weight="600" fill="#5A7357">Accurate &amp; Precise</text>
+            <text x="85" y="160" text-anchor="middle" font-size="9.5" fill="#6B635A">Low systematic &amp; random error</text>
+
+            <!-- Target 2: Systematic Error -->
+            <g transform="translate(255, 74)">
+              <circle r="48" fill="#FAF7F2" stroke="#DDD5C8" stroke-width="1.4"/>
+              <circle r="30" fill="none" stroke="#DDD5C8" stroke-width="1.2"/>
+              <circle r="12" fill="#EFF4EE" stroke="#5A7357" stroke-width="1.4"/>
+              <circle cx="24" cy="-18" r="3.5" fill="#B85642"/><circle cx="29" cy="-14" r="3.5" fill="#B85642"/>
+              <circle cx="22" cy="-11" r="3.5" fill="#B85642"/><circle cx="27" cy="-21" r="3.5" fill="#B85642"/>
+            </g>
+            <text x="255" y="144" text-anchor="middle" font-size="11" font-weight="600" fill="#B85642">Systematic Error</text>
+            <text x="255" y="160" text-anchor="middle" font-size="9.5" fill="#6B635A">Tight cluster, shifted off-centre</text>
+
+            <!-- Target 3: Random Error -->
+            <g transform="translate(425, 74)">
+              <circle r="48" fill="#FAF7F2" stroke="#DDD5C8" stroke-width="1.4"/>
+              <circle r="30" fill="none" stroke="#DDD5C8" stroke-width="1.2"/>
+              <circle r="12" fill="#EFF4EE" stroke="#5A7357" stroke-width="1.4"/>
+              <circle cx="-26" cy="-14" r="3.5" fill="#476885"/><circle cx="28" cy="-18" r="3.5" fill="#476885"/>
+              <circle cx="-18" cy="26" r="3.5" fill="#476885"/><circle cx="20" cy="22" r="3.5" fill="#476885"/>
+            </g>
+            <text x="425" y="144" text-anchor="middle" font-size="11" font-weight="600" fill="#476885">Random Error</text>
+            <text x="425" y="160" text-anchor="middle" font-size="9.5" fill="#6B635A">Scattered around true centre</text>
+
+            <!-- Target 4: Plain Mistake -->
+            <g transform="translate(595, 74)">
+              <circle r="48" fill="#FAF7F2" stroke="#DDD5C8" stroke-width="1.4"/>
+              <circle r="30" fill="none" stroke="#DDD5C8" stroke-width="1.2"/>
+              <circle r="12" fill="#EFF4EE" stroke="#5A7357" stroke-width="1.4"/>
+              <circle cx="-3" cy="2" r="3.5" fill="#5A7357"/><circle cx="4" cy="-2" r="3.5" fill="#5A7357"/>
+              <circle cx="1" cy="5" r="3.5" fill="#5A7357"/>
+              <!-- Outlier -->
+              <circle cx="38" cy="34" r="4.5" fill="#A6763E"/>
+              <line x1="33" y1="29" x2="43" y2="39" stroke="#FFFDF9" stroke-width="1.4"/>
+            </g>
+            <text x="595" y="144" text-anchor="middle" font-size="11" font-weight="600" fill="#996A36">Plain Mistake</text>
+            <text x="595" y="160" text-anchor="middle" font-size="9.5" fill="#6B635A">One outlier → discard &amp; redo</text>
+          </svg>
+        </figure>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 1.2: LIVE ERROR SIMULATOR -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 1.2 · Virtual Lab</span>
+            <h3 class="text-lg font-semibold text-slate-900">Systematic vs. Random Error Simulator</h3>
+          </div>
+          <span id="errBadge" class="text-xs font-mono-num font-semibold text-teal-700">True Value = 10.00 cm</span>
+        </div>
+        <p class="text-sm text-slate-600 mb-4">
+          Set a <strong>Systematic Zero Error</strong> and <strong>Random Scatter</strong>, then take 10 measurements. Notice how taking the average pulls the mean close to the true value when only random error is present—but <em>cannot</em> remove systematic zero error!
+        </p>
+
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="errCanvas" class="h-[230px] sm:h-[245px]"></canvas>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+              <label for="errSysSlider">Systematic Bias (Zero Error)</label>
+              <span id="errSysVal" class="font-mono-num text-slate-900">+0.00 cm</span>
+            </div>
+            <input id="errSysSlider" type="range" min="-20" max="20" value="0" class="slider-hot" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+              <label for="errRndSlider">Random Error Spread</label>
+              <span id="errRndVal" class="font-mono-num text-slate-900">&plusmn;0.50 cm</span>
+            </div>
+            <input id="errRndSlider" type="range" min="0" max="20" value="5" class="slider-cold" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="errAdd1Btn" class="ctrl-btn accent-active text-xs !min-h-[34px] !py-1 !px-3">Measure +1</button>
+            <button type="button" id="errAdd10Btn" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-3">Take 10 Trials</button>
+            <button type="button" id="errBlunderBtn" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-3">Inject Plain Mistake</button>
+            <button type="button" id="errClearBtn" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-3">Clear</button>
+          </div>
+          <div id="errStatsOut" class="text-xs font-mono-num text-slate-700">Mean: — (n = 0)</div>
+        </div>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 1.1 -->
+      <div class="mt-8 zone-quiz" data-quiz="q11">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Quick Concept Check 1.1</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          A student measures the diameter of a wire 5 times using a micrometer that reads <span class="font-mono-num">+0.03 mm</span> when completely closed, and forgets to subtract this zero error. What kind of error remains even after averaging all 5 readings?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A" data-correct="true">A. Systematic error—every reading is +0.03 mm too high, so averaging cannot remove it.</button>
+          <button type="button" class="quiz-opt" data-choice="B">B. Random error—taking 5 readings cancels the +0.03 mm shift automatically.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. Neither—micrometers have zero uncertainty.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    
+      <!-- INTERACTIVE MISCONCEPTION BUSTER -->
+      <div class="mt-8 zone-myth" data-myth="m-b2c1-2">
+        <span class="text-xs font-semibold uppercase tracking-widest text-red-600">Misconception Buster 1.2 · Test Your Intuition</span>
+        <p class="text-slate-900 font-medium text-[15.5px] mt-1.5 mb-3.5">
+          If you repeat a length measurement 50 times and take the mean, will that eliminate a +0.05 mm zero error on your micrometer?
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" class="myth-btn" data-guess="true">Sounds True to Me</button>
+          <button type="button" class="myth-btn" data-guess="myth">Wait — That's a Myth!</button>
+        </div>
+        <div class="myth-reveal hidden mt-4 pt-3.5 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <span class="myth-verdict"></span>Repeating and averaging shrinks <strong>random error</strong>, but every single reading is still shifted by +0.05 mm. Systematic zero error can only be fixed by subtracting the zero error or recalibrating.
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1.4: TREATMENT OF ERROR & PERCENTAGE ERROR -->
+    <!-- ========================================================= -->
+    <article id="sec-1-4" class="scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 1.3 to 1.4:</strong> Knowing the difference between systematic and random errors, how do we reduce them in practice, express <strong>percentage error</strong>, and combine uncertainties when calculating a derived quantity?
+      </div>
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 1.4</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Treatment of Error, Percentage Error &amp; Combining Uncertainties
+          <span class="zh-term">誤差處理與百分誤差</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 max-w-3xl">
+        <p>
+          Every measurement is reported as <span class="font-mono-num text-slate-900"><span class="math-var">x</span> &plusmn; &Delta;<span class="math-var">x</span></span>, where <strong class="text-slate-900 font-semibold">&Delta;<span class="math-var">x</span></strong> is the <strong class="text-slate-900 font-semibold">absolute error (reading uncertainty)</strong><span class="zh-term">（絕對誤差）</span>:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
+          <li><strong class="text-slate-900">Analogue scale</strong> (metre rule, thermometer): typically <strong>&plusmn; half the smallest scale division</strong> (e.g., a ruler marked in 1 mm gives <span class="font-mono-num">&plusmn;0.5 mm</span>; if the two ends both have reading error, total uncertainty is <span class="font-mono-num">&plusmn;1 mm</span>).</li>
+          <li><strong class="text-slate-900">Digital instrument</strong> (electronic balance, digital stopwatch): <strong>&plusmn;1 in the last displayed digit</strong> (e.g., <span class="font-mono-num">12.45 g &plusmn; 0.01 g</span>).</li>
+        </ul>
+
+        <p>
+          To judge how significant an error is compared to the size of the measurement, we compute the <strong class="text-slate-900 font-semibold">relative (fractional) error</strong> and <strong class="text-slate-900 font-semibold">percentage error</strong><span class="zh-term">（百分誤差）</span>:
+        </p>
+
+        <div class="math-display-key">
+          <div class="math-align">
+            <div class="math-lhs">Relative error</div>
+            <div class="math-rhs">= <span class="frac"><span class="frac-num">&Delta;<span class="math-var">x</span></span><span class="frac-den"><span class="math-var">x</span></span></span></div>
+            <div class="math-lhs">Percentage error</div>
+            <div class="math-rhs">= <span class="frac"><span class="frac-num">&Delta;<span class="math-var">x</span></span><span class="frac-den"><span class="math-var">x</span></span></span> &times; 100%</div>
+          </div>
+        </div>
+
+        <p class="pl-4 border-l-2 border-teal-700 text-slate-800">
+          <strong>Key laboratory strategy:</strong> Keeping &Delta;<span class="math-var">x</span> fixed while measuring a <strong>larger quantity <span class="math-var">x</span></strong> slashes percentage error! That is why we time <strong>20 oscillations</strong> of a pendulum (then divide by 20) instead of timing just 1 swing, or measure the thickness of <strong>50 sheets of paper</strong> together.
+        </p>
+
+        <h3 class="text-lg font-semibold text-slate-900 pt-2">Combining Uncertainties in Calculated Quantities</h3>
+        <div class="math-display">
+          <div class="math-align">
+            <div class="math-lhs"><span class="math-var">z</span> = <span class="math-var">x</span> &plusmn; <span class="math-var">y</span></div>
+            <div class="math-rhs">&rArr; &Delta;<span class="math-var">z</span> = &Delta;<span class="math-var">x</span> + &Delta;<span class="math-var">y</span> <span class="math-note">(add absolute errors)</span></div>
+            <div class="math-lhs"><span class="math-var">z</span> = <span class="math-var">x y</span> &nbsp;or&nbsp; <span class="frac"><span class="frac-num"><span class="math-var">x</span></span><span class="frac-den"><span class="math-var">y</span></span></span></div>
+            <div class="math-rhs">&rArr; <span class="frac"><span class="frac-num">&Delta;<span class="math-var">z</span></span><span class="frac-den"><span class="math-var">z</span></span></span> = <span class="frac"><span class="frac-num">&Delta;<span class="math-var">x</span></span><span class="frac-den"><span class="math-var">x</span></span></span> + <span class="frac"><span class="frac-num">&Delta;<span class="math-var">y</span></span><span class="frac-den"><span class="math-var">y</span></span></span> <span class="math-note">(add percentage errors)</span></div>
+            <div class="math-lhs"><span class="math-var">z</span> = <span class="math-var">x</span><sup><span class="math-var">n</span></sup></div>
+            <div class="math-rhs">&rArr; <span class="frac"><span class="frac-num">&Delta;<span class="math-var">z</span></span><span class="frac-den"><span class="math-var">z</span></span></span> = |<span class="math-var">n</span>| &times; <span class="frac"><span class="frac-num">&Delta;<span class="math-var">x</span></span><span class="frac-den"><span class="math-var">x</span></span></span> <span class="math-note">(multiply % error by power)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 1.3: PENDULUM TIMING % ERROR REDUCTION LAB -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 1.3</span>
+            <h3 class="text-lg font-semibold text-slate-900">Why Time Multiple Oscillations? Percentage Error Reducer</h3>
+          </div>
+          <span id="pctBadge" class="text-xs font-mono-num font-semibold text-teal-700">N = 10 swings · % Error = 1.0%</span>
+        </div>
+        <p class="text-sm text-slate-600 mb-4">
+          A pendulum has period <span class="font-mono-num">T = 2.00 s</span> and your stopwatch reaction-time uncertainty is fixed at <span class="font-mono-num">&Delta;t = &plusmn;0.20 s</span>. Drag the slider to change how many oscillations <span class="math-var">N</span> you time together and watch the percentage error plunge!
+        </p>
+
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="pctCanvas" class="h-[235px] sm:h-[250px]"></canvas>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 py-3.5 hairline-b text-sm font-mono-num text-center">
+          <div>
+            <span class="text-xs font-sans uppercase text-slate-400 block">Total Time Measured</span>
+            <span id="pctTotalOut" class="font-semibold text-slate-900">20.0 &plusmn; 0.2 s</span>
+          </div>
+          <div class="sm:border-x border-slate-200">
+            <span class="text-xs font-sans uppercase text-slate-400 block">Period T = t / N</span>
+            <span id="pctPeriodOut" class="font-semibold text-teal-700">2.00 &plusmn; 0.02 s</span>
+          </div>
+          <div>
+            <span class="text-xs font-sans uppercase text-slate-400 block">Percentage Error</span>
+            <span id="pctErrOut" class="font-semibold text-red-600">1.00%</span>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+            <label for="pctNSlider">Number of Oscillations Timed Together (<span class="math-var">N</span>)</label>
+            <span id="pctNVal" class="font-mono-num text-slate-900 font-semibold">N = 10 oscillations</span>
+          </div>
+          <input id="pctNSlider" type="range" min="1" max="30" value="10" class="slider-accent" />
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 1.3: PERCENTAGE ERROR & ERROR PROPAGATION -->
+      <div class="mt-8 zone-example" data-example="ex13">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 1.3 · Percentage Error in a Cube's Density</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <p class="text-slate-900 font-medium text-[15px] mb-4">
+          A metal cube has measured mass <span class="font-mono-num">m = 200 &plusmn; 2 g</span> and side length <span class="font-mono-num">L = 4.00 &plusmn; 0.08 cm</span>. Calculate the maximum percentage error in its density <span class="math-var">&rho;</span> = <span class="frac text-sm"><span class="frac-num"><span class="math-var">m</span></span><span class="frac-den"><span class="math-var">L</span><sup>3</sup></span></span>.
+        </p>
+        <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
+          <div class="step-item step-hidden" data-step="1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Find the percentage error of m and L separately</div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs">% error in <span class="math-var">m</span></div>
+                <div class="math-rhs">= <span class="frac"><span class="frac-num">2</span><span class="frac-den">200</span></span> &times; 100% = 1.0%</div>
+                <div class="math-lhs">% error in <span class="math-var">L</span></div>
+                <div class="math-rhs">= <span class="frac"><span class="frac-num">0.08</span><span class="frac-den">4.00</span></span> &times; 100% = 2.0%</div>
+              </div>
+            </div>
+          </div>
+          <div class="step-item step-hidden" data-step="2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2 · Combine percentage errors for &rho; = m / L<sup>3</sup></div>
+            <div class="math-display">
+              <div class="math-align">
+                <div class="math-lhs"><span class="frac"><span class="frac-num">&Delta;&rho;</span><span class="frac-den">&rho;</span></span> &times; 100%</div>
+                <div class="math-rhs">= <span class="frac"><span class="frac-num">&Delta;<span class="math-var">m</span></span><span class="frac-den"><span class="math-var">m</span></span></span> &times; 100% + 3 &times; <span class="frac"><span class="frac-num">&Delta;<span class="math-var">L</span></span><span class="frac-den"><span class="math-var">L</span></span></span> &times; 100%</div>
+                <div class="math-lhs"></div>
+                <div class="math-rhs">= 1.0% + 3(2.0%)</div>
+                <div class="math-lhs"></div>
+                <div class="math-rhs">= <strong class="text-teal-700">7.0%</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="ex-hint text-xs text-slate-500 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 1.2 -->
+      <div class="mt-8 zone-quiz" data-quiz="q12">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Quick Concept Check 1.2</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          If the radius <span class="math-var">r</span> of a circular disc is measured with a percentage error of <span class="font-mono-num">3%</span>, what is the percentage error in its area <span class="math-var">A</span> = &pi;<span class="math-var">r</span><sup>2</sup>?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A">A. 3%</button>
+          <button type="button" class="quiz-opt" data-choice="B" data-correct="true">B. 6% (because A depends on r², the percentage error doubles)</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. 9%</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- Storyline Bridge to Chapter 2 -->
+    <section data-bridge="to" class="mt-8 mb-8 bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+      <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1.5">Looking Ahead · Chapter 2: Position, Movement &amp; Motion Graphs</div>
+      <p class="text-sm text-slate-700 leading-relaxed max-w-3xl">
+        With SI units, dimensional checks, and error analysis firmly in place, we are ready to describe how objects move. In Chapter 2, we distinguish scalars from vectors, analyse distance–time and velocity–time graphs, and derive the equations of uniformly accelerated motion.
+      </p>
+    </section>
+
+    <!-- Chapter Footer Navigation -->
+    <footer class="pt-8 hairline-t space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><span class="text-xs text-slate-400">Start of Book 2 · Force &amp; Motion</span></div>
+        <div><a href="index.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">Table of Contents</a></div>
+        <div><a href="motion-ch2-kinematics.html" class="ctrl-btn accent-active inline-flex items-center justify-center text-xs sm:text-sm no-underline">Ch. 2 Position, Movement &amp; Motion Graphs &rarr;</a></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2">
+        <span>HKDSE Physics Live Textbook · Book 2: Force and Motion · Chapter 1</span>
+        <a href="#sec-1-1" class="text-slate-500 hover:text-slate-900 font-medium">Back to top &uarr;</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 0. HEADER, BILINGUAL TOGGLE, READING PROGRESS & NAV SPY */
+      const zhToggleBtn = document.getElementById('zhToggleBtn');
+      zhToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('show-zh');
+        const on = document.body.classList.contains('show-zh');
+        zhToggleBtn.classList.toggle('bg-slate-900', on);
+        zhToggleBtn.classList.toggle('text-white', on);
+      });
+
+      const progressEl = document.getElementById('readProgress');
+      const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+      const sections = navPills.map(p => document.getElementById(p.dataset.section)).filter(Boolean);
+
+      function updateScrollUI() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressEl.style.width = pct.toFixed(1) + '%';
+        let currentId = sections[0]?.id || '';
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 150) currentId = sec.id;
+        }
+        navPills.forEach(p => p.classList.toggle('active', p.dataset.section === currentId));
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      function fitCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(300, Math.floor(rect.width));
+        const h = Math.max(180, Math.floor(rect.height));
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      /* 1. INTERACTIVE FIGURE 1.1: DIMENSIONAL EQUATION CHECKER */
+      const dimData = {
+        suvat1: {
+          title: 'Displacement Equation: s = ut + ½at²',
+          lhs: '[s] = [L]',
+          rhs: '[ut] = [L T⁻¹][T] = [L]   and   [½at²] = [L T⁻²][T²] = [L]',
+          valid: true,
+          msg: 'Dimensionally valid! Every added term has dimension [L] (length). Note: dimensional analysis confirms the structure, though the pure factor ½ comes from calculus or graphs.'
+        },
+        trap1: {
+          title: 'Common Slip: v = u + ½at²',
+          lhs: '[v] = [L T⁻¹]',
+          rhs: '[u] = [L T⁻¹],   but   [½at²] = [L T⁻²][T²] = [L]',
+          valid: false,
+          msg: 'Dimensionally INVALID! You cannot add a speed [L T⁻¹] to a length [L]. Dimensional analysis immediately catches the extra power of t.'
+        },
+        pendulum: {
+          title: 'Simple Pendulum Period: T = 2π √(l / g)',
+          lhs: '[T] = [T]',
+          rhs: '√([L] / [L T⁻²]) = √([T²]) = [T]',
+          valid: true,
+          msg: 'Dimensionally valid! Length [L] cancels out cleanly inside the square root, leaving [T] (time).'
+        },
+        ke: {
+          title: 'Kinetic Energy: E = ½ m v²',
+          lhs: '[E] = [Force × Length] = [M L² T⁻²]',
+          rhs: '[m][v]² = [M][L T⁻¹]² = [M L² T⁻²]',
+          valid: true,
+          msg: 'Dimensionally valid! Both sides match [M L² T⁻²] (joules = kg m² s⁻²).'
+        },
+        trap2: {
+          title: 'Wrong Formula: F = m v / t²',
+          lhs: '[F] = [M L T⁻²]',
+          rhs: '[M][L T⁻¹] / [T²] = [M L T⁻³]',
+          valid: false,
+          msg: 'Dimensionally INVALID! The RHS has [T⁻³] instead of [T⁻²]. Correct impulse–momentum force is F = Δ(mv) / t.'
+        }
+      };
+
+      const dimBtns = Array.from(document.querySelectorAll('#dimBtnGroup button'));
+      const dimBadge = document.getElementById('dimBadge');
+      const dimFormulaTitle = document.getElementById('dimFormulaTitle');
+      const dimLhsOut = document.getElementById('dimLhsOut');
+      const dimRhsOut = document.getElementById('dimRhsOut');
+      const dimVerdict = document.getElementById('dimVerdict');
+
+      function selectDim(key) {
+        const d = dimData[key];
+        dimBtns.forEach(b => b.classList.toggle('active', b.dataset.dim === key));
+        dimFormulaTitle.textContent = d.title;
+        dimLhsOut.textContent = d.lhs;
+        dimRhsOut.textContent = d.rhs;
+        dimBadge.textContent = d.valid ? 'Dimensionally Valid' : 'Dimensionally Invalid';
+        dimBadge.style.color = d.valid ? '#5A7357' : '#B85642';
+        dimVerdict.innerHTML = `<strong style="color:${d.valid ? '#5A7357' : '#B85642'}">${d.valid ? '✓ Pass:' : '✕ Fail:'}</strong> ${d.msg}`;
+      }
+      dimBtns.forEach(b => b.addEventListener('click', () => selectDim(b.dataset.dim)));
+      selectDim('suvat1');
+
+      /* 2. INTERACTIVE FIGURE 1.2: SYSTEMATIC VS RANDOM ERROR SIMULATOR */
+      const errCanvas = document.getElementById('errCanvas');
+      const errSysSlider = document.getElementById('errSysSlider');
+      const errRndSlider = document.getElementById('errRndSlider');
+      const errSysVal = document.getElementById('errSysVal');
+      const errRndVal = document.getElementById('errRndVal');
+      const errStatsOut = document.getElementById('errStatsOut');
+
+      const errSim = { sys: 0, rnd: 0.5, points: [] };
+
+      function randNormal() {
+        let u = 0, v = 0;
+        while (u === 0) u = Math.random();
+        while (v === 0) v = Math.random();
+        return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v) * 0.45;
+      }
+
+      function addTrial(blunder = false) {
+        if (blunder) {
+          const sign = Math.random() > 0.5 ? 1 : -1;
+          errSim.points.push({ val: 10 + sign * (2.6 + Math.random() * 0.6), y: 0.25 + Math.random() * 0.5, blunder: true });
+        } else {
+          const val = 10 + errSim.sys + randNormal() * errSim.rnd;
+          errSim.points.push({ val: Math.max(6.2, Math.min(13.8, val)), y: 0.25 + Math.random() * 0.5, blunder: false });
+        }
+        drawErrSim();
+      }
+
+      function drawErrSim() {
+        const { ctx, w, h } = fitCanvas(errCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const padL = 36, padR = 36, axisY = h * 0.62;
+        const valToX = (v) => padL + ((v - 6) / 8) * (w - padL - padR);
+
+        // Header legend
+        ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#5A7357';
+        ctx.fillText('— True Value (10.00 cm)', padL, 20);
+        ctx.fillStyle = '#B85642';
+        ctx.textAlign = 'right';
+        ctx.fillText('▲ Sample Mean', w - padR, 20);
+
+        // True value vertical reference line
+        const xTrue = valToX(10);
+        ctx.strokeStyle = '#5A7357';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(xTrue, 32); ctx.lineTo(xTrue, axisY + 14); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Number line axis
+        ctx.strokeStyle = '#857C73';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(padL, axisY); ctx.lineTo(w - padR, axisY); ctx.stroke();
+
+        ctx.fillStyle = '#6B635A';
+        ctx.font = '10.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        for (let v = 6; v <= 14; v += 1) {
+          const x = valToX(v);
+          ctx.beginPath(); ctx.moveTo(x, axisY - 5); ctx.lineTo(x, axisY + 5); ctx.stroke();
+          ctx.fillText(v.toFixed(0), x, axisY + 20);
+        }
+        ctx.font = '500 10.5px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillText('Measured Length (cm)', w / 2, h - 10);
+
+        // Plot measurements
+        for (const pt of errSim.points) {
+          const x = valToX(pt.val);
+          const py = 46 + pt.y * (axisY - 68);
+          ctx.fillStyle = pt.blunder ? '#A6763E' : '#476885';
+          ctx.beginPath(); ctx.arc(x, py, pt.blunder ? 6 : 4.5, 0, Math.PI * 2); ctx.fill();
+          if (pt.blunder) {
+            ctx.fillStyle = '#996A36';
+            ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif';
+            ctx.fillText('Mistake!', x, py - 10);
+          }
+        }
+
+        // Mean marker
+        if (errSim.points.length > 0) {
+          const validPts = errSim.points.filter(p => !p.blunder);
+          const meanAll = errSim.points.reduce((s, p) => s + p.val, 0) / errSim.points.length;
+          const xMean = valToX(meanAll);
+          ctx.fillStyle = '#B85642';
+          ctx.beginPath();
+          ctx.moveTo(xMean, axisY - 12);
+          ctx.lineTo(xMean - 7, axisY - 2);
+          ctx.lineTo(xMean + 7, axisY - 2);
+          ctx.closePath();
+          ctx.fill();
+          const hasBlunder = errSim.points.length !== validPts.length;
+          errStatsOut.textContent = `Mean: ${meanAll.toFixed(2)} cm (n = ${errSim.points.length})${hasBlunder ? ' · Outlier pulls mean!' : ''}`;
+        } else {
+          errStatsOut.textContent = 'Mean: — (n = 0)';
+        }
+      }
+
+      errSysSlider.addEventListener('input', () => {
+        errSim.sys = Number(errSysSlider.value) / 10;
+        errSysVal.textContent = `${errSim.sys >= 0 ? '+' : ''}${errSim.sys.toFixed(2)} cm`;
+      });
+      errRndSlider.addEventListener('input', () => {
+        errSim.rnd = Number(errRndSlider.value) / 10;
+        errRndVal.textContent = `±${errSim.rnd.toFixed(2)} cm`;
+      });
+      document.getElementById('errAdd1Btn').addEventListener('click', () => addTrial(false));
+      document.getElementById('errAdd10Btn').addEventListener('click', () => { for (let i = 0; i < 10; i++) addTrial(false); });
+      document.getElementById('errBlunderBtn').addEventListener('click', () => addTrial(true));
+      document.getElementById('errClearBtn').addEventListener('click', () => { errSim.points = []; drawErrSim(); });
+      drawErrSim();
+
+      /* 3. INTERACTIVE FIGURE 1.3: PENDULUM % ERROR REDUCER */
+      const pctCanvas = document.getElementById('pctCanvas');
+      const pctNSlider = document.getElementById('pctNSlider');
+      const pctNVal = document.getElementById('pctNVal');
+      const pctBadge = document.getElementById('pctBadge');
+      const pctTotalOut = document.getElementById('pctTotalOut');
+      const pctPeriodOut = document.getElementById('pctPeriodOut');
+      const pctErrOut = document.getElementById('pctErrOut');
+
+      function drawPctLab() {
+        const N = Number(pctNSlider.value);
+        const T = 2.0;
+        const dt = 0.2;
+        const totalT = N * T;
+        const pctErr = (dt / totalT) * 100;
+        const dT = dt / N;
+
+        pctNVal.textContent = `N = ${N} oscillation${N > 1 ? 's' : ''}`;
+        pctBadge.textContent = `N = ${N} swings · % Error = ${pctErr.toFixed(2)}%`;
+        pctTotalOut.textContent = `${totalT.toFixed(1)} ± 0.2 s`;
+        pctPeriodOut.textContent = `${T.toFixed(2)} ± ${dT.toFixed(3)} s`;
+        pctErrOut.textContent = `${pctErr.toFixed(2)}%`;
+
+        const { ctx, w, h } = fitCanvas(pctCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const padL = 52, padR = 26, padT = 34, padB = 42;
+        const gw = w - padL - padR, gh = h - padT - padB;
+        const nToX = (n) => padL + ((n - 1) / 29) * gw;
+        const eToY = (e) => padT + gh - (Math.min(10, e) / 10) * gh;
+
+        // Title
+        ctx.fillStyle = '#5A7357';
+        ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Percentage Error vs. Number of Oscillations Timed (Δt = 0.2 s)', padL, 18);
+
+        // Axes
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + gh); ctx.lineTo(padL + gw, padT + gh); ctx.stroke();
+
+        // Curve
+        ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let n = 1; n <= 30; n += 0.25) {
+          const e = (dt / (n * T)) * 100;
+          const x = nToX(n), y = eToY(e);
+          if (n === 1) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Active point
+        const px = nToX(N), py = eToY(pctErr);
+        ctx.strokeStyle = '#B85642'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, padT + gh); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#B85642';
+        ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+
+        // Ticks
+        ctx.fillStyle = '#6B635A'; ctx.font = '10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+        [1, 5, 10, 15, 20, 25, 30].forEach(n => ctx.fillText(String(n), nToX(n), padT + gh + 16));
+        ctx.textAlign = 'right';
+        [0, 2, 4, 6, 8, 10].forEach(e => ctx.fillText(e + '%', padL - 8, eToY(e) + 3.5));
+
+        ctx.textAlign = 'center';
+        ctx.font = '500 10.5px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillText('Number of Oscillations Timed (N)', padL + gw / 2, h - 8);
+      }
+
+      pctNSlider.addEventListener('input', drawPctLab);
+      drawPctLab();
+      window.addEventListener('resize', () => { drawErrSim(); drawPctLab(); });
+
+      /* 4. WORKED EXAMPLES & QUICK CONCEPT CHECKS */
+      document.querySelectorAll('[data-example]').forEach(box => {
+        const steps = Array.from(box.querySelectorAll('.step-item'));
+        const hint = box.querySelector('.ex-hint');
+        let shown = 0;
+        function sync() {
+          steps.forEach((s, idx) => s.classList.toggle('step-hidden', idx >= shown));
+          if (hint) hint.classList.toggle('hidden', shown >= steps.length);
+        }
+        box.querySelector('.ex-next')?.addEventListener('click', () => { if (shown < steps.length) shown++; sync(); });
+        box.querySelector('.ex-all')?.addEventListener('click', () => { shown = steps.length; sync(); });
+        box.querySelector('.ex-reset')?.addEventListener('click', () => { shown = 0; sync(); });
+      });
+
+      const quizNotes = {
+        q11: 'Correct! A zero error shifts every measurement by the exact same offset (+0.03 mm). Repeating and averaging only shrinks random fluctuations—you must subtract the zero error to restore accuracy.',
+        q12: 'Spot on! Since A = πr², the power-rule gives % error in A = 2 × (% error in r) = 2 × 3% = 6%.'
+      };
+      document.querySelectorAll('[data-quiz]').forEach(q => {
+        const key = q.dataset.quiz;
+        const opts = Array.from(q.querySelectorAll('.quiz-opt'));
+        const fb = q.querySelector('.quiz-feedback');
+        opts.forEach(btn => {
+          btn.addEventListener('click', () => {
+            opts.forEach(o => o.classList.remove('correct', 'wrong'));
+            const ok = btn.dataset.correct === 'true';
+            btn.classList.add(ok ? 'correct' : 'wrong');
+            fb.classList.remove('hidden');
+            fb.innerHTML = ok
+              ? `<span class="text-teal-700 font-semibold">Correct.</span> ${quizNotes[key]}`
+              : `<span class="text-red-600 font-semibold">Not quite.</span> Try checking the definitions and rules just above.`;
+          });
+        });
+      });
+    
+      /* Interactive Misconception Buster Handler */
+      document.querySelectorAll('[data-myth]').forEach(card => {
+        const btns = Array.from(card.querySelectorAll('.myth-btn'));
+        const reveal = card.querySelector('.myth-reveal');
+        const verdict = card.querySelector('.myth-verdict');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('picked-right', 'picked-trap'));
+            const isMythBtn = btn.dataset.guess === 'myth';
+            btn.classList.add(isMythBtn ? 'picked-right' : 'picked-trap');
+            if (verdict) {
+              verdict.innerHTML = isMythBtn
+                ? '<strong style="color:#5A7357">Sharp instinct — it is a myth!</strong> '
+                : '<strong style="color:#B85642">Good guess — that is the exact trap most students fall into!</strong> ';
+            }
+            if (reveal) reveal.classList.remove('hidden');
+          });
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>

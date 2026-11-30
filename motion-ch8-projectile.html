@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE Physics · Book 2 Ch. 8: Projectile Motion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --paper: #FFFDF9;
+      --ink: #3A3530;
+      --body: #4E4740;
+      --muted: #857C73;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+      --accent-soft: #EFF4EE;
+      --hinoki: #A6763E;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--body);
+      font-family: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif;
+      font-size: 16px;
+      line-height: 1.92;
+      letter-spacing: 0.012em;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Shippori Mincho', 'Newsreader', Georgia, serif;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    h1 { font-weight: 600 !important; line-height: 1.3 !important; }
+    h2 { font-weight: 600 !important; line-height: 1.38 !important; }
+    h3 { font-weight: 500 !important; line-height: 1.45 !important; }
+
+    .text-slate-900 { color: #3A3530 !important; }
+    .text-slate-800 { color: #4A433C !important; }
+    .text-slate-700 { color: #544D46 !important; }
+    .text-slate-600 { color: #6E665E !important; }
+    .text-slate-500 { color: #857C73 !important; }
+    .text-slate-400 { color: #9E958C !important; }
+    .text-slate-300 { color: #D4CCC0 !important; }
+    .bg-white, .bg-white\/95 { background-color: rgba(255, 253, 249, 0.94) !important; }
+    .bg-slate-50, .bg-slate-50\/70 { background-color: #F4EFE6 !important; }
+    .bg-slate-100 { background-color: #EAE3D7 !important; }
+    .border-slate-200 { border-color: #E6DFD3 !important; }
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #E8E1D5 !important; }
+    .border-slate-900 { border-color: #5A524A !important; }
+
+    .text-teal-700, .text-teal-800 { color: #526B4F !important; }
+    .bg-teal-700 { background-color: #5A7357 !important; }
+    .bg-teal-50\/60 { background-color: #EFF4EE !important; }
+    .border-teal-700, .border-l-teal-700 { border-color: #5A7357 !important; }
+    .border-teal-200 { border-color: #D1DDD0 !important; }
+
+    .text-amber-700 { color: #996A36 !important; }
+    .border-amber-300 { border-color: #D8C5A8 !important; }
+    .text-indigo-700 { color: #4A6580 !important; }
+    .text-blue-600 { color: #476885 !important; }
+    .text-red-600 { color: #B85642 !important; }
+
+    header.sticky {
+      background-color: rgba(250, 247, 242, 0.92) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    header > div, main {
+      max-width: 1440px !important;
+      width: 100% !important;
+      padding-left: clamp(1.25rem, 3vw, 3.25rem) !important;
+      padding-right: clamp(1.25rem, 3vw, 3.25rem) !important;
+    }
+    article { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    figure svg, div > svg:not(.sqrt-svg) { max-height: 460px !important; width: 100% !important; height: auto !important; }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.93em;
+    }
+
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+
+    .math-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+    .math-var { font-family: 'Newsreader', Georgia, serif; font-style: italic; }
+
+    sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    sub { bottom: -0.24em; }
+    sup { top: -0.45em; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.22rem;
+      line-height: 1.2;
+    }
+    .frac-num { padding: 0 0.42rem 0.18rem; border-bottom: 1.6px solid var(--ink); text-align: center; width: 100%; }
+    .frac-den { padding: 0.16rem 0.38rem 0; text-align: center; }
+
+    .math-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.15rem 0;
+      padding: 1.15rem 1.5rem;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .zone-example .math-display { background: #FFFDF9; border-color: #E7DEC8; }
+    .math-display-key {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.25rem 0;
+      padding: 1.25rem 1.6rem;
+      background: var(--accent-soft);
+      border: 1px solid #CDDACC;
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .math-display .math-eq, .math-display-key .math-eq { font-size: 1.28rem; gap: 0.42rem; }
+    .math-align {
+      display: grid;
+      grid-template-columns: auto auto;
+      column-gap: 0.55rem;
+      row-gap: 0.78rem;
+      align-items: center;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .math-lhs { text-align: right; white-space: nowrap; }
+    .math-rhs { text-align: left; display: flex; align-items: center; flex-wrap: wrap; gap: 0.36rem; }
+    .math-note {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-left: 0.65rem;
+      font-style: normal;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: #D9D0C3;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2.5px solid var(--paper);
+      box-shadow: 0 1px 4px rgba(58, 53, 48, 0.22);
+      cursor: pointer;
+    }
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: var(--hot); }
+    input[type="range"].slider-cold::-webkit-slider-thumb { background: var(--cold); }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: var(--accent); }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 0.48rem 1.05rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      border: 1px solid #D9D1C3;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .ctrl-btn:hover { border-color: #9E9489; background: #F3EEE5; }
+    .ctrl-btn.active { background: var(--ink); border-color: var(--ink); color: #FAF7F2; }
+    .ctrl-btn.accent-active { background: var(--accent); border-color: var(--accent); color: #FAF7F2; }
+
+    .nav-pill {
+      white-space: nowrap;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+    .nav-pill:hover { color: var(--ink); }
+    .nav-pill.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+    .step-item { transition: opacity 0.25s ease; }
+    .step-hidden { display: none; }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 1.05rem;
+      border: 1px solid #DFD8CC;
+      border-radius: 8px;
+      background: var(--paper);
+      font-size: 0.93rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+      touch-action: manipulation;
+    }
+    .quiz-opt:hover { border-color: #A89E92; background: #F6F1E9; }
+    .quiz-opt.correct { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .quiz-opt.wrong { border-color: #B85642; background: #FBF1EE; color: #8B3B2B; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .zh-term { display: none; color: var(--muted); font-weight: 400; font-size: 0.86em; margin-left: 0.3rem; }
+    body.show-zh .zh-term { display: inline; }
+
+    canvas { display: block; width: 100%; }
+
+    .zone-lab {
+      background-color: #F2F5F0;
+      border: 1px solid #DCE4D8;
+      border-radius: 14px;
+      padding: 1.65rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-lab { padding: 2.1rem 2.25rem; } }
+    .zone-lab canvas { background-color: var(--paper); border-radius: 10px; border: 1px solid #E2E8DF; }
+
+    .zone-example {
+      background-color: #F5F0E6;
+      border: 1px solid #E5DBC9;
+      border-left: 3px solid var(--hinoki);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-example { padding: 1.85rem 2.15rem; } }
+
+    .zone-quiz {
+      background-color: #F1F4F7;
+      border: 1px solid #DCE2EA;
+      border-left: 3px solid var(--cold);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-quiz { padding: 1.85rem 2.15rem; } }
+
+    .zone-myth {
+      background-color: #FBF4F0;
+      border: 1px solid #EBD7CE;
+      border-left: 3.5px solid #B85642;
+      border-radius: 0 14px 14px 0;
+      padding: 1.45rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-myth { padding: 1.7rem 2.05rem; } }
+    .myth-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #DFC8BE;
+      border-radius: 8px;
+      background: #FFFDF9;
+      color: #3A3530;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .myth-btn:hover { border-color: #B85642; background: #F7ECE6; }
+    .myth-btn.picked-right { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .myth-btn.picked-trap { border-color: #B85642; background: #F8E5DF; color: #8B3B2B; }
+
+    .sec-bridge {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      background: #F4EFE6;
+      border-left: 2.5px solid #5A7357;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #4E4740;
+    }
+  
+    /* === UNIFIED IPAD & SMARTPHONE RESPONSIVE ERGONOMICS === */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, .ctrl-btn, .myth-btn, .nav-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+    header nav, .overflow-x-auto, .math-display, .math-display-key {
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Safe-area support for iPhone/iPad landscape notches & home bar */
+    header > div, main {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    main {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    /* Touch-friendly range sliders & buttons on iPad & phones */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 6px;
+        margin: 0.35rem 0;
+        touch-action: pan-y;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.9rem;
+      }
+      .myth-btn {
+        min-height: 44px;
+        padding: 0.7rem 0.95rem;
+      }
+      .nav-pill {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+    }
+    /* iPad portrait: keep stacked Worked Example diagrams compact so steps stay in view */
+    @media (max-width: 1023px) {
+      .zone-example svg {
+        max-height: 260px;
+      }
+    }
+    /* Smartphone (<= 640px): clean breathing room, scrollable wide math without left clipping */
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+        line-height: 1.78;
+      }
+      .zone-lab, .zone-example, .zone-quiz, .zone-myth {
+        padding: 1rem 0.95rem;
+        border-radius: 10px;
+      }
+      .math-display, .math-display-key {
+        padding: 0.85rem 0.9rem;
+        align-items: flex-start;
+      }
+      .math-display .math-eq, .math-display-key .math-eq {
+        font-size: 1.02rem;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+      .math-align {
+        font-size: 1.0rem;
+        column-gap: 0.4rem;
+        row-gap: 0.58rem;
+        margin: 0 auto;
+      }
+      .sec-bridge {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.86rem;
+      }
+      header .h-14 {
+        height: auto;
+        min-height: 3.25rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+    }
+  
+    /* === UNIFIED DIAGRAM FONT & WORKED-EXAMPLE SCALE === */
+    svg text {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    .zone-example svg {
+      max-height: 195px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* === 3D FORMULA DERIVATION FLIP CARDS === */
+    .flip-card {
+      perspective: 1100px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 215px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 215px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.15rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+    }
+    .flip-face-key {
+      background: var(--accent-soft);
+      border-color: #CDDACC;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: #FFFDF9;
+      border-color: #D1DDD0;
+      justify-content: space-between;
+      align-items: stretch;
+      padding: 0.95rem 1.05rem;
+    }
+    .flip-card:hover .flip-front {
+      border-color: #9E9489;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Japanese Minimalist Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur hairline-b">
+    <div class="mx-auto">
+      <div class="flex items-center justify-between h-14 gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="index.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-teal-700 hover:border-slate-900 hover:text-slate-900 transition shrink-0 whitespace-nowrap">Contents</a>
+          <span class="text-slate-300 hidden sm:inline">/</span>
+          <span class="text-sm font-medium text-slate-900 truncate">Book 2 · Ch. 8 Projectile Motion</span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="motion-ch7-momentum.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 7 Linear Momentum">&larr; Prev</a>
+          <a href="motion-ch9-circular.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 9 Uniform Circular Motion">Next &rarr;</a>
+          <button id="zhToggleBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Toggle Chinese key terms">
+            EN / 繁中
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Chapter sections" class="flex items-center gap-1 sm:gap-3 overflow-x-auto no-scrollbar -mb-px">
+        <a href="#sec-8-1" class="nav-pill active" data-section="sec-8-1">8.1 Stroboscopic</a>
+        <a href="#sec-8-2" class="nav-pill" data-section="sec-8-2">8.2 Horizontal</a>
+        <a href="#sec-8-3" class="nav-pill" data-section="sec-8-3">8.3 Angled &amp; Range</a>
+        <a href="#sec-8-4" class="nav-pill" data-section="sec-8-4">8.4 Elevated Launch</a>
+        <a href="#sec-8-5" class="nav-pill" data-section="sec-8-5">8.5 Energy</a>
+        <a href="#sec-8-6" class="nav-pill" data-section="sec-8-6">8.6 Air Resistance</a>
+        <a href="#sec-8-7" class="nav-pill" data-section="sec-8-7">8.7 Monkey &amp; Hunter</a>
+      </nav>
+    </div>
+    <div class="h-[2px] w-full bg-slate-100">
+      <div id="readProgress" class="h-full bg-teal-700 transition-all duration-150" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="mx-auto pt-10 pb-24">
+
+    <!-- Chapter Title Block -->
+    <section class="pb-10 hairline-b">
+      <p class="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-2">HKDSE Physics · Book 2: Force &amp; Motion · Chapter 8</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight mb-4">
+        Projectile Motion
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        Throw a basketball across a court or watch water arc from a fountain: the curved parabolic path looks two-dimensional and complex, yet nature builds it from two remarkably simple 1D motions running side by side. Here we decode <strong>stroboscopic photographs</strong>, master <strong>horizontal, angled, and asymmetric projectiles</strong>, apply <strong>energy conservation</strong>, and solve the classic <strong>Monkey and Hunter</strong> puzzle.
+      </p>
+      <div data-bridge="from" class="mt-6 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Connecting from Chapters 2 &amp; 6</span>
+        Everything we need is already in your toolkit: Chapter 2's <strong>equations of uniformly accelerated motion (SUVAT)</strong> and Chapter 6's <strong>Conservation of Mechanical Energy</strong>. In this chapter we combine them in two perpendicular directions simultaneously!
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 8.1: STROBOSCOPIC IMAGES & INDEPENDENCE           -->
+    <!-- ========================================================= -->
+    <article id="sec-8-1" class="hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 8.1</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Stroboscopic Images &amp; Independence of Motions
+          <span class="zh-term">頻閃照片與水平及鉛垂運動的獨立性</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          A <strong class="text-slate-900 font-semibold">projectile</strong><span class="zh-term">（拋體）</span> is any object moving freely under gravity alone (with air resistance neglected). To see how a projectile actually moves, physicists take a <strong class="text-slate-900 font-semibold">stroboscopic photograph</strong><span class="zh-term">（頻閃照片）</span>—flashing a bright light at fixed, equal time intervals (e.g., every <span class="font-mono-num">0.20 s</span>) while keeping the camera shutter open.
+        </p>
+        <p>
+          When we release one ball vertically from rest while simultaneously launching an identical ball horizontally from the exact same height, the stroboscopic image reveals two astonishing facts:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="font-semibold text-blue-700 mb-1">1. Horizontal Motion: Uniform Velocity (<span class="math-var">a</span><sub>x</sub> = 0)</div>
+            <p class="text-slate-600 leading-relaxed">There is <strong>no horizontal force</strong> acting on the projectile. In every equal flash interval &Delta;<span class="math-var">t</span>, the horizontal spacing &Delta;<span class="math-var">x</span> is strictly <strong>identical</strong>—its horizontal velocity <span class="math-var">v</span><sub>x</sub> never changes!</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="font-semibold text-red-600 mb-1">2. Vertical Motion: Free Fall (<span class="math-var">a</span><sub>y</sub> = <span class="math-var">g</span> downward)</div>
+            <p class="text-slate-600 leading-relaxed">Gravity pulls straight down at <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>. At every flash, the launched ball sits at the <strong>exact same vertical level</strong> as the dropped ball—the vertical gaps grow in the ratio <span class="font-mono-num">1 : 3 : 5 : 7</span>!</p>
+          </div>
+        </div>
+        <div class="pl-4 border-l-2 border-teal-700 bg-teal-50/50 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+          <strong>Principle of Independence of Horizontal &amp; Vertical Motions:</strong> The horizontal motion (<span class="math-var">x</span>) and vertical motion (<span class="math-var">y</span>) of a projectile are <strong>completely independent</strong> of each other—they share only one common variable: <strong>time (<span class="math-var">t</span>)</strong>!
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 8.1: STROBOSCOPIC PHOTOGRAPH EXPLORER -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 8.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Stroboscopic Photograph: Dropped Ball vs. Horizontally Launched Ball</h3>
+          </div>
+          <span id="strobBadge" class="text-xs font-mono-num font-semibold text-teal-700">Flash 0 / 5</span>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <button type="button" id="strobPlayBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3.5">Play Flashes</button>
+          <button type="button" id="strobStepBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Step +1 Flash</button>
+          <button type="button" id="strobResetBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          <button type="button" id="strobGridBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Guides: ON</button>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="strobCanvas" class="h-[260px] sm:h-[285px]"></canvas>
+        </div>
+        <div class="pt-4">
+          <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="strobUx">Horizontal Launch Speed (<span class="math-var">u</span><sub>x</sub>)</label><span id="strobUxVal" class="font-mono-num text-slate-900">6.0 m/s</span></div>
+          <input id="strobUx" type="range" min="3.0" max="10.0" step="1.0" value="6.0" class="slider-cold" />
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4">
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Elapsed Time (<span class="math-var">t</span>)</div>
+            <div id="strobOutT" class="text-sm font-mono-num font-semibold text-slate-900 mt-0.5">0.00 s</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Spacing per Flash (&Delta;<span class="math-var">x</span>)</div>
+            <div id="strobOutDx" class="text-sm font-mono-num font-semibold text-blue-700 mt-0.5">1.20 m</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Vertical Drop (<span class="math-var">y</span>)</div>
+            <div id="strobOutY" class="text-sm font-mono-num font-semibold text-red-600 mt-0.5">0.00 m</div>
+          </div>
+          <div class="bg-teal-50/70 rounded-lg border border-teal-200 px-3 py-2 text-center">
+            <div class="text-[11px] font-medium text-teal-800">Vertical Speed (<span class="math-var">v</span><sub>y</sub>)</div>
+            <div id="strobOutVy" class="text-sm font-mono-num font-bold text-teal-800 mt-0.5">0.00 m/s</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 8.1 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 8.1 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          A bullet is fired horizontally at <span class="font-mono-num">400 m s<sup>&minus;1</sup></span> while an identical bullet is simply dropped from rest from the same height at the exact same instant (no air resistance). Which bullet hits the flat ground first?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth81Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. The dropped bullet — the fired bullet's huge forward speed keeps it in the air longer.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. Both hit the ground at the <strong>exact same instant</strong> — horizontal speed does not affect vertical free fall!</button>
+        </div>
+        <div id="myth81Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — Both bullets share <span class="math-var">u</span><sub>y</sub> = 0 and <span class="math-var">a</span><sub>y</sub> = 9.81 m s<sup>&minus;2</sup> downward!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">Because horizontal and vertical motions are strictly independent, the fired bullet falls vertically at the exact same rate as the dropped bullet. It simply lands much further away horizontally!</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 8.2: HORIZONTAL PROJECTION & EQUATIONS OF MOTION  -->
+    <!-- ========================================================= -->
+    <article id="sec-8-2" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 8.1 to 8.2:</strong> Now that we know horizontal and vertical motions are completely independent, let's write down the exact equations of motion and solve our first horizontal projection problem.
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 8.2</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Equations of Motion &amp; Horizontal Projection
+          <span class="zh-term">運動方程與水平拋射</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          To analyse <em>any</em> projectile (horizontal or angled), split its motion into two separate columns—<strong>Horizontal (<span class="math-var">x</span>)</strong> and <strong>Vertical (<span class="math-var">y</span>)</strong>—and remember to state your positive vertical direction clearly (usually <strong>upward positive</strong> so <span class="math-var">a</span><sub>y</sub> = &minus;<span class="math-var">g</span>, or <strong>downward positive</strong> for pure horizontal drops so <span class="math-var">a</span><sub>y</sub> = +<span class="math-var">g</span>):
+        </p>
+
+        <div class="overflow-x-auto my-4">
+          <table class="w-full text-sm border-collapse bg-white rounded-xl overflow-hidden border border-slate-200">
+            <thead>
+              <tr class="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500 hairline-b">
+                <th class="py-2.5 px-4">Quantity</th>
+                <th class="py-2.5 px-4 text-blue-700">Horizontal Motion (<span class="math-var">x</span>)</th>
+                <th class="py-2.5 px-4 text-red-600">Vertical Motion (<span class="math-var">y</span>, upward +)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr><td class="py-2.5 px-4 font-semibold">Acceleration</td><td class="py-2.5 px-4 font-mono-num">a<sub>x</sub> = 0</td><td class="py-2.5 px-4 font-mono-num">a<sub>y</sub> = &minus;g = &minus;9.81 m s<sup>&minus;2</sup></td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold">Initial Velocity</td><td class="py-2.5 px-4 font-mono-num">u<sub>x</sub> = u cos&theta; <span class="text-xs text-slate-500">(or u if horizontal)</span></td><td class="py-2.5 px-4 font-mono-num">u<sub>y</sub> = u sin&theta; <span class="text-xs text-slate-500">(or 0 if horizontal)</span></td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold">Velocity at time <span class="math-var">t</span></td><td class="py-2.5 px-4 font-mono-num">v<sub>x</sub> = u<sub>x</sub> (constant)</td><td class="py-2.5 px-4 font-mono-num">v<sub>y</sub> = u<sub>y</sub> &minus; gt</td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold">Displacement at time <span class="math-var">t</span></td><td class="py-2.5 px-4 font-mono-num">s<sub>x</sub> = u<sub>x</sub>t</td><td class="py-2.5 px-4 font-mono-num">s<sub>y</sub> = u<sub>y</sub>t &minus; &frac12;gt<sup>2</sup></td></tr>
+              <tr><td class="py-2.5 px-4 font-semibold">Timeless Equation</td><td class="py-2.5 px-4 text-slate-400">—</td><td class="py-2.5 px-4 font-mono-num">v<sub>y</sub><sup>2</sup> = u<sub>y</sub><sup>2</sup> &minus; 2gs<sub>y</sub></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          At any instant, the <strong>resultant velocity</strong> has magnitude <span class="font-mono-num"><span class="math-var">v</span> = &radic;(<span class="math-var">v</span><sub>x</sub><sup>2</sup> + <span class="math-var">v</span><sub>y</sub><sup>2</sup>)</span> and makes an angle <span class="font-mono-num">&alpha; = tan<sup>&minus;1</sup>(|<span class="math-var">v</span><sub>y</sub>| / <span class="math-var">v</span><sub>x</sub>)</span> with the horizontal.
+        </p>
+      </div>
+
+      <!-- WORKED EXAMPLE 8.1: HORIZONTAL PROJECTION FROM A CLIFF -->
+      <div class="mt-8 zone-example" data-example="ex81">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 8.1 · Horizontal Projection</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Ball Rolling Horizontally Off a 45 m Cliff</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A ball rolls horizontally off the edge of a <span class="font-mono-num">45.0 m</span> high cliff at <span class="font-mono-num">20.0 m s<sup>&minus;1</sup></span> (<span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>). Find (a) the time taken to reach the ground, (b) the horizontal distance travelled from the cliff base, and (c) its resultant velocity (speed and direction) just before hitting the ground.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class="bg-white rounded-lg border border-slate-200 p-2.5">
+              <div class="flex justify-end gap-1.5 mb-1.5">
+                <button type="button" id="ex81PlayBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Pause</button>
+                <button type="button" id="ex81ReplayBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Replay</button>
+              </div>
+              <canvas id="ex81Canvas" class="h-[180px]"></canvas>
+            </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to solve vertically first, then horizontally.</p>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="step-item step-hidden">
+                <p><strong>(a) Time of flight (vertical motion, taking downward positive, <span class="math-var">u</span><sub>y</sub> = 0):</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">s</span><sub>y</sub></div><div class="math-rhs"><span>=</span><span><span class="math-var">u</span><sub>y</sub><span class="math-var">t</span> +</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">gt</span><sup>2</sup></span></div>
+                  <div class="math-lhs">45.0</div><div class="math-rhs"><span>=</span><span>0 +</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span>(9.81)<span class="math-var">t</span><sup>2</sup></span></div>
+                  <div class="math-lhs"><span class="math-var">t</span></div><div class="math-rhs"><span>=</span><span>&radic;(90.0 / 9.81) =</span><strong>3.03 s</strong></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(b) Horizontal distance (using the same time <span class="math-var">t</span> = 3.03 s):</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">s</span><sub>x</sub></div><div class="math-rhs"><span>=</span><span><span class="math-var">u</span><sub>x</sub><span class="math-var">t</span> = 20.0 &times; 3.03 =</span><strong>60.6 m</strong></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(c) Impact velocity (<span class="math-var">v</span><sub>x</sub> = 20.0 m s<sup>&minus;1</sup>, <span class="math-var">v</span><sub>y</sub> = 0 + 9.81 &times; 3.03 = 29.7 m s<sup>&minus;1</sup>):</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">v</span></div><div class="math-rhs"><span>=</span><span>&radic;(20.0<sup>2</sup> + 29.7<sup>2</sup>) =</span><strong>35.8 m s<sup>&minus;1</sup></strong></div>
+                  <div class="math-lhs">&alpha;</div><div class="math-rhs"><span>=</span><span>tan<sup>&minus;1</sup>(29.7 / 20.0) =</span><strong>56.0&deg; below horizontal</strong></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 8.3: ANGLED PROJECTION ON FLAT GROUND             -->
+    <!-- ========================================================= -->
+    <article id="sec-8-3" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 8.2 to 8.3:</strong> What happens when an object is launched upward at an angle &theta; from flat ground? Now <span class="math-var">u</span><sub>y</sub> = <span class="math-var">u</span> sin&theta; is non-zero—giving us a symmetric parabolic arc with clean formulas for time of flight, maximum height, and range!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 8.3</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Angled Projection on Flat Ground: Height, Time &amp; Range
+          <span class="zh-term">斜拋運動：最高點、飛行時間與射程</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          For a projectile launched from flat ground at speed <span class="math-var">u</span> and elevation angle &theta;, resolve its initial velocity into <span class="font-mono-num"><span class="math-var">u</span><sub>x</sub> = <span class="math-var">u</span> cos&theta;</span> and <span class="font-mono-num"><span class="math-var">u</span><sub>y</sub> = <span class="math-var">u</span> sin&theta;</span>. Taking <strong>upward as positive (+)</strong>, three signature results follow directly from SUVAT:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Flip Card 1: Time of Flight -->
+          <div class="flip-card" role="button" tabindex="0" aria-label="Flip card to view Time of Flight derivation">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-teal-700 mb-2">Time of Flight (<span class="math-var">s</span><sub>y</sub> = 0)</div>
+                <div class="math-eq !text-[1.32rem]"><span><span class="math-var">T</span></span><span>=</span><span class="frac"><span class="frac-num">2<span class="math-var">u</span> sin&theta;</span><span class="frac-den"><span class="math-var">g</span></span></span></div>
+                <span class="mt-4 text-[11px] font-medium text-slate-400">Tap card for derivation &#8635;</span>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-teal-700 text-center">Derivation · Time of Flight</div>
+                <div class="text-xs text-slate-700 space-y-1.5 my-auto font-mono-num">
+                  <div>Set <span class="math-var">s</span><sub>y</sub> = 0 on flat ground:</div>
+                  <div>0 = (<span class="math-var">u</span> sin&theta;)<span class="math-var">T</span> &minus; &frac12;<span class="math-var">gT</span><sup>2</sup></div>
+                  <div>0 = <span class="math-var">T</span>(<span class="math-var">u</span> sin&theta; &minus; &frac12;<span class="math-var">gT</span>)</div>
+                  <div class="font-semibold text-teal-700">&rArr; T = 2u sin&theta; / g</div>
+                </div>
+                <span class="text-[10.5px] font-medium text-slate-400 text-center">Tap to flip back &#8634;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flip Card 2: Maximum Height -->
+          <div class="flip-card" role="button" tabindex="0" aria-label="Flip card to view Maximum Height derivation">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-blue-700 mb-2">Maximum Height (<span class="math-var">v</span><sub>y</sub> = 0)</div>
+                <div class="math-eq !text-[1.32rem]"><span><span class="math-var">H</span></span><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">u</span><sup>2</sup> sin<sup>2</sup>&theta;</span><span class="frac-den">2<span class="math-var">g</span></span></span></div>
+                <span class="mt-4 text-[11px] font-medium text-slate-400">Tap card for derivation &#8635;</span>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-blue-700 text-center">Derivation · Maximum Height</div>
+                <div class="text-xs text-slate-700 space-y-1.5 my-auto font-mono-num">
+                  <div>Set <span class="math-var">v</span><sub>y</sub> = 0 at apex:</div>
+                  <div>0<sup>2</sup> = (<span class="math-var">u</span> sin&theta;)<sup>2</sup> &minus; 2<span class="math-var">gH</span></div>
+                  <div>2<span class="math-var">gH</span> = <span class="math-var">u</span><sup>2</sup> sin<sup>2</sup>&theta;</div>
+                  <div class="font-semibold text-blue-700">&rArr; H = u<sup>2</sup> sin<sup>2</sup>&theta; / (2g)</div>
+                </div>
+                <span class="text-[10.5px] font-medium text-slate-400 text-center">Tap to flip back &#8634;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flip Card 3: Horizontal Range -->
+          <div class="flip-card" role="button" tabindex="0" aria-label="Flip card to view Horizontal Range derivation">
+            <div class="flip-inner">
+              <div class="flip-face flip-front flip-face-key">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-teal-800 mb-2">Horizontal Range (<span class="math-var">R</span> = <span class="math-var">u</span><sub>x</sub><span class="math-var">T</span>)</div>
+                <div class="math-eq !text-[1.32rem]"><span><span class="math-var">R</span></span><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">u</span><sup>2</sup> sin 2&theta;</span><span class="frac-den"><span class="math-var">g</span></span></span></div>
+                <span class="mt-4 text-[11px] font-medium text-teal-700/70">Tap card for derivation &#8635;</span>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-teal-800 text-center">Derivation · Horizontal Range</div>
+                <div class="text-xs text-slate-700 space-y-1.5 my-auto font-mono-num">
+                  <div>Multiply constant <span class="math-var">u</span><sub>x</sub> by <span class="math-var">T</span>:</div>
+                  <div><span class="math-var">R</span> = (<span class="math-var">u</span> cos&theta;)(2<span class="math-var">u</span> sin&theta; / <span class="math-var">g</span>)</div>
+                  <div>Use 2 sin&theta; cos&theta; = sin 2&theta;:</div>
+                  <div class="font-semibold text-teal-800">&rArr; R = u<sup>2</sup> sin 2&theta; / g</div>
+                </div>
+                <span class="text-[10.5px] font-medium text-slate-400 text-center">Tap to flip back &#8634;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pl-4 border-l-2 border-amber-600 bg-amber-50/60 rounded-r-lg py-3 pr-4 text-sm text-slate-700 space-y-1">
+          <p><strong>Maximum Range &amp; Complementary Angles (Flat Ground Only!):</strong></p>
+          <p>Since <span class="font-mono-num">sin 2&theta;</span> reaches its maximum value of <span class="font-mono-num">1</span> when <span class="font-mono-num">2&theta; = 90&deg;</span>, the <strong>maximum horizontal range</strong> occurs at <strong>&theta; = 45&deg;</strong> (<span class="math-var">R</span><sub>max</sub> = <span class="math-var">u</span><sup>2</sup> / <span class="math-var">g</span>). Furthermore, because <span class="font-mono-num">sin 2(90&deg; &minus; &theta;) = sin 2&theta;</span>, any pair of <strong>complementary angles</strong> (such as 30&deg; &amp; 60&deg;) produces the <strong>exact same range</strong>!</p>
+        </div>
+
+        <!-- Comparing Range & Time of Flight Table -->
+        <div class="pt-2">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+            Comparing Time of Flight (<span class="math-var">T</span>) &amp; Horizontal Range (<span class="math-var">R</span>)
+            <span class="zh-term">比較飛行時間與水平射程</span>
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse bg-white rounded-xl overflow-hidden border border-slate-200">
+              <thead>
+                <tr class="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500 hairline-b">
+                  <th class="py-2.5 px-3.5">Comparison Case (Flat Ground)</th>
+                  <th class="py-2.5 px-3.5">Time of Flight (<span class="math-var">T</span>)</th>
+                  <th class="py-2.5 px-3.5">Horizontal Range (<span class="math-var">R</span>)</th>
+                  <th class="py-2.5 px-3.5">Key Physical Reason</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="py-2.5 px-3.5 font-medium">Same max height <span class="math-var">H</span> (different arcs)</td>
+                  <td class="py-2.5 px-3.5 font-semibold text-teal-700">Strictly EQUAL</td>
+                  <td class="py-2.5 px-3.5">Larger for larger <span class="math-var">u</span><sub>x</sub></td>
+                  <td class="py-2.5 px-3.5"><span class="math-var">T</span> = &radic;(8<span class="math-var">H</span>/<span class="math-var">g</span>) depends <em>only</em> on vertical height <span class="math-var">H</span>!</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 font-medium">Same launch speed <span class="math-var">u</span>, complementary angles (e.g. 30&deg; vs 60&deg;)</td>
+                  <td class="py-2.5 px-3.5">Longer for steeper angle (60&deg;)</td>
+                  <td class="py-2.5 px-3.5 font-semibold text-teal-700">Strictly EQUAL</td>
+                  <td class="py-2.5 px-3.5">Steeper angle has larger <span class="math-var">u</span><sub>y</sub> (longer <span class="math-var">T</span>) but smaller <span class="math-var">u</span><sub>x</sub>; their product <span class="math-var">u</span><sub>x</sub><span class="math-var">T</span> is identical.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 font-medium">Same horizontal velocity <span class="math-var">u</span><sub>x</sub>, larger <span class="math-var">u</span><sub>y</sub></td>
+                  <td class="py-2.5 px-3.5">Longer</td>
+                  <td class="py-2.5 px-3.5">Larger</td>
+                  <td class="py-2.5 px-3.5">Stays airborne longer while moving sideways at the same <span class="math-var">u</span><sub>x</sub>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 8.2: FULL ANGLED & ELEVATED PROJECTILE LAB -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 8.2</span>
+            <h3 class="text-lg font-semibold text-slate-900">Projectile Trajectory Explorer (Flat Ground &amp; Elevated Launch)</h3>
+          </div>
+          <span id="projBadge" class="text-xs font-mono-num font-semibold text-teal-700">Flat Ground · Symmetric Arc</span>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <button type="button" id="projLaunchBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3.5">Launch / Pause</button>
+          <button type="button" id="projResetBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          <button type="button" id="projKeepBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Save Trail to Compare</button>
+          <button type="button" id="projClearTrailsBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Clear Trails</button>
+          <span class="mx-1 text-slate-300">|</span>
+          <button type="button" id="projPre45" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5">45&deg; Max Range</button>
+          <button type="button" id="projPreComp" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5">Compare 30&deg; &amp; 60&deg;</button>
+          <button type="button" id="projPreCliff" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5">Cliff (h<sub>0</sub> = 25 m)</button>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="projCanvas" class="h-[260px] sm:h-[290px]"></canvas>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="projU">Launch Speed (<span class="math-var">u</span>)</label><span id="projUVal" class="font-mono-num text-slate-900">25 m/s</span></div>
+            <input id="projU" type="range" min="15" max="35" step="1" value="25" class="slider-cold" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="projAng">Launch Angle (&theta;)</label><span id="projAngVal" class="font-mono-num text-slate-900">45&deg;</span></div>
+            <input id="projAng" type="range" min="0" max="80" step="5" value="45" class="slider-hot" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="projH0">Initial Height (<span class="math-var">h</span><sub>0</sub>)</label><span id="projH0Val" class="font-mono-num text-slate-900">0 m</span></div>
+            <input id="projH0" type="range" min="0" max="35" step="5" value="0" class="slider-accent" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4">
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Time of Flight (<span class="math-var">T</span>)</div>
+            <div id="projOutT" class="text-sm font-mono-num font-semibold text-slate-900 mt-0.5">3.60 s</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Max Height (<span class="math-var">H</span><sub>max</sub>)</div>
+            <div id="projOutH" class="text-sm font-mono-num font-semibold text-blue-700 mt-0.5">15.9 m</div>
+          </div>
+          <div class="bg-teal-50/70 rounded-lg border border-teal-200 px-3 py-2 text-center">
+            <div class="text-[11px] font-medium text-teal-800">Horizontal Range (<span class="math-var">R</span>)</div>
+            <div id="projOutR" class="text-sm font-mono-num font-bold text-teal-800 mt-0.5">63.7 m</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Impact Speed (<span class="math-var">v</span>)</div>
+            <div id="projOutV" class="text-sm font-mono-num font-semibold text-red-600 mt-0.5">25.0 m/s</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 8.2: FLAT-GROUND ANGLED PROJECTION -->
+      <div class="mt-8 zone-example" data-example="ex82">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 8.2 · Symmetric Angled Projectile</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Kicking a Football Across a Level Pitch</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A football is kicked from level ground at <span class="font-mono-num">24.0 m s<sup>&minus;1</sup></span> at an angle of <span class="font-mono-num">30&deg;</span> above the horizontal (<span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>). Find (a) its maximum height, (b) its total time of flight, (c) its horizontal range, and (d) another launch angle at the same speed that gives the exact same range.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to reveal each part.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>Resolve initial velocity:</strong> <span class="math-var">u</span><sub>x</sub> = 24.0 cos 30&deg; = 20.8 m s<sup>&minus;1</sup>, <span class="math-var">u</span><sub>y</sub> = 24.0 sin 30&deg; = 12.0 m s<sup>&minus;1</sup>.</p>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(a) Maximum height (<span class="math-var">v</span><sub>y</sub> = 0 at apex):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">H</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">u</span><sub>y</sub><sup>2</sup></span><span class="frac-den">2<span class="math-var">g</span></span></span><span>=</span><span class="frac"><span class="frac-num">12.0<sup>2</sup></span><span class="frac-den">2 &times; 9.81</span></span><span>=</span><strong>7.34 m</strong></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(b) Time of flight &amp; (c) Range:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">T</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">2<span class="math-var">u</span><sub>y</sub></span><span class="frac-den"><span class="math-var">g</span></span></span><span>=</span><span class="frac"><span class="frac-num">2 &times; 12.0</span><span class="frac-den">9.81</span></span><span>=</span><strong>2.45 s</strong></div>
+              <div class="math-lhs"><span class="math-var">R</span></div><div class="math-rhs"><span>=</span><span><span class="math-var">u</span><sub>x</sub><span class="math-var">T</span> = 20.8 &times; 2.45 =</span><strong>50.9 m</strong></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(d) Complementary angle for the same range:</strong> <span class="font-mono-num">90&deg; &minus; 30&deg; = <strong>60&deg;</strong></span> (higher arc, longer flight time, identical 50.9 m landing spot!).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 8.3: VELOCITY AT A PARTICULAR TIME -->
+      <div class="mt-8 zone-example" data-example="ex83vel">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 8.3 · Velocity at a Particular Time <span class="math-var">t</span></span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Finding Speed &amp; Direction at <span class="font-mono-num">t = 1.00 s</span> and <span class="font-mono-num">t = 2.50 s</span></h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A ball is launched from level ground at <span class="font-mono-num">25.0 m s<sup>&minus;1</sup></span> at <span class="font-mono-num">36.9&deg;</span> above the horizontal (<span class="font-mono-num">cos 36.9&deg; = 0.800</span>, <span class="font-mono-num">sin 36.9&deg; = 0.600</span>, <span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>). Find its <strong>velocity</strong> (magnitude and direction) at (a) <span class="font-mono-num">t = 1.00 s</span>, and (b) <span class="font-mono-num">t = 2.50 s</span>.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class="bg-white rounded-lg border border-slate-200 p-2.5">
+              <div class="flex flex-wrap justify-end gap-1.5 mb-1.5">
+                <button type="button" id="ex83vT1Btn" class="ctrl-btn accent-active text-[11px] !min-h-[28px] !py-0.5 !px-2.5">t = 1.00 s</button>
+                <button type="button" id="ex83vT2Btn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">t = 2.50 s</button>
+                <button type="button" id="ex83vPlayBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Animate</button>
+              </div>
+              <canvas id="ex83VelCanvas" class="h-[190px]"></canvas>
+            </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to find <span class="math-var">v</span><sub>x</sub>, <span class="math-var">v</span><sub>y</sub>, and combine them into the resultant velocity vector.</p>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="step-item step-hidden">
+                <p><strong>Step 1 — Initial components (taking upward as positive +):</strong> <span class="math-var">u</span><sub>x</sub> = 25.0(0.800) = <strong>20.0 m s<sup>&minus;1</sup></strong> (stays constant!), <span class="math-var">u</span><sub>y</sub> = +25.0(0.600) = <strong>+15.0 m s<sup>&minus;1</sup></strong>.</p>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(a) At <span class="math-var">t</span> = 1.00 s (<span class="math-var">v</span><sub>y</sub> = +15.0 &minus; 9.81 &times; 1.00 = +5.19 m s<sup>&minus;1</sup>, still rising!):</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">v</span></div><div class="math-rhs"><span>=</span><span>&radic;(20.0<sup>2</sup> + 5.19<sup>2</sup>) =</span><strong>20.7 m s<sup>&minus;1</sup></strong></div>
+                  <div class="math-lhs">&alpha;</div><div class="math-rhs"><span>=</span><span>tan<sup>&minus;1</sup>(5.19 / 20.0) =</span><strong>14.5&deg; above horizontal</strong></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(b) At <span class="math-var">t</span> = 2.50 s (<span class="math-var">v</span><sub>y</sub> = +15.0 &minus; 9.81 &times; 2.50 = &minus;9.53 m s<sup>&minus;1</sup>, now falling!):</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">v</span></div><div class="math-rhs"><span>=</span><span>&radic;(20.0<sup>2</sup> + (&minus;9.53)<sup>2</sup>) =</span><strong>22.2 m s<sup>&minus;1</sup></strong></div>
+                  <div class="math-lhs">&alpha;</div><div class="math-rhs"><span>=</span><span>tan<sup>&minus;1</sup>(9.53 / 20.0) =</span><strong>25.5&deg; below horizontal</strong><span class="math-note">(negative <span class="math-var">v</span><sub>y</sub> &rArr; downward!)</span></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 8.2 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 8.2 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          At the very highest point (apex) of an angled projectile's path, are its <em>velocity</em> and <em>acceleration</em> both zero?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth82Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. Yes — it stops momentarily at the top, so both v = 0 and a = 0.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. Neither! Only <span class="math-var">v</span><sub>y</sub> = 0; its speed is still <span class="math-var">u</span> cos&theta; horizontally, and <span class="math-var">a</span> = 9.81 m s<sup>&minus;2</sup> downward!</button>
+        </div>
+        <div id="myth82Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — Neither total velocity nor acceleration is zero at the apex!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">If acceleration were zero at the top, the ball would never fall back down—it would keep flying horizontally forever! And its horizontal velocity <span class="math-var">v</span><sub>x</sub> = <span class="math-var">u</span> cos&theta; never stops.</p>
+        </div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 8.3 -->
+      <div class="mt-6 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 8.3 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          Ball A (range <span class="font-mono-num">20 m</span>) and Ball B (range <span class="font-mono-num">50 m</span>) are both kicked from flat ground and reach the <strong>exact same maximum height of <span class="font-mono-num">10 m</span></strong>. Which ball stays in the air longer?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth83NewBtns">
+          <button type="button" data-ans="trap" class="myth-btn">A. Ball B — because it travels a much longer curved path across the pitch.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. Both have the <strong>exact same time of flight</strong> — time in the air depends ONLY on maximum height <span class="math-var">H</span>!</button>
+        </div>
+        <div id="myth83NewReveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — Identical maximum height on flat ground ALWAYS means identical time of flight!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">Because <span class="math-var">H</span> = <span class="math-var">u</span><sub>y</sub><sup>2</sup>/(2<span class="math-var">g</span>), reaching the same 10 m height guarantees both balls had the exact same initial vertical velocity <span class="math-var">u</span><sub>y</sub> and therefore the exact same time of flight <span class="math-var">T</span> = 2<span class="math-var">u</span><sub>y</sub>/<span class="math-var">g</span> = &radic;(8<span class="math-var">H</span>/<span class="math-var">g</span>) &approx; 2.86 s. Ball B simply had a 2.5&times; larger horizontal velocity <span class="math-var">u</span><sub>x</sub>!</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 8.4: ELEVATED & UNEQUAL-HEIGHT LAUNCH            -->
+    <!-- ========================================================= -->
+    <article id="sec-8-4" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 8.3 to 8.4:</strong> Our neat range formula <span class="math-var">R</span> = <span class="math-var">u</span><sup>2</sup> sin 2&theta; / <span class="math-var">g</span> assumed landing at the exact same height as launch. What changes when you launch from an elevated cliff or rooftop?
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 8.4</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Elevated &amp; Unequal-Height Launch (Shot Put &amp; Cliffs)
+          <span class="zh-term">高低差拋射（推鉛球與懸崖）</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900">
+          Why Shot Putters Aim Below 45&deg; (and Throwing Upward Requires &gt; 45&deg;)
+        </h3>
+        <p>
+          Our 45&deg; maximum-range rule ONLY applies when the projectile lands at the exact same height it was launched. Whenever the landing level differs from the launch level:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="font-semibold text-teal-700 mb-1">Landing LOWER than Launch (e.g., Shot Put, Cliff)</div>
+            <p class="text-slate-600 leading-relaxed">A shot put athlete releases the shot from shoulder height (~2 m above ground). Because the extra drop already provides extra flight time, launching slightly flatter gives a larger horizontal speed <span class="math-var">u</span><sub>x</sub> = <span class="math-var">u</span> cos&theta;—so the <strong>optimal angle is strictly LESS than 45&deg;</strong> (typically 38&deg;–42&deg; in shot put, and even lower from a tall cliff!).</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="font-semibold text-blue-700 mb-1">Landing HIGHER than Launch (e.g., Throwing onto a Balcony)</div>
+            <p class="text-slate-600 leading-relaxed">To climb onto an elevated ledge, the projectile needs extra upward velocity to stay above the ledge long enough—so the <strong>optimal angle is strictly GREATER than 45&deg;</strong>. In both cases, <em>never</em> use <span class="math-var">R</span> = <span class="math-var">u</span><sup>2</sup> sin 2&theta; / <span class="math-var">g</span>; use signed vertical SUVAT (<span class="math-var">s</span><sub>y</sub> = &minus;<span class="math-var">h</span><sub>0</sub> or +<span class="math-var">h</span>) directly!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 8.3: ASYMMETRIC PROJECTILE FROM A CLIFF -->
+      <div class="mt-8 zone-example" data-example="ex83">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 8.4 · Elevated Launch (Cliff)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Stone Thrown Upward at 30&deg; from a 25 m Cliff</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A stone is thrown from the top of a <span class="font-mono-num">25.0 m</span> high cliff at <span class="font-mono-num">20.0 m s<sup>&minus;1</sup></span> at <span class="font-mono-num">30&deg;</span> above the horizontal (<span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>). Find (a) the total time until it splashes into the sea below, and (b) the horizontal distance from the cliff base.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <figure class="bg-white rounded-lg border border-slate-200 p-2.5">
+              <div class="flex justify-end gap-1.5 mb-1.5">
+                <button type="button" id="ex83PlayBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Pause</button>
+                <button type="button" id="ex83ReplayBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Replay</button>
+              </div>
+              <canvas id="ex83Canvas" class="h-[180px]"></canvas>
+            </figure>
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to set up the signed vertical displacement equation.</p>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="step-item step-hidden">
+                <p><strong>Step 1 — Take upward as positive (+):</strong> <span class="math-var">u</span><sub>x</sub> = 20.0 cos 30&deg; = +17.32 m s<sup>&minus;1</sup>, <span class="math-var">u</span><sub>y</sub> = +20.0 sin 30&deg; = +10.0 m s<sup>&minus;1</sup>, <span class="math-var">a</span><sub>y</sub> = &minus;9.81 m s<sup>&minus;2</sup>, and final displacement <span class="math-var">s</span><sub>y</sub> = <strong>&minus;25.0 m</strong> (below start!).</p>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(a) Solve vertical SUVAT for <span class="math-var">t</span>:</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs">&minus;25.0</div><div class="math-rhs"><span>=</span><span>10.0<span class="math-var">t</span> &minus; 4.905<span class="math-var">t</span><sup>2</sup></span></div>
+                  <div class="math-lhs">4.905<span class="math-var">t</span><sup>2</sup> &minus; 10.0<span class="math-var">t</span> &minus; 25.0</div><div class="math-rhs"><span>=</span><span>0</span></div>
+                  <div class="math-lhs"><span class="math-var">t</span></div><div class="math-rhs"><span>=</span><strong>3.50 s</strong><span class="math-note">(reject negative root &minus;1.46 s)</span></div>
+                </div></div>
+              </div>
+              <div class="step-item step-hidden">
+                <p><strong>(b) Horizontal distance from cliff base:</strong></p>
+                <div class="math-display"><div class="math-align">
+                  <div class="math-lhs"><span class="math-var">s</span><sub>x</sub></div><div class="math-rhs"><span>=</span><span><span class="math-var">u</span><sub>x</sub><span class="math-var">t</span> = 17.32 &times; 3.50 =</span><strong>60.6 m</strong></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 8.5: ENERGY CONSERVATION IN PROJECTILE MOTION     -->
+    <!-- ========================================================= -->
+    <article id="sec-8-5" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 8.4 to 8.5:</strong> Notice how finding the landing <em>speed</em> via components required solving a quadratic for time <span class="math-var">t</span> first. Can we jump straight to the speed at any height without even knowing the launch angle or time?
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 8.5</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Conservation of Energy in Projectile Motion
+          <span class="zh-term">拋體運動中的能量守恆</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          With air resistance neglected, <strong>gravity is the only force</strong> acting on a projectile—so its total mechanical energy (<span class="math-var">KE</span> + <span class="math-var">GPE</span>) is strictly conserved throughout the flight:
+        </p>
+
+        <div class="math-display-key">
+          <div class="math-eq"><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">mu</span><sup>2</sup> + <span class="math-var">mgh</span><sub>0</sub></span><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">mv</span><sup>2</sup> + <span class="math-var">mgh</span></span><span class="math-note">(speed <span class="math-var">v</span> depends ONLY on height change, NOT launch angle &theta;!)</span></div>
+        </div>
+
+        <!-- Stage-by-Stage Energy Conversion Breakdown -->
+        <div class="pt-1">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+            Energy Conversion Across Every Stage of Flight
+            <span class="zh-term">拋體運動各階段的能量轉換</span>
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse bg-white rounded-xl overflow-hidden border border-slate-200">
+              <thead>
+                <tr class="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-500 hairline-b">
+                  <th class="py-2.5 px-3.5">Stage of Flight</th>
+                  <th class="py-2.5 px-3.5">Kinetic Energy (KE)</th>
+                  <th class="py-2.5 px-3.5">Potential Energy (GPE)</th>
+                  <th class="py-2.5 px-3.5">Energy Conversion &amp; Total ME</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="py-2.5 px-3.5 font-semibold text-blue-700">1. Rising (Ascent)</td>
+                  <td class="py-2.5 px-3.5">Decreases</td>
+                  <td class="py-2.5 px-3.5">Increases</td>
+                  <td class="py-2.5 px-3.5">Gravity does negative work: <strong>KE &rarr; GPE</strong> (Total ME constant).</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 font-semibold text-amber-700">2. Highest Point (Apex)</td>
+                  <td class="py-2.5 px-3.5 font-semibold">Minimum, but &gt; 0!<br/><span class="text-xs font-mono-num">&frac12;m(u cos&theta;)<sup>2</sup></span></td>
+                  <td class="py-2.5 px-3.5 font-semibold">Maximum</td>
+                  <td class="py-2.5 px-3.5"><strong>Only part of the initial KE is converted into GPE!</strong> Although <span class="math-var">v</span><sub>y</sub> = 0, the projectile still moves horizontally at <span class="math-var">v</span><sub>x</sub> = <span class="math-var">u</span> cos&theta;, so its speed is non-zero and its remaining KE is &gt; 0.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 font-semibold text-teal-700">3. Falling (Descent)</td>
+                  <td class="py-2.5 px-3.5">Increases</td>
+                  <td class="py-2.5 px-3.5">Decreases</td>
+                  <td class="py-2.5 px-3.5">Gravity does positive work: <strong>GPE &rarr; KE</strong> (Total ME constant).</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 font-semibold text-red-600">4. With Air Resistance</td>
+                  <td class="py-2.5 px-3.5">Lower than ideal</td>
+                  <td class="py-2.5 px-3.5">Lower peak GPE</td>
+                  <td class="py-2.5 px-3.5">Total ME <strong>decreases continuously</strong> as work against drag turns into <strong>heat</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p>
+          Because mechanical energy depends only on <em>height</em> and <em>speed</em> (scalars), if three identical balls are thrown from the same cliff at the <strong>exact same speed <span class="math-var">u</span></strong>—one upward at +45&deg;, one horizontally at 0&deg;, and one downward at &minus;45&deg;—they land at different times and angles, yet <strong>all three hit the ground at the exact same speed <span class="math-var">v</span></strong>!
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 8.3: SAME-SPEED DIFFERENT-ANGLE ENERGY CONSERVATION DEMO -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 8.3</span>
+            <h3 class="text-lg font-semibold text-slate-900">Energy Conservation: Three Launch Angles, Identical Landing Speed!</h3>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" id="enPlayBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Pause</button>
+            <button type="button" id="enReplayBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3.5">Replay Launch</button>
+          </div>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="enProjCanvas" class="h-[235px] sm:h-[255px]"></canvas>
+        </div>
+        <p class="text-xs text-slate-600 pt-2.5">
+          All three balls start from <span class="font-mono-num">h<sub>0</sub> = 25 m</span> at <span class="font-mono-num">u = 15 m/s</span> (at +45&deg;, 0&deg;, and &minus;45&deg;). Watch them hit the ground at different times—yet all three finish with the exact same landing speed <span class="font-mono-num">v = 26.8 m/s</span>!
+        </p>
+      </div>
+
+      <!-- WORKED EXAMPLE 8.4: SPEED VIA ENERGY CONSERVATION -->
+      <div class="mt-8 zone-example" data-example="ex84">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 8.5 · Energy Shortcut for Landing Speed</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Finding Landing Speed Without Solving a Quadratic</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          For the stone in Worked Example 8.4 (thrown at <span class="font-mono-num">20.0 m s<sup>&minus;1</sup></span> at <span class="font-mono-num">30&deg;</span> from a <span class="font-mono-num">25.0 m</span> cliff), use <strong>Conservation of Mechanical Energy</strong> to find (a) its speed when it splashes into the sea, and (b) its kinetic energy fraction remaining at the apex.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to see how effortless the energy method is.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>(a) Landing speed (loss in GPE = gain in KE; mass <span class="math-var">m</span> cancels!):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">mv</span><sup>2</sup></span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">mu</span><sup>2</sup> + <span class="math-var">mgh</span><sub>0</sub></span></div>
+              <div class="math-lhs"><span class="math-var">v</span></div><div class="math-rhs"><span>=</span><span>&radic;(20.0<sup>2</sup> + 2 &times; 9.81 &times; 25.0) =</span><strong>29.8 m s<sup>&minus;1</sup></strong><span class="math-note">(notice &theta; = 30&deg; was not even needed!)</span></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(b) Fraction of initial KE remaining at the apex (where <span class="math-var">v</span><sub>apex</sub> = <span class="math-var">u</span> cos 30&deg;):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="frac"><span class="frac-num"><span class="math-var">KE</span><sub>apex</sub></span><span class="frac-den"><span class="math-var">KE</span><sub>0</sub></span></span></div><div class="math-rhs"><span>=</span><span>cos<sup>2</sup> 30&deg; = 0.75 =</span><strong>75%</strong><span class="math-note">(the remaining 25% turned into GPE!)</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 8.4 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 8.4 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          A football is kicked upward at <span class="font-mono-num">45&deg;</span> with an initial kinetic energy of <span class="font-mono-num">100 J</span> (air resistance negligible). At the very top of its flight, is its kinetic energy <span class="font-mono-num">0 J</span>?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth85Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. Yes — at the highest point all 100 J of KE has converted into GPE.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. No — its KE at the apex is <strong>50 J</strong> (<span class="math-var">KE</span><sub>0</sub> cos<sup>2</sup> 45&deg;), because it is still moving horizontally!</button>
+        </div>
+        <div id="myth85Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — KE is only 0 J at the apex if launched straight vertically (90&deg;)!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">At 45&deg;, <span class="math-var">v</span><sub>apex</sub> = <span class="math-var">u</span> cos 45&deg;, so <span class="math-var">KE</span><sub>apex</sub> = &frac12;<span class="math-var">m</span>(<span class="math-var">u</span> cos 45&deg;)<sup>2</sup> = 100 &times; 0.5 = <strong>50 J</strong>. At the highest point, <strong>only part of the initial KE is converted into GPE</strong>—here 50 J converts into GPE while 50 J remains as kinetic energy because the ball still moves horizontally at speed <span class="math-var">u</span> cos 45&deg;.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 8.6: AIR RESISTANCE & ASYMMETRIC PROJECTILES      -->
+    <!-- ========================================================= -->
+    <article id="sec-8-6" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 8.5 to 8.6:</strong> Everything so far assumed <em>zero air resistance</em>, so mechanical energy stayed conserved and flat-ground paths were symmetric parabolas. Now switch <strong>air resistance</strong> on—watch how energy loss turns the path into an <strong>asymmetric curve</strong>!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 8.6</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Real-World Air Resistance: Asymmetric Projectile Motion
+          <span class="zh-term">空氣阻力與不對稱拋體軌跡</span>
+        </h2>
+      </div>
+
+      <!-- PART B: ASYMMETRIC PROJECTILE WITH AIR RESISTANCE -->
+      <div class="mt-8 space-y-4 text-slate-700">
+        
+        <p>
+          In the real world (e.g., hitting a badminton shuttlecock or golf ball), <strong>air resistance (drag)</strong> always opposes the instantaneous velocity—slowing down <em>both</em> horizontal and vertical motion. As a result, the path is no longer a symmetric parabola; it becomes a distinctly <strong class="text-slate-900 font-semibold">asymmetric trajectory</strong>:
+        </p>
+        <ul class="list-disc pl-5 space-y-1 text-sm leading-relaxed">
+          <li><strong>Lower maximum height (<span class="math-var">H</span><sub>air</sub> &lt; <span class="math-var">H</span><sub>ideal</sub>)</strong> and <strong>shorter range (<span class="math-var">R</span><sub>air</sub> &lt; <span class="math-var">R</span><sub>ideal</sub>)</strong>.</li>
+          <li><strong>Steeper descent than ascent:</strong> Because horizontal drag continuously reduces <span class="math-var">v</span><sub>x</sub> throughout the flight, the projectile covers <em>less</em> horizontal distance while falling than while rising—dropping almost steeply near landing!</li>
+          <li><strong>Landing speed &lt; Launch speed (<span class="math-var">v</span><sub>impact</sub> &lt; <span class="math-var">u</span>)</strong> because mechanical energy is dissipated as heat against air drag.</li>
+        </ul>
+
+        <!-- INTERACTIVE FIGURE 8.3: IDEAL PARABOLA VS ASYMMETRIC AIR RESISTANCE -->
+        <div class="zone-lab">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 8.4</span>
+              <h4 class="text-base sm:text-lg font-semibold text-slate-900">Ideal Parabola vs. Asymmetric Trajectory with Air Resistance</h4>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" id="airPlayBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Pause</button>
+              <button type="button" id="airReplayBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3.5">Replay</button>
+            </div>
+          </div>
+          <div class="w-full hairline-t hairline-b">
+            <canvas id="airCanvas" class="h-[235px] sm:h-[255px]"></canvas>
+          </div>
+          <div class="pt-4">
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="airDrag">Air Resistance Strength (<span class="math-var">k</span>)</label><span id="airDragVal" class="font-mono-num text-slate-900">Moderate (Shuttlecock / Ball)</span></div>
+            <input id="airDrag" type="range" min="0.01" max="0.06" step="0.01" value="0.03" class="slider-hot" />
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4">
+            <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+              <div class="text-[11px] text-slate-500">Ideal Range</div>
+              <div id="airOutR0" class="text-sm font-mono-num font-semibold text-blue-700 mt-0.5">63.7 m</div>
+            </div>
+            <div class="bg-red-50/70 rounded-lg border border-red-200 px-3 py-2 text-center">
+              <div class="text-[11px] font-medium text-red-700">With Drag Range</div>
+              <div id="airOutR1" class="text-sm font-mono-num font-bold text-red-700 mt-0.5">37.2 m</div>
+            </div>
+            <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+              <div class="text-[11px] text-slate-500">Ascent Horiz. Dist.</div>
+              <div id="airOutUp" class="text-sm font-mono-num font-semibold text-slate-900 mt-0.5">21.4 m</div>
+            </div>
+            <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+              <div class="text-[11px] text-slate-500">Descent Horiz. Dist.</div>
+              <div id="airOutDn" class="text-sm font-mono-num font-semibold text-amber-700 mt-0.5">15.8 m</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MISCONCEPTION BUSTER 8.5 -->
+        <div class="mt-6 zone-myth">
+          <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 8.5 · Test Your Intuition</div>
+          <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+            When a badminton shuttlecock is hit upward at 45&deg; with significant air resistance, does it still travel the same horizontal distance while rising as while falling?
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth84Btns">
+            <button type="button" data-ans="trap" class="myth-btn">A. Yes — air resistance just shrinks the parabola symmetrically.</button>
+            <button type="button" data-ans="right" class="myth-btn">B. No — it is <strong>asymmetric</strong>: horizontal speed keeps dropping, so the descent is much steeper and covers <em>less</em> horizontal distance!</button>
+          </div>
+          <div id="myth84Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+            <p class="font-semibold text-teal-700">Correct: B — Air resistance breaks symmetry and creates a steep nose-dive descent!</p>
+            <p class="text-xs sm:text-sm leading-relaxed">Compare the <em>Ascent Horiz. Dist.</em> and <em>Descent Horiz. Dist.</em> KPI cards in Interactive Figure 8.4 above: because drag continuously saps <span class="math-var">v</span><sub>x</sub>, the shuttlecock moves much more slowly sideways on the way down than on the way up.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 8.7: CLASSIC SYNTHESIS — MONKEY AND HUNTER        -->
+    <!-- ========================================================= -->
+    <article id="sec-8-7" class="scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 8.6 to 8.7:</strong> Let's finish with the single most famous demonstration of the independence of horizontal and vertical motions in all of introductory physics—the <strong>Monkey and Hunter</strong>!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 8.7</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Classic Demonstration: The Monkey &amp; the Hunter
+          <span class="zh-term">經典實驗：獵人射猴（猴與獵人）</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          A wildlife rescuer aims a tranquiliser dart <strong>directly at a monkey</strong> hanging from a tree branch. At the exact instant the dart leaves the barrel, the startled monkey lets go and drops straight down in free fall. Does the dart pass <em>above</em>, <em>below</em>, or <strong>hit</strong> the monkey?
+        </p>
+        <div class="pl-4 border-l-2 border-teal-700 bg-teal-50/50 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+          <strong>The Surprising Answer — Direct Hit Every Time!</strong> Without gravity, the dart would travel straight along the dashed aim line and hit the stationary monkey. With gravity switched on, <em>both</em> the dart and the falling monkey accelerate downward at <span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>—so in time <span class="math-var">t</span>, <strong>both fall by the exact same vertical distance &frac12;<span class="math-var">gt</span><sup>2</sup></strong> below the aim line and inevitably meet in mid-air!
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 8.4: MONKEY & HUNTER SIMULATOR -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 8.5</span>
+            <h3 class="text-lg font-semibold text-slate-900">Monkey &amp; Hunter Live Simulator</h3>
+          </div>
+          <span id="mhBadge" class="text-xs font-mono-num font-semibold text-teal-700">Aimed Directly at Monkey</span>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <button type="button" id="mhFireBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3.5">Fire / Pause</button>
+          <button type="button" id="mhReplayBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Replay</button>
+          <button type="button" id="mhGuideBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Aim Line &amp; &frac12;gt&sup2;: ON</button>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="mhCanvas" class="h-[255px] sm:h-[280px]"></canvas>
+        </div>
+        <div class="pt-4">
+          <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="mhSpeed">Dart Launch Speed (<span class="math-var">u</span>)</label><span id="mhSpeedVal" class="font-mono-num text-slate-900">26 m/s</span></div>
+          <input id="mhSpeed" type="range" min="18" max="40" step="2" value="26" class="slider-hot" />
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4">
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Flight Time (<span class="math-var">t</span>)</div>
+            <div id="mhOutT" class="text-sm font-mono-num font-semibold text-slate-900 mt-0.5">0.00 s</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Dart Drop Below Aim</div>
+            <div id="mhOutDropD" class="text-sm font-mono-num font-semibold text-blue-700 mt-0.5">0.00 m</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Monkey Free-Fall Drop</div>
+            <div id="mhOutDropM" class="text-sm font-mono-num font-semibold text-red-600 mt-0.5">0.00 m</div>
+          </div>
+          <div class="bg-teal-50/70 rounded-lg border border-teal-200 px-3 py-2 text-center">
+            <div class="text-[11px] font-medium text-teal-800">Outcome</div>
+            <div id="mhOutRes" class="text-sm font-mono-num font-bold text-teal-800 mt-0.5">Ready</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 8.5: ALGEBRAIC PROOF OF MONKEY & HUNTER -->
+      <div class="mt-8 zone-example" data-example="ex85">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 8.6 · Algebraic Proof of Monkey &amp; Hunter</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Proving They Always Meet at the Exact Same Height</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          A monkey hangs at horizontal distance <span class="math-var">d</span> and height <span class="math-var">h</span> above the dart gun (so the aim angle satisfies <span class="font-mono-num">tan&theta; = <span class="math-var">h</span> / <span class="math-var">d</span></span>). Prove that at the instant <span class="math-var">t</span> when the dart reaches horizontal position <span class="math-var">x</span> = <span class="math-var">d</span>, the dart's height <span class="math-var">y</span><sub>dart</sub> equals the falling monkey's height <span class="math-var">y</span><sub>monkey</sub>.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to walk through the 3-line proof.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>Step 1 — Time <span class="math-var">t</span> for the dart to reach horizontal distance <span class="math-var">d</span>:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">t</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">d</span></span><span class="frac-den"><span class="math-var">u</span> cos&theta;</span></span></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>Step 2 — Height of the dart at that time <span class="math-var">t</span>:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">y</span><sub>dart</sub></div><div class="math-rhs"><span>=</span><span>(<span class="math-var">u</span> sin&theta;)<span class="math-var">t</span> &minus;</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">gt</span><sup>2</sup></span></div>
+              <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span>(<span class="math-var">u</span> sin&theta;)</span><span class="frac"><span class="frac-num"><span class="math-var">d</span></span><span class="frac-den"><span class="math-var">u</span> cos&theta;</span></span><span>&minus;</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">gt</span><sup>2</sup></span></div>
+              <div class="math-lhs"></div><div class="math-rhs"><span>=</span><span><span class="math-var">d</span> tan&theta; &minus;</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span><span class="math-var">gt</span><sup>2</sup> = <strong><span class="math-var">h</span> &minus; &frac12;<span class="math-var">gt</span><sup>2</sup></strong></span></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>Step 3 — Compare with the falling monkey's height:</strong> Since the monkey falls from height <span class="math-var">h</span> from rest, <span class="math-var">y</span><sub>monkey</sub> = <strong><span class="math-var">h</span> &minus; &frac12;<span class="math-var">gt</span><sup>2</sup></strong> = <span class="math-var">y</span><sub>dart</sub> — guaranteed hit, completely independent of launch speed <span class="math-var">u</span>!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 8.6 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 8.6 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          If the rescuer fires the dart at a <em>slower</em> speed (still fast enough to reach the tree before hitting the ground), should they aim slightly <em>above</em> the monkey to compensate for gravity?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth83Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. Yes — a slower dart drops further, so you must aim higher above the monkey.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. No — still aim <strong>directly at the monkey</strong>! Both fall further by the exact same &frac12;<span class="math-var">gt</span><sup>2</sup> and simply meet lower down.</button>
+        </div>
+        <div id="myth83Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — Aim directly at the monkey regardless of launch speed!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">Try dragging the <strong>Dart Launch Speed</strong> slider down to 18 m/s in Interactive Figure 8.5 above: the dart takes longer and drops much further, but the monkey falls for that exact same extra time too—so they still collide cleanly near the ground!</p>
+        </div>
+      </div>
+
+      <!-- Bridge to Next Chapter -->
+      <div data-bridge="to" class="mt-10 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Looking Ahead</span>
+        In projectile motion, a constant downward force bent a path into a parabola. Next, what happens when a force always pulls <em>perpendicular</em> to the velocity toward a fixed centre? That creates <strong>Uniform Circular Motion</strong> and <strong>Gravitation</strong>!
+      </div>
+    </article>
+
+    <!-- Footer Navigation -->
+    <footer class="pt-8 hairline-t space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><a href="motion-ch7-momentum.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">&larr; Ch. 7 Linear Momentum</a></div>
+        <div><a href="index.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">Table of Contents</a></div>
+        <div><a href="motion-ch9-circular.html" class="ctrl-btn accent-active inline-flex items-center justify-center text-xs sm:text-sm no-underline">Ch. 9 Uniform Circular Motion &rarr;</a></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2">
+        <span>HKDSE Physics Live Textbook · Book 2: Force and Motion · Chapter 8</span>
+        <a href="#sec-8-1" class="text-slate-500 hover:text-slate-900 font-medium">Back to top &uarr;</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      const G = 9.81;
+
+      /* 0. HEADER, BILINGUAL TOGGLE, PROGRESS & NAV SPY */
+      const zhToggleBtn = document.getElementById('zhToggleBtn');
+      zhToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('show-zh');
+        zhToggleBtn.classList.toggle('bg-teal-700', document.body.classList.contains('show-zh'));
+        zhToggleBtn.classList.toggle('text-white', document.body.classList.contains('show-zh'));
+      });
+
+      const readProgress = document.getElementById('readProgress');
+      const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+      const sections = navPills.map(p => document.getElementById(p.dataset.section)).filter(Boolean);
+
+      function updateScrollUI() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        readProgress.style.width = `${docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0}%`;
+        let current = sections[0]?.id;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 160) current = sec.id;
+        }
+        navPills.forEach(p => p.classList.toggle('active', p.dataset.section === current));
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      function fitCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth || 640;
+        const h = canvas.clientHeight || 250;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.2) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 2) return;
+        const ang = Math.atan2(dy, dx);
+        const head = Math.min(8.5, len * 0.42);
+        ctx.save();
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(ang) * (head * 0.6), y2 - Math.sin(ang) * (head * 0.6)); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+        ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+
+      /* 1. INTERACTIVE FIGURE 8.1: STROBOSCOPIC PHOTOGRAPH EXPLORER */
+      const strobCanvas = document.getElementById('strobCanvas');
+      const strobUx = document.getElementById('strobUx');
+      const strobPlayBtn = document.getElementById('strobPlayBtn');
+      const strobGridBtn = document.getElementById('strobGridBtn');
+      let strobFlashes = 5, strobRunning = false, strobTimer = null, strobGuides = true;
+      const STROB_DT = 0.20, STROB_MAX = 5;
+
+      function drawStrob() {
+        const ux = Number(strobUx.value);
+        document.getElementById('strobUxVal').textContent = `${ux.toFixed(1)} m/s`;
+        const tCur = strobFlashes * STROB_DT;
+        const yCur = 0.5 * G * tCur * tCur;
+        const vyCur = G * tCur;
+        document.getElementById('strobBadge').textContent = `Flash ${strobFlashes} / ${STROB_MAX} (Δt = 0.20 s)`;
+        document.getElementById('strobOutT').textContent = `${tCur.toFixed(2)} s`;
+        document.getElementById('strobOutDx').textContent = `${(ux * STROB_DT).toFixed(2)} m`;
+        document.getElementById('strobOutY').textContent = `${yCur.toFixed(2)} m`;
+        document.getElementById('strobOutVy').textContent = `${vyCur.toFixed(2)} m/s`;
+
+        const { ctx, w, h } = fitCanvas(strobCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const padL = 56, padR = 28, padT = 34, padB = 26;
+        const maxX = 11.0, maxY = 5.4;
+        const sx = xv => padL + (xv / maxX) * (w - padL - padR);
+        const sy = yv => padT + (yv / maxY) * (h - padT - padB);
+
+        // Fixed top legend (stationary, easy to read)
+        ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillStyle = '#B85642'; ctx.textAlign = 'left'; ctx.fillText('● Dropped from rest (ux = 0)', 14, 18);
+        ctx.fillStyle = '#476885'; ctx.textAlign = 'right'; ctx.fillText(`● Launched horizontally (ux = ${ux.toFixed(1)} m/s)`, w - 14, 18);
+
+        // Ground line
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(14, sy(maxY)); ctx.lineTo(w - 14, sy(maxY)); ctx.stroke();
+
+        // Draw stroboscopic flashes
+        for (let k = 0; k <= strobFlashes; k++) {
+          const tk = k * STROB_DT;
+          const xk = ux * tk;
+          const yk = 0.5 * G * tk * tk;
+          const pxDrop = sx(0), pxProj = sx(xk), py = sy(yk);
+          const isCur = k === strobFlashes;
+
+          if (strobGuides && k > 0) {
+            // Horizontal alignment line (same vertical drop!)
+            ctx.strokeStyle = 'rgba(184, 86, 66, 0.30)'; ctx.lineWidth = 1.1; ctx.setLineDash([4, 3]);
+            ctx.beginPath(); ctx.moveTo(pxDrop, py); ctx.lineTo(pxProj, py); ctx.stroke();
+            // Vertical spacing line (equal Δx!)
+            ctx.strokeStyle = 'rgba(71, 104, 133, 0.25)';
+            ctx.beginPath(); ctx.moveTo(pxProj, padT - 4); ctx.lineTo(pxProj, py); ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
+          // Dropped ball ghost
+          ctx.fillStyle = isCur ? '#B85642' : 'rgba(184, 86, 66, 0.32)';
+          ctx.beginPath(); ctx.arc(pxDrop, py, isCur ? 8 : 6.5, 0, Math.PI * 2); ctx.fill();
+
+          // Projected ball ghost
+          ctx.fillStyle = isCur ? '#476885' : 'rgba(71, 104, 133, 0.35)';
+          ctx.beginPath(); ctx.arc(pxProj, py, isCur ? 8 : 6.5, 0, Math.PI * 2); ctx.fill();
+
+          if (strobGuides) {
+            ctx.fillStyle = '#857C73'; ctx.font = '600 9px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
+            ctx.fillText(`t${k}`, pxDrop - 12, py + 3);
+          }
+        }
+
+        // Fixed footer caption
+        ctx.fillStyle = '#5A7357'; ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Every flash: identical vertical height (red dashed) & equal horizontal spacing Δx (blue dashed)', w / 2, h - 8);
+      }
+
+      function stopStrob() {
+        strobRunning = false;
+        if (strobTimer) { clearInterval(strobTimer); strobTimer = null; }
+        strobPlayBtn.textContent = 'Play Flashes';
+      }
+
+      strobPlayBtn.addEventListener('click', () => {
+        if (strobRunning) { stopStrob(); return; }
+        if (strobFlashes >= STROB_MAX) strobFlashes = 0;
+        strobRunning = true;
+        strobPlayBtn.textContent = 'Pause';
+        drawStrob();
+        strobTimer = setInterval(() => {
+          strobFlashes++;
+          drawStrob();
+          if (strobFlashes >= STROB_MAX) stopStrob();
+        }, 750);
+      });
+      document.getElementById('strobStepBtn').addEventListener('click', () => {
+        stopStrob();
+        strobFlashes = (strobFlashes + 1) % (STROB_MAX + 1);
+        drawStrob();
+      });
+      document.getElementById('strobResetBtn').addEventListener('click', () => { stopStrob(); strobFlashes = 0; drawStrob(); });
+      strobGridBtn.addEventListener('click', () => {
+        strobGuides = !strobGuides;
+        strobGridBtn.textContent = `Guides: ${strobGuides ? 'ON' : 'OFF'}`;
+        strobGridBtn.classList.toggle('accent-active', strobGuides);
+        drawStrob();
+      });
+      strobUx.addEventListener('input', drawStrob);
+      drawStrob();
+
+      /* 2. INTERACTIVE FIGURE 8.2: FULL ANGLED & ELEVATED PROJECTILE EXPLORER */
+      const projCanvas = document.getElementById('projCanvas');
+      const projU = document.getElementById('projU'), projAng = document.getElementById('projAng'), projH0 = document.getElementById('projH0');
+      const projLaunchBtn = document.getElementById('projLaunchBtn');
+      let projT = 0, projRunning = false, projRaf = null, savedTrails = [];
+
+      function getProjParams() {
+        const u = Number(projU.value);
+        const deg = Number(projAng.value);
+        const rad = deg * Math.PI / 180;
+        const h0 = Number(projH0.value);
+        const ux = u * Math.cos(rad), uy = u * Math.sin(rad);
+        const T = (uy + Math.sqrt(uy * uy + 2 * G * h0)) / G;
+        const hMax = h0 + (uy * uy) / (2 * G);
+        const R = ux * T;
+        const vImp = Math.sqrt(u * u + 2 * G * h0);
+        return { u, deg, rad, h0, ux, uy, T, hMax, R, vImp };
+      }
+
+      function drawProj() {
+        const p = getProjParams();
+        document.getElementById('projUVal').textContent = `${p.u} m/s`;
+        document.getElementById('projAngVal').textContent = `${p.deg}°`;
+        document.getElementById('projH0Val').textContent = `${p.h0} m`;
+        document.getElementById('projBadge').textContent = p.h0 === 0 ? 'Flat Ground · Symmetric Parabola' : `Elevated Launch (h₀ = ${p.h0} m · Unequal Heights)`;
+        document.getElementById('projOutT').textContent = `${p.T.toFixed(2)} s`;
+        document.getElementById('projOutH').textContent = `${p.hMax.toFixed(1)} m`;
+        document.getElementById('projOutR').textContent = `${p.R.toFixed(1)} m`;
+        document.getElementById('projOutV').textContent = `${p.vImp.toFixed(1)} m/s`;
+
+        const { ctx, w, h } = fitCanvas(projCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const padL = 48, padR = 26, padT = 30, padB = 34;
+        // Dynamic non-clipping scale that also encompasses any saved comparison trails
+        let maxR = Math.max(90, p.R * 1.10);
+        let maxH = Math.max(45, p.hMax * 1.18);
+        savedTrails.forEach(tr => {
+          const trR = tr.ux * tr.T;
+          const trH = tr.h0 + (tr.uy * tr.uy) / (2 * G);
+          if (trR * 1.10 > maxR) maxR = trR * 1.10;
+          if (trH * 1.18 > maxH) maxH = trH * 1.18;
+        });
+        const maxX = Math.ceil(maxR / 20) * 20;
+        const maxY = Math.ceil(maxH / 10) * 10;
+        const sx = xv => padL + (xv / maxX) * (w - padL - padR);
+        const sy = yv => (h - padB) - (yv / maxY) * (h - padT - padB);
+
+        // Ground & Axes
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(padL, sy(0)); ctx.lineTo(w - padR, sy(0)); ctx.stroke();
+        ctx.fillStyle = '#6B635A'; ctx.font = '600 9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+        const xStep = maxX <= 120 ? 20 : 40;
+        for (let xm = 0; xm <= maxX; xm += xStep) {
+          ctx.fillText(`${xm}m`, sx(xm), sy(0) + 16);
+        }
+
+        // Elevated cliff block if h0 > 0
+        if (p.h0 > 0) {
+          ctx.fillStyle = '#EFEAE1'; ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.6;
+          ctx.fillRect(14, sy(p.h0), padL - 14, sy(0) - sy(p.h0));
+          ctx.strokeRect(14, sy(p.h0), padL - 14, sy(0) - sy(p.h0));
+        }
+
+        // Saved comparison trails
+        savedTrails.forEach((tr, idx) => {
+          ctx.strokeStyle = idx % 2 === 0 ? 'rgba(166, 118, 62, 0.55)' : 'rgba(184, 86, 66, 0.55)';
+          ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          for (let i = 0; i <= 60; i++) {
+            const ti = (i / 60) * tr.T;
+            const xi = tr.ux * ti, yi = tr.h0 + tr.uy * ti - 0.5 * G * ti * ti;
+            if (i === 0) ctx.moveTo(sx(xi), sy(yi)); else ctx.lineTo(sx(xi), sy(yi));
+          }
+          ctx.stroke(); ctx.setLineDash([]);
+        });
+
+        // Active preview curve (faint) + traversed curve (solid)
+        ctx.strokeStyle = 'rgba(90, 115, 87, 0.28)'; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const ti = (i / 60) * p.T;
+          const xi = p.ux * ti, yi = p.h0 + p.uy * ti - 0.5 * G * ti * ti;
+          if (i === 0) ctx.moveTo(sx(xi), sy(yi)); else ctx.lineTo(sx(xi), sy(yi));
+        }
+        ctx.stroke();
+
+        const tShow = Math.min(projT, p.T);
+        ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const ti = (i / 60) * tShow;
+          const xi = p.ux * ti, yi = p.h0 + p.uy * ti - 0.5 * G * ti * ti;
+          if (i === 0) ctx.moveTo(sx(xi), sy(yi)); else ctx.lineTo(sx(xi), sy(yi));
+        }
+        ctx.stroke();
+
+        // Projectile ball + live velocity components (arrows only, no moving cluttered text!)
+        const bx = sx(p.ux * tShow), by = sy(Math.max(0, p.h0 + p.uy * tShow - 0.5 * G * tShow * tShow));
+        const vyNow = p.uy - G * tShow;
+        drawArrow(ctx, bx, by, bx + p.ux * 1.6, by, '#476885', 2);
+        if (Math.abs(vyNow) > 0.6) drawArrow(ctx, bx, by, bx, by - vyNow * 1.6, '#B85642', 2);
+        ctx.fillStyle = '#3A3530';
+        ctx.beginPath(); ctx.arc(bx, by, 6, 0, Math.PI * 2); ctx.fill();
+
+        // Apex height marker (dashed vertical guide at tApex = uy / G)
+        if (p.uy > 0.5) {
+          const xApex = p.ux * (p.uy / G);
+          ctx.strokeStyle = 'rgba(71, 104, 133, 0.35)'; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(sx(xApex), sy(p.hMax)); ctx.lineTo(sx(xApex), sy(0)); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#476885'; ctx.beginPath(); ctx.arc(sx(xApex), sy(p.hMax), 3.5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Fixed top-left live component readout & top-right legend
+        ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#3A3530';
+        ctx.fillText(`vx = ${p.ux.toFixed(1)} m/s   vy = ${vyNow >= 0 ? '+' : ''}${vyNow.toFixed(1)} m/s`, padL, 18);
+        ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'right';
+        ctx.fillStyle = '#476885'; ctx.fillText('→ vx (constant)', w - 16, 18);
+        ctx.fillStyle = '#B85642'; ctx.fillText('↕ vy (changes at g)', w - 16, 33);
+      }
+
+      function stepProj() {
+        const p = getProjParams();
+        projT += 0.024;
+        if (projT >= p.T) {
+          projT = p.T; projRunning = false; projLaunchBtn.textContent = 'Replay';
+        }
+        drawProj();
+        if (projRunning) projRaf = requestAnimationFrame(stepProj);
+      }
+
+      function resetProj() {
+        projRunning = false;
+        if (projRaf) { cancelAnimationFrame(projRaf); projRaf = null; }
+        projT = 0; projLaunchBtn.textContent = 'Launch';
+        drawProj();
+      }
+
+      projLaunchBtn.addEventListener('click', () => {
+        const p = getProjParams();
+        if (!projRunning && projT >= p.T - 0.01) projT = 0;
+        projRunning = !projRunning;
+        projLaunchBtn.textContent = projRunning ? 'Pause' : 'Resume';
+        if (projRunning) stepProj();
+        else if (projRaf) cancelAnimationFrame(projRaf);
+      });
+      document.getElementById('projResetBtn').addEventListener('click', resetProj);
+      document.getElementById('projKeepBtn').addEventListener('click', () => {
+        const p = getProjParams();
+        savedTrails.push({ ux: p.ux, uy: p.uy, h0: p.h0, T: p.T });
+        if (savedTrails.length > 4) savedTrails.shift();
+        drawProj();
+      });
+      document.getElementById('projClearTrailsBtn').addEventListener('click', () => { savedTrails = []; drawProj(); });
+      document.getElementById('projPre45').addEventListener('click', () => { projU.value = 25; projAng.value = 45; projH0.value = 0; resetProj(); projT = getProjParams().T; drawProj(); });
+      document.getElementById('projPreComp').addEventListener('click', () => {
+        savedTrails = [];
+        projU.value = 25; projH0.value = 0; projAng.value = 30;
+        const p30 = getProjParams();
+        savedTrails.push({ ux: p30.ux, uy: p30.uy, h0: 0, T: p30.T });
+        projAng.value = 60; resetProj(); projT = getProjParams().T; drawProj();
+      });
+      document.getElementById('projPreCliff').addEventListener('click', () => { projU.value = 22; projAng.value = 35; projH0.value = 25; resetProj(); projT = getProjParams().T; drawProj(); });
+      [projU, projAng, projH0].forEach(el => el.addEventListener('input', () => { resetProj(); projT = getProjParams().T; drawProj(); }));
+      projT = getProjParams().T; drawProj();
+
+      /* 3. INTERACTIVE FIGURE 8.4: MONKEY & HUNTER SIMULATOR */
+      const mhCanvas = document.getElementById('mhCanvas');
+      const mhSpeed = document.getElementById('mhSpeed');
+      const mhFireBtn = document.getElementById('mhFireBtn');
+      const mhGuideBtn = document.getElementById('mhGuideBtn');
+      let mhT = 0, mhRunning = false, mhRaf = null, mhGuides = true;
+      const MH_D = 24.0, MH_H = 14.0;
+      const MH_THETA = Math.atan2(MH_H, MH_D);
+
+      function getMhHitTime() {
+        const u = Number(mhSpeed.value);
+        return MH_D / (u * Math.cos(MH_THETA));
+      }
+
+      function drawMh() {
+        const u = Number(mhSpeed.value);
+        const tHit = getMhHitTime();
+        const tCur = Math.min(mhT, tHit);
+        const drop = 0.5 * G * tCur * tCur;
+        const hit = tCur >= tHit - 0.002;
+
+        document.getElementById('mhSpeedVal').textContent = `${u} m/s`;
+        document.getElementById('mhOutT').textContent = `${tCur.toFixed(2)} s`;
+        document.getElementById('mhOutDropD').textContent = `${drop.toFixed(2)} m`;
+        document.getElementById('mhOutDropM').textContent = `${drop.toFixed(2)} m`;
+        document.getElementById('mhOutRes').textContent = hit ? 'DIRECT HIT!' : (mhRunning ? 'In Flight...' : 'Ready');
+
+        const { ctx, w, h } = fitCanvas(mhCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const padL = 42, padR = 48, padT = 28, padB = 30;
+        const sx = xv => padL + (xv / 27) * (w - padL - padR);
+        const sy = yv => (h - padB) - (yv / 17) * (h - padT - padB);
+
+        // Ground & Tree
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(16, sy(0)); ctx.lineTo(w - 16, sy(0)); ctx.stroke();
+        ctx.fillStyle = '#D5C2A8'; ctx.fillRect(sx(MH_D) + 12, sy(15.2), 12, sy(0) - sy(15.2));
+        ctx.fillStyle = '#D5E2D4'; ctx.beginPath(); ctx.arc(sx(MH_D) + 16, sy(15.2), 20, 0, Math.PI * 2); ctx.fill();
+
+        // Aim line (no-gravity straight path)
+        if (mhGuides) {
+          ctx.strokeStyle = '#AEA59B'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.moveTo(sx(0), sy(0)); ctx.lineTo(sx(MH_D), sy(MH_H)); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Dart trajectory up to tCur
+        const ux = u * Math.cos(MH_THETA), uy = u * Math.sin(MH_THETA);
+        ctx.strokeStyle = '#476885'; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const ti = (i / 40) * tCur;
+          const xi = ux * ti, yi = uy * ti - 0.5 * G * ti * ti;
+          if (i === 0) ctx.moveTo(sx(xi), sy(yi)); else ctx.lineTo(sx(xi), sy(yi));
+        }
+        ctx.stroke();
+
+        // Dart & Monkey current positions
+        const dx = ux * tCur, dy = uy * tCur - 0.5 * G * tCur * tCur;
+        const my = MH_H - drop;
+
+        if (mhGuides && drop > 0.2) {
+          const aimY = dx * Math.tan(MH_THETA);
+          drawArrow(ctx, sx(dx), sy(aimY), sx(dx), sy(dy), '#476885', 1.6);
+          drawArrow(ctx, sx(MH_D), sy(MH_H), sx(MH_D), sy(my), '#B85642', 1.6);
+        }
+
+        // Monkey
+        ctx.fillStyle = hit ? '#EFF4EE' : '#FBF4F0';
+        ctx.strokeStyle = hit ? '#5A7357' : '#B85642'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(sx(MH_D), sy(my), 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Aimed dart launcher barrel pointing directly along the dashed aim line
+        const barrelAng = Math.atan2(sy(MH_H) - sy(0), sx(MH_D) - sx(0));
+        ctx.save();
+        ctx.translate(sx(0), sy(0));
+        ctx.rotate(barrelAng);
+        ctx.fillStyle = '#3A3530';
+        ctx.fillRect(-4, -4, 24, 8);
+        ctx.restore();
+
+        // Dart
+        ctx.fillStyle = '#476885';
+        ctx.beginPath(); ctx.arc(sx(dx), sy(dy), 5.5, 0, Math.PI * 2); ctx.fill();
+
+        // Fixed top-left & bottom captions (never move!)
+        ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#476885'; ctx.fillText('● Dart (aimed directly at branch)', 14, 18);
+        ctx.fillStyle = '#B85642'; ctx.fillText('● Falling monkey', 200, 18);
+        ctx.fillStyle = hit ? '#5A7357' : '#6B635A'; ctx.textAlign = 'center';
+        ctx.fillText(hit ? `Direct hit! Both fell exactly ${drop.toFixed(2)} m below the dashed aim line!` : 'Both dart and monkey drop by the exact same ½gt² below the aim line', w / 2, h - 8);
+      }
+
+      function stepMh() {
+        const tHit = getMhHitTime();
+        mhT += 0.014;
+        if (mhT >= tHit) { mhT = tHit; mhRunning = false; mhFireBtn.textContent = 'Replay'; }
+        drawMh();
+        if (mhRunning) mhRaf = requestAnimationFrame(stepMh);
+      }
+
+      mhFireBtn.addEventListener('click', () => {
+        const tHit = getMhHitTime();
+        if (!mhRunning && mhT >= tHit - 0.005) mhT = 0;
+        mhRunning = !mhRunning;
+        mhFireBtn.textContent = mhRunning ? 'Pause' : 'Resume';
+        if (mhRunning) stepMh();
+        else if (mhRaf) cancelAnimationFrame(mhRaf);
+      });
+      document.getElementById('mhReplayBtn').addEventListener('click', () => {
+        if (mhRaf) cancelAnimationFrame(mhRaf);
+        mhT = 0; mhRunning = true; mhFireBtn.textContent = 'Pause'; stepMh();
+      });
+      mhGuideBtn.addEventListener('click', () => {
+        mhGuides = !mhGuides;
+        mhGuideBtn.textContent = `Aim Line & ½gt²: ${mhGuides ? 'ON' : 'OFF'}`;
+        mhGuideBtn.classList.toggle('accent-active', mhGuides);
+        drawMh();
+      });
+      mhSpeed.addEventListener('input', () => {
+        if (mhRaf) cancelAnimationFrame(mhRaf);
+        mhRunning = false; mhT = getMhHitTime(); mhFireBtn.textContent = 'Replay'; drawMh();
+      });
+      mhT = getMhHitTime(); drawMh();
+
+      /* 4. CALM LOOPING ANIMATIONS (EX 8.1, EX 8.3, INTERACTIVE FIGURE 8.3 ENERGY DEMO) */
+      function wirePlayToggle(btnId, st) {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          st.paused = !st.paused;
+          btn.textContent = st.paused ? 'Play' : 'Pause';
+          btn.classList.toggle('accent-active', st.paused);
+        });
+      }
+
+      // Ex 8.1: Horizontal cliff drop
+      const ex81Canvas = document.getElementById('ex81Canvas');
+      const ex81St = { t: 0, paused: false };
+      wirePlayToggle('ex81PlayBtn', ex81St);
+      document.getElementById('ex81ReplayBtn').addEventListener('click', () => { ex81St.t = 0; ex81St.paused = false; document.getElementById('ex81PlayBtn').textContent = 'Pause'; document.getElementById('ex81PlayBtn').classList.remove('accent-active'); });
+
+      function drawEx81() {
+        const { ctx, w, h } = fitCanvas(ex81Canvas);
+        ctx.clearRect(0, 0, w, h);
+        const cliffX = 76, cliffY = 42, floorY = h - 26;
+        ctx.fillStyle = '#EFEAE1'; ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.6;
+        ctx.fillRect(14, cliffY, cliffX - 14, floorY - cliffY);
+        ctx.strokeRect(14, cliffY, cliffX - 14, floorY - cliffY);
+        ctx.beginPath(); ctx.moveTo(14, floorY); ctx.lineTo(w - 14, floorY); ctx.stroke();
+
+        // Fixed annotations
+        ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.fillStyle = '#6B635A'; ctx.textAlign = 'center';
+        ctx.fillText('45 m', 45, (cliffY + floorY) / 2);
+        ctx.fillStyle = '#476885'; ctx.textAlign = 'left'; ctx.fillText('ux = 20 m/s, uy = 0', 16, 20);
+
+        const f = Math.min(1, ex81St.t / 0.78);
+        const maxDx = w - cliffX - 34;
+        ctx.strokeStyle = 'rgba(90, 115, 87, 0.35)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        for (let i = 0; i <= 30; i++) {
+          const s = i / 30;
+          const x = cliffX + s * maxDx, y = cliffY + s * s * (floorY - cliffY);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+
+        const bx = cliffX + f * maxDx, by = cliffY + f * f * (floorY - cliffY);
+        drawArrow(ctx, bx, by, bx + 26, by, '#476885', 1.8);
+        if (f > 0.05) drawArrow(ctx, bx, by, bx, by + f * 36, '#B85642', 1.8);
+        ctx.fillStyle = '#476885'; ctx.beginPath(); ctx.arc(bx, by, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(f >= 1 ? 'Hits ground at t = 3.03 s, sx = 60.6 m' : 'Falling at g while moving right at 20 m/s', w / 2, h - 8);
+      }
+
+      // Ex 8.3: Asymmetric cliff launch at +30 deg
+      const ex83Canvas = document.getElementById('ex83Canvas');
+      const ex83St = { t: 0, paused: false };
+      wirePlayToggle('ex83PlayBtn', ex83St);
+      document.getElementById('ex83ReplayBtn').addEventListener('click', () => { ex83St.t = 0; ex83St.paused = false; document.getElementById('ex83PlayBtn').textContent = 'Pause'; document.getElementById('ex83PlayBtn').classList.remove('accent-active'); });
+
+      function drawEx83() {
+        const { ctx, w, h } = fitCanvas(ex83Canvas);
+        ctx.clearRect(0, 0, w, h);
+        const cliffX = 72, cliffY = 76, floorY = h - 26;
+        ctx.fillStyle = '#EFEAE1'; ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.6;
+        ctx.fillRect(14, cliffY, cliffX - 14, floorY - cliffY);
+        ctx.strokeRect(14, cliffY, cliffX - 14, floorY - cliffY);
+        ctx.beginPath(); ctx.moveTo(14, floorY); ctx.lineTo(w - 14, floorY); ctx.stroke();
+
+        ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.fillStyle = '#6B635A'; ctx.textAlign = 'center';
+        ctx.fillText('25 m', 43, (cliffY + floorY) / 2 + 4);
+        ctx.fillStyle = '#B85642'; ctx.textAlign = 'left'; ctx.fillText('u = 20 m/s at +30° (sy = −25 m)', 16, 18);
+
+        const T = 3.50, f = Math.min(1, ex83St.t / 0.78), tSim = f * T;
+        const sx = xv => cliffX + (xv / 66) * (w - cliffX - 24);
+        const sy = yv => cliffY - (yv / 25) * (floorY - cliffY);
+
+        ctx.strokeStyle = 'rgba(184, 86, 66, 0.35)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const ti = (i / 40) * T;
+          const x = sx(17.32 * ti), y = sy(10 * ti - 4.905 * ti * ti);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+
+        const bx = sx(17.32 * tSim), by = sy(10 * tSim - 4.905 * tSim * tSim);
+        ctx.fillStyle = '#B85642'; ctx.beginPath(); ctx.arc(bx, by, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(f >= 1 ? 'Lands 25 m below launch: t = 3.50 s, sx = 60.6 m' : 'Rises above cliff, then drops 25 m below launch level', w / 2, h - 8);
+      }
+
+      // Interactive Figure 8.3: 3 Launch Angles (+45, 0, -45), Same Landing Speed!
+      const enCanvas = document.getElementById('enProjCanvas');
+      const enSt = { t: 0, paused: false };
+      wirePlayToggle('enPlayBtn', enSt);
+      document.getElementById('enReplayBtn').addEventListener('click', () => { enSt.t = 0; enSt.paused = false; document.getElementById('enPlayBtn').textContent = 'Pause'; document.getElementById('enPlayBtn').classList.remove('accent-active'); });
+
+      function drawEnProj() {
+        const { ctx, w, h } = fitCanvas(enCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const split = w * 0.68;
+        ctx.strokeStyle = '#E6DFD3'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(split, 12); ctx.lineTo(split, h - 26); ctx.stroke();
+
+        const cliffX = 52, floorY = h - 30;
+        const sx = xv => cliffX + (xv / 44) * (split - cliffX - 18);
+        const sy = yv => floorY - (yv / 36) * (floorY - 34);
+
+        ctx.fillStyle = '#EFEAE1'; ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.6;
+        ctx.fillRect(14, sy(25), cliffX - 14, floorY - sy(25));
+        ctx.strokeRect(14, sy(25), cliffX - 14, floorY - sy(25));
+        ctx.beginPath(); ctx.moveTo(14, floorY); ctx.lineTo(split - 12, floorY); ctx.stroke();
+
+        // Fixed top legend
+        ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#5A7357'; ctx.fillText('● +45°', 16, 18);
+        ctx.fillStyle = '#476885'; ctx.fillText('● 0°', 78, 18);
+        ctx.fillStyle = '#B85642'; ctx.fillText('● −45°', 124, 18);
+
+        const balls = [
+          { deg: 45, lbl: '+45°', col: '#5A7357' },
+          { deg: 0, lbl: '0°', col: '#476885' },
+          { deg: -45, lbl: '−45°', col: '#B85642' }
+        ];
+        const u = 15, h0 = 25;
+        const tMaxAll = (u * Math.sin(Math.PI / 4) + Math.sqrt(u * u * 0.5 + 2 * G * h0)) / G;
+        const tNow = Math.min(tMaxAll, (enSt.t / 0.80) * tMaxAll);
+
+        // Right panel: Live Speed Bars (all converge to 26.8 m/s!)
+        const rx = split + 14, rw = w - split - 26;
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Live Speed (m/s)', rx + rw / 2, 18);
+
+        balls.forEach((b, idx) => {
+          const rad = b.deg * Math.PI / 180;
+          const ux = u * Math.cos(rad), uy = u * Math.sin(rad);
+          const T = (uy + Math.sqrt(uy * uy + 2 * G * h0)) / G;
+          const ti = Math.min(tNow, T);
+          const curSpd = Math.hypot(ux, uy - G * ti);
+
+          ctx.strokeStyle = b.col; ctx.globalAlpha = 0.35; ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          for (let i = 0; i <= 40; i++) {
+            const s = (i / 40) * T;
+            const x = sx(ux * s), y = sy(Math.max(0, h0 + uy * s - 0.5 * G * s * s));
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke(); ctx.globalAlpha = 1;
+
+          const bx = sx(ux * ti), by = sy(Math.max(0, h0 + uy * ti - 0.5 * G * ti * ti));
+          ctx.fillStyle = b.col;
+          ctx.beginPath(); ctx.arc(bx, by, 6.5, 0, Math.PI * 2); ctx.fill();
+
+          // Speed bar on right
+          const byBar = 46 + idx * 52;
+          ctx.fillStyle = '#EAE3D7'; ctx.fillRect(rx, byBar, rw, 16);
+          ctx.fillStyle = b.col; ctx.fillRect(rx, byBar, Math.min(1, curSpd / 28) * rw, 16);
+          ctx.fillStyle = b.col; ctx.font = '600 9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
+          ctx.fillText(`${b.lbl}: ${curSpd.toFixed(1)} m/s${tNow >= T ? ' (landed)' : ''}`, rx, byBar - 5);
+        });
+
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Different flight times & angles — yet ALL THREE hit the ground at the exact same speed (26.8 m/s)!', w / 2, h - 9);
+      }
+
+
+      // 3D Formula Derivation Flip Cards (Section 8.3)
+      document.querySelectorAll('.flip-card').forEach(card => {
+        card.addEventListener('click', () => card.classList.toggle('flipped'));
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('flipped'); }
+        });
+      });
+
+      // Interactive Figure 8.3: Ideal Parabola vs Asymmetric Air Resistance (RK2 Numerical Integration)
+      const airCanvas = document.getElementById('airCanvas');
+      const airDrag = document.getElementById('airDrag');
+      const airSt = { t: 0, paused: false };
+      wirePlayToggle('airPlayBtn', airSt);
+      document.getElementById('airReplayBtn').addEventListener('click', () => { airSt.t = 0; airSt.paused = false; document.getElementById('airPlayBtn').textContent = 'Pause'; document.getElementById('airPlayBtn').classList.remove('accent-active'); });
+
+      function simulateDrag(k) {
+        const u = 25, rad = Math.PI / 4;
+        const ux = u * Math.cos(rad), uy = u * Math.sin(rad);
+        const pts = [{ x: 0, y: 0, t: 0 }];
+        let x = 0, y = 0, vx = ux, vy = uy, t = 0;
+        let xApex = 0, yMax = 0;
+        const dt = 0.01;
+        while (y >= 0 && t < 6) {
+          const spd = Math.hypot(vx, vy);
+          const ax = -k * spd * vx;
+          const ay = -G - k * spd * vy;
+          vx += ax * dt; vy += ay * dt;
+          x += vx * dt; y += vy * dt; t += dt;
+          if (y > yMax) { yMax = y; xApex = x; }
+          pts.push({ x, y: Math.max(0, y), t });
+          if (y <= 0) break;
+        }
+        return { pts, R: x, xApex, xDown: Math.max(0, x - xApex), yMax, T: t };
+      }
+
+      let dragCache = simulateDrag(Number(airDrag.value));
+      airDrag.addEventListener('input', () => { dragCache = simulateDrag(Number(airDrag.value)); airSt.t = 0; });
+
+      function drawAir() {
+        const k = Number(airDrag.value);
+        const lbls = { '0.01': 'Light Drag', '0.02': 'Mild Drag', '0.03': 'Moderate (Ball / Shuttle)', '0.04': 'Strong Drag', '0.05': 'Heavy Drag', '0.06': 'Very Heavy (Shuttlecock)' };
+        document.getElementById('airDragVal').textContent = lbls[k.toFixed(2)] || `k = ${k.toFixed(2)}`;
+
+        const u = 25, rad = Math.PI / 4, ux = u * Math.cos(rad), uy = u * Math.sin(rad);
+        const T0 = (2 * uy) / G, R0 = ux * T0;
+        document.getElementById('airOutR0').textContent = `${R0.toFixed(1)} m`;
+        document.getElementById('airOutR1').textContent = `${dragCache.R.toFixed(1)} m`;
+        document.getElementById('airOutUp').textContent = `${dragCache.xApex.toFixed(1)} m`;
+        document.getElementById('airOutDn').textContent = `${dragCache.xDown.toFixed(1)} m`;
+
+        const { ctx, w, h } = fitCanvas(airCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const padL = 36, padR = 24, padT = 30, padB = 30;
+        const sx = xv => padL + (xv / 68) * (w - padL - padR);
+        const sy = yv => (h - padB) - (yv / 20) * (h - padT - padB);
+
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(16, sy(0)); ctx.lineTo(w - 16, sy(0)); ctx.stroke();
+
+        // Ideal parabola (dashed blue)
+        ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 50; i++) {
+          const ti = (i / 50) * T0;
+          const x = sx(ux * ti), y = sy(uy * ti - 0.5 * G * ti * ti);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+
+        // Asymmetric drag path (solid terracotta)
+        ctx.strokeStyle = '#B85642'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        dragCache.pts.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(sx(pt.x), sy(pt.y)); else ctx.lineTo(sx(pt.x), sy(pt.y));
+        });
+        ctx.stroke();
+
+        // Apex vertical line on drag curve to highlight asymmetry (xUp > xDown!)
+        ctx.strokeStyle = 'rgba(184, 86, 66, 0.35)'; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(sx(dragCache.xApex), sy(dragCache.yMax)); ctx.lineTo(sx(dragCache.xApex), sy(0)); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Moving balls
+        const frac = Math.min(1, airSt.t / 0.80);
+        const tSim = frac * T0;
+        const bx0 = sx(ux * tSim), by0 = sy(Math.max(0, uy * tSim - 0.5 * G * tSim * tSim));
+        ctx.fillStyle = '#476885'; ctx.beginPath(); ctx.arc(bx0, by0, 5.5, 0, Math.PI * 2); ctx.fill();
+
+        const idxD = Math.min(dragCache.pts.length - 1, Math.floor((tSim / dragCache.T) * (dragCache.pts.length - 1)));
+        const pD = dragCache.pts[idxD];
+        ctx.fillStyle = '#B85642'; ctx.beginPath(); ctx.arc(sx(pD.x), sy(pD.y), 6, 0, Math.PI * 2); ctx.fill();
+
+        // Fixed top legend & bottom caption
+        ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif';
+        ctx.fillStyle = '#476885'; ctx.textAlign = 'left'; ctx.fillText('--- Ideal Parabola (Symmetric)', 16, 18);
+        ctx.fillStyle = '#B85642'; ctx.textAlign = 'right'; ctx.fillText('— With Air Resistance (Asymmetric: Steep Descent)', w - 16, 18);
+        ctx.fillStyle = '#3A3530'; ctx.textAlign = 'center';
+        ctx.fillText('Notice the dashed vertical apex line: ascent distance > descent distance because drag slows vx!', w / 2, h - 8);
+      }
+
+
+      // Ex 8.3: Velocity at a Particular Time (t = 1.00 s vs t = 2.50 s or calm animation)
+      const ex83VelCanvas = document.getElementById('ex83VelCanvas');
+      const ex83vT1Btn = document.getElementById('ex83vT1Btn');
+      const ex83vT2Btn = document.getElementById('ex83vT2Btn');
+      const ex83vPlayBtn = document.getElementById('ex83vPlayBtn');
+      const ex83vSt = { t: 1.00, anim: false };
+      const EX83V_TMAX = (2 * 15.0) / G;
+
+      function syncEx83vBtns() {
+        ex83vT1Btn.classList.toggle('accent-active', !ex83vSt.anim && Math.abs(ex83vSt.t - 1.00) < 0.05);
+        ex83vT2Btn.classList.toggle('accent-active', !ex83vSt.anim && Math.abs(ex83vSt.t - 2.50) < 0.05);
+        ex83vPlayBtn.classList.toggle('accent-active', ex83vSt.anim);
+        ex83vPlayBtn.textContent = ex83vSt.anim ? 'Pause' : 'Animate';
+      }
+      ex83vT1Btn.addEventListener('click', () => { ex83vSt.anim = false; ex83vSt.t = 1.00; syncEx83vBtns(); drawEx83Vel(); });
+      ex83vT2Btn.addEventListener('click', () => { ex83vSt.anim = false; ex83vSt.t = 2.50; syncEx83vBtns(); drawEx83Vel(); });
+      ex83vPlayBtn.addEventListener('click', () => { ex83vSt.anim = !ex83vSt.anim; syncEx83vBtns(); });
+
+      function drawEx83Vel() {
+        const { ctx, w, h } = fitCanvas(ex83VelCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const padL = 26, padR = 24, padT = 30, padB = 30;
+        const maxX = 65, maxY = 15;
+        const sx = xv => padL + (xv / maxX) * (w - padL - padR);
+        const sy = yv => (h - padB) - (yv / maxY) * (h - padT - padB);
+
+        // Ground & parabola
+        ctx.strokeStyle = '#857C73'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(14, sy(0)); ctx.lineTo(w - 14, sy(0)); ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(90, 115, 87, 0.35)'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        for (let i = 0; i <= 50; i++) {
+          const ti = (i / 50) * EX83V_TMAX;
+          const x = sx(20.0 * ti), y = sy(Math.max(0, 15.0 * ti - 0.5 * G * ti * ti));
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+
+        const t = ex83vSt.t;
+        const x = 20.0 * t, y = Math.max(0, 15.0 * t - 0.5 * G * t * t);
+        const vx = 20.0, vy = 15.0 - G * t;
+        const spd = Math.hypot(vx, vy);
+        const angDeg = Math.atan2(Math.abs(vy), vx) * 180 / Math.PI;
+        const bx = sx(x), by = sy(y);
+
+        // Velocity component arrows (vx blue, vy terracotta, resultant v sage-green)
+        const vScale = 2.0;
+        drawArrow(ctx, bx, by, bx + vx * vScale, by, '#476885', 2.0);
+        if (Math.abs(vy) > 0.4) drawArrow(ctx, bx, by, bx, by - vy * vScale, '#B85642', 2.0);
+        drawArrow(ctx, bx, by, bx + vx * vScale, by - vy * vScale, '#5A7357', 2.6);
+
+        ctx.fillStyle = '#3A3530';
+        ctx.beginPath(); ctx.arc(bx, by, 5.5, 0, Math.PI * 2); ctx.fill();
+
+        // Fixed top readout & bottom caption (never moves!)
+        ctx.font = '600 9.8px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#3A3530'; ctx.fillText(`t = ${t.toFixed(2)} s`, 14, 17);
+        ctx.fillStyle = '#476885'; ctx.fillText(`vx = +20.0`, 92, 17);
+        ctx.fillStyle = '#B85642'; ctx.fillText(`vy = ${vy >= 0 ? '+' : ''}${vy.toFixed(2)} m/s`, 176, 17);
+
+        ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#5A7357';
+        ctx.fillText(`Resultant v = ${spd.toFixed(1)} m/s at ${angDeg.toFixed(1)}° ${vy >= 0 ? 'above' : 'below'} horizontal`, w / 2, h - 8);
+      }
+      drawEx83Vel();
+
+      function loopCalmAnims() {
+        if (!ex81St.paused) ex81St.t = (ex81St.t + 0.0026) % 1;
+        if (!ex83St.paused) ex83St.t = (ex83St.t + 0.0024) % 1;
+        if (!enSt.paused)   enSt.t   = (enSt.t   + 0.0024) % 1;
+        if (!airSt.paused)  airSt.t  = (airSt.t  + 0.0024) % 1;
+        if (ex83vSt.anim) { ex83vSt.t = (ex83vSt.t + 0.008) % EX83V_TMAX; drawEx83Vel(); }
+        drawAir();
+        drawEx81();
+        drawEx83();
+        drawEnProj();
+        requestAnimationFrame(loopCalmAnims);
+      }
+      requestAnimationFrame(loopCalmAnims);
+
+      /* 5. MISCONCEPTION BUSTERS & PROGRESSIVE WORKED EXAMPLES */
+      function wireMyth(btnGroupId, revealId) {
+        const group = document.getElementById(btnGroupId);
+        const reveal = document.getElementById(revealId);
+        if (!group || !reveal) return;
+        group.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('button').forEach(b => b.classList.remove('picked-right', 'picked-trap'));
+            btn.classList.add(btn.dataset.ans === 'right' ? 'picked-right' : 'picked-trap');
+            reveal.classList.remove('hidden');
+          });
+        });
+      }
+      wireMyth('myth81Btns', 'myth81Reveal');
+      wireMyth('myth82Btns', 'myth82Reveal');
+      wireMyth('myth83Btns', 'myth83Reveal');
+      wireMyth('myth83NewBtns', 'myth83NewReveal');
+      wireMyth('myth84Btns', 'myth84Reveal');
+      wireMyth('myth85Btns', 'myth85Reveal');
+
+      document.querySelectorAll('[data-example]').forEach(box => {
+        const steps = Array.from(box.querySelectorAll('.step-item'));
+        const hint = box.querySelector('.ex-hint');
+        let shown = 0;
+        function sync() {
+          steps.forEach((s, idx) => s.classList.toggle('step-hidden', idx >= shown));
+          if (hint) hint.classList.toggle('hidden', shown > 0);
+        }
+        sync();
+        box.querySelector('.ex-next')?.addEventListener('click', () => { if (shown < steps.length) shown++; sync(); });
+        box.querySelector('.ex-all')?.addEventListener('click', () => { shown = steps.length; sync(); });
+        box.querySelector('.ex-reset')?.addEventListener('click', () => { shown = 0; sync(); });
+      });
+
+      window.addEventListener('resize', () => { drawStrob(); drawProj(); drawMh(); });
+    })();
+  </script>
+</body>
+</html>

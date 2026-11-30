@@ -276,7 +276,7 @@
       padding-top: 3.75rem !important;
       padding-bottom: 3.75rem !important;
     }
-    article .max-w-3xl { max-width: 66ch; }
+    
 
     .hairline-t { border-top: 1px solid var(--hairline) !important; }
     .hairline-b { border-bottom: 1px solid var(--hairline) !important; }
@@ -349,6 +349,165 @@
       background-color: #FDFBF7 !important;
     }
 
+  
+    /* Full-width responsive layout (classroom projector & wide-screen friendly) */
+    header > div, main {
+      max-width: 1440px !important;
+      width: 100% !important;
+      padding-left: clamp(1.25rem, 3vw, 3.25rem) !important;
+      padding-right: clamp(1.25rem, 3vw, 3.25rem) !important;
+    }
+    article .max-w-3xl,
+    main .max-w-3xl,
+    main .max-w-2xl {
+      max-width: 100% !important;
+    }
+    figure svg, div > svg:not(.sqrt-svg) {
+      max-height: 460px !important;
+      width: 100% !important;
+      height: auto !important;
+    }
+
+  
+    /* Interactive Misconception Buster (Terracotta-Washi accent) */
+    .zone-myth {
+      background-color: #FBF4F0;
+      border: 1px solid #EBD7CE;
+      border-left: 3.5px solid #B85642;
+      border-radius: 0 14px 14px 0;
+      padding: 1.45rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-myth { padding: 1.7rem 2.05rem; } }
+    .myth-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #DFC8BE;
+      border-radius: 8px;
+      background: #FFFDF9;
+      color: #3A3530;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .myth-btn:hover { border-color: #B85642; background: #F7ECE6; }
+    .myth-btn.picked-right { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .myth-btn.picked-trap { border-color: #B85642; background: #F8E5DF; color: #8B3B2B; }
+
+  
+    .sec-bridge {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      background: #F4EFE6;
+      border-left: 2.5px solid #5A7357;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #4E4740;
+    }
+  
+    /* === UNIFIED IPAD & SMARTPHONE RESPONSIVE ERGONOMICS === */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, .ctrl-btn, .myth-btn, .nav-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+    header nav, .overflow-x-auto, .math-display, .math-display-key {
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Safe-area support for iPhone/iPad landscape notches & home bar */
+    header > div, main {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    main {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    /* Touch-friendly range sliders & buttons on iPad & phones */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 6px;
+        margin: 0.35rem 0;
+        touch-action: pan-y;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.9rem;
+      }
+      .myth-btn {
+        min-height: 44px;
+        padding: 0.7rem 0.95rem;
+      }
+      .nav-pill {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+    }
+    /* iPad portrait: keep stacked Worked Example diagrams compact so steps stay in view */
+    @media (max-width: 1023px) {
+      .zone-example svg {
+        max-height: 260px;
+      }
+    }
+    /* Smartphone (<= 640px): clean breathing room, scrollable wide math without left clipping */
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+        line-height: 1.78;
+      }
+      .zone-lab, .zone-example, .zone-quiz, .zone-myth {
+        padding: 1rem 0.95rem;
+        border-radius: 10px;
+      }
+      .math-display, .math-display-key {
+        padding: 0.85rem 0.9rem;
+        align-items: flex-start;
+      }
+      .math-display .math-eq, .math-display-key .math-eq {
+        font-size: 1.02rem;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+      .math-align {
+        font-size: 1.0rem;
+        column-gap: 0.4rem;
+        row-gap: 0.58rem;
+        margin: 0 auto;
+      }
+      .sec-bridge {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.86rem;
+      }
+      header .h-14 {
+        height: auto;
+        min-height: 3.25rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+    }
+  
+    /* === UNIFIED DIAGRAM FONT & WORKED-EXAMPLE SCALE === */
+    svg text {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    .zone-example svg {
+      max-height: 195px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
   </style>
 </head>
 <body>
@@ -394,13 +553,6 @@
       <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
         When ice melts or water boils, energy flows in continuously—yet the thermometer refuses to budge. In this chapter, you will discover where that "hidden" energy goes at the molecular level, compare boiling with evaporation, apply <span class="math-var">Q</span> = <span class="math-var">ml</span> alongside <span class="math-var">Q</span> = <span class="math-var">mc</span>&Delta;<span class="math-var">T</span>, and master how to test whether warm water has enough energy to melt all the ice.
       </p>
-      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
-        <span>3 Interactive Simulations</span>
-        <span>·</span>
-        <span>3 Step-by-Step Worked Examples</span>
-        <span>·</span>
-        <span>Instant Concept Checks</span>
-      </div>
           <div data-bridge="from" class="mt-6 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700 max-w-2xl">
         <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Connecting from Chapter 4</span>
         In <a href="heat-ch4-heat-capacity.html" class="font-medium text-teal-700 hover:underline">Chapter 4</a>, heat raised molecular kinetic energy and temperature (Q = mcΔT). Here we study what happens during a change of state, when energy alters molecular potential energy (revisiting <a href="heat-ch2-internal-energy.html" class="font-medium text-teal-700 hover:underline">Chapter 2</a>) at constant temperature.
@@ -469,7 +621,7 @@
           <strong>Why temperature stays constant during melting or boiling:</strong> When a substance changes from solid to liquid (or liquid to gas), the supplied energy does <em>not</em> increase the <strong>average molecular kinetic energy (KE)</strong>—so temperature remains constant. Instead, the energy goes entirely into <strong>overcoming intermolecular attractive forces</strong> to pull molecules farther apart, increasing their <strong>average molecular potential energy (PE)</strong>.
         </p>
         <figure data-visual-aid="ch5-phase-transitions" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
-          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Changes of State & Latent Heat (Constant Temperature)</div>
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Changes of State & Latent Heat (Constant Temperature)</div>
           <svg viewBox="0 0 680 185" class="w-full h-auto max-h-[205px]" role="img" aria-label="Four phase transitions between solid, liquid, and gas showing latent heat absorbed and released">
       <!-- Top Arrows: Absorbing Latent Heat -->
       <path d="M 150 56 Q 230 22 308 56" fill="none" stroke="#B85642" stroke-width="2.2"/>
@@ -612,12 +764,31 @@
         </div>
         <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
       </div>
+    
+      <!-- INTERACTIVE MISCONCEPTION BUSTER -->
+      <div class="mt-8 zone-myth" data-myth="m-ch5-1">
+        <span class="text-xs font-semibold uppercase tracking-widest text-red-600">Misconception Buster 5.1 · Test Your Intuition</span>
+        <p class="text-slate-900 font-medium text-[15.5px] mt-1.5 mb-3.5">
+          100 °C steam and 100 °C boiling water have the exact same temperature. Do they cause equally severe scalds on skin?
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" class="myth-btn" data-guess="true">Sounds True to Me</button>
+          <button type="button" class="myth-btn" data-guess="myth">Wait — That's a Myth!</button>
+        </div>
+        <div class="myth-reveal hidden mt-4 pt-3.5 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <span class="myth-verdict"></span>100 °C steam causes much worse burns! Before even cooling down, every kilogram of steam releases an enormous 2.26 &times; 10<sup>6</sup> J of specific latent heat of vaporisation as it condenses into 100 °C water on your skin.
+        </div>
+      </div>
     </article>
 
     <!-- ========================================================= -->
     <!-- SECTION 5.2: BOILING VS EVAPORATION & FACTORS (Points 3–5) -->
     <!-- ========================================================= -->
     <article id="sec-5-2" class="py-12 hairline-b scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 5.1 to 5.2:</strong> During boiling, a liquid turns into gas at a fixed temperature when heated vigorously. Yet a puddle dries up on a cool day without ever boiling—how does <strong>evaporation</strong> differ from boiling at the molecular level?
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 5.2</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -663,44 +834,21 @@
         <p class="pl-4 border-l-2 border-slate-900 text-slate-900">
           <strong>Molecular explanation of evaporative cooling:</strong> Molecules in a liquid move at a wide range of speeds. The <strong>fastest-moving molecules</strong> (highest KE) near the surface have enough energy to break free from intermolecular attractions and escape into the air. Because the most energetic molecules leave, the <strong>average molecular KE</strong> of the remaining liquid decreases—so the liquid cools down!
         </p>
-        <figure data-visual-aid="ch5-evap-vs-boil" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
-          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Evaporation (Surface Only) vs. Boiling (Throughout Liquid)</div>
-          <svg viewBox="0 0 680 198" class="w-full h-auto max-h-[215px]" role="img" aria-label="Side by side comparison of surface evaporation versus boiling with bubbles throughout the liquid">
-      <!-- Left: Evaporation -->
-      <text x="165" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#476885">Evaporation (Any Temperature Below Boiling)</text>
-      <path d="M 88 54 L 88 152 L 242 152 L 242 54" fill="none" stroke="#6B635A" stroke-width="1.8"/>
-      <rect x="90" y="88" width="150" height="62" fill="rgba(71,104,133,0.14)"/>
-      <!-- Fast surface molecules escaping -->
-      <circle cx="128" cy="72" r="4.5" fill="#B85642"/>
-      <path d="M 128 66 L 128 42" stroke="#B85642" stroke-width="1.6"/>
-      <polygon points="128,36 124,44 132,44" fill="#B85642"/>
-      <circle cx="196" cy="74" r="4.5" fill="#B85642"/>
-      <path d="M 196 68 L 204 44" stroke="#B85642" stroke-width="1.6"/>
-      <polygon points="206,38 199,45 207,47" fill="#B85642"/>
-      <!-- Slower remaining molecules -->
-      <circle cx="122" cy="122" r="4" fill="#476885"/><circle cx="164" cy="118" r="4" fill="#476885"/><circle cx="204" cy="126" r="4" fill="#476885"/>
-      <text x="165" y="172" text-anchor="middle" font-size="10" fill="#4E4740">Only fastest surface molecules escape</text>
-      <text x="165" y="187" text-anchor="middle" font-size="9.5" fill="#476885" font-weight="600">No bubbles · Causes cooling effect</text>
-
-      <!-- Divider -->
-      <line x1="340" y1="16" x2="340" y2="188" stroke="#E6DFD3" stroke-width="1.4"/>
-
-      <!-- Right: Boiling -->
-      <text x="515" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B85642">Boiling (Fixed Boiling Point Only)</text>
-      <path d="M 438 54 L 438 152 L 592 152 L 592 54" fill="none" stroke="#6B635A" stroke-width="1.8"/>
-      <rect x="440" y="88" width="150" height="62" fill="rgba(184,86,66,0.14)"/>
-      <!-- Vapour bubbles rising throughout liquid -->
-      <circle cx="478" cy="134" r="5" fill="#FFFDF9" stroke="#B85642" stroke-width="1.4"/>
-      <circle cx="516" cy="116" r="7" fill="#FFFDF9" stroke="#B85642" stroke-width="1.4"/>
-      <circle cx="554" cy="130" r="5.5" fill="#FFFDF9" stroke="#B85642" stroke-width="1.4"/>
-      <circle cx="496" cy="98" r="8" fill="#FFFDF9" stroke="#B85642" stroke-width="1.4"/>
-      <circle cx="542" cy="96" r="7" fill="#FFFDF9" stroke="#B85642" stroke-width="1.4"/>
-      <!-- Steam escaping -->
-      <path d="M 496 80 L 496 48 M 542 80 L 542 48" stroke="#B85642" stroke-width="1.6" stroke-dasharray="3 2"/>
-      <text x="515" y="172" text-anchor="middle" font-size="10" fill="#4E4740">Vapour bubbles form throughout the liquid</text>
-      <text x="515" y="187" text-anchor="middle" font-size="9.5" fill="#B85642" font-weight="600">Vigorous · Requires continuous heat supply</text>
-    </svg>
-        </figure>
+        <div class="my-6 zone-lab">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Dynamic Animation</span>
+              <h3 class="text-base sm:text-lg font-semibold text-slate-900">Evaporation (Surface Only) vs. Boiling (Throughout Liquid)</h3>
+            </div>
+            <span class="text-xs font-mono-num font-semibold text-teal-700">Live Molecular View</span>
+          </div>
+          <div class="w-full hairline-t hairline-b">
+            <canvas id="evapBoilCanvas" class="h-[235px] sm:h-[255px]"></canvas>
+          </div>
+          <p class="pt-2.5 text-xs sm:text-sm text-slate-600 text-center">
+            <strong>Left:</strong> Only fast surface molecules escape during evaporation (occurs at any temperature, no bubbles). &nbsp;|&nbsp; <strong>Right:</strong> Vapour bubbles form throughout the entire liquid during boiling at 100&deg;C.
+          </p>
+        </div>
 
         <h3 class="text-lg font-semibold text-slate-900 pt-2">Factors Affecting the Rate of Evaporation</h3>
         <ul class="list-disc pl-5 space-y-1.5">
@@ -768,12 +916,31 @@
         </div>
         <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
       </div>
+    
+      <!-- INTERACTIVE MISCONCEPTION BUSTER -->
+      <div class="mt-8 zone-myth" data-myth="m-ch5-2">
+        <span class="text-xs font-semibold uppercase tracking-widest text-red-600">Misconception Buster 5.2 · Test Your Intuition</span>
+        <p class="text-slate-900 font-medium text-[15.5px] mt-1.5 mb-3.5">
+          Can liquid water only turn into water vapour when it is heated to 100 °C?
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" class="myth-btn" data-guess="true">Sounds True to Me</button>
+          <button type="button" class="myth-btn" data-guess="myth">Wait — That's a Myth!</button>
+        </div>
+        <div class="myth-reveal hidden mt-4 pt-3.5 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <span class="myth-verdict"></span>Boiling occurs at 100 °C throughout the liquid, but <strong>evaporation</strong> happens at <em>any</em> temperature below the boiling point as the fastest surface molecules escape into the air.
+        </div>
+      </div>
     </article>
 
     <!-- ========================================================= -->
     <!-- SECTION 5.3: LATENT HEAT & SPECIFIC LATENT HEAT FORMULAS (Points 6–7) -->
     <!-- ========================================================= -->
     <article id="sec-5-3" class="py-12 hairline-b scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 5.2 to 5.3:</strong> Now that we understand why temperature stays constant during a phase change (energy goes into molecular PE rather than KE), let's quantify that hidden energy using <strong>specific latent heat</strong> (<span class="math-var">Q</span> = <span class="math-var">ml</span>).
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 5.3</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -845,7 +1012,9 @@
           <br />(b) completely boil away <span class="font-mono-num">0.30 kg</span> of water at <span class="font-mono-num">100 °C</span> into steam at <span class="font-mono-num">100 °C</span>.
         </p>
         <!-- Visual Aid SVG 5.1 -->
-        <div class="mb-4 bg-white rounded-lg border border-amber-200/70 p-3">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class=" bg-white rounded-lg border border-amber-200/70 p-3">
           <svg viewBox="0 0 600 92" class="w-full h-auto max-h-[96px]" role="img" aria-label="Comparison of latent heat of fusion vs vaporisation for 0.30 kg of water">
             <text x="10" y="18" font-size="11" font-weight="600" fill="#6B635A">Visual Scale · Energy Needed for 0.30 kg of Water</text>
             <text x="10" y="45" font-size="11" fill="#3A3530">Melting at 0 °C (fusion)</text>
@@ -856,7 +1025,9 @@
             <text x="528" y="74" font-size="11" font-weight="600" fill="#B85642" font-family="JetBrains Mono, monospace">678 kJ</text>
           </svg>
         </div>
-        <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
           <div class="step-item step-hidden" data-step="1">
             <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Part (a): Melting ice (use <span class="math-var">l</span><sub>f</sub>)</div>
             <p class="mt-0.5 font-mono-num"><span class="math-var">Q</span> = <span class="math-var">m</span><span class="math-var">l</span><sub>f</sub> = 0.30 &times; (3.34 &times; 10<sup>5</sup>) = <strong class="text-teal-700">1.002 &times; 10<sup>5</sup> J</strong> (100.2 kJ)</p>
@@ -867,6 +1038,8 @@
           </div>
         </div>
         <p class="ex-hint text-xs text-slate-500 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+          </div>
+        </div>
       </div>
     </article>
 
@@ -874,6 +1047,10 @@
     <!-- SECTION 5.4: ADVANCED MULTI-STAGE & PARTIAL MELTING (Points 8–9) -->
     <!-- ========================================================= -->
     <article id="sec-5-4" class="py-12 scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 5.3 to 5.4:</strong> Real HKDSE problems often combine temperature changes (<span class="math-var">mc</span>&Delta;<span class="math-var">T</span>) and phase changes (<span class="math-var">ml</span>) in the same question—and sometimes there isn't enough energy to melt all the ice!
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 5.4 · Advanced Applications</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -903,7 +1080,9 @@
           <br /><span class="text-xs text-slate-500 font-mono-num">(Given: c<sub>ice</sub> = 2100 J kg<sup>&minus;1</sup> °C<sup>&minus;1</sup>, l<sub>f</sub> = 3.34 &times; 10<sup>5</sup> J kg<sup>&minus;1</sup>, c<sub>w</sub> = 4200 J kg<sup>&minus;1</sup> °C<sup>&minus;1</sup>)</span>
         </p>
         <!-- Visual Aid SVG 5.2 -->
-        <div class="mb-4 bg-white rounded-lg border border-amber-200/70 p-3">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class=" bg-white rounded-lg border border-amber-200/70 p-3">
           <svg viewBox="0 0 640 120" class="w-full h-auto max-h-[124px]" role="img" aria-label="Three-stage energy path from -10 C ice to 40 C water">
             <text x="10" y="16" font-size="11" font-weight="600" fill="#6B635A">3-Stage Energy Roadmap (0.50 kg)</text>
             <rect x="10" y="34" width="118" height="44" rx="6" fill="#EFF6FF" stroke="#93C5FD" />
@@ -936,7 +1115,9 @@
             <text x="320" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#3A3530">Total Energy = 10.5 + 167.0 + 84.0 = 261.5 kJ</text>
           </svg>
         </div>
-        <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
           <div class="step-item step-hidden" data-step="1">
             <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Stage 1 · Warm ice from &minus;10 °C to 0 °C (<span class="math-var">mc</span><sub>ice</sub>&Delta;<span class="math-var">T</span>)</div>
             <p class="mt-0.5 font-mono-num"><span class="math-var">Q</span><sub>1</sub> = 0.50 &times; 2100 &times; [0 &minus; (&minus;10)] = 10 500 J</p>
@@ -955,6 +1136,8 @@
           </div>
         </div>
         <p class="ex-hint text-xs text-slate-500 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+          </div>
+        </div>
       </div>
 
       <!-- PARTIAL MELTING CONCEPT (Point 9) -->
@@ -1051,7 +1234,9 @@
           <span class="font-mono-num">0.25 kg</span> of ice at <span class="font-mono-num">0 °C</span> is added to <span class="font-mono-num">0.40 kg</span> of water at <span class="font-mono-num">30 °C</span> in an insulated container. Find the final temperature and the mass of ice remaining (if any).
         </p>
         <!-- Visual Aid SVG 5.3 -->
-        <div class="mb-4 bg-white rounded-lg border border-amber-200/70 p-3">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mt-3">
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class=" bg-white rounded-lg border border-amber-200/70 p-3">
           <svg viewBox="0 0 640 108" class="w-full h-auto max-h-[112px]" role="img" aria-label="Partial melting energy budget diagram showing 50.4 kJ available vs 83.5 kJ required">
             <text x="10" y="16" font-size="11" font-weight="600" fill="#6B635A">Energy Budget Check Diagram</text>
             <rect x="10" y="28" width="185" height="52" rx="6" fill="#FEF2F2" stroke="#FCA5A5" />
@@ -1075,7 +1260,9 @@
             <text x="320" y="99" text-anchor="middle" font-size="10.5" fill="#857C73">50.4 kJ &lt; 83.5 kJ → Water runs out of energy before all ice can melt</text>
           </svg>
         </div>
-        <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
+          </div>
+          <div class="lg:col-span-7 min-w-0">
+            <div class="space-y-3 text-sm text-slate-700 pl-4 border-l border-amber-300">
           <div class="step-item step-hidden" data-step="1">
             <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1 · Energy budget check: <span class="math-var">Q</span><sub>avail</sub> vs. <span class="math-var">Q</span><sub>need</sub></div>
             <p class="mt-0.5 font-mono-num"><span class="math-var">Q</span><sub>avail</sub> = <span class="math-var">m</span><sub>w</sub><span class="math-var">c</span><sub>w</sub>(30 &minus; 0) = 0.40 &times; 4200 &times; 30 = 50 400 J</p>
@@ -1092,6 +1279,8 @@
           </div>
         </div>
         <p class="ex-hint text-xs text-slate-500 mt-3">Click <strong>Next Step</strong> to reveal the solution line by line.</p>
+          </div>
+        </div>
       </div>
 
       <!-- QUICK CONCEPT CHECK 5.3 -->
@@ -1804,6 +1993,107 @@
       requestAnimationFrame(tick);
 
       window.addEventListener('resize', drawIceBudget);
+    
+      /* Interactive Misconception Buster Handler */
+      document.querySelectorAll('[data-myth]').forEach(card => {
+        const btns = Array.from(card.querySelectorAll('.myth-btn'));
+        const reveal = card.querySelector('.myth-reveal');
+        const verdict = card.querySelector('.myth-verdict');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('picked-right', 'picked-trap'));
+            const isMythBtn = btn.dataset.guess === 'myth';
+            btn.classList.add(isMythBtn ? 'picked-right' : 'picked-trap');
+            if (verdict) {
+              verdict.innerHTML = isMythBtn
+                ? '<strong style="color:#5A7357">Sharp instinct — it is a myth!</strong> '
+                : '<strong style="color:#B85642">Good guess — that is the exact trap most students fall into!</strong> ';
+            }
+            if (reveal) reveal.classList.remove('hidden');
+          });
+        });
+      });
+
+    
+      /* ANIMATED EVAPORATION VS BOILING MOLECULAR COMPARISON */
+      (function () {
+        const canvas = document.getElementById('evapBoilCanvas');
+        if (!canvas) return;
+        const evapEsc = Array.from({ length: 7 }, (_, i) => ({ x: 0.15 + Math.random() * 0.7, y: Math.random(), vy: 0.004 + Math.random() * 0.004 }));
+        const bubbles = Array.from({ length: 18 }, () => ({ x: 0.1 + Math.random() * 0.8, y: Math.random(), r: 2.5 + Math.random() * 4, vy: 0.007 + Math.random() * 0.007 }));
+        const steam = Array.from({ length: 14 }, () => ({ x: 0.12 + Math.random() * 0.76, y: Math.random(), vy: 0.008 + Math.random() * 0.006 }));
+
+        function render() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = canvas.clientWidth || 640, h = canvas.clientHeight || 245;
+          if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+            canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+          }
+          const ctx = canvas.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+
+          const mid = w / 2;
+          ctx.strokeStyle = '#E6DFD3'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(mid, 14); ctx.lineTo(mid, h - 14); ctx.stroke();
+
+          const bW = Math.min(mid * 0.66, 210), bH = h * 0.44;
+          const surfY = h * 0.44;
+
+          // --- LEFT: EVAPORATION ---
+          const lx = mid * 0.5 - bW / 2;
+          ctx.fillStyle = '#476885'; ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Evaporation (e.g. 25°C · Surface Only)', mid * 0.5, 22);
+          ctx.fillStyle = '#DCE8F0'; ctx.fillRect(lx, surfY, bW, bH);
+          ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(lx, surfY - 14); ctx.lineTo(lx, surfY + bH); ctx.lineTo(lx + bW, surfY + bH); ctx.lineTo(lx + bW, surfY - 14); ctx.stroke();
+
+          // Escaping fast surface molecules
+          evapEsc.forEach(p => {
+            p.y += p.vy;
+            if (p.y > 1) { p.y = 0; p.x = 0.12 + Math.random() * 0.76; }
+            const px = lx + p.x * bW, py = surfY - p.y * (surfY - 34);
+            ctx.fillStyle = `rgba(184, 86, 66, ${(1 - p.y * 0.75).toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(px, py, 3.6, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.fillStyle = '#6B635A'; ctx.font = '10px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('Gentle · Causes cooling (no heater needed)', mid * 0.5, h - 10);
+
+          // --- RIGHT: BOILING ---
+          const rx = mid + mid * 0.5 - bW / 2;
+          ctx.fillStyle = '#B85642'; ctx.font = '600 11px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Boiling (100°C · Throughout Liquid)', mid + mid * 0.5, 22);
+          ctx.fillStyle = '#D3E3EE'; ctx.fillRect(rx, surfY, bW, bH);
+          ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(rx, surfY - 14); ctx.lineTo(rx, surfY + bH); ctx.lineTo(rx + bW, surfY + bH); ctx.lineTo(rx + bW, surfY - 14); ctx.stroke();
+          // Heat source bar underneath
+          ctx.fillStyle = '#B85642'; ctx.fillRect(rx + 18, surfY + bH + 4, bW - 36, 5);
+
+          // Rising bubbles throughout liquid
+          bubbles.forEach(b => {
+            b.y += b.vy;
+            if (b.y > 1) { b.y = 0; b.x = 0.1 + Math.random() * 0.8; }
+            const bx = rx + b.x * bW, by = (surfY + bH - 6) - b.y * (bH - 10);
+            const curR = b.r * (0.65 + 0.55 * b.y);
+            ctx.strokeStyle = '#476885'; ctx.fillStyle = 'rgba(255,253,249,0.75)'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.arc(bx, by, curR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          });
+          // Rapidly escaping steam molecules
+          steam.forEach(p => {
+            p.y += p.vy;
+            if (p.y > 1) { p.y = 0; p.x = 0.1 + Math.random() * 0.8; }
+            const px = rx + p.x * bW, py = surfY - p.y * (surfY - 34);
+            ctx.fillStyle = `rgba(184, 86, 66, ${(1 - p.y * 0.7).toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.fillStyle = '#B85642'; ctx.font = '10px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('Vigorous · Continuous heat supply', mid + mid * 0.5, h - 10);
+
+          requestAnimationFrame(render);
+        }
+        render();
+      })();
+
     })();
   </script>
 </body>

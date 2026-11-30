@@ -285,7 +285,7 @@
       padding-top: 3.75rem !important;
       padding-bottom: 3.75rem !important;
     }
-    article .max-w-3xl { max-width: 66ch; }
+    
 
     .hairline-t { border-top: 1px solid var(--hairline) !important; }
     .hairline-b { border-bottom: 1px solid var(--hairline) !important; }
@@ -358,6 +358,165 @@
       background-color: #FDFBF7 !important;
     }
 
+  
+    /* Full-width responsive layout (classroom projector & wide-screen friendly) */
+    header > div, main {
+      max-width: 1440px !important;
+      width: 100% !important;
+      padding-left: clamp(1.25rem, 3vw, 3.25rem) !important;
+      padding-right: clamp(1.25rem, 3vw, 3.25rem) !important;
+    }
+    article .max-w-3xl,
+    main .max-w-3xl,
+    main .max-w-2xl {
+      max-width: 100% !important;
+    }
+    figure svg, div > svg:not(.sqrt-svg) {
+      max-height: 460px !important;
+      width: 100% !important;
+      height: auto !important;
+    }
+
+  
+    /* Interactive Misconception Buster (Terracotta-Washi accent) */
+    .zone-myth {
+      background-color: #FBF4F0;
+      border: 1px solid #EBD7CE;
+      border-left: 3.5px solid #B85642;
+      border-radius: 0 14px 14px 0;
+      padding: 1.45rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-myth { padding: 1.7rem 2.05rem; } }
+    .myth-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #DFC8BE;
+      border-radius: 8px;
+      background: #FFFDF9;
+      color: #3A3530;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .myth-btn:hover { border-color: #B85642; background: #F7ECE6; }
+    .myth-btn.picked-right { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .myth-btn.picked-trap { border-color: #B85642; background: #F8E5DF; color: #8B3B2B; }
+
+  
+    .sec-bridge {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      background: #F4EFE6;
+      border-left: 2.5px solid #5A7357;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #4E4740;
+    }
+  
+    /* === UNIFIED IPAD & SMARTPHONE RESPONSIVE ERGONOMICS === */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, .ctrl-btn, .myth-btn, .nav-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+    header nav, .overflow-x-auto, .math-display, .math-display-key {
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Safe-area support for iPhone/iPad landscape notches & home bar */
+    header > div, main {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    main {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    /* Touch-friendly range sliders & buttons on iPad & phones */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 6px;
+        margin: 0.35rem 0;
+        touch-action: pan-y;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.9rem;
+      }
+      .myth-btn {
+        min-height: 44px;
+        padding: 0.7rem 0.95rem;
+      }
+      .nav-pill {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+    }
+    /* iPad portrait: keep stacked Worked Example diagrams compact so steps stay in view */
+    @media (max-width: 1023px) {
+      .zone-example svg {
+        max-height: 260px;
+      }
+    }
+    /* Smartphone (<= 640px): clean breathing room, scrollable wide math without left clipping */
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+        line-height: 1.78;
+      }
+      .zone-lab, .zone-example, .zone-quiz, .zone-myth {
+        padding: 1rem 0.95rem;
+        border-radius: 10px;
+      }
+      .math-display, .math-display-key {
+        padding: 0.85rem 0.9rem;
+        align-items: flex-start;
+      }
+      .math-display .math-eq, .math-display-key .math-eq {
+        font-size: 1.02rem;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+      .math-align {
+        font-size: 1.0rem;
+        column-gap: 0.4rem;
+        row-gap: 0.58rem;
+        margin: 0 auto;
+      }
+      .sec-bridge {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.86rem;
+      }
+      header .h-14 {
+        height: auto;
+        min-height: 3.25rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+    }
+  
+    /* === UNIFIED DIAGRAM FONT & WORKED-EXAMPLE SCALE === */
+    svg text {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    .zone-example svg {
+      max-height: 195px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
   </style>
 </head>
 <body>
@@ -403,13 +562,6 @@
       <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
         Why does a metal pan heat up in seconds while a pot of water on the same stove takes minutes? In this chapter, you will quantify how much energy is needed to change temperature, explore why water's unusually high specific heat capacity shapes our climate and technology, calculate final temperatures of multi-object mixtures, and analyse real-world energy loss.
       </p>
-      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
-        <span>3 Interactive Simulations</span>
-        <span>·</span>
-        <span>Step-by-Step Worked Examples (2- &amp; 3-Object Mixtures)</span>
-        <span>·</span>
-        <span>Instant Concept Checks</span>
-      </div>
           <div data-bridge="from" class="mt-6 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700 max-w-2xl">
         <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Connecting from Chapter 3</span>
         In <a href="heat-ch3-heat-transfer.html" class="font-medium text-teal-700 hover:underline">Chapter 3</a>, we saw how conduction, convection, and radiation transfer heat—and why polystyrene cups, lids, and cotton wool minimise heat loss to the surroundings. Now we calculate the exact temperature change produced by that heat transfer.
@@ -458,7 +610,7 @@
           <strong>Thermal inertia:</strong> A substance with a <strong>high specific heat capacity</strong> resists temperature change. For the same mass, it absorbs a <strong>large amount of energy</strong> for a small temperature rise (so it <strong>heats up slowly</strong>), and it releases a <strong>large amount of energy</strong> for a small temperature drop (so it <strong>cools down slowly</strong>).
         </p>
         <figure data-visual-aid="ch4-water-high-c" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
-          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Why Water's High Specific Heat Capacity Matters</div>
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Why Water's High Specific Heat Capacity Matters</div>
           <svg viewBox="0 0 680 185" class="w-full h-auto max-h-[205px]" role="img" aria-label="Comparing equal energy input into 1 kg water versus 1 kg aluminium showing water warms much less">
       <text x="340" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3A3530">Same Mass (1 kg) + Same Heat Supplied (+42 000 J)</text>
       <!-- Water Card -->
@@ -549,12 +701,31 @@
         </div>
         <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
       </div>
+    
+      <!-- INTERACTIVE MISCONCEPTION BUSTER -->
+      <div class="mt-8 zone-myth" data-myth="m-ch4-1">
+        <span class="text-xs font-semibold uppercase tracking-widest text-red-600">Misconception Buster 4.1 · Test Your Intuition</span>
+        <p class="text-slate-900 font-medium text-[15.5px] mt-1.5 mb-3.5">
+          If you supply the exact same 10 000 J of heat to 1 kg of water and 1 kg of copper, do both experience the same temperature rise?
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" class="myth-btn" data-guess="true">Sounds True to Me</button>
+          <button type="button" class="myth-btn" data-guess="myth">Wait — That's a Myth!</button>
+        </div>
+        <div class="myth-reveal hidden mt-4 pt-3.5 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <span class="myth-verdict"></span>Copper's specific heat capacity (385 J kg<sup>&minus;1</sup> °C<sup>&minus;1</sup>) is roughly 11 times smaller than water's (4200 J kg<sup>&minus;1</sup> °C<sup>&minus;1</sup>), so copper's temperature shoots up about 11 times more!
+        </div>
+      </div>
     </article>
 
     <!-- ========================================================= -->
     <!-- SECTION 4.2: Q = mcΔT & EXPERIMENT (Point 4) -->
     <!-- ========================================================= -->
     <article id="sec-4-2" class="py-12 hairline-b scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 4.1 to 4.2:</strong> Having seen qualitatively why water heats up much more slowly than metals, let's turn specific heat capacity into the quantitative equation <span class="math-var">Q</span> = <span class="math-var">mc</span>&Delta;<span class="math-var">T</span> and measure <span class="math-var">c</span> in the laboratory.
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 4.2</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -802,6 +973,10 @@
     <!-- SECTION 4.3: ENERGY CONSERVATION IN MIXTURES (Points 5–6) -->
     <!-- ========================================================= -->
     <article id="sec-4-3" class="py-12 hairline-b scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 4.2 to 4.3:</strong> Once we can calculate the energy gained or lost by a single object, what happens when hot and cold objects are mixed together in an insulated container? Energy lost by the hotter bodies equals energy gained by the cooler ones.
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 4.3</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -973,6 +1148,10 @@
     <!-- SECTION 4.4: THEORETICAL VS ACTUAL RESULT & ENERGY LOSS (Point 7) -->
     <!-- ========================================================= -->
     <article id="sec-4-4" class="py-12 scroll-mt-28">
+      
+      <div class="sec-bridge">
+        <strong>From Section 4.3 to 4.4:</strong> Ideal calculations assume zero heat escapes to the surroundings. In a real school laboratory, however, energy loss is unavoidable—so let's learn to predict whether experimental values turn out <em>higher</em> or <em>lower</em> than the true value.
+      </div>
       <div class="mb-6">
         <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 4.4</span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
@@ -1019,7 +1198,7 @@
           <strong>Smart lab trick (pre-cooling):</strong> In the heater experiment, if room temperature is 25 °C and you heat water from 20 °C to 30 °C, heat gained from the room during the first half (20 &rarr; 25 °C) roughly cancels heat lost to the room during the second half (25 &rarr; 30 °C)!
         </p>
         <figure data-visual-aid="ch4-energy-loss-flow" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
-          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Visual Aid · Why Measured Specific Heat Capacity Exceeds the True Value</div>
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Why Measured Specific Heat Capacity Exceeds the True Value</div>
           <svg viewBox="0 0 680 190" class="w-full h-auto max-h-[210px]" role="img" aria-label="Energy flow diagram showing electrical energy supplied splitting into useful heat absorbed and heat lost to surroundings">
       <!-- Heater Input Box -->
       <rect x="26" y="58" width="168" height="72" rx="10" fill="#F5F0E6" stroke="#A6763E" stroke-width="1.8"/>
@@ -1056,6 +1235,21 @@
           <button type="button" class="quiz-opt" data-choice="C">C. The student stirred the water too gently, making ΔT much larger than ideal.</button>
         </div>
         <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    
+      <!-- INTERACTIVE MISCONCEPTION BUSTER -->
+      <div class="mt-8 zone-myth" data-myth="m-ch4-2">
+        <span class="text-xs font-semibold uppercase tracking-widest text-red-600">Misconception Buster 4.2 · Test Your Intuition</span>
+        <p class="text-slate-900 font-medium text-[15.5px] mt-1.5 mb-3.5">
+          In a heating experiment, some energy escapes to the room. Does that make your measured specific heat capacity <em>smaller</em> than the true value?
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" class="myth-btn" data-guess="true">Sounds True to Me</button>
+          <button type="button" class="myth-btn" data-guess="myth">Wait — That's a Myth!</button>
+        </div>
+        <div class="myth-reveal hidden mt-4 pt-3.5 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+          <span class="myth-verdict"></span>Heat loss causes the measured temperature rise ΔT to be <em>smaller</em> than ideal. Because c<sub>exp</sub> = E / (mΔT) divides by a smaller ΔT, your experimental value turns out <strong>larger</strong> than the true value!
+        </div>
       </div>
     </article>
 
@@ -2142,6 +2336,27 @@
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
+    
+      /* Interactive Misconception Buster Handler */
+      document.querySelectorAll('[data-myth]').forEach(card => {
+        const btns = Array.from(card.querySelectorAll('.myth-btn'));
+        const reveal = card.querySelector('.myth-reveal');
+        const verdict = card.querySelector('.myth-verdict');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('picked-right', 'picked-trap'));
+            const isMythBtn = btn.dataset.guess === 'myth';
+            btn.classList.add(isMythBtn ? 'picked-right' : 'picked-trap');
+            if (verdict) {
+              verdict.innerHTML = isMythBtn
+                ? '<strong style="color:#5A7357">Sharp instinct — it is a myth!</strong> '
+                : '<strong style="color:#B85642">Good guess — that is the exact trap most students fall into!</strong> ';
+            }
+            if (reveal) reveal.classList.remove('hidden');
+          });
+        });
+      });
+
     })();
   </script>
 </body>
