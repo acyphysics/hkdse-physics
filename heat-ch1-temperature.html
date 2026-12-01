@@ -1027,7 +1027,15 @@
         </div>
         <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
       </div>
-    </article>
+          <div class="mt-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm text-slate-700">
+        <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">HKDSE Exam Focus &middot; Thermometer Design, Clinical Thermometers &amp; Non-Linear Thermistors</div>
+        <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+          <li><strong>Sensitivity vs. Range &amp; Response Time:</strong> A <strong>narrower capillary bore</strong> and a <strong>larger bulb</strong> increase sensitivity (larger column shift per &deg;C), but for a fixed stem length this <em>reduces the temperature range</em>, and a larger bulb <em>slows down response time</em> (more liquid must be warmed). A thinner glass bulb wall speeds up response.</li>
+          <li><strong>Clinical Mercury Thermometer (35 &deg;C&ndash;42 &deg;C):</strong> Features a tiny <strong>constriction</strong> just above the bulb so the mercury thread breaks on cooling and stays at the maximum body temperature while being read (it must be shaken back down). Never sterilise it in 100 &deg;C boiling water, or the expanding mercury will burst the glass tube!</li>
+          <li><strong>Non-Linear Thermistors:</strong> Unlike mercury, a thermistor's electrical resistance drops <em>non-linearly</em> (curves downward) as temperature rises—so simple straight-line interpolation between 0 &deg;C and 100 &deg;C gives an inaccurate temperature reading.</li>
+        </ul>
+      </div>
+</article>
 
     <!-- ========================================================= -->
     <!-- SECTION 1.4: CALIBRATION OF THERMOMETER -->
@@ -1051,14 +1059,14 @@
         </p>
         <ul class="list-disc pl-5 space-y-2">
           <li>
-            <strong class="text-slate-900 font-semibold">Lower fixed point (Ice point, 0 °C):</strong> The temperature of <em>pure melting ice</em> at normal atmospheric pressure (1 atm). Mark the liquid column length as <span class="math-var">L</span><sub>0</sub>.
+            <strong class="text-slate-900 font-semibold">Lower fixed point (Ice point, 0 °C):</strong> The temperature of <em>pure melting ice</em> at normal atmospheric pressure (1 atm). Mark the liquid column length as <span class="math-var">l</span><sub>0</sub>.
           </li>
           <li>
-            <strong class="text-slate-900 font-semibold">Upper fixed point (Steam point, 100 °C):</strong> The temperature of <em>steam over pure boiling water</em> at normal atmospheric pressure (1 atm). Mark the liquid column length as <span class="math-var">L</span><sub>100</sub>.
+            <strong class="text-slate-900 font-semibold">Upper fixed point (Steam point, 100 °C):</strong> The temperature of <em>steam over pure boiling water</em> at normal atmospheric pressure (1 atm). Mark the liquid column length as <span class="math-var">l</span><sub>100</sub>.
           </li>
         </ul>
         <p>
-          Assuming the liquid column length <span class="math-var">L</span> varies <strong class="text-slate-900 font-semibold">linearly</strong> with temperature <span class="math-var">T</span>, we divide the interval between <span class="math-var">L</span><sub>0</sub> and <span class="math-var">L</span><sub>100</sub> into 100 equal divisions. For any column length <span class="math-var">L<sub>T</sub></span>, the corresponding Celsius temperature is:
+          Assuming the liquid column length <span class="math-var">L</span> varies <strong class="text-slate-900 font-semibold">linearly</strong> with temperature <span class="math-var">T</span>, we divide the interval between <span class="math-var">l</span><sub>0</sub> and <span class="math-var">l</span><sub>100</sub> into 100 equal divisions. For any column length <span class="math-var">l<sub>T</sub></span>, the corresponding Celsius temperature is:
         </p>
         <figure data-visual-aid="ch1-fixed-points" class="my-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
           <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-2.5">Finding the Two Fixed Points (0 °C and 100 °C)</div>
@@ -1113,8 +1121,8 @@
             <span class="math-var">T</span>
             <span>=</span>
             <span class="frac">
-              <span class="frac-num"><span class="math-var">L<sub>T</sub></span> &minus; <span class="math-var">L</span><sub>0</sub></span>
-              <span class="frac-den"><span class="math-var">L</span><sub>100</sub> &minus; <span class="math-var">L</span><sub>0</sub></span>
+              <span class="frac-num"><span class="math-var">l<sub>T</sub></span> &minus; <span class="math-var">l</span><sub>0</sub></span>
+              <span class="frac-den"><span class="math-var">l</span><sub>100</sub> &minus; <span class="math-var">l</span><sub>0</sub></span>
             </span>
             <span>&times; 100 °C</span>
           </div>
@@ -1145,7 +1153,7 @@
         <div class="pt-4 space-y-3">
           <div id="sim4SliderWrap" class="opacity-40 pointer-events-none transition-opacity">
             <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
-              <label for="sim4Slider">Slide Unknown Column Length <span class="math-var">L<sub>T</sub></span> (in Step 3)</label>
+              <label for="sim4Slider">Slide Unknown Column Length <span class="math-var">l<sub>T</sub></span> (in Step 3)</label>
               <span class="font-mono-num text-slate-900">
                 <span id="sim4LenRead">14.0</span> cm &rarr; <span id="sim4CalcRead" class="text-teal-700 font-semibold">50.0 °C</span>
               </span>
@@ -1161,7 +1169,7 @@
       <!-- STEP-BY-STEP WORKED EXAMPLE 1.4 -->
       <div class="mt-10 zone-example" data-example="ex14">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Worked Example 1.4</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Worked Example 1.1</span>
           <div class="flex items-center gap-2">
             <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
             <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
@@ -1223,7 +1231,10 @@
         </div>
         <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
       </div>
-    </article>
+          <div class="mt-6 pl-4 border-l-[3px] border-teal-700 bg-teal-50/50 rounded-r-xl py-3 pr-4 text-xs sm:text-sm text-slate-700">
+        <strong class="text-teal-800">Calibration Precautions (HKDSE Standard):</strong> For the lower fixed point (0 &deg;C), immerse the bulb fully in <strong>pure crushed melting ice</strong> without touching the container walls. For the upper fixed point (100 &deg;C), hold the bulb in the <strong>steam above pure boiling water</strong> rather than inside the boiling water itself—dissolved impurities raise the boiling point of water, whereas pure steam at standard atmospheric pressure stays accurately at 100 &deg;C.
+      </div>
+</article>
 
     <!-- ========================================================= -->
     <!-- SECTION 1.5 (NEW): TEMPERATURE SCALES & UNITS -->
@@ -1432,21 +1443,21 @@
           </div>
         </div>
         <p>
-          Because a straight line has the <strong class="text-slate-900 font-semibold">exact same slope between any two points</strong> on the line, the slope from <span class="font-mono-num">(0, L₀)</span> to <span class="font-mono-num">(T, L<sub>T</sub>)</span> must equal the slope from <span class="font-mono-num">(0, L₀)</span> to <span class="font-mono-num">(100, L₁₀₀)</span>:
+          Because a straight line has the <strong class="text-slate-900 font-semibold">exact same slope between any two points</strong> on the line, the slope from <span class="font-mono-num">(0, L₀)</span> to <span class="font-mono-num">(T, l<sub>T</sub>)</span> must equal the slope from <span class="font-mono-num">(0, L₀)</span> to <span class="font-mono-num">(100, L₁₀₀)</span>:
         </p>
         <div class="py-2 flex justify-center sm:justify-start">
           <div class="math-eq text-lg">
-            <span class="frac"><span class="frac-num"><span class="math-var">L<sub>T</sub></span> &minus; <span class="math-var">L</span><sub>0</sub></span><span class="frac-den"><span class="math-var">T</span> &minus; 0</span></span>
+            <span class="frac"><span class="frac-num"><span class="math-var">l<sub>T</sub></span> &minus; <span class="math-var">l</span><sub>0</sub></span><span class="frac-den"><span class="math-var">T</span> &minus; 0</span></span>
             =
-            <span class="frac"><span class="frac-num"><span class="math-var">L</span><sub>100</sub> &minus; <span class="math-var">L</span><sub>0</sub></span><span class="frac-den">100 &minus; 0</span></span>
+            <span class="frac"><span class="frac-num"><span class="math-var">l</span><sub>100</sub> &minus; <span class="math-var">l</span><sub>0</sub></span><span class="frac-den">100 &minus; 0</span></span>
             &nbsp;&rArr;&nbsp;
             <span class="math-var">T</span> =
-            <span class="frac"><span class="frac-num"><span class="math-var">L<sub>T</sub></span> &minus; <span class="math-var">L</span><sub>0</sub></span><span class="frac-den"><span class="math-var">L</span><sub>100</sub> &minus; <span class="math-var">L</span><sub>0</sub></span></span>
+            <span class="frac"><span class="frac-num"><span class="math-var">l<sub>T</sub></span> &minus; <span class="math-var">l</span><sub>0</sub></span><span class="frac-den"><span class="math-var">l</span><sub>100</sub> &minus; <span class="math-var">l</span><sub>0</sub></span></span>
             &times; 100
           </div>
         </div>
         <p class="pl-4 border-l-2 border-teal-700 text-slate-800">
-          <strong class="font-semibold">Physical meaning of slope:</strong> In an <span class="math-var">L</span>–<span class="math-var">T</span> graph, the slope <span class="math-var">m</span> has units of <span class="font-mono-num">cm °C⁻¹</span> and represents the <strong class="font-semibold">sensitivity</strong> of the thermometer. A steeper line means a larger change in length per °C—hence a more sensitive thermometer. The <span class="math-var">y</span>-intercept <span class="math-var">c</span> is simply <span class="math-var">L</span><sub>0</sub>, the column length at 0 °C.
+          <strong class="font-semibold">Physical meaning of slope:</strong> In an <span class="math-var">L</span>–<span class="math-var">T</span> graph, the slope <span class="math-var">m</span> has units of <span class="font-mono-num">cm °C⁻¹</span> and represents the <strong class="font-semibold">sensitivity</strong> of the thermometer. A steeper line means a larger change in length per °C—hence a more sensitive thermometer. The <span class="math-var">y</span>-intercept <span class="math-var">c</span> is simply <span class="math-var">l</span><sub>0</sub>, the column length at 0 °C.
         </p>
       </div>
 
@@ -1460,7 +1471,7 @@
           <span id="sim5EqRead" class="text-xs font-mono-num font-semibold text-teal-700">L = 0.20 T + 4.0</span>
         </div>
         <p class="text-sm text-slate-500 mb-4">
-          Adjust the <strong>slope</strong> (sensitivity) and <strong>y-intercept</strong> (<span class="math-var">L</span><sub>0</sub>), or move points <strong>P₁</strong> and <strong>P₂</strong> along the line to see that <span class="font-mono-num">&Delta;L / &Delta;T</span> remains constant everywhere on a straight line.
+          Adjust the <strong>slope</strong> (sensitivity) and <strong>y-intercept</strong> (<span class="math-var">l</span><sub>0</sub>), or move points <strong>P₁</strong> and <strong>P₂</strong> along the line to see that <span class="font-mono-num">&Delta;L / &Delta;T</span> remains constant everywhere on a straight line.
         </p>
 
         <div class="w-full hairline-t hairline-b py-2">
@@ -1494,7 +1505,7 @@
           </div>
           <div>
             <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
-              <label for="sim5IntSlider">y-Intercept <span class="math-var">L</span><sub>0</sub> (at 0 °C)</label>
+              <label for="sim5IntSlider">y-Intercept <span class="math-var">l</span><sub>0</sub> (at 0 °C)</label>
               <span class="font-mono-num text-slate-900"><span id="sim5IntVal">4.0</span> cm</span>
             </div>
             <input id="sim5IntSlider" type="range" min="0" max="20" value="4" class="slider-accent" />
@@ -1525,7 +1536,7 @@
       <!-- STEP-BY-STEP WORKED EXAMPLE 1.6 -->
       <div class="mt-10 zone-example" data-example="ex15">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Worked Example 1.6</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Worked Example 1.2</span>
           <div class="flex items-center gap-2">
             <button type="button" class="ex-next ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
             <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
@@ -1581,7 +1592,11 @@
 
     <!-- Footer -->
         <!-- Storyline Bridge to Next Chapter -->
-    <section data-bridge="to" class="mt-8 mb-8 bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+        <div class="mt-6 pl-4 border-l-[3px] border-teal-700 bg-teal-50/50 rounded-r-xl py-3 pr-4 text-xs sm:text-sm text-slate-700">
+      <strong class="text-teal-800">Cross-Chapter Connection (Ch. 1.6 &harr; Ch. 4 &amp; Ch. 5):</strong> Keep this graph-slope skill sharp! In <a href="heat-ch4-heat-capacity.html#sec-4-2" class="text-teal-800 underline font-medium">Chapter 4</a> and <a href="heat-ch5-latent-heat.html#sec-5-1" class="text-teal-800 underline font-medium">Chapter 5</a>, the slope of a temperature&ndash;time (<span class="math-var">T</span>&ndash;<span class="math-var">t</span>) heating curve equals <span class="font-mono-num">P/(mc)</span> (steeper slope = smaller heat capacity), and a <strong>zero-slope flat plateau</strong> immediately signals a change of state (latent heat)!
+    </div>
+
+<section data-bridge="to" class="mt-8 mb-8 bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
       <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1.5">Looking Ahead · Chapter 2: Heat & Internal Energy</div>
       <p class="text-sm text-slate-700 leading-relaxed max-w-3xl">In this chapter, we defined temperature macroscopically as the degree of hotness and learned how thermometers measure it. In <a href="heat-ch2-internal-energy.html" class="font-medium text-teal-700 hover:underline">Chapter 2 (Heat &amp; Internal Energy)</a>, we zoom into the microscopic world via Brownian motion to see what temperature and heat actually represent in terms of molecular kinetic and potential energy.</p>
     </section>

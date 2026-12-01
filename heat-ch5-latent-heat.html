@@ -1041,7 +1041,27 @@
           </div>
         </div>
       </div>
-    </article>
+          <div class="mt-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-3 text-xs sm:text-sm text-slate-700">
+        <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">HKDSE Core Experiments &amp; Quantitative Heating-Curve Analysis</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="bg-[#FAF8F3] rounded-lg border border-slate-200/80 p-3.5 space-y-1.5">
+            <div class="font-semibold text-teal-800">1. Measuring <span class="math-var">l</span><sub>f</sub> of Ice (Dual-Funnel Control Set-up)</div>
+            <p class="leading-relaxed">Use two identical funnels filled with <strong>crushed melting ice at 0 &deg;C</strong> (not &minus;18 &deg;C freezer ice, which would absorb extra <span class="math-var">mc</span><sub>i</sub>&Delta;<span class="math-var">T</span>). Funnel <span class="math-var">P</span> has an active heater (energy <span class="math-var">E</span>); control Funnel <span class="math-var">Q</span> has an unpowered heater to measure ice melted by room warmth:</p>
+            <p class="font-mono-num text-center py-1"><strong>l<sub>f</sub> = E / (m<sub>P</sub> &minus; m<sub>Q</sub>)</strong></p>
+            <p class="text-xs text-slate-600"><em>Error traps:</em> Heater not fully covered by ice &rArr; heat escapes &rArr; <span class="math-var">l</span><sub>f</sub> <strong>overestimated</strong>. Forgetting to subtract <span class="math-var">m</span><sub>Q</sub> &rArr; denominator too large &rArr; <span class="math-var">l</span><sub>f</sub> <strong>underestimated</strong>.</p>
+          </div>
+          <div class="bg-[#FAF8F3] rounded-lg border border-slate-200/80 p-3.5 space-y-1.5">
+            <div class="font-semibold text-blue-800">2. Measuring <span class="math-var">l</span><sub>v</sub> of Water (Electronic Balance)</div>
+            <p class="leading-relaxed">Boil water steadily on an electronic balance using a heater of power <span class="math-var">P</span>. Record the mass loss <span class="math-var">&Delta;m</span> of boiled-off steam over time <span class="math-var">t</span>:</p>
+            <p class="font-mono-num text-center py-1"><strong>l<sub>v</sub> = Pt / &Delta;m</strong></p>
+            <p class="text-xs text-slate-600"><em>Error traps:</em> Placing a tight lid causes steam to condense and drip back in &rArr; <span class="math-var">&Delta;m</span> appears smaller &rArr; <span class="math-var">l</span><sub>v</sub> <strong>overestimated</strong>. Water splashing out &rArr; <span class="math-var">&Delta;m</span> too large &rArr; <span class="math-var">l</span><sub>v</sub> <strong>underestimated</strong>.</p>
+          </div>
+        </div>
+        <div class="pl-3.5 border-l-2 border-amber-600 bg-amber-50/50 rounded-r-lg py-2 pr-3 text-xs text-slate-700">
+          <strong class="text-amber-800">Reading <span class="math-var">c</span> and <span class="math-var">l</span> from a <span class="math-var">T</span>&ndash;<span class="math-var">t</span> Heating Curve (Fixed Heater Power <span class="math-var">P</span>):</strong> On any sloped region, <span class="font-mono-num"><strong>c = P / (m &times; slope)</strong></span>; on any horizontal plateau of duration <span class="math-var">&Delta;t</span>, <span class="font-mono-num"><strong>l = P&Delta;t / m</strong></span>. A longer boiling plateau than melting plateau directly shows <span class="math-var">l</span><sub>v</sub> &gt; <span class="math-var">l</span><sub>f</sub>!
+        </div>
+      </div>
+</article>
 
     <!-- ========================================================= -->
     <!-- SECTION 5.4: ADVANCED MULTI-STAGE & PARTIAL MELTING (Points 8–9) -->
@@ -1300,7 +1320,11 @@
 
     <!-- Chapter Footer Navigation -->
         <!-- Storyline Bridge to Next Chapter -->
-    <section data-bridge="to" class="mt-8 mb-8 bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+        <div class="mt-6 pl-4 border-l-[3px] border-teal-700 bg-teal-50/50 rounded-r-xl py-3 pr-4 text-xs sm:text-sm text-slate-700">
+      <strong class="text-teal-800">Cross-Chapter Consolidation (Ch. 1.6, Ch. 2.4 &amp; Ch. 3 &harr; Ch. 5):</strong> On a heating curve, the flat <strong>zero-slope plateau</strong> (<a href="heat-ch1-temperature.html#sec-1-6" class="text-teal-800 underline font-medium">Ch. 1.6</a>) occurs because latent heat increases <strong>molecular potential energy</strong> while average molecular KE stays constant (<a href="heat-ch2-internal-energy.html#sec-2-4" class="text-teal-800 underline font-medium">Ch. 2.4</a>). Just like in Ch. 4, insulating against <a href="heat-ch3-heat-transfer.html" class="text-teal-800 underline font-medium">Ch. 3 heat transfer</a> (or using a control funnel for ice) prevents systematic errors in measured <span class="math-var">l</span>.
+    </div>
+
+<section data-bridge="to" class="mt-8 mb-8 bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
       <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1.5">Looking Ahead · Chapter 6: Ideal Gases & Kinetic Theory</div>
       <p class="text-sm text-slate-700 leading-relaxed max-w-3xl">Once a substance vaporises into a gas, its molecules fly freely across the container. <a href="heat-ch6-ideal-gas.html" class="font-medium text-teal-700 hover:underline">Chapter 6 (Ideal Gases &amp; Kinetic Theory)</a> connects those rapid random collisions—first evidenced by Brownian motion in Chapter 2—to gas pressure, the three gas laws, pV = nRT, and r.m.s. speed.</p>
     </section>

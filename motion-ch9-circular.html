@@ -478,6 +478,7 @@
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <a href="motion-ch8-projectile.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 8 Projectile Motion">&larr; Prev</a>
+          <a href="motion-ch10-gravitation.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 10 Gravitation">Next &rarr;</a>
           <button id="zhToggleBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Toggle Chinese key terms">
             EN / 繁中
           </button>
@@ -682,6 +683,17 @@
             </div></div>
           </div>
         </div>
+      </div>
+
+      <div class="mt-8 zone-quiz" data-quiz="q91" data-note="Every point on a rigid rotating disc completes one turn in the same period T, so ω is identical everywhere—while linear speed v = rω doubles at twice the radius!">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Quick Concept Check 9.1 · Two Coins on a Spinning Turntable</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">Coin A sits at radius <span class="math-var">r</span> and Coin B sits at radius <span class="font-mono-num">2<span class="math-var">r</span></span> on the same steadily spinning turntable. How do their angular velocities (&omega;) and linear speeds (<span class="math-var">v</span>) compare?</p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A" data-correct="true">A. Same &omega;, and Coin B has twice the linear speed (v<sub>B</sub> = 2v<sub>A</sub>).</button>
+          <button type="button" class="quiz-opt" data-choice="B">B. Coin B has twice the angular velocity and twice the linear speed.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. Same linear speed, and Coin B has half the angular velocity.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
       </div>
     </article>
 
@@ -1173,6 +1185,17 @@
           </div>
         </div>
       </div>
+
+      <div class="mt-8 zone-quiz" data-quiz="q92" data-note="When v < v₀, the required centripetal force is smaller than R sinθ, so the car tends to slide down and inward—meaning static friction must act UP the slope to hold it in place!">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Quick Concept Check 9.2 · Friction Direction on a Banked Road</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">A car rounds a banked circular curve at a speed <strong>slower</strong> than the ideal design speed <span class="math-var">v</span><sub>0</sub> = &radic;(<span class="math-var">gr</span> tan&theta;). Which way does static friction act on the tyres?</p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A">A. Down the slope toward the centre.</button>
+          <button type="button" class="quiz-opt" data-choice="B" data-correct="true">B. Up the slope (opposing the car’s tendency to slide down inward).</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. Zero friction acts at any speed on a banked road.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
     </article>
 
     <!-- ========================================================= -->
@@ -1452,7 +1475,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div><a href="motion-ch8-projectile.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">&larr; Ch. 8 Projectile Motion</a></div>
         <div><a href="index.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">Table of Contents</a></div>
-        <div><a href="index.html" class="ctrl-btn accent-active inline-flex items-center justify-center text-xs sm:text-sm no-underline">All Chapters &rarr;</a></div>
+        <div><a href="motion-ch10-gravitation.html" class="ctrl-btn accent-active inline-flex items-center justify-center text-xs sm:text-sm no-underline">Ch. 10 Gravitation &rarr;</a></div>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2">
         <span>HKDSE Physics Live Textbook · Book 2: Force and Motion · Chapter 9</span>
@@ -2349,6 +2372,30 @@
         box.querySelector('.ex-all')?.addEventListener('click', () => { shown = steps.length; sync(); });
         box.querySelector('.ex-reset')?.addEventListener('click', () => { shown = 0; sync(); });
       });
+    
+      /* QUICK CONCEPT CHECK HANDLER */
+      document.querySelectorAll('[data-quiz]').forEach(q => {
+        const opts = Array.from(q.querySelectorAll('.quiz-opt'));
+        const fb = q.querySelector('.quiz-feedback');
+        opts.forEach(btn => {
+          btn.addEventListener('click', () => {
+            opts.forEach(b => b.classList.remove('correct', 'wrong'));
+            const ok = btn.dataset.correct === 'true';
+            btn.classList.add(ok ? 'correct' : 'wrong');
+            if (!ok) {
+              const rightBtn = opts.find(b => b.dataset.correct === 'true');
+              if (rightBtn) rightBtn.classList.add('correct');
+            }
+            if (fb) {
+              fb.innerHTML = (ok
+                ? '<span class="text-teal-700 font-semibold">Correct!</span> '
+                : '<span class="text-red-600 font-semibold">Not quite.</span> ') + (q.dataset.note || '');
+              fb.classList.remove('hidden');
+            }
+          });
+        });
+      });
+
     })();
   </script>
 </body>

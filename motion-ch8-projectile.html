@@ -1015,6 +1015,17 @@
           <p class="text-xs sm:text-sm leading-relaxed">Because <span class="math-var">H</span> = <span class="math-var">u</span><sub>y</sub><sup>2</sup>/(2<span class="math-var">g</span>), reaching the same 10 m height guarantees both balls had the exact same initial vertical velocity <span class="math-var">u</span><sub>y</sub> and therefore the exact same time of flight <span class="math-var">T</span> = 2<span class="math-var">u</span><sub>y</sub>/<span class="math-var">g</span> = &radic;(8<span class="math-var">H</span>/<span class="math-var">g</span>) &approx; 2.86 s. Ball B simply had a 2.5&times; larger horizontal velocity <span class="math-var">u</span><sub>x</sub>!</p>
         </div>
       </div>
+
+      <div class="mt-8 zone-quiz" data-quiz="q81" data-note="Complementary angles (30° + 60° = 90°) yield identical horizontal range R = u²sin2θ/g, while the steeper 60° launch has a larger uy and stays airborne longer!">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Quick Concept Check 8.1 · Complementary Launch Angles on Flat Ground</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">Two identical balls are kicked from flat ground at the exact same speed <span class="math-var">u</span>: Ball 1 at <span class="font-mono-num">30&deg;</span> and Ball 2 at <span class="font-mono-num">60&deg;</span> (no air resistance). How do their ranges and times of flight compare?</p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A" data-correct="true">A. Same range, and Ball 2 (60&deg;) has a longer time of flight.</button>
+          <button type="button" class="quiz-opt" data-choice="B">B. Same range and exact same time of flight.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. Ball 1 (30&deg;) has a larger range because it moves faster horizontally.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
     </article>
 
     <!-- ========================================================= -->
@@ -1331,7 +1342,21 @@
           </div>
         </div>
       </div>
-    </article>
+
+      <div class="mt-8 zone-quiz" data-quiz="q82" data-note="Air drag opposes both vertical and horizontal motion, reducing H and R, dissipating mechanical energy so v_impact < u, and making the descent noticeably steeper than the ascent.">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Quick Concept Check 8.2 · Effect of Air Resistance on a Projectile</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">When air resistance is taken into account for a projectile launched at 45&deg; from flat ground, which combination of effects occurs?</p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A" data-correct="true">A. Lower maximum height, shorter range, and a steeper asymmetric descent.</button>
+          <button type="button" class="quiz-opt" data-choice="B">B. Same maximum height, shorter range, and a symmetric parabola.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. Lower maximum height, shorter range, and landing speed equal to launch speed.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+          <div class="mt-6 pl-4 border-l-[3px] border-teal-700 bg-teal-50/50 rounded-r-xl py-3 pr-4 text-xs sm:text-sm text-slate-700">
+        <strong class="text-teal-800">Cross-Chapter Connection (Ch. 4.3&ndash;4.4 &harr; Ch. 8.6):</strong> This is the exact same speed-dependent <a href="motion-ch4-more-forces.html#sec-4-3" class="text-teal-800 underline font-medium">fluid drag force</a> from Chapter 4! In 1D vertical fall, drag limits speed to terminal velocity; in 2D projectile motion, it continuously opposes the velocity vector—cutting horizontal speed <span class="math-var">v</span><sub>x</sub>, shortening the range, and making the descent noticeably steeper than the climb.
+      </div>
+</article>
 
     <!-- ========================================================= -->
     <!-- SECTION 8.7: CLASSIC SYNTHESIS — MONKEY AND HUNTER        -->
@@ -2311,6 +2336,30 @@
       });
 
       window.addEventListener('resize', () => { drawStrob(); drawProj(); drawMh(); });
+    
+      /* QUICK CONCEPT CHECK HANDLER */
+      document.querySelectorAll('[data-quiz]').forEach(q => {
+        const opts = Array.from(q.querySelectorAll('.quiz-opt'));
+        const fb = q.querySelector('.quiz-feedback');
+        opts.forEach(btn => {
+          btn.addEventListener('click', () => {
+            opts.forEach(b => b.classList.remove('correct', 'wrong'));
+            const ok = btn.dataset.correct === 'true';
+            btn.classList.add(ok ? 'correct' : 'wrong');
+            if (!ok) {
+              const rightBtn = opts.find(b => b.dataset.correct === 'true');
+              if (rightBtn) rightBtn.classList.add('correct');
+            }
+            if (fb) {
+              fb.innerHTML = (ok
+                ? '<span class="text-teal-700 font-semibold">Correct!</span> '
+                : '<span class="text-red-600 font-semibold">Not quite.</span> ') + (q.dataset.note || '');
+              fb.classList.remove('hidden');
+            }
+          });
+        });
+      });
+
     })();
   </script>
 </body>

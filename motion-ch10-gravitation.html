@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE Physics · Book 2 Ch. 10: Gravitation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --paper: #FFFDF9;
+      --ink: #3A3530;
+      --body: #4E4740;
+      --muted: #857C73;
+      --subtle: #AEA59B;
+      --hairline: #E6DFD3;
+      --hot: #B85642;
+      --cold: #476885;
+      --accent: #5A7357;
+      --accent-soft: #EFF4EE;
+      --hinoki: #A6763E;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--body);
+      font-family: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif;
+      font-size: 16px;
+      line-height: 1.92;
+      letter-spacing: 0.012em;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Shippori Mincho', 'Newsreader', Georgia, serif;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    h1 { font-weight: 600 !important; line-height: 1.3 !important; }
+    h2 { font-weight: 600 !important; line-height: 1.38 !important; }
+    h3 { font-weight: 500 !important; line-height: 1.45 !important; }
+
+    .text-slate-900 { color: #3A3530 !important; }
+    .text-slate-800 { color: #4A433C !important; }
+    .text-slate-700 { color: #544D46 !important; }
+    .text-slate-600 { color: #6E665E !important; }
+    .text-slate-500 { color: #857C73 !important; }
+    .text-slate-400 { color: #9E958C !important; }
+    .text-slate-300 { color: #D4CCC0 !important; }
+    .bg-white, .bg-white\/95 { background-color: rgba(255, 253, 249, 0.94) !important; }
+    .bg-slate-50, .bg-slate-50\/70 { background-color: #F4EFE6 !important; }
+    .bg-slate-100 { background-color: #EAE3D7 !important; }
+    .border-slate-200 { border-color: #E6DFD3 !important; }
+    .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #E8E1D5 !important; }
+    .border-slate-900 { border-color: #5A524A !important; }
+
+    .text-teal-700, .text-teal-800 { color: #526B4F !important; }
+    .bg-teal-700 { background-color: #5A7357 !important; }
+    .bg-teal-50\/60 { background-color: #EFF4EE !important; }
+    .border-teal-700, .border-l-teal-700 { border-color: #5A7357 !important; }
+    .border-teal-200 { border-color: #D1DDD0 !important; }
+
+    .text-amber-700 { color: #996A36 !important; }
+    .border-amber-300 { border-color: #D8C5A8 !important; }
+    .text-indigo-700 { color: #4A6580 !important; }
+    .text-blue-600 { color: #476885 !important; }
+    .text-red-600 { color: #B85642 !important; }
+
+    header.sticky {
+      background-color: rgba(250, 247, 242, 0.92) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    header > div, main {
+      max-width: 1440px !important;
+      width: 100% !important;
+      padding-left: clamp(1.25rem, 3vw, 3.25rem) !important;
+      padding-right: clamp(1.25rem, 3vw, 3.25rem) !important;
+    }
+    article { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    figure svg, div > svg:not(.sqrt-svg) { max-height: 460px !important; width: 100% !important; height: auto !important; }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.93em;
+    }
+
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+
+    .math-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+    .math-var { font-family: 'Newsreader', Georgia, serif; font-style: italic; }
+
+    sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    sub { bottom: -0.24em; }
+    sup { top: -0.45em; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.22rem;
+      line-height: 1.2;
+    }
+    .frac-num { padding: 0 0.42rem 0.18rem; border-bottom: 1.6px solid var(--ink); text-align: center; width: 100%; }
+    .frac-den { padding: 0.16rem 0.38rem 0; text-align: center; }
+
+    .math-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.15rem 0;
+      padding: 1.15rem 1.5rem;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .zone-example .math-display { background: #FFFDF9; border-color: #E7DEC8; }
+    .math-display-key {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.25rem 0;
+      padding: 1.25rem 1.6rem;
+      background: var(--accent-soft);
+      border: 1px solid #CDDACC;
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .math-display .math-eq, .math-display-key .math-eq { font-size: 1.28rem; gap: 0.42rem; }
+    .math-align {
+      display: grid;
+      grid-template-columns: auto auto;
+      column-gap: 0.55rem;
+      row-gap: 0.78rem;
+      align-items: center;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .math-lhs { text-align: right; white-space: nowrap; }
+    .math-rhs { text-align: left; display: flex; align-items: center; flex-wrap: wrap; gap: 0.36rem; }
+    .math-note {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-left: 0.65rem;
+      font-style: normal;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: #D9D0C3;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2.5px solid var(--paper);
+      box-shadow: 0 1px 4px rgba(58, 53, 48, 0.22);
+      cursor: pointer;
+    }
+    input[type="range"].slider-hot::-webkit-slider-thumb { background: var(--hot); }
+    input[type="range"].slider-cold::-webkit-slider-thumb { background: var(--cold); }
+    input[type="range"].slider-accent::-webkit-slider-thumb { background: var(--accent); }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 0.48rem 1.05rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      border: 1px solid #D9D1C3;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .ctrl-btn:hover { border-color: #9E9489; background: #F3EEE5; }
+    .ctrl-btn.active { background: var(--ink); border-color: var(--ink); color: #FAF7F2; }
+    .ctrl-btn.accent-active { background: var(--accent); border-color: var(--accent); color: #FAF7F2; }
+
+    .nav-pill {
+      white-space: nowrap;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+    .nav-pill:hover { color: var(--ink); }
+    .nav-pill.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+    .step-item { transition: opacity 0.25s ease; }
+    .step-hidden { display: none; }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 1.05rem;
+      border: 1px solid #DFD8CC;
+      border-radius: 8px;
+      background: var(--paper);
+      font-size: 0.93rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+      touch-action: manipulation;
+    }
+    .quiz-opt:hover { border-color: #A89E92; background: #F6F1E9; }
+    .quiz-opt.correct { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .quiz-opt.wrong { border-color: #B85642; background: #FBF1EE; color: #8B3B2B; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .zh-term { display: none; color: var(--muted); font-weight: 400; font-size: 0.86em; margin-left: 0.3rem; }
+    body.show-zh .zh-term { display: inline; }
+
+    canvas { display: block; width: 100%; }
+
+    .zone-lab {
+      background-color: #F2F5F0;
+      border: 1px solid #DCE4D8;
+      border-radius: 14px;
+      padding: 1.65rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-lab { padding: 2.1rem 2.25rem; } }
+    .zone-lab canvas { background-color: var(--paper); border-radius: 10px; border: 1px solid #E2E8DF; }
+
+    .zone-example {
+      background-color: #F5F0E6;
+      border: 1px solid #E5DBC9;
+      border-left: 3px solid var(--hinoki);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-example { padding: 1.85rem 2.15rem; } }
+
+    .zone-quiz {
+      background-color: #F1F4F7;
+      border: 1px solid #DCE2EA;
+      border-left: 3px solid var(--cold);
+      border-radius: 0 14px 14px 0;
+      padding: 1.55rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-quiz { padding: 1.85rem 2.15rem; } }
+
+    .zone-myth {
+      background-color: #FBF4F0;
+      border: 1px solid #EBD7CE;
+      border-left: 3.5px solid #B85642;
+      border-radius: 0 14px 14px 0;
+      padding: 1.45rem 1.35rem;
+    }
+    @media (min-width: 640px) { .zone-myth { padding: 1.7rem 2.05rem; } }
+    .myth-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #DFC8BE;
+      border-radius: 8px;
+      background: #FFFDF9;
+      color: #3A3530;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .myth-btn:hover { border-color: #B85642; background: #F7ECE6; }
+    .myth-btn.picked-right { border-color: #5A7357; background: #EFF4EE; color: #3D523B; }
+    .myth-btn.picked-trap { border-color: #B85642; background: #F8E5DF; color: #8B3B2B; }
+
+    .sec-bridge {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      background: #F4EFE6;
+      border-left: 2.5px solid #5A7357;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #4E4740;
+    }
+  
+    /* === UNIFIED IPAD & SMARTPHONE RESPONSIVE ERGONOMICS === */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, .ctrl-btn, .myth-btn, .nav-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+    header nav, .overflow-x-auto, .math-display, .math-display-key {
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Safe-area support for iPhone/iPad landscape notches & home bar */
+    header > div, main {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    main {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+    /* Touch-friendly range sliders & buttons on iPad & phones */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 6px;
+        margin: 0.35rem 0;
+        touch-action: pan-y;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 0.45rem 0.9rem;
+      }
+      .myth-btn {
+        min-height: 44px;
+        padding: 0.7rem 0.95rem;
+      }
+      .nav-pill {
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+      }
+    }
+    /* iPad portrait: keep stacked Worked Example diagrams compact so steps stay in view */
+    @media (max-width: 1023px) {
+      .zone-example svg {
+        max-height: 260px;
+      }
+    }
+    /* Smartphone (<= 640px): clean breathing room, scrollable wide math without left clipping */
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+        line-height: 1.78;
+      }
+      .zone-lab, .zone-example, .zone-quiz, .zone-myth {
+        padding: 1rem 0.95rem;
+        border-radius: 10px;
+      }
+      .math-display, .math-display-key {
+        padding: 0.85rem 0.9rem;
+        align-items: flex-start;
+      }
+      .math-display .math-eq, .math-display-key .math-eq {
+        font-size: 1.02rem;
+        margin: 0 auto;
+        white-space: nowrap;
+      }
+      .math-align {
+        font-size: 1.0rem;
+        column-gap: 0.4rem;
+        row-gap: 0.58rem;
+        margin: 0 auto;
+      }
+      .sec-bridge {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.86rem;
+      }
+      header .h-14 {
+        height: auto;
+        min-height: 3.25rem;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+      }
+    }
+  
+    /* === UNIFIED DIAGRAM FONT & WORKED-EXAMPLE SCALE === */
+    svg text {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    .zone-example svg {
+      max-height: 195px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* === 3D FORMULA DERIVATION FLIP CARDS === */
+    .flip-card {
+      perspective: 1100px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 215px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 215px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.15rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+    }
+    .flip-face-key {
+      background: var(--accent-soft);
+      border-color: #CDDACC;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: #FFFDF9;
+      border-color: #D1DDD0;
+      justify-content: space-between;
+      align-items: stretch;
+      padding: 0.95rem 1.05rem;
+    }
+    .flip-card:hover .flip-front {
+      border-color: #9E9489;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Japanese Minimalist Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur hairline-b">
+    <div class="mx-auto">
+      <div class="flex items-center justify-between h-14 gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="index.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-teal-700 hover:border-slate-900 hover:text-slate-900 transition shrink-0 whitespace-nowrap">Contents</a>
+          <span class="text-slate-300 hidden sm:inline">/</span>
+          <span class="text-sm font-medium text-slate-900 truncate">Book 2 · Ch. 10 Gravitation</span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="motion-ch9-circular.html" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Ch. 9 Uniform Circular Motion">&larr; Prev</a>
+          <button id="zhToggleBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-slate-900 hover:text-slate-900 transition whitespace-nowrap" title="Toggle Chinese key terms">
+            EN / 繁中
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Chapter sections" class="flex items-center gap-1 sm:gap-3 overflow-x-auto no-scrollbar -mb-px">
+        <a href="#sec-10-1" class="nav-pill active" data-section="sec-10-1">10.1 Law of Gravitation</a>
+        <a href="#sec-10-2" class="nav-pill" data-section="sec-10-2">10.2 Measuring G</a>
+        <a href="#sec-10-3" class="nav-pill" data-section="sec-10-3">10.3 Field Strength g</a>
+        <a href="#sec-10-4" class="nav-pill" data-section="sec-10-4">10.4 Orbits &amp; Period</a>
+        <a href="#sec-10-5" class="nav-pill" data-section="sec-10-5">10.5 Satellites</a>
+        <a href="#sec-10-6" class="nav-pill" data-section="sec-10-6">10.6 Mastery Examples</a>
+      </nav>
+    </div>
+    <div class="h-[2px] w-full bg-slate-100">
+      <div id="readProgress" class="h-full bg-teal-700 transition-all duration-150" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <main class="mx-auto pt-10 pb-24">
+
+    <!-- Chapter Title Block -->
+    <section class="pb-10 hairline-b">
+      <p class="text-xs font-semibold tracking-widest uppercase text-slate-400 mb-2">HKDSE Physics · Book 2: Force &amp; Motion · Chapter 10</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight mb-4">
+        Gravitation
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        The same invisible pull that brings a falling apple to the ground also holds the Moon in orbit, guides weather satellites around the Equator, and binds entire galaxies together. In this final chapter of Book 2, we unite <strong>Newton's Law of Universal Gravitation</strong> with <strong>Uniform Circular Motion</strong>.
+      </p>
+      <div data-bridge="from" class="mt-6 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Connecting from Chapter 9</span>
+        In Chapter 9, we saw that every circular orbit requires a real inward force playing the role of centripetal force (<span class="math-var">F</span><sub>c</sub> = <span class="math-var">mv</span><sup>2</sup>/<span class="math-var">r</span>). Out in space, there are no strings or banked roads—<strong>gravity</strong> takes over that role completely!
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 10.1: NEWTON'S STORY, DERIVATION & LAW            -->
+    <!-- ========================================================= -->
+    <article id="sec-10-1" class="hairline-b scroll-mt-28">
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 10.1</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Newton's Apple, Proportionality &amp; Universal Gravitation
+          <span class="zh-term">牛頓與萬有引力定律</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <div class="bg-slate-50/80 border border-slate-200 border-l-[3px] border-l-teal-700 rounded-r-xl p-4 text-sm text-slate-700 space-y-1.5">
+          <p class="font-semibold text-slate-900">Newton's 1666 Insight: One Universal Law for Earth and Sky</p>
+          <p class="leading-relaxed">
+            In 1666, while staying at his family orchard in Woolsthorpe, Isaac Newton saw an apple fall straight downward and noticed the Moon hanging in the sky above. Before Newton, people believed earthly objects and heavenly bodies obeyed completely different laws. Newton asked a bold question: <em>Could the exact same Earth-pull that accelerates an apple downward also reach all the way to the Moon, continuously bending its path into an orbit?</em>
+          </p>
+        </div>
+
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 pt-2">
+          Building the Formula by Proportionality
+          <span class="zh-term">從正反比關係推導公式</span>
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-blue-700">1. Dependence on Masses (<span class="math-var">F</span> &prop; <span class="math-var">Mm</span>)</div>
+            <p class="text-slate-600 leading-relaxed">Near Earth, weight is proportional to an object's mass (<span class="math-var">F</span> &prop; <span class="math-var">m</span>). By Newton's Third Law, the pull is mutual and symmetric between both bodies—so it must also be proportional to the other mass <span class="math-var">M</span>: <strong><span class="math-var">F</span> &prop; <span class="math-var">Mm</span></strong>.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-red-600">2. Inverse-Square Distance (<span class="math-var">F</span> &prop; 1/<span class="math-var">r</span><sup>2</sup>)</div>
+            <p class="text-slate-600 leading-relaxed">The Moon sits <span class="font-mono-num">60</span> Earth radii away (<span class="math-var">r</span> = 60 <span class="math-var">R</span><sub>E</sub>), and its centripetal acceleration <span class="math-var">a</span><sub>Moon</sub> = 4&pi;<sup>2</sup><span class="math-var">r</span>/<span class="math-var">T</span><sup>2</sup> &approx; <span class="font-mono-num">0.00272 m s<sup>&minus;2</sup></span>—which is <span class="font-mono-num">1 / 3600 = 1 / 60<sup>2</sup></span> of the apple's <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>! Thus <strong><span class="math-var">F</span> &prop; 1/<span class="math-var">r</span><sup>2</sup></strong>.</p>
+          </div>
+        </div>
+
+        <p>
+          Combining both proportionalities (<span class="math-var">F</span> &prop; <span class="math-var">Mm</span>/<span class="math-var">r</span><sup>2</sup>) and introducing the proportionality constant <span class="math-var">G</span> gives <strong class="text-slate-900 font-semibold">Newton's Law of Universal Gravitation</strong><span class="zh-term">（萬有引力定律）</span>:
+        </p>
+
+        <div class="math-display-key">
+          <div class="math-eq"><span><span class="math-var">F</span></span><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">GMm</span></span><span class="frac-den"><span class="math-var">r</span><sup>2</sup></span></span><span class="math-note">(<span class="math-var">G</span> = 6.67 &times; 10<sup>&minus;11</sup> N m<sup>2</sup> kg<sup>&minus;2</sup> · <span class="math-var">r</span> = <strong>centre-to-centre</strong> distance)</span></div>
+        </div>
+
+        <p class="text-sm text-slate-700">
+          <strong>Key Properties:</strong> Every pair of point masses (or uniform spheres) attracts each other along the line joining their centres with <strong>equal and opposite forces</strong> (a Newton's Third Law pair). Because the <strong class="text-slate-900 font-semibold">universal gravitational constant (<span class="math-var">G</span> = 6.67 &times; 10<sup>&minus;11</sup> N m<sup>2</sup> kg<sup>&minus;2</sup>)</strong><span class="zh-term">（萬有引力常數）</span> is extraordinarily tiny, gravitational attraction is negligible between everyday objects and only becomes noticeable when at least one body has planetary mass!
+        </p>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 10.1: INVERSE-SQUARE GRAVITY EXPLORER -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 10.1</span>
+            <h3 class="text-lg font-semibold text-slate-900">Inverse-Square Law (<span class="math-var">F</span> &prop; 1/<span class="math-var">r</span><sup>2</sup>) &amp; Action–Reaction Explorer</h3>
+          </div>
+          <span id="gravBadge" class="text-xs font-mono-num font-semibold text-teal-700">Double r &rarr; Force drops to 1/4!</span>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="gravCanvas" class="h-[230px] sm:h-[250px]"></canvas>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="gravM1">Mass 1 (<span class="math-var">M</span>)</label><span id="gravM1Val" class="font-mono-num text-slate-900">4 units</span></div>
+            <input id="gravM1" type="range" min="1" max="8" step="1" value="4" class="slider-cold" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="gravM2">Mass 2 (<span class="math-var">m</span>)</label><span id="gravM2Val" class="font-mono-num text-slate-900">2 units</span></div>
+            <input id="gravM2" type="range" min="1" max="8" step="1" value="2" class="slider-hot" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="gravR">Separation (<span class="math-var">r</span>)</label><span id="gravRVal" class="font-mono-num text-slate-900">2.0 units</span></div>
+            <input id="gravR" type="range" min="1.0" max="4.0" step="0.5" value="2.0" class="slider-accent" />
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 10.1 -->
+      <div class="mt-8 zone-example" data-example="ex101">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 10.1 · Applying Universal Gravitation</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Earth–Moon Attraction vs. Two Students in Class</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          Given <span class="math-var">G</span> = <span class="font-mono-num">6.67 &times; 10<sup>&minus;11</sup> N m<sup>2</sup> kg<sup>&minus;2</sup></span>, find the gravitational force between (a) two <span class="font-mono-num">60 kg</span> students sitting <span class="font-mono-num">1.0 m</span> apart, and (b) the Earth (<span class="font-mono-num">5.97 &times; 10<sup>24</sup> kg</span>) and the Moon (<span class="font-mono-num">7.35 &times; 10<sup>22</sup> kg</span>) separated by <span class="font-mono-num">3.84 &times; 10<sup>8</sup> m</span>.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to compare everyday vs. astronomical gravity.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>(a) Two 60 kg students 1.0 m apart:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">F</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">6.67 &times; 10<sup>&minus;11</sup> &times; 60 &times; 60</span><span class="frac-den">1.0<sup>2</sup></span></span><span>=</span><strong>2.40 &times; 10<sup>&minus;7</sup> N</strong><span class="math-note">(imperceptibly tiny!)</span></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(b) Earth and Moon:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">F</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">6.67 &times; 10<sup>&minus;11</sup> &times; 5.97 &times; 10<sup>24</sup> &times; 7.35 &times; 10<sup>22</sup></span><span class="frac-den">(3.84 &times; 10<sup>8</sup>)<sup>2</sup></span></span><span>=</span><strong>1.98 &times; 10<sup>20</sup> N</strong></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 10.1 -->
+      <div class="mt-8 zone-quiz" data-quiz="q101" data-note="Because F ∝ 1/r², doubling the centre-to-centre separation reduces the gravitational force to 1/2² = 1/4 of its original value—and by Newton's 3rd Law, both planets still pull on each other with equal magnitude!">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Quick Concept Check 10.1 · Inverse-Square Scaling</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          Two planets attract each other with a gravitational force of <span class="font-mono-num">400 N</span>. If their centre-to-centre distance is doubled while their masses remain unchanged, what is the new force between them?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A">A. 200 N (halves when distance doubles).</button>
+          <button type="button" class="quiz-opt" data-choice="B" data-correct="true">B. 100 N (drops to 1/4 because F &prop; 1/r&sup2;).</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. 800 N (doubles when distance doubles).</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 10.2: MEASURING G — CAVENDISH TORSION BALANCE LAB -->
+    <!-- ========================================================= -->
+    <article id="sec-10-2" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 10.1 to 10.2:</strong> Because <span class="math-var">G</span> is so tiny (<span class="font-mono-num">10<sup>&minus;11</sup></span>), Newton himself never knew its numerical value! Over a century later in 1798, Henry Cavendish devised an ultra-sensitive experiment to measure <span class="math-var">G</span>—and thereby "weigh the Earth"!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 10.2</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Measuring <span class="math-var">G</span>: Cavendish's Torsion Balance Experiment
+          <span class="zh-term">量度萬有引力常數 G：卡文迪許扭秤實驗</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700 mb-6">
+        <p class="leading-relaxed">
+          In <strong>1798</strong>, British physicist <strong>Henry Cavendish</strong> performed the first laboratory measurement of <span class="math-var">G</span> using a delicate <strong>torsion balance</strong> (<span class="zh-term">扭秤</span>): a light horizontal rod carrying two small lead spheres (<span class="math-var">m</span>) suspended by an ultra-thin vertical fibre inside a sealed, draft-proof glass case.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+            <div class="font-semibold text-teal-800 mb-1">1. Tiny Gravitational Torque</div>
+            <p class="text-slate-600 leading-relaxed">Swinging two massive lead spheres (<span class="math-var">M</span>) close to the small spheres (<span class="math-var">m</span>) pulls the rod around, twisting the thin fibre by a minuscule angle <span class="math-var">&theta;</span> (a few milliradians) until the fibre's restoring torque balances gravity.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+            <div class="font-semibold text-teal-800 mb-1">2. Optical Lever Amplification</div>
+            <p class="text-slate-600 leading-relaxed">A tiny mirror on the fibre reflects a light beam onto a distant scale (<span class="math-var">D</span> = 4 m). Flipping the large spheres from <strong>Pos A</strong> to <strong>Pos B</strong> reverses the twist and shifts the spot by <strong>&Delta;<span class="math-var">S</span> = 4<span class="math-var">D</span>&theta;</strong>.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+            <div class="font-semibold text-teal-800 mb-1">3. "Weighing the Earth"</div>
+            <p class="text-slate-600 leading-relaxed">From the measured twist, Cavendish found <span class="font-mono-num">G = 6.67 &times; 10<sup>&minus;11</sup> N m<sup>2</sup> kg<sup>&minus;2</sup></span>—allowing scientists to calculate Earth's mass (<span class="font-mono-num">M<sub>E</sub> &approx; 5.97 &times; 10<sup>24</sup> kg</span>) once linked to surface gravity <span class="math-var">g</span> in Section 10.3.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 10.2: 3D CAVENDISH TORSION BALANCE ANIMATION -->
+      <div class="zone-lab" id="vl101">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 10.2</span>
+            <h3 class="text-lg font-semibold text-slate-900">3D High-Angle Cavendish Torsion Balance &amp; Optical Lever</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 items-center">
+            <button type="button" id="vl101ToggleBtn" class="ctrl-btn accent-active text-xs !min-h-[34px] !py-1 !px-3.5">Remove Large Spheres M (Reset to 0&deg;)</button>
+            <button type="button" id="vl101ReplayBtn" class="ctrl-btn text-xs !min-h-[34px] !py-1 !px-3">Replay Drift</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 hairline-b text-xs">
+          <div class="flex flex-wrap items-center gap-1.5" id="vl101ViewBar">
+            <span class="text-slate-500 font-medium mr-1">Camera View:</span>
+            <button type="button" data-cam="high" class="ctrl-btn accent-active text-xs !min-h-[30px] !py-1 !px-2.5">3D High</button>
+            <button type="button" data-cam="top" class="ctrl-btn text-xs !min-h-[30px] !py-1 !px-2.5">Top View</button>
+            <button type="button" data-cam="side" class="ctrl-btn text-xs !min-h-[30px] !py-1 !px-2.5">Side View</button>
+          </div>
+          <span class="text-[11px] text-slate-500">Drag diagram to orbit 3D viewing angle</span>
+        </div>
+
+        <div class="space-y-4">
+          <div class="w-full hairline-b">
+            <canvas id="vl101Canvas" class="h-[300px] sm:h-[335px] cursor-grab active:cursor-grabbing" style="touch-action:none;"></canvas>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="vl101R">Sphere Separation (<span class="math-var">r</span>) &middot; <span class="math-var">M</span> = 1.50 kg (stationary), <span class="math-var">m</span> = 0.015 kg, <span class="math-var">D</span> = 4.00 m</label><span id="vl101RVal" class="font-mono-num text-slate-900">0.055 m</span></div>
+            <input id="vl101R" type="range" min="0.045" max="0.085" step="0.010" value="0.055" class="slider-hot" />
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+              <div class="text-[11px] text-slate-500">Large Spheres (<span class="math-var">M</span>)</div>
+              <div id="vl101OutPos" class="text-sm font-mono-num font-semibold text-slate-900 mt-0.5">Placed (Fixed)</div>
+            </div>
+            <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+              <div class="text-[11px] text-slate-500">Fibre &amp; Mirror Twist (&theta;)</div>
+              <div id="vl101OutTh" class="text-sm font-mono-num font-semibold text-blue-700 mt-0.5">4.01 mrad</div>
+            </div>
+            <div class="bg-teal-50/70 rounded-lg border border-teal-200 px-3 py-2 text-center">
+              <div class="text-[11px] font-medium text-teal-800">Scale Spot Shift (<span class="math-var">S</span> = 2<span class="math-var">D</span>&theta;)</div>
+              <div id="vl101OutDs" class="text-sm font-mono-num font-bold text-teal-800 mt-0.5">32.1 mm</div>
+            </div>
+            <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+              <div class="text-[11px] text-slate-500">Gravity Pull (<span class="math-var">F</span> on each <span class="math-var">m</span>)</div>
+              <div id="vl101OutF" class="text-sm font-mono-num font-semibold text-red-600 mt-0.5">4.96 &times; 10<sup>&minus;10</sup> N</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 10.3: GRAVITATIONAL FIELD STRENGTH (g)            -->
+    <!-- ========================================================= -->
+    <article id="sec-10-3" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 10.2 to 10.3:</strong> Back in Chapter 3 we treated <span class="math-var">g</span> = <span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span> as a constant near Earth's surface. Now let's see where <span class="math-var">g</span> actually comes from—and how it weakens far above Earth!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 10.3</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Gravitational Field Strength: On Earth's Surface vs. High Above
+          <span class="zh-term">引力場強度：地面與高空比較</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          The <strong class="text-slate-900 font-semibold">gravitational field strength (<span class="math-var">g</span>)</strong><span class="zh-term">（引力場強度）</span> at a point is defined as the <strong>gravitational force per unit mass</strong> acting on a small test mass <span class="math-var">m</span> placed at that point:
+        </p>
+
+        <div class="math-display-key">
+          <div class="math-eq"><span><span class="math-var">g</span></span><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">F</span></span><span class="frac-den"><span class="math-var">m</span></span></span><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">GM</span></span><span class="frac-den"><span class="math-var">r</span><sup>2</sup></span></span><span class="math-note">(SI unit: N kg<sup>&minus;1</sup> or m s<sup>&minus;2</sup> · independent of test mass <span class="math-var">m</span>!)</span></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-teal-700">On Earth's Surface (<span class="math-var">r</span> = <span class="math-var">R</span><sub>E</sub> = 6370 km)</div>
+            <p class="text-slate-600 leading-relaxed"><span class="font-mono-num">g<sub>0</sub> = GM<sub>E</sub> / R<sub>E</sub><sup>2</sup> = 9.81 N kg<sup>&minus;1</sup></span>. For everyday heights (even a 10 km airliner), <span class="math-var">h</span> &ll; <span class="math-var">R</span><sub>E</sub> so <span class="math-var">g</span> stays virtually constant at 9.81 N kg<sup>&minus;1</sup>.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-semibold text-blue-700">High Above Surface (<span class="math-var">r</span> = <span class="math-var">R</span><sub>E</sub> + <span class="math-var">h</span>)</div>
+            <p class="text-slate-600 leading-relaxed"><span class="font-mono-num"><strong>g = g<sub>0</sub> [R<sub>E</sub> / (R<sub>E</sub> + h)]<sup>2</sup></strong></span>. At the ISS (<span class="math-var">h</span> = 400 km), <span class="math-var">g</span> is still <strong>8.69 N kg<sup>&minus;1</sup></strong> (89% of surface gravity!). At <span class="math-var">h</span> = <span class="math-var">R</span><sub>E</sub> (so <span class="math-var">r</span> = 2<span class="math-var">R</span><sub>E</sub>), <span class="math-var">g</span> drops to <strong>g<sub>0</sub> / 4</strong>!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPARISON: GRAVITATIONAL FIELD STRENGTH vs GRAVITATIONAL ACCELERATION -->
+      <div class="mt-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Concept Comparison 10.1</span>
+          <h3 class="text-base sm:text-lg font-semibold text-slate-900 mt-0.5">
+            Gravitational Field Strength vs. Gravitational Acceleration
+            <span class="zh-term">引力場強度與重力加速度比較</span>
+          </h3>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Both share the exact same symbol <span class="math-var">g</span>, the same value (<span class="font-mono-num">GM/r<sup>2</sup></span>), and equivalent units (<span class="font-mono-num">1 N kg<sup>&minus;1</sup> &equiv; 1 m s<sup>&minus;2</sup></span>), <strong>but they describe two different physical ideas</strong>:
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse bg-white rounded-lg overflow-hidden border border-slate-200">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 hairline-b text-left">
+                <th class="py-2.5 px-3 font-semibold w-1/4">Feature</th>
+                <th class="py-2.5 px-3 font-semibold text-teal-800">Gravitational Field Strength (<span class="math-var">g</span> = <span class="math-var">F</span>/<span class="math-var">m</span>)</th>
+                <th class="py-2.5 px-3 font-semibold text-blue-800">Gravitational Acceleration (<span class="math-var">a</span> = <span class="math-var">g</span>)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td class="py-2 px-3 font-medium text-slate-900">Physical Meaning</td>
+                <td class="py-2 px-3">Gravitational force per unit mass at a point in space (a <strong>property of the field</strong>).</td>
+                <td class="py-2 px-3">Rate of change of velocity of an object <strong>falling freely</strong> under gravity alone.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-slate-900">Preferred SI Unit</td>
+                <td class="py-2 px-3 font-mono-num">N kg<sup>&minus;1</sup></td>
+                <td class="py-2 px-3 font-mono-num">m s<sup>&minus;2</sup></td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-slate-900">When Does It Exist?</td>
+                <td class="py-2 px-3"><strong>Always</strong> exists at that location—even if the object is at rest, supported, or absent.</td>
+                <td class="py-2 px-3">Occurs <strong>only in free fall</strong> (zero air resistance, no normal reaction or tension).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-slate-900">Book on a Table</td>
+                <td class="py-2 px-3">Still <strong>9.81 N kg<sup>&minus;1</sup></strong> downwards (Earth's field hasn't vanished!).</td>
+                <td class="py-2 px-3">Actual acceleration is <strong>0 m s<sup>&minus;2</sup></strong> (normal reaction balances weight).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-slate-900">Dimensional Check (<a href="motion-ch1-measurement.html#sec-1-2" class="text-teal-800 underline">Ch. 1.2</a>)</td>
+                <td colspan="2" class="py-2 px-3 font-mono-num text-xs text-slate-600">1 N kg<sup>&minus;1</sup> = (1 kg m s<sup>&minus;2</sup>) / kg = 1 m s<sup>&minus;2</sup> &nbsp;&middot;&nbsp; Similarly, G has SI base units m<sup>3</sup> kg<sup>&minus;1</sup> s<sup>&minus;2</sup>.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-slate-900">Value &amp; Direction</td>
+                <td colspan="2" class="py-2 px-3 bg-teal-50/40 text-slate-700"><strong>Numerically identical</strong> at the same point (<span class="font-mono-num">g = GM/r<sup>2</sup></span>, directed toward the planet's centre), because in free fall <span class="font-mono-num">F<sub>net</sub> = mg = ma &rArr; a = g</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 10.2: ALTITUDE & FIELD STRENGTH EXPLORER -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 10.3</span>
+            <h3 class="text-lg font-semibold text-slate-900">Gravitational Field Strength vs. Altitude Above Earth</h3>
+          </div>
+          <span id="altBadge" class="text-xs font-mono-num font-semibold text-teal-700">Surface (h = 0 km)</span>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <button type="button" data-h="0" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-2.5 alt-pre-btn">Surface (0 km)</button>
+          <button type="button" data-h="400" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5 alt-pre-btn">ISS (400 km)</button>
+          <button type="button" data-h="6370" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5 alt-pre-btn">h = R<sub>E</sub> (6370 km)</button>
+          <button type="button" data-h="35800" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5 alt-pre-btn">Geostationary (35,800 km)</button>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="altCanvas" class="h-[225px] sm:h-[245px]"></canvas>
+        </div>
+        <div class="pt-4">
+          <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="altH">Altitude Above Surface (<span class="math-var">h</span>)</label><span id="altHVal" class="font-mono-num text-slate-900">0 km</span></div>
+          <input id="altH" type="range" min="0" max="36000" step="200" value="0" class="slider-cold" />
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4">
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Centre Distance (<span class="math-var">r</span>)</div>
+            <div id="altOutR" class="text-sm font-mono-num font-semibold text-slate-900 mt-0.5">1.00 R<sub>E</sub></div>
+          </div>
+          <div class="bg-teal-50/70 rounded-lg border border-teal-200 px-3 py-2 text-center">
+            <div class="text-[11px] font-medium text-teal-800">Field Strength (<span class="math-var">g</span>)</div>
+            <div id="altOutG" class="text-sm font-mono-num font-bold text-teal-800 mt-0.5">9.81 N/kg</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">% of Surface <span class="math-var">g</span><sub>0</sub></div>
+            <div id="altOutPct" class="text-sm font-mono-num font-semibold text-blue-700 mt-0.5">100.0%</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Weight of 60 kg</div>
+            <div id="altOutW" class="text-sm font-mono-num font-semibold text-red-600 mt-0.5">589 N</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 10.2 -->
+      <div class="mt-8 zone-example" data-example="ex102">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 10.2 · Field Strength at High Altitude</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Gravity at the ISS &amp; Where <span class="math-var">g</span> Drops to 1/9</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          Taking Earth's radius <span class="math-var">R</span><sub>E</sub> = <span class="font-mono-num">6370 km</span> and surface field strength <span class="math-var">g</span><sub>0</sub> = <span class="font-mono-num">9.81 N kg<sup>&minus;1</sup></span>, find (a) <span class="math-var">g</span> at the International Space Station (<span class="math-var">h</span> = <span class="font-mono-num">400 km</span>), and (b) the altitude <span class="math-var">h</span> above Earth's surface where <span class="math-var">g</span> drops to <span class="math-var">g</span><sub>0</sub> / 9.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to use the clean ratio shortcut (no need for <span class="math-var">G</span> or <span class="math-var">M</span><sub>E</sub>!).</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>(a) At <span class="math-var">h</span> = 400 km (<span class="math-var">r</span> = 6370 + 400 = 6770 km):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">g</span></div><div class="math-rhs"><span>=</span><span>9.81 &times;</span><span class="frac"><span class="frac-num">6370</span><span class="frac-den">6770</span></span><sup>2</sup><span>=</span><strong>8.69 N kg<sup>&minus;1</sup></strong><span class="math-note">(still 89% of surface gravity!)</span></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(b) Where <span class="math-var">g</span> = <span class="math-var">g</span><sub>0</sub> / 9 (watch out for <span class="math-var">r</span> vs. <span class="math-var">h</span>!):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="frac"><span class="frac-num"><span class="math-var">R</span><sub>E</sub><sup>2</sup></span><span class="frac-den">(<span class="math-var">R</span><sub>E</sub> + <span class="math-var">h</span>)<sup>2</sup></span></span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">9</span></span><span>&rArr; <span class="math-var">R</span><sub>E</sub> + <span class="math-var">h</span> = 3<span class="math-var">R</span><sub>E</sub></span></div>
+              <div class="math-lhs"><span class="math-var">h</span></div><div class="math-rhs"><span>=</span><span>2<span class="math-var">R</span><sub>E</sub> =</span><strong>12,740 km</strong><span class="math-note">(NOT 3<span class="math-var">R</span><sub>E</sub> — subtract Earth's radius!)</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEIGHTLESSNESS IN ORBIT (CROSS-CHAPTER CONNECTION TO CH. 4.6) -->
+      <div class="mt-8 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-3 text-xs sm:text-sm text-slate-700">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Key Concept &middot; Cross-Chapter Link to Ch. 4.6 (Lifts)</span>
+          <h3 class="text-base sm:text-lg font-semibold text-slate-900 mt-0.5">
+            Apparent Weightlessness in Orbit: Why Do Astronauts Float?
+            <span class="zh-term">軌道上的視失重現象</span>
+          </h3>
+        </div>
+        <p class="leading-relaxed">
+          Remember the freely falling lift in <a href="motion-ch4-more-forces.html#sec-4-6" class="text-teal-800 underline font-medium">Chapter 4.6</a>? A bathroom scale does <strong>not</strong> measure your true weight (<span class="math-var">W</span> = <span class="math-var">mg</span>); it measures the <strong>normal reaction (<span class="math-var">R</span>)</strong> pushing up on your feet—your <strong>apparent weight</strong>.
+        </p>
+        <div class="math-display !my-1"><div class="math-align">
+          <div class="math-lhs">Newton's 2nd Law (towards Earth): <span class="math-var">mg</span> &minus; <span class="math-var">R</span></div><div class="math-rhs"><span>=</span><span><span class="math-var">ma</span></span></div>
+          <div class="math-lhs">In orbit (continuous free fall, <span class="math-var">a</span> = <span class="math-var">g</span>): <strong><span class="math-var">R</span></strong></div><div class="math-rhs"><span>=</span><span><span class="math-var">m</span>(<span class="math-var">g</span> &minus; <span class="math-var">g</span>) = <strong>0 N</strong></span><span class="math-note">(apparent weightlessness!)</span></div>
+        </div></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-[#FAF8F3] rounded-lg border border-slate-200/80 p-3">
+            <div class="font-semibold text-red-700 mb-1">True Weight (<span class="math-var">W</span> = <span class="math-var">mg</span> &ne; 0)</div>
+            <p class="text-slate-600 leading-relaxed">At the ISS (<span class="math-var">h</span> = 400 km), Earth's gravity is still <strong>8.69 N kg<sup>&minus;1</sup></strong> (89% of surface gravity!). This gravitational pull is essential—it supplies the centripetal force keeping the station in orbit.</p>
+          </div>
+          <div class="bg-[#FAF8F3] rounded-lg border border-slate-200/80 p-3">
+            <div class="font-semibold text-teal-800 mb-1">Apparent Weight (<span class="math-var">R</span> = 0)</div>
+            <p class="text-slate-600 leading-relaxed">Because the spacecraft and astronauts fall around Earth with the <strong>exact same centripetal acceleration (<span class="math-var">a</span> = <span class="math-var">g</span>)</strong>, the cabin floor never pushes on their feet (<span class="math-var">R</span> = 0), so they float effortlessly relative to the cabin!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 10.1 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 10.1 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          Astronauts float effortlessly inside the International Space Station (<span class="font-mono-num">400 km</span> above Earth). Is that because Earth's gravity is zero (<span class="math-var">g</span> = 0) up there?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth101Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. Yes — once you leave Earth's atmosphere, gravity vanishes completely.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. <strong>No!</strong> Gravity is still <strong>89% as strong</strong> as on Earth—they float because both astronauts and station are in continuous <strong>free fall</strong>!</button>
+        </div>
+        <div id="myth101Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — Apparent weightlessness happens because normal reaction <span class="math-var">R</span> = 0 during free fall, NOT because <span class="math-var">g</span> = 0!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">If gravity were zero at 400 km, the ISS would fly off in a straight tangent line into deep space! Gravity supplies the exact centripetal acceleration that keeps the station curving around Earth.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 10.4: GRAVITATION & CIRCULAR MOTION               -->
+    <!-- ========================================================= -->
+    <article id="sec-10-4" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 10.3 to 10.4:</strong> If an orbiting spacecraft is in continuous free fall under Earth's gravity, why doesn't it ever hit the ground? Newton's Cannonball thought experiment bridges projectile motion (Ch. 8) directly into circular orbits (Ch. 9)!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 10.4</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          From Falling to Orbiting: Gravitation &amp; Circular Motion
+          <span class="zh-term">由自由落體到軌道運行：萬有引力與圓周運動</span>
+        </h2>
+      </div>
+
+      <!-- ANSWERING NEWTON'S 1666 APPLE & MOON STORY -->
+      <div class="mb-6 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Closing the Loop &middot; Back to Newton's 1666 Story (Section 10.1)</span>
+            <h3 class="text-base sm:text-lg font-semibold text-slate-900 mt-0.5">
+              The Moon Is Falling Just Like the Apple&mdash;Why Doesn't It Crash?
+              <span class="zh-term">月球如蘋果般不斷下墜：為何不會撞向地球？</span>
+            </h3>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <p>
+              In Section 10.1, Newton wondered whether the same gravity that pulls an apple to the ground also reaches the Moon. <strong>The answer is yes: the Moon is continuously falling toward Earth under the exact same gravitational force!</strong>
+            </p>
+            <p>
+              The only difference is <strong>lateral (sideways) speed</strong>. An apple drops from rest straight down. The Moon travels sideways at <span class="font-mono-num">1.02 km s<sup>&minus;1</sup></span>: picture its motion as tiny alternating <strong>zigzag steps</strong>&mdash;a sideways tangent step (inertia) followed by an inward drop toward Earth (gravity). Shrink each time step (<span class="font-mono-num">&Delta;t &rarr; 0</span>), and the zigzag turns into a <strong>smooth circular orbit</strong>!
+            </p>
+            <div class="pl-3.5 border-l-2 border-teal-700 bg-teal-50/50 rounded-r-lg py-2.5 pr-3 text-xs text-slate-700">
+              <strong class="text-teal-800">Newton's "Moon Test" (1666):</strong> At <span class="font-mono-num">r &approx; 60 R<sub>E</sub></span>, inverse-square gravity predicts <span class="font-mono-num">g<sub>Moon</sub> = 9.81 / 60<sup>2</sup> = <strong>0.00272 m s<sup>&minus;2</sup></strong></span> (a 1-second inward drop of <span class="font-mono-num">&frac12;gt<sup>2</sup> &approx; 1.36 mm</span> while moving <strong>1,020 m</strong> sideways). Measuring the Moon's actual orbit (<span class="font-mono-num">T = 27.3 days</span>) gives <span class="font-mono-num">a<sub>c</sub> = 4&pi;<sup>2</sup>r / T<sup>2</sup> = <strong>0.00272 m s<sup>&minus;2</sup></strong></span>&mdash;an exact match!
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-[#FAF8F3] rounded-xl border border-slate-200/90 p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5" id="moonModeBar">
+              <div class="flex flex-wrap gap-1">
+                <button type="button" data-mm="auto" class="ctrl-btn accent-active text-[11px] !min-h-[28px] !py-0.5 !px-2.5 mm-btn">Auto Story</button>
+                <button type="button" data-mm="coarse" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5 mm-btn">1. Zigzag</button>
+                <button type="button" data-mm="fine" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5 mm-btn">2. Finer</button>
+                <button type="button" data-mm="smooth" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5 mm-btn">3. Smooth Orbit</button>
+              </div>
+              <div class="flex gap-1">
+                <button type="button" id="moonPauseBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Pause</button>
+                <button type="button" id="moonReplayBtn" class="ctrl-btn text-[11px] !min-h-[28px] !py-0.5 !px-2.5">Replay</button>
+              </div>
+            </div>
+            <div class="w-full bg-white rounded-lg border border-slate-200/70 overflow-hidden">
+              <canvas id="moonZigCanvas" class="h-[245px] sm:h-[265px]"></canvas>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-medium pt-0.5">
+              <span class="inline-flex items-center gap-1.5 text-[#365068]"><span class="w-3 h-0.5 bg-[#365068] inline-block"></span>Lateral step (inertia)</span>
+              <span class="inline-flex items-center gap-1.5 text-[#B85642]"><span class="w-3 h-0.5 bg-[#B85642] inline-block"></span>Inward drop (gravity)</span>
+              <span class="inline-flex items-center gap-1.5 text-[#4C6B49]"><span class="w-3 h-0.5 bg-[#4C6B49] inline-block"></span>Smooth orbit (&Delta;t &rarr; 0)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPARISON: PROJECTILE MOTION vs CIRCULAR ORBITAL MOTION -->
+      <div class="mb-8 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Concept Comparison 10.2</span>
+          <h3 class="text-base sm:text-lg font-semibold text-slate-900 mt-0.5">
+            Projectile Motion (Ch. 8) vs. Circular Orbital Motion (Ch. 10)
+            <span class="zh-term">拋體運動與圓周軌道運動比較</span>
+          </h3>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <strong>Core Similarity:</strong> Both are pure <strong>free-fall motion</strong> under gravity alone (neglecting air resistance), so in both cases <span class="font-mono-num">a = g</span> and the path is <strong>independent of the object's mass <span class="math-var">m</span></strong>. As Newton's cannonball thought experiment shows, a circular orbit is simply a projectile launched fast enough that Earth's surface curves away at the exact rate it falls!
+        </p>
+        <!-- NEWTON'S CANNONBALL THOUGHT EXPERIMENT INTERACTIVE DIAGRAM -->
+        <div class="bg-[#FAF8F3] rounded-xl border border-slate-200/90 p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 10.4</span>
+              <h4 class="text-sm sm:text-base font-semibold text-slate-900">Newton's Cannonball Thought Experiment <span class="zh-term">牛頓大砲思想實驗</span></h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="ncPresetBar">
+              <button type="button" data-v="4.5" class="ctrl-btn text-xs !min-h-[30px] !py-1 !px-2.5 nc-pre-btn">Slow (4.5 km/s)</button>
+              <button type="button" data-v="6.8" class="ctrl-btn text-xs !min-h-[30px] !py-1 !px-2.5 nc-pre-btn">Medium (6.8 km/s)</button>
+              <button type="button" data-v="7.9" class="ctrl-btn accent-active text-xs !min-h-[30px] !py-1 !px-2.5 nc-pre-btn">Circular (7.9 km/s)</button>
+              <button type="button" data-v="9.4" class="ctrl-btn text-xs !min-h-[30px] !py-1 !px-2.5 nc-pre-btn">Elliptical (9.4 km/s)</button>
+              <button type="button" data-v="11.4" class="ctrl-btn text-xs !min-h-[30px] !py-1 !px-2.5 nc-pre-btn">Escape (11.4 km/s)</button>
+            </div>
+          </div>
+
+          <div class="w-full hairline-t hairline-b bg-white rounded-lg overflow-hidden">
+            <canvas id="ncCanvas" class="h-[250px] sm:h-[275px]"></canvas>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex-1 min-w-[200px]">
+              <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                <label for="ncV">Horizontal Launch Speed (<span class="math-var">v</span><sub>0</sub>)</label>
+                <span id="ncVVal" class="font-mono-num text-slate-900">7.9 km s<sup>&minus;1</sup> &middot; Circular Orbit</span>
+              </div>
+              <input id="ncV" type="range" min="3.5" max="12.0" step="0.1" value="7.9" class="slider-accent" />
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" id="ncFireBtn" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Fire Again</button>
+              <button type="button" id="ncPauseBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Pause</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse bg-white rounded-lg overflow-hidden border border-slate-200">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 hairline-b text-left">
+                <th class="py-2.5 px-3 font-semibold w-1/4">Feature</th>
+                <th class="py-2.5 px-3 font-semibold text-amber-800">Projectile Motion (Near Surface)</th>
+                <th class="py-2.5 px-3 font-semibold text-teal-800">Circular Orbital Motion (Satellite)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td class="py-2 px-3 font-medium text-slate-900">Scale &amp; Earth's Shape</td>
+                <td class="py-2 px-3">Short range (<span class="math-var">h</span>, <span class="math-var">R</span> &ll; <span class="math-var">R</span><sub>E</sub>); Earth is approximated as <strong>flat</strong>.</td>
+                <td class="py-2 px-3">Planetary scale; <strong>Earth's curvature</strong> is essential.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-slate-900">Gravitational Field (<span class="math-var">g</span>)</td>
+                <td class="py-2 px-3"><strong>Uniform</strong> in magnitude (<span class="font-mono-num">9.81 m s<sup>&minus;2</sup></span>) and direction (always vertically downwards).</td>
+                <td class="py-2 px-3"><strong>Radial (central)</strong>—direction continuously changes to point toward Earth's centre; magnitude drops as <span class="font-mono-num">1/r<sup>2</sup></span>.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-slate-900">Path Shape</td>
+                <td class="py-2 px-3"><strong>Parabolic</strong> arc that intersects the ground.</td>
+                <td class="py-2 px-3"><strong>Circular</strong> (or elliptical) closed path that continuously "falls around" Earth.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-slate-900">Speed &amp; Kinetic Energy</td>
+                <td class="py-2 px-3"><strong>Changes continuously</strong> (slows going up, speeds up coming down as KE &harr; GPE).</td>
+                <td class="py-2 px-3"><strong>Constant speed</strong> (<span class="font-mono-num">v = &radic;(GM/r)</span>) and constant KE &amp; GPE.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-slate-900">Work Done by Gravity</td>
+                <td class="py-2 px-3"><strong>Non-zero</strong> (gravity has a component along the velocity).</td>
+                <td class="py-2 px-3"><strong>Zero</strong> (gravity is always perpendicular to orbital velocity).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-slate-900">Typical Launch Speed</td>
+                <td class="py-2 px-3">Low (<span class="font-mono-num">v &ll; 7.9 km s<sup>&minus;1</sup></span>).</td>
+                <td class="py-2 px-3">Very high (<span class="font-mono-num">v &approx; 7.9 km s<sup>&minus;1</sup></span> in low Earth orbit).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          For any satellite (or planet) of mass <span class="math-var">m</span> orbiting a central body of mass <span class="math-var">M</span> in a circular orbit of radius <span class="math-var">r</span>, <strong>gravitational attraction provides the exact centripetal force</strong>:
+        </p>
+
+        <div class="math-display">
+          <div class="math-eq"><span class="frac"><span class="frac-num"><span class="math-var">GMm</span></span><span class="frac-den"><span class="math-var">r</span><sup>2</sup></span></span><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">mv</span><sup>2</sup></span><span class="frac-den"><span class="math-var">r</span></span></span><span>=</span><span><span class="math-var">m&omega;</span><sup>2</sup><span class="math-var">r</span></span><span>=</span><span><span class="math-var">mr</span><span class="frac"><span class="frac-num">4&pi;<sup>2</sup></span><span class="frac-den"><span class="math-var">T</span><sup>2</sup></span></span></span></div>
+        </div>
+
+        <!-- Independent Step-by-Step Derivation of Orbital Period T -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Step-by-Step Derivation · Extracting Orbital Period (<span class="math-var">T</span>)</div>
+          <div class="math-display !my-1"><div class="math-align">
+            <div class="math-lhs"><span class="frac"><span class="frac-num"><span class="math-var">GMm</span></span><span class="frac-den"><span class="math-var">r</span><sup>2</sup></span></span></div><div class="math-rhs"><span>=</span><span><span class="math-var">m&omega;</span><sup>2</sup><span class="math-var">r</span></span><span class="math-note">(cancel orbiting mass <span class="math-var">m</span> from both sides!)</span></div>
+            <div class="math-lhs">&omega;<sup>2</sup></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">GM</span></span><span class="frac-den"><span class="math-var">r</span><sup>3</sup></span></span><span class="math-note">&rArr; angular speed &omega; = &radic;(<span class="math-var">GM</span> / <span class="math-var">r</span><sup>3</sup>)</span></div>
+            <div class="math-lhs"><span class="frac"><span class="frac-num">4&pi;<sup>2</sup></span><span class="frac-den"><span class="math-var">T</span><sup>2</sup></span></span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">GM</span></span><span class="frac-den"><span class="math-var">r</span><sup>3</sup></span></span><span class="math-note">(substitute &omega; = 2&pi; / <span class="math-var">T</span>)</span></div>
+            <div class="math-lhs"><strong><span class="math-var">T</span><sup>2</sup></strong></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><strong>4&pi;<sup>2</sup><span class="math-var">r</span><sup>3</sup></strong></span><span class="frac-den"><strong><span class="math-var">GM</span></strong></span></span><span class="math-note">&rArr; <strong><span class="math-var">T</span> = 2&pi;&radic;(<span class="math-var">r</span><sup>3</sup> / <span class="math-var">GM</span>)</strong> (Kepler's 3rd Law: <span class="math-var">T</span><sup>2</sup> &prop; <span class="math-var">r</span><sup>3</sup>)</span></div>
+          </div></div>
+        </div>
+
+        <!-- Three Key Orbital Formulas Side-by-Side -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="math-display !my-0">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-blue-700 mb-1.5">Orbital Speed (<span class="math-var">v</span> &prop; 1/&radic;<span class="math-var">r</span>)</div>
+            <div class="math-eq !text-[1.28rem]"><span><span class="math-var">v</span></span><span>=</span><span>&radic;</span><span class="frac"><span class="frac-num"><span class="math-var">GM</span></span><span class="frac-den"><span class="math-var">r</span></span></span></div>
+          </div>
+          <div class="math-display !my-0">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-700 mb-1.5">Angular Speed (&omega; &prop; 1/<span class="math-var">r</span><sup>3/2</sup>)</div>
+            <div class="math-eq !text-[1.28rem]"><span>&omega;</span><span>=</span><span>&radic;</span><span class="frac"><span class="frac-num"><span class="math-var">GM</span></span><span class="frac-den"><span class="math-var">r</span><sup>3</sup></span></span></div>
+          </div>
+          <div class="math-display-key !my-0">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-teal-800 mb-1.5">Orbital Period (<span class="math-var">T</span> &prop; <span class="math-var">r</span><sup>3/2</sup>)</div>
+            <div class="math-eq !text-[1.28rem]"><span><span class="math-var">T</span></span><span>=</span><span>2&pi;&radic;</span><span class="frac"><span class="frac-num"><span class="math-var">r</span><sup>3</sup></span><span class="frac-den"><span class="math-var">GM</span></span></span></div>
+          </div>
+        </div>
+
+        <div class="pl-4 border-l-[3px] border-amber-600 bg-amber-50/60 rounded-r-xl py-3.5 pr-4 text-sm text-slate-700 space-y-1">
+          <p class="font-semibold text-amber-800">All Three Quantities (<span class="math-var">v</span>, &omega;, <span class="math-var">T</span>) Are Independent of the Orbiting Mass (<span class="math-var">m</span>)!</p>
+          <p class="leading-relaxed">
+            Look closely at all three formulas above: the <strong>orbiting object's mass (<span class="math-var">m</span>) cancels out completely!</strong> A tiny 1 kg CubeSat and a 420-tonne Space Station at the exact same orbital radius <span class="math-var">r</span> have the <strong>exact same orbital speed <span class="math-var">v</span>, angular speed &omega;, and period <span class="math-var">T</span></strong>. By contrast, all three depend on the <strong>central (source) mass <span class="math-var">M</span></strong>—which is how astronomers measure the mass of Jupiter, the Sun, and black holes just by timing objects orbiting them!
+          </p>
+        </div>
+      </div>
+
+      <!-- MISCONCEPTION BUSTER 10.2 -->
+      <div class="mt-8 zone-myth">
+        <div class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">Misconception Buster 10.2 · Test Your Intuition</div>
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-2">
+          A satellite is moved from a low circular orbit (<span class="math-var">r</span><sub>1</sub>) to a higher circular orbit (<span class="math-var">r</span><sub>2</sub> &gt; <span class="math-var">r</span><sub>1</sub>). How do its orbital speed <span class="math-var">v</span> and period <span class="math-var">T</span> change?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3" id="myth102Btns">
+          <button type="button" data-ans="trap" class="myth-btn">A. Speed <span class="math-var">v</span> increases (needs more speed up high), while period <span class="math-var">T</span> decreases.</button>
+          <button type="button" data-ans="right" class="myth-btn">B. Speed <span class="math-var">v</span> <strong>decreases</strong> (<span class="math-var">v</span> &prop; 1/&radic;<span class="math-var">r</span>), and period <span class="math-var">T</span> <strong>increases</strong> (<span class="math-var">T</span> &prop; <span class="math-var">r</span><sup>3/2</sup>)!</button>
+        </div>
+        <div id="myth102Reveal" class="hidden text-sm text-slate-700 bg-white/90 rounded-lg border border-slate-200 p-4 mt-3 space-y-1.5">
+          <p class="font-semibold text-teal-700">Correct: B — Higher orbits are SLOWER and take MUCH LONGER!</p>
+          <p class="text-xs sm:text-sm leading-relaxed">Farther from Earth, gravity is weaker, so less speed is needed to stay in circular orbit (ISS orbits at 7.7 km/s in 92 min; the Moon orbits at just 1.0 km/s in 27.3 days!).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 10.5: SATELLITE ORBITS & GEOSTATIONARY ORBIT      -->
+    <!-- ========================================================= -->
+    <article id="sec-10-5" class="hairline-b scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 10.4 to 10.5:</strong> Because every orbital radius <span class="math-var">r</span> uniquely fixes the orbital period <span class="math-var">T</span>, there is one special altitude where a satellite takes <em>exactly 24 hours</em> to circle Earth—appearing frozen motionless in the sky!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 10.5</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Satellite Orbits &amp; Geostationary Satellites
+          <span class="zh-term">人造衛星軌道與地球同步衛星</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-700">
+        <p>
+          For a <strong class="text-slate-900 font-semibold">geostationary (parking) satellite</strong><span class="zh-term">（地球同步／靜止衛星）</span> (used for weather monitoring and TV broadcasting) to stay permanently fixed above one spot on Earth, it must satisfy <strong>three strict conditions</strong>:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+            <div class="font-semibold text-teal-700 mb-1">1. Period = 24 Hours</div>
+            <p class="text-slate-600">Matches Earth's spin (<span class="font-mono-num">T = 86,400 s</span>), which uniquely fixes its altitude at <span class="font-mono-num">h &approx; 35,800 km</span> (<span class="math-var">r</span> &approx; 6.6 <span class="math-var">R</span><sub>E</sub>).</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+            <div class="font-semibold text-teal-700 mb-1">2. Strictly Above the Equator</div>
+            <p class="text-slate-600">Gravity always pulls toward <strong>Earth's centre</strong>, so the centre of any circular orbit MUST be Earth's centre—meaning a geostationary satellite can <em>only</em> hover over the Equator!</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+            <div class="font-semibold text-teal-700 mb-1">3. West-to-East Direction</div>
+            <p class="text-slate-600">Must revolve in the exact same rotational sense as Earth (West to East, i.e., anticlockwise viewed from above the North Pole).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURE 10.3: LIVE SATELLITE & GEOSTATIONARY ORBIT SIMULATOR -->
+      <div class="mt-8 zone-lab">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Interactive Figure 10.5</span>
+            <h3 class="text-lg font-semibold text-slate-900">Satellite Orbit &amp; Geostationary Lock Simulator</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-r="1.06" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5 sat-pre-btn">ISS (LEO)</button>
+            <button type="button" data-r="4.17" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-2.5 sat-pre-btn">GPS (12 h)</button>
+            <button type="button" data-r="6.62" class="ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-2.5 sat-pre-btn">Geostationary (24 h)</button>
+            <button type="button" id="satPlayBtn" class="ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Pause</button>
+          </div>
+        </div>
+        <div class="w-full hairline-t hairline-b">
+          <canvas id="satCanvas" class="h-[245px] sm:h-[265px]"></canvas>
+        </div>
+        <div class="pt-4">
+          <div class="flex justify-between text-xs font-medium text-slate-600 mb-1"><label for="satR">Orbital Radius (<span class="math-var">r</span> in Earth Radii <span class="math-var">R</span><sub>E</sub>)</label><span id="satRVal" class="font-mono-num text-slate-900">6.62 R<sub>E</sub></span></div>
+          <input id="satR" type="range" min="1.10" max="8.00" step="0.06" value="6.62" class="slider-accent" />
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4">
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Altitude (<span class="math-var">h</span>)</div>
+            <div id="satOutH" class="text-sm font-mono-num font-semibold text-slate-900 mt-0.5">35,800 km</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Orbital Speed (<span class="math-var">v</span>)</div>
+            <div id="satOutV" class="text-sm font-mono-num font-semibold text-blue-700 mt-0.5">3.07 km/s</div>
+          </div>
+          <div class="bg-white rounded-lg border border-slate-200 px-3 py-2 text-center">
+            <div class="text-[11px] text-slate-500">Period (<span class="math-var">T</span>)</div>
+            <div id="satOutT" class="text-sm font-mono-num font-semibold text-amber-700 mt-0.5">24.0 h</div>
+          </div>
+          <div class="bg-teal-50/70 rounded-lg border border-teal-200 px-3 py-2 text-center">
+            <div class="text-[11px] font-medium text-teal-800">Sky Motion</div>
+            <div id="satOutSky" class="text-sm font-mono-num font-bold text-teal-800 mt-0.5">LOCKED!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK CONCEPT CHECK 10.2 -->
+      <div class="mt-8 zone-quiz" data-quiz="q102" data-note="Gravity always pulls toward Earth's centre, so the centre of any satellite's circular orbit MUST be Earth's centre—making a stationary orbit directly above latitude 22.3° N physically impossible!">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Quick Concept Check 10.2 · Can a Geostationary Satellite Hover Above Hong Kong?</span>
+        <p class="text-slate-900 font-medium mt-1 mb-3">
+          Can engineers place a geostationary satellite directly overhead above Hong Kong (<span class="font-mono-num">22.3&deg; N</span>) so it stays permanently at Hong Kong's zenith?
+        </p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" class="quiz-opt" data-choice="A">A. Yes — simply tilt its orbit to latitude 22.3&deg; N with period 24 hours.</button>
+          <button type="button" class="quiz-opt" data-choice="B" data-correct="true">B. No — the centre of every circular orbit must be Earth's centre, so a geostationary satellite can only stay directly above the Equator.</button>
+          <button type="button" class="quiz-opt" data-choice="C">C. Yes — provided the satellite is heavier than 1000 kg.</button>
+        </div>
+        <div class="quiz-feedback hidden mt-3 text-sm leading-relaxed"></div>
+      </div>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 10.6: MASTERY WORKED EXAMPLES                     -->
+    <!-- ========================================================= -->
+    <article id="sec-10-6" class="scroll-mt-28">
+      <div class="sec-bridge">
+        <strong>From Section 10.5 to 10.6:</strong> Let's master the three signature HKDSE Gravitation exam calculations: finding the geostationary altitude, comparing two orbits by ratios, and weighing a planet from its moon!
+      </div>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold tracking-widest uppercase text-teal-700">Section 10.6</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mt-1">
+          Mastery Worked Examples: Satellites &amp; Planetary Orbits
+          <span class="zh-term">綜合例題：衛星與行星軌道</span>
+        </h2>
+      </div>
+
+      <!-- WORKED EXAMPLE 10.3: GEOSTATIONARY SATELLITE -->
+      <div class="mt-4 zone-example" data-example="ex103">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 10.3 · Geostationary Satellite Altitude</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Calculating the Radius, Altitude &amp; Speed of a Geostationary Satellite</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          Given Earth's mass <span class="math-var">M</span><sub>E</sub> = <span class="font-mono-num">5.97 &times; 10<sup>24</sup> kg</span>, radius <span class="math-var">R</span><sub>E</sub> = <span class="font-mono-num">6.37 &times; 10<sup>6</sup> m</span>, and <span class="math-var">G</span> = <span class="font-mono-num">6.67 &times; 10<sup>&minus;11</sup> N m<sup>2</sup> kg<sup>&minus;2</sup></span>, find (a) the orbital radius <span class="math-var">r</span>, (b) the altitude <span class="math-var">h</span> above Earth's surface, and (c) the orbital speed <span class="math-var">v</span> of a geostationary satellite (<span class="math-var">T</span> = <span class="font-mono-num">86,400 s</span>).
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to solve for <span class="math-var">r</span>, <span class="math-var">h</span>, and <span class="math-var">v</span>.</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>(a) Orbital radius <span class="math-var">r</span> from <span class="math-var">T</span><sup>2</sup> = 4&pi;<sup>2</sup><span class="math-var">r</span><sup>3</sup> / (<span class="math-var">GM</span><sub>E</sub>):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">r</span><sup>3</sup></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num"><span class="math-var">GM</span><sub>E</sub><span class="math-var">T</span><sup>2</sup></span><span class="frac-den">4&pi;<sup>2</sup></span></span><span>=</span><span class="frac"><span class="frac-num">6.67&times;10<sup>&minus;11</sup> &times; 5.97&times;10<sup>24</sup> &times; 86400<sup>2</sup></span><span class="frac-den">4&pi;<sup>2</sup></span></span><span>= 7.52 &times; 10<sup>22</sup> m<sup>3</sup></span></div>
+              <div class="math-lhs"><span class="math-var">r</span></div><div class="math-rhs"><span>=</span><strong>4.22 &times; 10<sup>7</sup> m</strong><span class="math-note">(42,200 km from Earth's centre)</span></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(b) Altitude <span class="math-var">h</span> above surface &amp; (c) Orbital speed <span class="math-var">v</span>:</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="math-var">h</span></div><div class="math-rhs"><span>=</span><span><span class="math-var">r</span> &minus; <span class="math-var">R</span><sub>E</sub> = 4.22 &times; 10<sup>7</sup> &minus; 6.37 &times; 10<sup>6</sup> =</span><strong>3.58 &times; 10<sup>7</sup> m</strong><span class="math-note">(35,800 km)</span></div>
+              <div class="math-lhs"><span class="math-var">v</span></div><div class="math-rhs"><span>=</span><span class="frac"><span class="frac-num">2&pi;<span class="math-var">r</span></span><span class="frac-den"><span class="math-var">T</span></span></span><span>=</span><span class="frac"><span class="frac-num">2&pi;(4.22 &times; 10<sup>7</sup>)</span><span class="frac-den">86400</span></span><span>=</span><strong>3070 m s<sup>&minus;1</sup></strong><span class="math-note">(3.07 km s<sup>&minus;1</sup>)</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKED EXAMPLE 10.4: COMPARING TWO SATELLITES BY RATIOS -->
+      <div class="mt-8 zone-example" data-example="ex104">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Worked Example 10.4 · Comparing Two Satellites by Ratios</span>
+          <div class="flex items-center gap-2">
+            <button type="button" class="ex-next ctrl-btn accent-active text-xs !min-h-[32px] !py-1 !px-3">Next Step</button>
+            <button type="button" class="ex-all ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Show All</button>
+            <button type="button" class="ex-reset ctrl-btn text-xs !min-h-[32px] !py-1 !px-3">Reset</button>
+          </div>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-900 mt-1 mb-2">Speed &amp; Period Ratios When Orbital Radius Quadruples</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          Satellite A (mass <span class="font-mono-num">200 kg</span>) orbits Earth at radius <span class="math-var">r</span> with speed <span class="math-var">v</span> and period <span class="math-var">T</span>. Satellite B (mass <span class="font-mono-num">800 kg</span>) orbits Earth at radius <span class="font-mono-num">4<span class="math-var">r</span></span>. Find (a) the orbital speed of B in terms of <span class="math-var">v</span>, and (b) the period of B in terms of <span class="math-var">T</span>.
+        </p>
+        <p class="ex-hint text-xs text-amber-800/80 italic py-2">Click <strong>Next Step</strong> to see how cleanly ratios solve this (notice the 200 kg vs. 800 kg masses are irrelevant!).</p>
+        <div class="space-y-3 text-sm text-slate-700">
+          <div class="step-item step-hidden">
+            <p><strong>(a) Orbital speed (<span class="math-var">v</span> &prop; 1/&radic;<span class="math-var">r</span>, independent of satellite mass):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="frac"><span class="frac-num"><span class="math-var">v</span><sub>B</sub></span><span class="frac-den"><span class="math-var">v</span><sub>A</sub></span></span></div><div class="math-rhs"><span>=</span><span>&radic;(</span><span class="frac"><span class="frac-num"><span class="math-var">r</span></span><span class="frac-den">4<span class="math-var">r</span></span></span><span>) =</span><span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span><span>&rArr; <span class="math-var">v</span><sub>B</sub> =</span><strong>0.5 <span class="math-var">v</span></strong></div>
+            </div></div>
+          </div>
+          <div class="step-item step-hidden">
+            <p><strong>(b) Orbital period (<span class="math-var">T</span> &prop; <span class="math-var">r</span><sup>3/2</sup>):</strong></p>
+            <div class="math-display"><div class="math-align">
+              <div class="math-lhs"><span class="frac"><span class="frac-num"><span class="math-var">T</span><sub>B</sub></span><span class="frac-den"><span class="math-var">T</span><sub>A</sub></span></span></div><div class="math-rhs"><span>=</span><span>(</span><span class="frac"><span class="frac-num">4<span class="math-var">r</span></span><span class="frac-den"><span class="math-var">r</span></span></span><span>)<sup>3/2</sup> = 4<sup>3/2</sup> = 8 &rArr; <span class="math-var">T</span><sub>B</sub> =</span><strong>8 <span class="math-var">T</span></strong></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Book 2 Finale Bridge -->
+      <div data-bridge="to" class="mt-10 pl-4 border-l-2 border-teal-700 bg-slate-50/70 rounded-r-lg py-3 pr-4 text-sm text-slate-700">
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mb-1">Book 2 Complete!</span>
+        Congratulations—you have completed all 10 chapters of <strong>Book 2: Force and Motion</strong>, from SI units and kinematics all the way to circular orbits and universal gravitation! Return to the <a href="index.html" class="text-teal-700 font-semibold underline">Table of Contents</a> to review any chapter or move on to Book 3.
+      </div>
+    </article>
+
+    <!-- Footer Navigation -->
+    <footer class="pt-8 hairline-t space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><a href="motion-ch9-circular.html" class="ctrl-btn inline-flex items-center justify-center text-xs sm:text-sm no-underline">&larr; Ch. 9 Uniform Circular Motion</a></div>
+        <div><a href="index.html" class="ctrl-btn accent-active inline-flex items-center justify-center text-xs sm:text-sm no-underline">Table of Contents</a></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2">
+        <span>HKDSE Physics Live Textbook · Book 2: Force and Motion · Chapter 10</span>
+        <a href="#sec-10-1" class="text-slate-500 hover:text-slate-900 font-medium">Back to top &uarr;</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      const G_CONST = 6.67e-11, M_E = 5.97e24, R_E = 6370; // km
+
+      /* 0. HEADER, BILINGUAL TOGGLE, PROGRESS & NAV SPY */
+      const zhToggleBtn = document.getElementById('zhToggleBtn');
+      zhToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('show-zh');
+        zhToggleBtn.classList.toggle('bg-teal-700', document.body.classList.contains('show-zh'));
+        zhToggleBtn.classList.toggle('text-white', document.body.classList.contains('show-zh'));
+      });
+
+      const readProgress = document.getElementById('readProgress');
+      const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+      const sections = navPills.map(p => document.getElementById(p.dataset.section)).filter(Boolean);
+
+      function updateScrollUI() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        readProgress.style.width = `${docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0}%`;
+        let current = sections[0]?.id;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 160) current = sec.id;
+        }
+        navPills.forEach(p => p.classList.toggle('active', p.dataset.section === current));
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      function fitCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth || 640;
+        const h = canvas.clientHeight || 240;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.4) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 2) return;
+        const ang = Math.atan2(dy, dx);
+        const head = Math.min(9, len * 0.42);
+        ctx.save();
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(ang) * (head * 0.6), y2 - Math.sin(ang) * (head * 0.6)); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+        ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+
+      /* 1. INTERACTIVE FIGURE 10.1: INVERSE-SQUARE GRAVITY EXPLORER */
+      const gravCanvas = document.getElementById('gravCanvas');
+      const gravM1 = document.getElementById('gravM1'), gravM2 = document.getElementById('gravM2'), gravR = document.getElementById('gravR');
+
+      function drawGrav() {
+        const m1 = Number(gravM1.value), m2 = Number(gravM2.value), r = Number(gravR.value);
+        document.getElementById('gravM1Val').textContent = `${m1} units`;
+        document.getElementById('gravM2Val').textContent = `${m2} units`;
+        document.getElementById('gravRVal').textContent = `${r.toFixed(1)} units`;
+        const F = (m1 * m2) / (r * r);
+        document.getElementById('gravBadge').textContent = `Relative Force F = ${F.toFixed(2)} units (Equal on Both!)`;
+
+        const { ctx, w, h } = fitCanvas(gravCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const split = w * 0.56;
+        ctx.strokeStyle = '#E6DFD3'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(split, 12); ctx.lineTo(split, h - 12); ctx.stroke();
+
+        // LEFT: Two Masses + Equal & Opposite Force Arrows
+        const midX = split * 0.5, cy = h * 0.52;
+        const sepPx = 70 + (r - 1.0) * 52;
+        const x1 = midX - sepPx / 2, x2 = midX + sepPx / 2;
+        const rad1 = 12 + m1 * 2.1, rad2 = 12 + m2 * 2.1;
+
+        ctx.strokeStyle = '#AEA59B'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(x2, cy); ctx.stroke(); ctx.setLineDash([]);
+
+        const aLen = Math.min(sepPx * 0.44, Math.max(16, F * 9));
+        drawArrow(ctx, x1, cy, x1 + aLen, cy, '#5A7357', 2.8);
+        drawArrow(ctx, x2, cy, x2 - aLen, cy, '#5A7357', 2.8);
+
+        ctx.fillStyle = '#F1F4F7'; ctx.strokeStyle = '#476885'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x1, cy, rad1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FBF4F0'; ctx.strokeStyle = '#B85642'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x2, cy, rad2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#476885'; ctx.fillText(`M = ${m1}`, x1, cy + rad1 + 16);
+        ctx.fillStyle = '#B85642'; ctx.fillText(`m = ${m2}`, x2, cy + rad2 + 16);
+        ctx.fillStyle = '#5A7357'; ctx.fillText('Equal & opposite action–reaction pair!', midX, 20);
+        ctx.fillStyle = '#6B635A'; ctx.fillText(`Centre-to-centre distance r = ${r.toFixed(1)}`, midX, h - 10);
+
+        // RIGHT: Live F vs r Inverse-Square Curve
+        const gx0 = split + 40, gy0 = h - 32, gw = w - split - 58, gh = h - 64;
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Inverse-Square Curve (F ∝ 1/r²)', gx0 + gw / 2, 20);
+        ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0 + gw + 4, gy0); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy0 - gh - 4); ctx.stroke();
+        ctx.fillStyle = '#6B635A'; ctx.font = '9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
+        ctx.fillText('r', gx0 + gw + 4, gy0 + 16); ctx.fillText('F', gx0 - 6, gy0 - gh);
+
+        const maxF = m1 * m2;
+        const mx = rv => gx0 + ((rv - 0.8) / 3.5) * gw;
+        const my = fv => gy0 - (Math.min(maxF, fv) / maxF) * gh;
+        ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let i = 0; i <= 50; i++) {
+          const rv = 1.0 + (i / 50) * 3.0;
+          const fv = (m1 * m2) / (rv * rv);
+          if (i === 0) ctx.moveTo(mx(rv), my(fv)); else ctx.lineTo(mx(rv), my(fv));
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#B85642'; ctx.beginPath(); ctx.arc(mx(r), my(F), 5.5, 0, Math.PI * 2); ctx.fill();
+      }
+      [gravM1, gravM2, gravR].forEach(el => el.addEventListener('input', drawGrav));
+      drawGrav();
+
+      /* 2. VIRTUAL LAB 10.1: TRUE 3D PERSPECTIVE CAVENDISH TORSION BALANCE + SUBTLE AUTHENTIC OSCILLATION */
+      let drawVl101Global = () => {};
+      (function initCavendish3D() {
+        const rSl = document.getElementById('vl101R');
+        const vlCanvas = document.getElementById('vl101Canvas');
+        const toggleBtn = document.getElementById('vl101ToggleBtn');
+        const replayBtn = document.getElementById('vl101ReplayBtn');
+        const viewBtns = Array.from(document.querySelectorAll('#vl101ViewBar button[data-cam]'));
+        const M = 1.50, m = 0.015, L = 0.10, D = 4.00, T0 = 600.0;
+        let bigPlaced = true;
+        let curTwistVis = 0, velTwistVis = 0;
+
+        // Interactive 3D orbit camera state (drag or preset buttons)
+        let targetYaw = -0.24, targetPitch = 0.92;
+        let curYaw = -0.24, curPitch = 0.92;
+        let dragging = false, lastPx = 0, lastPy = 0;
+
+        const CAM_PRESETS = {
+          high: { yaw: -0.24, pitch: 0.92 },
+          top:  { yaw:  0.00, pitch: 1.50 },
+          side: { yaw: -0.18, pitch: 0.20 }
+        };
+
+        function setCamPreset(key) {
+          if (!CAM_PRESETS[key]) return;
+          targetYaw = CAM_PRESETS[key].yaw;
+          targetPitch = CAM_PRESETS[key].pitch;
+          viewBtns.forEach(b => b.classList.toggle('accent-active', b.dataset.cam === key));
+        }
+        viewBtns.forEach(b => b.addEventListener('click', () => setCamPreset(b.dataset.cam)));
+
+        vlCanvas.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          lastPx = e.clientX;
+          lastPy = e.clientY;
+          vlCanvas.setPointerCapture(e.pointerId);
+          viewBtns.forEach(b => b.classList.remove('accent-active'));
+        });
+        vlCanvas.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lastPx;
+          const dy = e.clientY - lastPy;
+          lastPx = e.clientX;
+          lastPy = e.clientY;
+          targetYaw += dx * 0.009;
+          targetPitch = Math.max(0.10, Math.min(1.53, targetPitch + dy * 0.008));
+        });
+        const stopDrag = () => { dragging = false; };
+        vlCanvas.addEventListener('pointerup', stopDrag);
+        vlCanvas.addEventListener('pointercancel', stopDrag);
+
+        function getExactPhysics(r) {
+          const thetaRad = (G_CONST * M * T0 * T0) / (2 * Math.PI * Math.PI * L * r * r);
+          const S_m = 2 * D * thetaRad;
+          const F = (G_CONST * M * m) / (r * r);
+          return { thetaRad, thetaMrad: thetaRad * 1000, S_mm: S_m * 1000, F };
+        }
+
+        function drawSphere3D(ctx, x, y, rad, cLight, cMid, cDark, label) {
+          const g = ctx.createRadialGradient(x - rad * 0.32, y - rad * 0.32, rad * 0.12, x, y, rad);
+          g.addColorStop(0, cLight); g.addColorStop(0.55, cMid); g.addColorStop(1, cDark);
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = cDark; ctx.lineWidth = 1.1; ctx.stroke();
+          if (label) {
+            ctx.fillStyle = '#FFFDF9'; ctx.font = '700 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(label, x, y + 3.6);
+          }
+        }
+
+        function drawVl101() {
+          const r = Number(rSl.value);
+          const ph = getExactPhysics(r);
+          document.getElementById('vl101RVal').textContent = `${r.toFixed(3)} m`;
+          document.getElementById('vl101OutPos').textContent = bigPlaced ? 'Placed (Fixed)' : 'Removed';
+          document.getElementById('vl101OutTh').textContent = bigPlaced ? `${ph.thetaMrad.toFixed(2)} mrad` : '0.00 mrad';
+          document.getElementById('vl101OutDs').textContent = bigPlaced ? `${ph.S_mm.toFixed(1)} mm` : '0.0 mm';
+          document.getElementById('vl101OutF').innerHTML = bigPlaced ? `${(ph.F * 1e10).toFixed(2)} &times; 10<sup>&minus;10</sup> N` : '0 N';
+
+          // Smooth camera orbit easing
+          curYaw += (targetYaw - curYaw) * 0.16;
+          curPitch += (targetPitch - curPitch) * 0.16;
+
+          // Slow, gentle torsional drift of ONLY the suspended dumbbell + mirror (M stays stationary)
+          const targetVis = bigPlaced ? -Math.min(0.22, ph.thetaRad * 34) : 0;
+          velTwistVis += (targetVis - curTwistVis) * 0.00075 - velTwistVis * 0.042;
+          curTwistVis += velTwistVis;
+
+          const { ctx, w, h } = fitCanvas(vlCanvas);
+          ctx.clearRect(0, 0, w, h);
+
+          // Orbit around scene centre (shift world x by -55 so balance + scale stay balanced at any yaw!)
+          const sc = Math.min(w / 540, h / 310);
+          const cx = w * 0.50, cy = h * 0.54;
+          const cosY = Math.cos(curYaw), sinY = Math.sin(curYaw);
+          const cosP = Math.cos(curPitch), sinP = Math.sin(curPitch);
+
+          const proj = (x3, y3, z3) => {
+            const xw = x3 - 55; // orbit pivot near middle of bench
+            const xr = xw * cosY + z3 * sinY;
+            const zr = -xw * sinY + z3 * cosY;
+            return [cx + xr * sc, cy + (-y3 * cosP + zr * sinP) * sc, zr * cosP + y3 * sinP];
+          };
+
+          const drawPoly3D = (pts3, fill, stroke, lw = 1.2, dash = null) => {
+            const pts = pts3.map(p => proj(p[0], p[1], p[2]));
+            ctx.beginPath();
+            pts.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+            ctx.closePath();
+            if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+            if (stroke) {
+              ctx.strokeStyle = stroke; ctx.lineWidth = lw;
+              if (dash) ctx.setLineDash(dash);
+              ctx.stroke();
+              if (dash) ctx.setLineDash([]);
+            }
+          };
+
+          // Fixed top title
+          ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Interactive 3D View: Stationary Spheres M Attract Dumbbell (m) + Mirror Together', w / 2, 16);
+
+          // 1. 3D Lab Bench Surface
+          drawPoly3D([[-125, -36, -98], [255, -36, -98], [255, -36, 134], [-125, -36, 134]], '#F7F4EE', '#D8D1C5', 1.2);
+
+          // Circular rotation guide on bench under the dumbbell
+          const rodR = 72;
+          ctx.strokeStyle = 'rgba(133, 124, 115, 0.25)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          for (let i = 0; i <= 48; i++) {
+            const a = (i / 48) * Math.PI * 2;
+            const p = proj(rodR * Math.cos(a), -35, rodR * Math.sin(a));
+            i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]);
+          }
+          ctx.stroke(); ctx.setLineDash([]);
+
+          // 0-degree rest reference line
+          const ref1 = proj(-rodR - 14, 0, 0), ref2 = proj(rodR + 14, 0, 0);
+          ctx.strokeStyle = 'rgba(133, 124, 115, 0.32)'; ctx.lineWidth = 1.1; ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(ref1[0], ref1[1]); ctx.lineTo(ref2[0], ref2[1]); ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Coordinates for all 3D parts
+          const gapZ = 34 + ((r - 0.045) / 0.040) * 34;
+          const M1_3 = [-rodR + 4, 0,  gapZ];
+          const M2_3 = [ rodR - 4, 0, -gapZ];
+          const m1_3 = [-rodR * Math.cos(curTwistVis), 0, -rodR * Math.sin(curTwistVis)];
+          const m2_3 = [ rodR * Math.cos(curTwistVis), 0,  rodR * Math.sin(curTwistVis)];
+
+          const mirY = 44;
+          const laserX = 152, laserZ = -70;
+          const scaleX = 228;
+          const angIn = Math.atan2(laserZ, laserX);
+          const angRef0 = -angIn;
+          const angRef = 2 * curTwistVis - angIn;
+          const zZero = scaleX * Math.tan(angRef0);
+          const zHit = Math.max(-18, Math.min(124, scaleX * Math.tan(angRef)));
+          const scZMin = -24, scZMax = 132, scYMin = 12, scYMax = 72;
+
+          // Build full Painter's-algorithm depth-sorted list of all 3D objects so ANY viewing angle occludes cleanly!
+          const items = [];
+
+          // Stationary M stands & spheres
+          if (bigPlaced) {
+            [M1_3, M2_3].forEach(pt => {
+              const pTop = proj(pt[0], pt[1], pt[2]);
+              const pBase = proj(pt[0], -36, pt[2]);
+              items.push({
+                d: pTop[2],
+                draw: () => {
+                  ctx.fillStyle = 'rgba(133, 124, 115, 0.22)';
+                  ctx.beginPath(); ctx.ellipse(pBase[0], pBase[1], 14 * sc, Math.max(4, 10 * sinP) * sc, 0, 0, Math.PI * 2); ctx.fill();
+                  ctx.strokeStyle = '#996A36'; ctx.lineWidth = 3 * sc;
+                  ctx.beginPath(); ctx.moveTo(pBase[0], pBase[1]); ctx.lineTo(pTop[0], pTop[1]); ctx.stroke();
+                  drawSphere3D(ctx, pTop[0], pTop[1], 19 * sc, '#FFFDF9', '#D9917E', '#8F3F2E', 'M');
+                }
+              });
+            });
+          }
+
+          // Dumbbell rod
+          const pm1 = proj(m1_3[0], m1_3[1], m1_3[2]);
+          const pm2 = proj(m2_3[0], m2_3[1], m2_3[2]);
+          const pCtr = proj(0, 0, 0);
+          items.push({
+            d: pCtr[2],
+            draw: () => {
+              ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 2.6 * sc;
+              ctx.beginPath(); ctx.moveTo(pm1[0], pm1[1]); ctx.lineTo(pm2[0], pm2[1]); ctx.stroke();
+            }
+          });
+          // Small spheres m
+          items.push({ d: pm1[2], draw: () => drawSphere3D(ctx, pm1[0], pm1[1], 8.5 * sc, '#FFFFFF', '#7C9AB5', '#365068', 'm') });
+          items.push({ d: pm2[2], draw: () => drawSphere3D(ctx, pm2[0], pm2[1], 8.5 * sc, '#FFFFFF', '#7C9AB5', '#365068', 'm') });
+
+          // Vertical quartz fibre + rotating 3D tiny mirror
+          const pTop = proj(0, 86, 0);
+          const pMir = proj(0, mirY, 0);
+          items.push({
+            d: pMir[2] + 0.5,
+            draw: () => {
+              ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 1.6;
+              ctx.beginPath(); ctx.moveTo(pCtr[0], pCtr[1]); ctx.lineTo(pTop[0], pTop[1]); ctx.stroke();
+              ctx.fillStyle = '#6B635A'; ctx.fillRect(pTop[0] - 15 * sc, pTop[1] - 4 * sc, 30 * sc, 7 * sc);
+              const mirHalfW = 13, mirHalfH = 10;
+              const mxOff = -mirHalfW * Math.sin(curTwistVis);
+              const mzOff =  mirHalfW * Math.cos(curTwistVis);
+              drawPoly3D([
+                [ mxOff, mirY - mirHalfH,  mzOff],
+                [-mxOff, mirY - mirHalfH, -mzOff],
+                [-mxOff, mirY + mirHalfH, -mzOff],
+                [ mxOff, mirY + mirHalfH,  mzOff]
+              ], '#7EA17A', '#3D523B', 1.4);
+              // Mirror normal dashed line
+              const pNormEnd = proj(46 * Math.cos(curTwistVis), mirY, 46 * Math.sin(curTwistVis));
+              ctx.strokeStyle = 'rgba(61, 82, 59, 0.55)'; ctx.lineWidth = 1.1; ctx.setLineDash([3, 3]);
+              ctx.beginPath(); ctx.moveTo(pMir[0], pMir[1]); ctx.lineTo(pNormEnd[0], pNormEnd[1]); ctx.stroke();
+              ctx.setLineDash([]);
+            }
+          });
+
+          // 3D Laser Pointer + Stand
+          const pLasBase = proj(laserX, -36, laserZ), pLas = proj(laserX, mirY, laserZ);
+          items.push({
+            d: pLas[2],
+            draw: () => {
+              ctx.strokeStyle = '#6B635A'; ctx.lineWidth = 2.2 * sc;
+              ctx.beginPath(); ctx.moveTo(pLasBase[0], pLasBase[1]); ctx.lineTo(pLas[0], pLas[1]); ctx.stroke();
+              drawPoly3D([
+                [laserX - 12, mirY - 5, laserZ - 7],
+                [laserX + 12, mirY - 5, laserZ - 7],
+                [laserX + 12, mirY + 5, laserZ + 7],
+                [laserX - 12, mirY + 5, laserZ + 7]
+              ], '#3A3530', '#1E1B18', 1);
+            }
+          });
+
+          // 3D Standing Graduated Scale Screen
+          const pScaleMid = proj(scaleX, mirY, (scZMin + scZMax) / 2);
+          const pZero = proj(scaleX, mirY, zZero);
+          const pHit = proj(scaleX, mirY, zHit);
+          items.push({
+            d: pScaleMid[2],
+            draw: () => {
+              const sBase1 = proj(scaleX, -36, scZMin + 10), sTop1 = proj(scaleX, scYMin, scZMin + 10);
+              const sBase2 = proj(scaleX, -36, scZMax - 10), sTop2 = proj(scaleX, scYMin, scZMax - 10);
+              ctx.strokeStyle = '#857C73'; ctx.lineWidth = 2.2 * sc;
+              ctx.beginPath(); ctx.moveTo(sBase1[0], sBase1[1]); ctx.lineTo(sTop1[0], sTop1[1]); ctx.moveTo(sBase2[0], sBase2[1]); ctx.lineTo(sTop2[0], sTop2[1]); ctx.stroke();
+              drawPoly3D([
+                [scaleX, scYMin, scZMin],
+                [scaleX, scYMin, scZMax],
+                [scaleX, scYMax, scZMax],
+                [scaleX, scYMax, scZMin]
+              ], '#EFEAE1', '#6B635A', 1.4);
+              for (let tz = scZMin + 12; tz <= scZMax - 10; tz += 16) {
+                const t1 = proj(scaleX, mirY - 6, tz), t2 = proj(scaleX, mirY + 6, tz);
+                ctx.strokeStyle = '#AEA59B'; ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(t1[0], t1[1]); ctx.lineTo(t2[0], t2[1]); ctx.stroke();
+              }
+              const zM1 = proj(scaleX, mirY - 12, zZero), zM2 = proj(scaleX, mirY + 12, zZero);
+              ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.6;
+              ctx.beginPath(); ctx.moveTo(zM1[0], zM1[1]); ctx.lineTo(zM2[0], zM2[1]); ctx.stroke();
+            }
+          });
+
+          // Sort and render all 3D geometry back-to-front
+          items.sort((a, b) => a.d - b.d).forEach(it => it.draw());
+
+          // Gravitational attraction arrows (drawn clearly on top of spheres)
+          if (bigPlaced) {
+            const drawPull = (from3, to3) => {
+              const dx = to3[0] - from3[0], dz = to3[2] - from3[2];
+              const dist = Math.hypot(dx, dz) || 1;
+              const pA = proj(from3[0] + (dx / dist) * 11, 0, from3[2] + (dz / dist) * 11);
+              const pB = proj(from3[0] + (dx / dist) * Math.min(28, dist - 22), 0, from3[2] + (dz / dist) * Math.min(28, dist - 22));
+              ctx.strokeStyle = '#B85642'; ctx.lineWidth = 1.9;
+              ctx.beginPath(); ctx.moveTo(pA[0], pA[1]); ctx.lineTo(pB[0], pB[1]); ctx.stroke();
+              const ang = Math.atan2(pB[1] - pA[1], pB[0] - pA[0]);
+              ctx.fillStyle = '#B85642';
+              ctx.beginPath();
+              ctx.moveTo(pB[0], pB[1]);
+              ctx.lineTo(pB[0] - 6 * Math.cos(ang - 0.45), pB[1] - 6 * Math.sin(ang - 0.45));
+              ctx.lineTo(pB[0] - 6 * Math.cos(ang + 0.45), pB[1] - 6 * Math.sin(ang + 0.45));
+              ctx.closePath(); ctx.fill();
+            };
+            drawPull(m1_3, M1_3);
+            drawPull(m2_3, M2_3);
+          }
+
+          // Optical lever rays (drawn cleanly over scene so beam path is always readable from any angle)
+          ctx.strokeStyle = 'rgba(71, 104, 133, 0.35)'; ctx.lineWidth = 1.3; ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(pMir[0], pMir[1]); ctx.lineTo(pZero[0], pZero[1]); ctx.stroke();
+          ctx.strokeStyle = 'rgba(184, 86, 66, 0.55)'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 3]);
+          ctx.beginPath(); ctx.moveTo(pLas[0], pLas[1]); ctx.lineTo(pMir[0], pMir[1]); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.strokeStyle = '#B85642'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(pMir[0], pMir[1]); ctx.lineTo(pHit[0], pHit[1]); ctx.stroke();
+          ctx.fillStyle = 'rgba(184, 86, 66, 0.25)'; ctx.beginPath(); ctx.arc(pHit[0], pHit[1], 8.5 * sc, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#B85642'; ctx.beginPath(); ctx.arc(pHit[0], pHit[1], 4.2 * sc, 0, Math.PI * 2); ctx.fill();
+
+          // Clean callout labels
+          ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillStyle = '#3D523B'; ctx.textAlign = 'right';
+          ctx.fillText('Mirror (θ)', pMir[0] - 14 * sc, pMir[1] - 4 * sc);
+          ctx.fillStyle = '#3A3530'; ctx.textAlign = 'center';
+          ctx.fillText('Laser', pLas[0], pLas[1] - 11 * sc);
+          const pScaleTop = proj(scaleX, scYMax + 10, (scZMin + scZMax) / 2);
+          ctx.fillText('Scale (D = 4 m)', pScaleTop[0], pScaleTop[1]);
+          ctx.fillStyle = '#476885'; ctx.textAlign = 'left';
+          ctx.fillText('0', pZero[0] + 7, pZero[1] - 5);
+
+          ctx.fillStyle = '#6B635A'; ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Small spheres m & mirror rotate together by θ → reflected beam sweeps 2θ (drag anywhere to orbit 3D view)', w / 2, h - 7);
+        }
+
+        drawVl101Global = drawVl101;
+        toggleBtn.addEventListener('click', () => {
+          bigPlaced = !bigPlaced;
+          toggleBtn.textContent = bigPlaced ? 'Remove Large Spheres M (Reset to 0°)' : 'Place Large Spheres M (Attract m)';
+        });
+        replayBtn.addEventListener('click', () => {
+          bigPlaced = true;
+          toggleBtn.textContent = 'Remove Large Spheres M (Reset to 0°)';
+          curTwistVis = 0;
+          velTwistVis = 0;
+        });
+      })();
+
+      /* 3. INTERACTIVE FIGURE 10.2: ALTITUDE & GRAVITATIONAL FIELD STRENGTH */
+      const altCanvas = document.getElementById('altCanvas');
+      const altH = document.getElementById('altH');
+      function drawAlt() {
+        const hKm = Number(altH.value);
+        const rKm = R_E + hKm;
+        const rRatio = rKm / R_E;
+        const gVal = 9.81 / (rRatio * rRatio);
+        document.getElementById('altHVal').textContent = `${hKm.toLocaleString()} km`;
+        document.getElementById('altBadge').textContent = hKm === 0 ? 'Earth Surface (h = 0 km)' : `Altitude h = ${hKm.toLocaleString()} km`;
+        document.getElementById('altOutR').textContent = `${rRatio.toFixed(2)} Rₑ`;
+        document.getElementById('altOutG').textContent = `${gVal.toFixed(2)} N/kg`;
+        document.getElementById('altOutPct').textContent = `${((gVal / 9.81) * 100).toFixed(1)}%`;
+        document.getElementById('altOutW').textContent = `${(60 * gVal).toFixed(0)} N`;
+
+        const { ctx, w, h } = fitCanvas(altCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const gx0 = 56, gy0 = h - 32, gw = w - 84, gh = h - 64;
+        ctx.fillStyle = '#3A3530'; ctx.font = '600 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Gravitational Field Strength g vs. Distance from Earth’s Centre (r / Rₑ)', gx0 + gw / 2, 18);
+
+        ctx.strokeStyle = '#3A3530'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0 + gw + 6, gy0); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy0 - gh - 4); ctx.stroke();
+        ctx.fillStyle = '#6B635A'; ctx.font = '9.5px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
+        ctx.fillText('r / Rₑ', gx0 + gw + 6, gy0 + 18); ctx.fillText('g (N/kg)', gx0 - 6, gy0 - gh);
+
+        const maxRatio = 7.0;
+        const mx = rr => gx0 + (rr / maxRatio) * gw;
+        const my = gv => gy0 - (gv / 10.5) * gh;
+
+        // Inside Earth shaded zone (0 to 1 R_E)
+        ctx.fillStyle = 'rgba(71, 104, 133, 0.12)';
+        ctx.fillRect(gx0, gy0 - gh, mx(1.0) - gx0, gh);
+        ctx.fillStyle = '#476885'; ctx.textAlign = 'center';
+        ctx.fillText('Earth', (gx0 + mx(1.0)) / 2, gy0 - 10);
+
+        // 1/r^2 curve outside Earth (r >= 1 R_E)
+        ctx.strokeStyle = '#5A7357'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const rr = 1.0 + (i / 60) * (maxRatio - 1.0);
+          const gv = 9.81 / (rr * rr);
+          if (i === 0) ctx.moveTo(mx(rr), my(gv)); else ctx.lineTo(mx(rr), my(gv));
+        }
+        ctx.stroke();
+
+        // Active marker
+        const px = mx(Math.min(maxRatio, rRatio)), py = my(gVal);
+        ctx.strokeStyle = '#B85642'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(gx0, py); ctx.lineTo(px, py); ctx.lineTo(px, gy0); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#B85642'; ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+      }
+      document.querySelectorAll('.alt-pre-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          altH.value = btn.dataset.h;
+          document.querySelectorAll('.alt-pre-btn').forEach(b => b.classList.toggle('accent-active', b === btn));
+          drawAlt();
+        });
+      });
+      altH.addEventListener('input', () => {
+        document.querySelectorAll('.alt-pre-btn').forEach(b => b.classList.remove('accent-active'));
+        drawAlt();
+      });
+      drawAlt();
+
+      /* 4. INTERACTIVE FIGURE 10.3: LIVE SATELLITE & GEOSTATIONARY ORBIT SIMULATOR */
+      const satCanvas = document.getElementById('satCanvas');
+      const satR = document.getElementById('satR');
+      const satPlayBtn = document.getElementById('satPlayBtn');
+      const satSt = { earthAng: 0, satAng: 0, paused: false };
+
+      satPlayBtn.addEventListener('click', () => {
+        satSt.paused = !satSt.paused;
+        satPlayBtn.textContent = satSt.paused ? 'Play' : 'Pause';
+        satPlayBtn.classList.toggle('accent-active', satSt.paused);
+      });
+      document.querySelectorAll('.sat-pre-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          satR.value = btn.dataset.r;
+          document.querySelectorAll('.sat-pre-btn').forEach(b => b.classList.toggle('accent-active', b === btn));
+          satSt.satAng = satSt.earthAng;
+        });
+      });
+      satR.addEventListener('input', () => {
+        document.querySelectorAll('.sat-pre-btn').forEach(b => b.classList.remove('accent-active'));
+      });
+
+      function drawSat() {
+        const rRatio = Number(satR.value);
+        const rM = rRatio * R_E * 1000;
+        const hKm = (rRatio - 1) * R_E;
+        const vKmS = Math.sqrt((G_CONST * M_E) / rM) / 1000;
+        const T_hr = (2 * Math.PI * Math.sqrt(Math.pow(rM, 3) / (G_CONST * M_E))) / 3600;
+        const isGeo = Math.abs(T_hr - 24.0) < 0.35;
+
+        document.getElementById('satRVal').textContent = `${rRatio.toFixed(2)} Rₑ`;
+        document.getElementById('satOutH').textContent = `${Math.round(hKm).toLocaleString()} km`;
+        document.getElementById('satOutV').textContent = `${vKmS.toFixed(2)} km/s`;
+        document.getElementById('satOutT').textContent = `${T_hr.toFixed(1)} h`;
+        const skyEl = document.getElementById('satOutSky');
+        skyEl.textContent = isGeo ? 'LOCKED (Geo!)' : (T_hr < 24 ? 'Overtakes Earth' : 'Lags Behind');
+        skyEl.className = `text-sm font-mono-num font-bold mt-0.5 ${isGeo ? 'text-teal-800' : 'text-amber-700'}`;
+
+        const { ctx, w, h } = fitCanvas(satCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.5, cy = h * 0.52;
+        const earthR = 24;
+        const orbR = earthR + ((rRatio - 1) / 7.2) * (Math.min(w * 0.42, h * 0.42) - earthR);
+
+        // Orbit circle
+        ctx.strokeStyle = isGeo ? '#5A7357' : '#476885'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.arc(cx, cy, orbR, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+
+        // Rotating Earth with ground station marker (red dot on Equator)
+        ctx.fillStyle = '#DCE8F2'; ctx.strokeStyle = '#476885'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(cx, cy, earthR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        const gx = cx + earthR * Math.cos(satSt.earthAng), gy = cy + earthR * Math.sin(satSt.earthAng);
+        ctx.fillStyle = '#B85642'; ctx.beginPath(); ctx.arc(gx, gy, 4, 0, Math.PI * 2); ctx.fill();
+
+        // Satellite
+        const sx = cx + orbR * Math.cos(satSt.satAng), sy = cy + orbR * Math.sin(satSt.satAng);
+        if (isGeo) {
+          ctx.strokeStyle = 'rgba(90, 115, 87, 0.45)'; ctx.lineWidth = 1.4; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(sx, sy); ctx.stroke(); ctx.setLineDash([]);
+        }
+        ctx.fillStyle = '#3A3530'; ctx.fillRect(sx - 5, sy - 5, 10, 10);
+        ctx.fillStyle = '#476885'; ctx.fillRect(sx - 13, sy - 2, 7, 4); ctx.fillRect(sx + 6, sy - 2, 7, 4);
+
+        // Fixed top & bottom captions
+        ctx.font = '600 10px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = isGeo ? '#5A7357' : '#6B635A';
+        ctx.fillText(isGeo ? 'Geostationary Lock! Satellite stays directly above the red ground station (T = 24 h)' : 'View from above North Pole: Earth spins anticlockwise (West → East)', w / 2, 18);
+        ctx.fillStyle = '#857C73';
+        ctx.fillText('Slide radius r to see Kepler’s 3rd Law: larger r → slower speed & much longer period!', w / 2, h - 8);
+
+        if (!satSt.paused) {
+          const earthRate = -0.012; // anticlockwise = West to East from above North Pole
+          satSt.earthAng += earthRate;
+          satSt.satAng += earthRate * (24.0 / T_hr);
+        }
+      }
+
+      /* 5. INTERACTIVE FIGURE 10.5: NEWTON'S CANNONBALL THOUGHT EXPERIMENT */
+      let drawNcGlobal = () => {};
+      (function initNewtonCannon() {
+        const ncCanvas = document.getElementById('ncCanvas');
+        const ncV = document.getElementById('ncV');
+        const ncVVal = document.getElementById('ncVVal');
+        const ncFireBtn = document.getElementById('ncFireBtn');
+        const ncPauseBtn = document.getElementById('ncPauseBtn');
+        const preBtns = Array.from(document.querySelectorAll('.nc-pre-btn'));
+
+        // Dimensionless orbital units: Earth radius R_e = 1.0, launch mountain height r0 = 1.13, GM = 1.0
+        const R_BODY = 1.0, R_LAUNCH = 1.13, GM = 1.0;
+        const V_CIRC_SIM = Math.sqrt(GM / R_LAUNCH);
+        const V_CIRC_REAL = 7.9; // km/s
+        const toSimV = (vKm) => (vKm / V_CIRC_REAL) * V_CIRC_SIM;
+
+        let paused = false;
+        let state = { x: 0, y: -R_LAUNCH, vx: V_CIRC_SIM, vy: 0, hit: false, hold: 0, trail: [] };
+
+        function computeGhostPath(vKm, maxSteps = 420) {
+          let x = 0, y = -R_LAUNCH, vx = toSimV(vKm), vy = 0;
+          const dt = 0.028;
+          const pts = [[x, y]];
+          for (let i = 0; i < maxSteps; i++) {
+            const r2 = x * x + y * y;
+            const r = Math.sqrt(r2);
+            if (r < R_BODY || r > 3.6) break;
+            const ax = -GM * x / (r2 * r), ay = -GM * y / (r2 * r);
+            const xm = x + vx * dt * 0.5, ym = y + vy * dt * 0.5;
+            const rm2 = xm * xm + ym * ym, rm = Math.sqrt(rm2);
+            const axm = -GM * xm / (rm2 * rm), aym = -GM * ym / (rm2 * rm);
+            x += (vx + ax * dt * 0.5) * dt;
+            y += (vy + ay * dt * 0.5) * dt;
+            vx += axm * dt;
+            vy += aym * dt;
+            pts.push([x, y]);
+            if (i > 40 && Math.hypot(x, y + R_LAUNCH) < 0.045) break;
+          }
+          return pts;
+        }
+
+        const ghostCurves = [
+          { v: 4.5, col: 'rgba(184, 86, 66, 0.28)' },
+          { v: 6.8, col: 'rgba(184, 86, 66, 0.36)' },
+          { v: 7.9, col: 'rgba(90, 115, 87, 0.42)' },
+          { v: 9.4, col: 'rgba(71, 104, 133, 0.34)' },
+          { v: 11.4, col: 'rgba(133, 124, 115, 0.32)' }
+        ].map(g => ({ ...g, pts: computeGhostPath(g.v) }));
+
+        function classifyOrbit(vKm) {
+          if (vKm < 7.5) return 'Projectile (Hits Earth)';
+          if (vKm <= 8.2) return 'Circular Orbit!';
+          if (vKm < 11.1) return 'Elliptical Orbit';
+          return 'Escape Trajectory';
+        }
+
+        function fireCannon() {
+          const vKm = Number(ncV.value);
+          state = { x: 0, y: -R_LAUNCH, vx: toSimV(vKm), vy: 0, hit: false, hold: 0, trail: [[0, -R_LAUNCH]] };
+          ncVVal.innerHTML = `${vKm.toFixed(1)} km s<sup>&minus;1</sup> &middot; ${classifyOrbit(vKm)}`;
+          preBtns.forEach(b => b.classList.toggle('accent-active', Math.abs(Number(b.dataset.v) - vKm) < 0.05));
+        }
+
+        ncV.addEventListener('input', fireCannon);
+        ncFireBtn.addEventListener('click', () => { paused = false; ncPauseBtn.textContent = 'Pause'; fireCannon(); });
+        ncPauseBtn.addEventListener('click', () => { paused = !paused; ncPauseBtn.textContent = paused ? 'Play' : 'Pause'; });
+        preBtns.forEach(b => b.addEventListener('click', () => {
+          ncV.value = b.dataset.v;
+          paused = false;
+          ncPauseBtn.textContent = 'Pause';
+          fireCannon();
+        }));
+
+        function drawNc() {
+          if (!paused) {
+            if (state.hit) {
+              state.hold++;
+              if (state.hold > 75) fireCannon();
+            } else {
+              const dt = 0.018;
+              const x = state.x, y = state.y;
+              const r2 = x * x + y * y, r = Math.sqrt(r2);
+              const ax = -GM * x / (r2 * r), ay = -GM * y / (r2 * r);
+              const xm = x + state.vx * dt * 0.5, ym = y + state.vy * dt * 0.5;
+              const rm2 = xm * xm + ym * ym, rm = Math.sqrt(rm2);
+              const axm = -GM * xm / (rm2 * rm), aym = -GM * ym / (rm2 * rm);
+              state.x += (state.vx + ax * dt * 0.5) * dt;
+              state.y += (state.vy + ay * dt * 0.5) * dt;
+              state.vx += axm * dt;
+              state.vy += aym * dt;
+              const rNew = Math.hypot(state.x, state.y);
+              if (rNew <= R_BODY) {
+                state.x *= R_BODY / rNew;
+                state.y *= R_BODY / rNew;
+                state.hit = true;
+                state.hold = 0;
+              } else if (rNew > 3.1) {
+                state.hit = true;
+                state.hold = 25;
+              }
+              state.trail.push([state.x, state.y]);
+              if (state.trail.length > 360) state.trail.shift();
+            }
+          }
+
+          const { ctx, w, h } = fitCanvas(ncCanvas);
+          ctx.clearRect(0, 0, w, h);
+
+          const Rpx = Math.min(w * 0.16, h * 0.27);
+          const cx = w * 0.38, cy = h * 0.53;
+          const sx = (wx) => cx + wx * Rpx;
+          const sy = (wy) => cy + wy * Rpx;
+
+          ctx.fillStyle = '#FAF8F3';
+          ctx.fillRect(0, 0, w, h);
+
+          // Ghost reference curves
+          ghostCurves.forEach(g => {
+            ctx.strokeStyle = g.col; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            g.pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(sx(p[0]), sy(p[1])) : ctx.lineTo(sx(p[0]), sy(p[1])));
+            ctx.stroke();
+          });
+          ctx.setLineDash([]);
+
+          // Earth disc
+          const eg = ctx.createRadialGradient(cx - Rpx * 0.25, cy - Rpx * 0.25, Rpx * 0.1, cx, cy, Rpx);
+          eg.addColorStop(0, '#85A7C4'); eg.addColorStop(0.65, '#476885'); eg.addColorStop(1, '#2D4459');
+          ctx.fillStyle = eg;
+          ctx.beginPath(); ctx.arc(cx, cy, Rpx, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#2D4459'; ctx.lineWidth = 1.4; ctx.stroke();
+
+          ctx.fillStyle = '#FFFDF9'; ctx.beginPath(); ctx.arc(cx, cy, 2.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFDF9'; ctx.font = '700 10.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Earth', cx, cy + 15);
+
+          // Mountain peak & horizontal cannon at 12 o'clock
+          ctx.fillStyle = '#6B635A';
+          ctx.beginPath();
+          ctx.moveTo(cx - Rpx * 0.18, cy - Rpx * 0.96);
+          ctx.lineTo(cx, sy(-R_LAUNCH));
+          ctx.lineTo(cx + Rpx * 0.18, cy - Rpx * 0.96);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#3A3530';
+          ctx.fillRect(cx - 4, sy(-R_LAUNCH) - 4, 14, 6);
+
+          // Active cannonball trail
+          const vKm = Number(ncV.value);
+          const trailCol = vKm < 7.5 ? '#B85642' : (vKm <= 8.2 ? '#4C6B49' : '#365068');
+          ctx.strokeStyle = trailCol; ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          state.trail.forEach((p, idx) => idx === 0 ? ctx.moveTo(sx(p[0]), sy(p[1])) : ctx.lineTo(sx(p[0]), sy(p[1])));
+          ctx.stroke();
+
+          // Cannonball + radial gravity arrow F_g pointing toward Earth's centre
+          const bx = sx(state.x), by = sy(state.y);
+          if (!state.hit) {
+            const ux = -state.x / Math.hypot(state.x, state.y);
+            const uy = -state.y / Math.hypot(state.x, state.y);
+            const fLen = 22;
+            const fx = bx + ux * fLen, fy = by + uy * fLen;
+            ctx.strokeStyle = '#B85642'; ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(fx, fy); ctx.stroke();
+            const ang = Math.atan2(fy - by, fx - bx);
+            ctx.fillStyle = '#B85642';
+            ctx.beginPath();
+            ctx.moveTo(fx, fy);
+            ctx.lineTo(fx - 6 * Math.cos(ang - 0.45), fy - 6 * Math.sin(ang - 0.45));
+            ctx.lineTo(fx - 6 * Math.cos(ang + 0.45), fy - 6 * Math.sin(ang + 0.45));
+            ctx.closePath(); ctx.fill();
+          }
+
+          ctx.fillStyle = state.hit ? '#B85642' : '#1E1B18';
+          ctx.beginPath(); ctx.arc(bx, by, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#FFFDF9'; ctx.lineWidth = 1.4; ctx.stroke();
+
+          // Stationary legend on the right side
+          const lx = Math.max(cx + Rpx * 1.55, w * 0.66);
+          let ly = 34;
+          ctx.textAlign = 'left'; ctx.font = '700 10px "Zen Kaku Gothic New", sans-serif'; ctx.fillStyle = '#3A3530';
+          ctx.fillText('Launch Speed Outcomes:', lx, ly); ly += 18;
+          const legend = [
+            { col: '#B85642', txt: 'Slow / Med: Hits Earth (projectile)' },
+            { col: '#4C6B49', txt: '7.9 km/s: Circular orbit' },
+            { col: '#365068', txt: '9.4 km/s: Elliptical orbit' },
+            { col: '#6B635A', txt: '≥11.2 km/s: Escapes Earth' }
+          ];
+          ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif';
+          legend.forEach(item => {
+            ctx.fillStyle = item.col; ctx.fillRect(lx, ly - 7, 10, 3);
+            ctx.fillStyle = '#4A443E'; ctx.fillText(item.txt, lx + 15, ly - 2);
+            ly += 18;
+          });
+          ly += 8;
+          ctx.fillStyle = '#B85642'; ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('Red arrow = Gravity (Fg)', lx, ly);
+          ctx.fillStyle = '#6B635A';
+          ctx.fillText('Always pulls to Earth centre!', lx, ly + 14);
+
+          // Stationary mountain cannon label
+          ctx.textAlign = 'right'; ctx.fillStyle = '#6B635A'; ctx.font = '600 9.5px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillText('Mountain cannon (no air drag)', cx - 14, sy(-R_LAUNCH) - 2);
+        }
+
+        drawNcGlobal = drawNc;
+        fireCannon();
+      })();
+
+      /* 4B. MOON FALLING ZIGZAG -> SMOOTH CIRCULAR ORBIT ANIMATION */
+      let drawMoonZigGlobal = () => {};
+      (function initMoonZigzag() {
+        const canvas = document.getElementById('moonZigCanvas');
+        const pauseBtn = document.getElementById('moonPauseBtn');
+        const replayBtn = document.getElementById('moonReplayBtn');
+        const modeBtns = Array.from(document.querySelectorAll('.mm-btn'));
+
+        // Modes: 'auto' (cycles coarse zigzag -> finer zigzag -> smooth circle), or manual lock
+        let userMode = 'auto';
+        let paused = false;
+        let stage = 0; // 0 = coarse (8 steps), 1 = finer (20 steps), 2 = smooth circular orbit
+        let stepIdx = 0;
+        let subPhase = 0; // 0..1 = lateral tangent move, 1..2 = inward radial drop
+        let smoothAng = -Math.PI / 2;
+        let smoothTicks = 0;
+        let trail = []; // array of { x1, y1, x2, y2, kind: 'lat'|'drop' }
+
+        function resetStage(st) {
+          stage = st;
+          stepIdx = 0;
+          subPhase = 0;
+          smoothAng = -Math.PI / 2;
+          smoothTicks = 0;
+          trail = [];
+        }
+
+        modeBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            userMode = btn.dataset.mm;
+            modeBtns.forEach(b => b.classList.toggle('accent-active', b === btn));
+            paused = false;
+            pauseBtn.textContent = 'Pause';
+            if (userMode === 'auto' || userMode === 'coarse') resetStage(0);
+            else if (userMode === 'fine') resetStage(1);
+            else resetStage(2);
+          });
+        });
+
+        pauseBtn.addEventListener('click', () => {
+          paused = !paused;
+          pauseBtn.textContent = paused ? 'Play' : 'Pause';
+        });
+        replayBtn.addEventListener('click', () => {
+          paused = false;
+          pauseBtn.textContent = 'Pause';
+          if (userMode === 'auto') resetStage(0);
+          else resetStage(stage);
+        });
+
+        function drawArrow(ctx, x1, y1, x2, y2, col, lw = 2.0) {
+          const dist = Math.hypot(x2 - x1, y2 - y1);
+          if (dist < 3) return;
+          ctx.strokeStyle = col; ctx.lineWidth = lw;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          const ang = Math.atan2(y2 - y1, x2 - x1);
+          const hl = Math.min(6.5, dist * 0.45);
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x2 - hl * Math.cos(ang - 0.48), y2 - hl * Math.sin(ang - 0.48));
+          ctx.lineTo(x2 - hl * Math.cos(ang + 0.48), y2 - hl * Math.sin(ang + 0.48));
+          ctx.closePath(); ctx.fill();
+        }
+
+        function drawMoonZig() {
+          const { ctx, w, h } = fitCanvas(canvas);
+          ctx.clearRect(0, 0, w, h);
+
+          // Clean warm background
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+
+          const cx = w * 0.50, cy = h * 0.52;
+          const R = Math.min(w * 0.30, h * 0.32);
+          const earthR = R * 0.34;
+
+          // Subtle reference circle (dashed green)
+          ctx.strokeStyle = stage === 2 ? 'rgba(76, 107, 73, 0.85)' : 'rgba(76, 107, 73, 0.28)';
+          ctx.lineWidth = stage === 2 ? 2.4 : 1.3;
+          ctx.setLineDash(stage === 2 ? [] : [4, 4]);
+          ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Earth at centre
+          const eg = ctx.createRadialGradient(cx - earthR * 0.28, cy - earthR * 0.28, earthR * 0.1, cx, cy, earthR);
+          eg.addColorStop(0, '#85A7C4'); eg.addColorStop(0.65, '#476885'); eg.addColorStop(1, '#2D4459');
+          ctx.fillStyle = eg;
+          ctx.beginPath(); ctx.arc(cx, cy, earthR, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFDF9'; ctx.font = '700 9.5px "Zen Kaku Gothic New", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Earth', cx, cy + 3.5);
+
+          let moonX = cx, moonY = cy - R;
+          let stageTitle = '';
+
+          if (stage === 0 || stage === 1) {
+            const N = stage === 0 ? 8 : 20;
+            const dA = (Math.PI * 2) / N;
+            const speed = stage === 0 ? 0.026 : 0.075; // calm, clearly readable!
+            stageTitle = stage === 0
+              ? 'Stage 1: Large Zigzag (Lateral Step + Inward Gravity Drop)'
+              : 'Stage 2: Finer Time Steps (Zigzag Hugs the Circle!)';
+
+            if (!paused) {
+              subPhase += speed;
+              if (subPhase >= 2.0) {
+                // Record completed lateral + drop segments
+                const a0 = -Math.PI / 2 + stepIdx * dA;
+                const a1 = a0 + dA;
+                const p0x = Math.cos(a0), p0y = Math.sin(a0);
+                // Tangent intersection with ray a1: r_tan = 1 / cos(dA)
+                const rOut = 1 / Math.cos(dA);
+                const pTx = rOut * Math.cos(a1), pTy = rOut * Math.sin(a1);
+                const p1x = Math.cos(a1), p1y = Math.sin(a1);
+                trail.push({ x1: p0x, y1: p0y, x2: pTx, y2: pTy, kind: 'lat' });
+                trail.push({ x1: pTx, y1: pTy, x2: p1x, y2: p1y, kind: 'drop' });
+                subPhase = 0;
+                stepIdx++;
+                if (stepIdx >= N) {
+                  if (userMode === 'auto') {
+                    resetStage(stage + 1);
+                  } else {
+                    stepIdx = 0;
+                    trail = [];
+                  }
+                }
+              }
+            }
+
+            // Draw completed zigzag trail
+            trail.forEach(seg => {
+              ctx.strokeStyle = seg.kind === 'lat' ? '#365068' : '#B85642';
+              ctx.lineWidth = stage === 0 ? 2.0 : 1.6;
+              ctx.setLineDash(seg.kind === 'lat' ? [4, 3] : []);
+              ctx.beginPath();
+              ctx.moveTo(cx + seg.x1 * R, cy + seg.y1 * R);
+              ctx.lineTo(cx + seg.x2 * R, cy + seg.y2 * R);
+              ctx.stroke();
+            });
+            ctx.setLineDash([]);
+
+            // Current active zigzag step
+            const a0 = -Math.PI / 2 + stepIdx * dA;
+            const a1 = a0 + dA;
+            const p0x = cx + R * Math.cos(a0), p0y = cy + R * Math.sin(a0);
+            const rOut = R / Math.cos(dA);
+            const pTx = cx + rOut * Math.cos(a1), pTy = cy + rOut * Math.sin(a1);
+            const p1x = cx + R * Math.cos(a1), p1y = cy + R * Math.sin(a1);
+
+            if (subPhase < 1.0) {
+              const t = subPhase;
+              moonX = p0x + (pTx - p0x) * t;
+              moonY = p0y + (pTy - p0y) * t;
+              drawArrow(ctx, p0x, p0y, moonX, moonY, '#365068', 2.2);
+            } else {
+              const t = subPhase - 1.0;
+              // Finished lateral segment
+              ctx.strokeStyle = '#365068'; ctx.lineWidth = 2.0; ctx.setLineDash([4, 3]);
+              ctx.beginPath(); ctx.moveTo(p0x, p0y); ctx.lineTo(pTx, pTy); ctx.stroke();
+              ctx.setLineDash([]);
+              // Active inward gravity drop
+              moonX = pTx + (p1x - pTx) * t;
+              moonY = pTy + (p1y - pTy) * t;
+              drawArrow(ctx, pTx, pTy, moonX, moonY, '#B85642', 2.2);
+            }
+          } else {
+            // Stage 2: Smooth Continuous Circular Orbit (Δt -> 0)
+            stageTitle = 'Stage 3: Δt → 0 Turns the Zigzag into a Smooth Circular Orbit!';
+            if (!paused) {
+              smoothAng += 0.016;
+              smoothTicks++;
+              if (userMode === 'auto' && smoothTicks > 360) {
+                resetStage(0);
+              }
+            }
+            moonX = cx + R * Math.cos(smoothAng);
+            moonY = cy + R * Math.sin(smoothAng);
+            // Smooth tangent velocity arrow (blue) + inward gravity arrow (red)
+            const tx = -Math.sin(smoothAng), ty = Math.cos(smoothAng);
+            const rx = -Math.cos(smoothAng), ry = -Math.sin(smoothAng);
+            drawArrow(ctx, moonX, moonY, moonX + tx * 28, moonY + ty * 28, '#365068', 2.0);
+            drawArrow(ctx, moonX, moonY, moonX + rx * 26, moonY + ry * 26, '#B85642', 2.0);
+          }
+
+          // Draw Moon cleanly
+          ctx.fillStyle = '#EFEAE1';
+          ctx.strokeStyle = stage === 2 ? '#4C6B49' : '#3A3530';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(moonX, moonY, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+          // Fixed stationary top title (never overlaps orbit!)
+          ctx.fillStyle = stage === 2 ? '#3D523B' : '#3A3530';
+          ctx.font = '700 10px "Zen Kaku Gothic New", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(stageTitle, w / 2, 16);
+
+
+        }
+
+        drawMoonZigGlobal = drawMoonZig;
+      })();
+
+      function loopSat() {
+        drawSat();
+        drawVl101Global(); drawNcGlobal(); drawMoonZigGlobal();
+        requestAnimationFrame(loopSat);
+      }
+      requestAnimationFrame(loopSat);
+
+      /* 5. MISCONCEPTION BUSTERS, WORKED EXAMPLES & QUICK CONCEPT CHECKS */
+      function wireMyth(btnGroupId, revealId) {
+        const group = document.getElementById(btnGroupId);
+        const reveal = document.getElementById(revealId);
+        if (!group || !reveal) return;
+        group.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('button').forEach(b => b.classList.remove('picked-right', 'picked-trap'));
+            btn.classList.add(btn.dataset.ans === 'right' ? 'picked-right' : 'picked-trap');
+            reveal.classList.remove('hidden');
+          });
+        });
+      }
+      wireMyth('myth101Btns', 'myth101Reveal');
+      wireMyth('myth102Btns', 'myth102Reveal');
+
+      document.querySelectorAll('[data-example]').forEach(box => {
+        const steps = Array.from(box.querySelectorAll('.step-item'));
+        const hint = box.querySelector('.ex-hint');
+        let shown = 0;
+        function sync() {
+          steps.forEach((s, idx) => s.classList.toggle('step-hidden', idx >= shown));
+          if (hint) hint.classList.toggle('hidden', shown > 0);
+        }
+        sync();
+        box.querySelector('.ex-next')?.addEventListener('click', () => { if (shown < steps.length) shown++; sync(); });
+        box.querySelector('.ex-all')?.addEventListener('click', () => { shown = steps.length; sync(); });
+        box.querySelector('.ex-reset')?.addEventListener('click', () => { shown = 0; sync(); });
+      });
+
+      document.querySelectorAll('[data-quiz]').forEach(q => {
+        const opts = Array.from(q.querySelectorAll('.quiz-opt'));
+        const fb = q.querySelector('.quiz-feedback');
+        opts.forEach(btn => {
+          btn.addEventListener('click', () => {
+            opts.forEach(b => b.classList.remove('correct', 'wrong'));
+            const ok = btn.dataset.correct === 'true';
+            btn.classList.add(ok ? 'correct' : 'wrong');
+            if (!ok) {
+              const rightBtn = opts.find(b => b.dataset.correct === 'true');
+              if (rightBtn) rightBtn.classList.add('correct');
+            }
+            if (fb) {
+              fb.innerHTML = (ok
+                ? '<span class="text-teal-700 font-semibold">Correct!</span> '
+                : '<span class="text-red-600 font-semibold">Not quite.</span> ') + (q.dataset.note || '');
+              fb.classList.remove('hidden');
+            }
+          });
+        });
+      });
+
+      window.addEventListener('resize', () => { drawGrav(); drawAlt(); drawVl101Global(); drawNcGlobal(); drawMoonZigGlobal(); });
+    })();
+  </script>
+</body>
+</html>
